@@ -656,6 +656,7 @@ export const zhTw: Record<MessageKey, string> = {
   'settings.palette.frontierIntelligence': '前沿智慧',
   'settings.palette.deepSeaThought': '深海思維',
   'settings.palette.deepExploration': '深度探索',
+  'settings.palette.boundlessDark': '無垠黑域',
   'settings.background.enabled': '顯示背景圖片',
   'settings.background.enabled.help': '關閉後隱藏背景，但不會刪除已儲存的圖片。再次開啟即可恢復。',
   'settings.background.separate': '亮色與暗色分別設定背景',

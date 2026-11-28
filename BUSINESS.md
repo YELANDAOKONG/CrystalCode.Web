@@ -209,9 +209,11 @@ Interface:
   Graphite. Product holds Crystal Intelligence (the Crystal palette under the
   product's name), Frontier Intelligence (warm ivory and clay), Deep Sea
   Thought (blue-gray surfaces with periwinkle accents in light mode and navy
-  surfaces in dark mode), and Deep Exploration (cool gray-green surfaces with
-  teal accents in light mode and dark teal surfaces in dark mode). Color and
-  Product themes set colors only. Sakura and Pride can also set a
+  surfaces in dark mode), Deep Exploration (cool gray-green surfaces with
+  teal accents in light mode and dark teal surfaces in dark mode), and
+  Boundless Dark (crisp white and true-black surfaces with restrained gray
+  contrast). Color and Product themes set colors only. Sakura and Pride can
+  also set a
   font: Resource Han Rounded (SIL OFL 1.1), all five regions (CN, TW, HK, JP,
   KR), each a variable font of weights 200 to 900 with the rounded axis on.
   Only a Sakura or Pride page using the rounded face downloads them, and a

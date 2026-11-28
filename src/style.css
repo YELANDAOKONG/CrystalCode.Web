@@ -410,6 +410,25 @@ body::before {
   --site-tint: light-dark(#e8efee, #203437);
 }
 
+:root[data-palette='boundless-dark'] {
+  --pal-bg: light-dark(#ffffff, #000000);
+  --pal-surface: light-dark(#f4f4f4, #0d0d0d);
+  --pal-raised: light-dark(#fafafa, #141414);
+  --pal-field: light-dark(#fafafa, #141414);
+  --pal-field-hover: light-dark(#eaeaea, #202020);
+  --site-ink: light-dark(#141414, #f2f2f2);
+  --site-muted: light-dark(#666666, #999999);
+  --site-faint: light-dark(#757575, #808080);
+  --site-line: light-dark(#dedede, #292929);
+  --site-line-strong: light-dark(#dedede, #292929);
+  --site-control-line: light-dark(#8c8c8c, #666666);
+  --site-accent: light-dark(#171717, #bfbfbf);
+  --site-button-bg: light-dark(#171717, #e8e8e8);
+  --site-button-ink: light-dark(#ffffff, #000000);
+  --site-hover: light-dark(#eaeaea, #202020);
+  --site-tint: light-dark(#f0f0f0, #191919);
+}
+
 /* Sakura. Day is blossom paper under plum-brown ink; night is an aubergine
    dusk with lit pink. Every text pair holds 4.5:1 on the raised surface, and
    the accent holds 5.2:1 on it by day. The finish below the palette is part
