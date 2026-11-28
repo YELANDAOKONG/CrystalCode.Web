@@ -207,9 +207,9 @@ Interface:
   palettes: Crystal (default), Ocean, Forest, and Graphite.
 - The theme picker is grouped. Color holds Crystal (default), Ocean, Forest, and
   Graphite. Product holds Crystal Intelligence (the Crystal palette under the
-  product's name), Frontier Intelligence (warm ivory and clay), and Deep Sea
-  Thought (a blue palette). Color and Product themes set colors only. Sakura
-  and Pride can also set a
+  product's name), Frontier Intelligence (warm ivory and clay), Deep Sea
+  Thought (a blue palette), and Deep Exploration (a deep teal palette). Color
+  and Product themes set colors only. Sakura and Pride can also set a
   font: Resource Han Rounded (SIL OFL 1.1), all five regions (CN, TW, HK, JP,
   KR), each a variable font of weights 200 to 900 with the rounded axis on.
   Only a Sakura or Pride page using the rounded face downloads them, and a

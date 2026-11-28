@@ -650,6 +650,7 @@ export const en = {
   'settings.palette.crystalIntelligence': 'Crystal Intelligence',
   'settings.palette.frontierIntelligence': 'Frontier Intelligence',
   'settings.palette.deepSeaThought': 'Deep Sea Thought',
+  'settings.palette.deepExploration': 'Deep Exploration',
   'settings.background.enabled': 'Show background image',
   'settings.background.enabled.help': 'Turn off to hide the background without deleting the saved images. Turn on to bring them back.',
   'settings.background.separate': 'Separate light and dark backgrounds',
