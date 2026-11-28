@@ -22,7 +22,7 @@ const model = server.model
 const { fullWidth } = useConversationWidth()
 const blocks = computed(() => toBlocks(model.conversation, model.notices))
 const live = computed(() => model.live)
-const { groupTools, groupSingleTool, foldRuns: foldRunsSetting, keepNewestRun, foldThinking, foldTools, fadeIn } = useDisplayStyle()
+const { groupTools, groupSingleTool, foldRuns: foldRunsSetting, keepNewestRun, foldThinking, foldTools, reopenPreviousSteps, fadeIn } = useDisplayStyle()
 
 // The round still streaming is drawn with the saved blocks, so a run of
 // thinking and tool calls folds as one whether or not it has finished.
@@ -67,11 +67,12 @@ const { bind, pinned, unseen, onScroll, toBottom } = useStickToBottom(() => [
   fullWidth.value,
 ])
 
-// A step inside a folded run closes with it. For "fold after the reply", only
-// steps from the active turn can open, even before it produces any output.
+// A step inside a folded run closes with it. "Fold after the reply" limits
+// automatic expansion to the active turn unless the reader allows reopening.
 const latest = computed(() => {
   const result = { reasoning: null as string | null, tool: null as string | null, run: null as string | null }
-  const runEntries = keepNewestRun.value ? entries.value : model.turnActive ? turnEntries.value.current : []
+  const reopenHistory = model.turnActive && reopenPreviousSteps.value
+  const runEntries = keepNewestRun.value || reopenHistory ? entries.value : model.turnActive ? turnEntries.value.current : []
   for (const entry of runEntries) {
     if (entry.kind === 'process' || entry.kind === 'reasoning' || entry.kind === 'tool' || entry.kind === 'toolgroup') result.run = entry.key
   }
@@ -84,7 +85,7 @@ const latest = computed(() => {
       result.tool = entry.key
     }
   }
-  turnEntries.value.history.forEach((entry) => visit(entry, false))
+  turnEntries.value.history.forEach((entry) => visit(entry, reopenHistory))
   turnEntries.value.current.forEach((entry) => visit(entry, model.turnActive))
   return result
 })

@@ -708,6 +708,8 @@ export const zhTw: Record<MessageKey, string> = {
   'settings.foldTools.help': '哪些工具呼叫自動摺疊。回覆進行時最新的保持展開;第二項在回覆完成後仍保留它,第三項連它也摺疊。你手動展開過的保持展開。',
   'settings.foldRuns': '摺疊思考與工具步驟',
   'settings.foldRuns.help': '把兩則訊息之間的思考和工具呼叫摺疊成一行。回覆進行時,最新一段保持展開;第二項在回覆完成後仍保留它,第三項連它也摺疊。你手動展開過的保持展開。',
+  'settings.reopenPreviousSteps': '新回覆開始時重新展開步驟',
+  'settings.reopenPreviousSteps.help': '選擇「回覆後全部摺疊」時，最近自動摺疊的步驟會重新展開，直到有更新的步驟取代它們。',
   'settings.server.connected': '已連線到',
   'settings.server.workspace': '工作區',
   'settings.server.disconnect': '中斷與此伺服器的連線',

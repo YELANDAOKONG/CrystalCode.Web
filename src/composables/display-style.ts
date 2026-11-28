@@ -30,6 +30,7 @@ const foldThinking = ref<StepFolding>(loadStepFolding('thinking-fold', 'fold', '
 const runFolding = ref<StepFolding>(loadStepFolding('run-fold', 'fold', 'keep'))
 const foldRuns = computed(() => runFolding.value !== 'off')
 const keepNewestRun = computed(() => runFolding.value === 'earlier')
+const reopenPreviousSteps = ref(loadPreference('reopen-previous-steps') === 'on')
 const fadeIn = ref(loadPreference('block-fade') !== 'off')
 
 export function useDisplayStyle() {
@@ -43,6 +44,7 @@ export function useDisplayStyle() {
     runFolding,
     foldRuns,
     keepNewestRun,
+    reopenPreviousSteps,
     fadeIn,
     setToolFolding(value: ToolFolding) {
       toolFolding.value = value
@@ -55,6 +57,10 @@ export function useDisplayStyle() {
     setRunFolding(value: StepFolding) {
       runFolding.value = value
       savePreference('run-fold', value)
+    },
+    setReopenPreviousSteps(value: boolean) {
+      reopenPreviousSteps.value = value
+      savePreference('reopen-previous-steps', value ? 'on' : 'off')
     },
     setFadeIn(value: boolean) {
       fadeIn.value = value

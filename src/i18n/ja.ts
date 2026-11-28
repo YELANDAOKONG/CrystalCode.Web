@@ -708,6 +708,8 @@ export const ja: Record<MessageKey, string> = {
   'settings.foldTools.help': 'どのツール呼び出しを自動的に折りたたむか。返信の実行中は最新のものが開いたままです。2 番目の選択肢は返信後も開いたままにし、3 番目は折りたたみます。自分で開いたものは開いたままです。',
   'settings.foldRuns': '思考とツールの手順を折りたたむ',
   'settings.foldRuns.help': '2 つのメッセージの間にある思考とツール呼び出しを 1 行にまとめます。返信の実行中は最新の区間が開いたままです。2 番目の選択肢は返信後も開いたままにし、3 番目は折りたたみます。自分で開いた区間は開いたままです。',
+  'settings.reopenPreviousSteps': '新しい返信の開始時に手順を開き直す',
+  'settings.reopenPreviousSteps.help': '「返信後はすべて」を選んでいる場合、自動で折りたたまれた最新の手順が、新しい手順が現れるまで開きます。',
   'settings.server.connected': '接続先',
   'settings.server.workspace': 'ワークスペース',
   'settings.server.disconnect': 'このサーバーから切断',

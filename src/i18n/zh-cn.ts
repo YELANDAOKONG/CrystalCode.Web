@@ -708,6 +708,8 @@ export const zhCn: Record<MessageKey, string> = {
   'settings.foldTools.help': '哪些工具调用自动折叠。回复进行时最新的保持展开;第二项在回复完成后仍保留它,第三项连它也折叠。你手动展开过的保持展开。',
   'settings.foldRuns': '折叠思考与工具步骤',
   'settings.foldRuns.help': '把两条消息之间的思考和工具调用折叠成一行。回复进行时,最新一段保持展开;第二项在回复完成后仍保留它,第三项连它也折叠。你手动展开过的保持展开。',
+  'settings.reopenPreviousSteps': '新回复开始时重新展开步骤',
+  'settings.reopenPreviousSteps.help': '选择「回复后全部折叠」时，最近自动折叠的步骤会重新展开，直到有更新的步骤取代它们。',
   'settings.server.connected': '已连接到',
   'settings.server.workspace': '工作区',
   'settings.server.disconnect': '断开与此服务端的连接',

@@ -707,6 +707,8 @@ export const en = {
   'settings.foldTools.help': 'Which tool calls fold by themselves. The newest stays open while a reply is running. The second choice leaves it open afterwards; the third folds it too. Calls you opened stay open.',
   'settings.foldRuns': 'Fold thinking and tool steps',
   'settings.foldRuns.help': 'Fold the thinking and tool calls between two messages into one line. The newest run stays open while a reply is running. The second choice leaves it open afterwards; the third folds it too. Runs you opened stay open.',
+  'settings.reopenPreviousSteps': 'Reopen steps when a reply starts',
+  'settings.reopenPreviousSteps.help': 'When set to fold after the reply, the latest folded steps can reopen until newer steps replace them.',
   'settings.server.connected': 'Connected to',
   'settings.server.workspace': 'Workspace',
   'settings.server.disconnect': 'Disconnect from this server',

@@ -11,7 +11,10 @@ import SettingsGroup from './SettingsGroup.vue'
 
 const model = server.model
 const { canOperate, isAdmin } = server
-const { toolFolding, foldTools, foldThinking, runFolding, setToolFolding, setFoldTools, setFoldThinking, setRunFolding } = useDisplayStyle()
+const {
+  toolFolding, foldTools, foldThinking, runFolding, reopenPreviousSteps,
+  setToolFolding, setFoldTools, setFoldThinking, setRunFolding, setReopenPreviousSteps,
+} = useDisplayStyle()
 
 const foldingOptions = (): { value: string; label: string; help: string }[] => [
   { value: 'each', label: t('settings.toolFolding.each'), help: '' },
@@ -89,6 +92,19 @@ const setTokens = (on: boolean | 'indeterminate') => void server.send(`/tokens $
       </SettingRow>
       <SettingRow :label="t('settings.foldRuns')" :help="t('settings.foldRuns.help')" label-for="set-fold-runs">
         <ChoiceSelect id="set-fold-runs" :options="stepOptions()" :model-value="runFolding" @change="(v) => setRunFolding(v as StepFolding)" />
+      </SettingRow>
+      <SettingRow
+        :label="t('settings.reopenPreviousSteps')"
+        :help="t('settings.reopenPreviousSteps.help')"
+        label-for="set-reopen-previous-steps"
+      >
+        <div class="flex items-center sm:justify-end">
+          <Switch
+            id="set-reopen-previous-steps"
+            :model-value="reopenPreviousSteps"
+            @update:model-value="setReopenPreviousSteps"
+          />
+        </div>
       </SettingRow>
     </SettingsGroup>
   </div>

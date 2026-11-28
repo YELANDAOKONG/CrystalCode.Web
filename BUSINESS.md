@@ -311,8 +311,10 @@ Interface:
   per call; consecutive calls folded with a single call as a card, a quiet line,
   or a group), and for tool calls, thinking blocks, and runs of steps whether
   and when they fold (never, all but the newest, or all after the reply). A run
-  is the thinking and tool steps between two messages. These preferences are
-  stored in the browser. Every message has a copy action.
+  is the thinking and tool steps between two messages. An optional setting
+  lets the latest automatically folded steps reopen when another reply starts
+  and fold again as newer steps replace them. It defaults to off. These
+  preferences are stored in the browser. Every message has a copy action.
 - Browser tab titles default to the server-provided session topic, falling back
   to the first user message with whitespace collapsed as in the saved-session
   preview, followed by Crystal Code. For browser titles only, control characters,
