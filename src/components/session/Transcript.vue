@@ -35,7 +35,20 @@ const liveBlocks = computed<Block[]>(() => {
   for (const call of current.toolCalls) list.push({ kind: 'tool', key: `live-${call.callId}`, call, result: null, running: true })
   return list
 })
-const entries = computed(() => foldRuns(groupToolBlocks([...blocks.value, ...liveBlocks.value], groupTools.value, groupSingleTool.value), foldRunsSetting.value))
+function groupSteps(list: Block[]): FoldedBlock[] {
+  return foldRuns(groupToolBlocks(list, groupTools.value, groupSingleTool.value), foldRunsSetting.value)
+}
+
+const turnEntries = computed(() => {
+  // A pursued objective can resume without a user message between turns.
+  const firstStep = blocks.value.findIndex((block) => 'index' in block && block.index !== undefined && block.index >= model.turnStart)
+  const boundary = firstStep < 0 ? blocks.value.length : firstStep
+  return {
+    history: groupSteps(blocks.value.slice(0, boundary)),
+    current: groupSteps([...blocks.value.slice(boundary), ...liveBlocks.value]),
+  }
+})
+const entries = computed(() => [...turnEntries.value.history, ...turnEntries.value.current])
 const retry = computed(() => {
   const current = live.value
   return current && current.retries > 0 ? retryLine(current.retries, current.retryMessage) : null
@@ -54,28 +67,25 @@ const { bind, pinned, unseen, onScroll, toBottom } = useStickToBottom(() => [
   fullWidth.value,
 ])
 
-// The newest run stays open while the turn runs, and afterwards only when the
-// reader asked to keep it.
-const newestRunOpen = computed(() => keepNewestRun.value || model.turnActive)
-
-// The newest thinking block, tool call, and run stay open and earlier ones
-// close, unless the reader opened them. A step inside a folded run closes with
-// it, even when it is the newest of its kind.
+// A step inside a folded run closes with it. For "fold after the reply", only
+// steps from the active turn can open, even before it produces any output.
 const latest = computed(() => {
   const result = { reasoning: null as string | null, tool: null as string | null, run: null as string | null }
-  for (const entry of entries.value) {
+  const runEntries = keepNewestRun.value ? entries.value : model.turnActive ? turnEntries.value.current : []
+  for (const entry of runEntries) {
     if (entry.kind === 'process' || entry.kind === 'reasoning' || entry.kind === 'tool' || entry.kind === 'toolgroup') result.run = entry.key
   }
-  const visit = (entry: FoldedBlock) => {
+  const visit = (entry: FoldedBlock, active: boolean) => {
     if (entry.kind === 'process') {
-      if (entry.key === result.run && newestRunOpen.value) entry.steps.forEach(visit)
-    } else if (entry.kind === 'reasoning') result.reasoning = entry.key
-    else if (entry.kind === 'tool' || entry.kind === 'toolgroup') result.tool = entry.key
+      if (entry.key === result.run) entry.steps.forEach((step) => visit(step, active))
+    } else if (entry.kind === 'reasoning' && (active || foldThinking.value === 'earlier')) {
+      result.reasoning = entry.key
+    } else if ((entry.kind === 'tool' || entry.kind === 'toolgroup') && (active || foldTools.value === 'earlier')) {
+      result.tool = entry.key
+    }
   }
-  entries.value.forEach(visit)
-  // Once the turn ends, a block set to fold after the reply has no newest one left.
-  if (foldThinking.value === 'done' && !model.turnActive) result.reasoning = null
-  if (foldTools.value === 'done' && !model.turnActive) result.tool = null
+  turnEntries.value.history.forEach((entry) => visit(entry, false))
+  turnEntries.value.current.forEach((entry) => visit(entry, model.turnActive))
   return result
 })
 
@@ -118,7 +128,7 @@ const isEmpty = computed(() => model.loaded && blocks.value.length === 0 && !liv
           </section>
           <MessageBlock v-else-if="block.kind === 'message'" :role="block.role" :text="block.text" :images="block.images" />
 
-          <ProcessGroup v-else-if="block.kind === 'process'" :thinking="block.thinking" :tools="block.tools" :default-open="block.key === latest.run && newestRunOpen">
+          <ProcessGroup v-else-if="block.kind === 'process'" :thinking="block.thinking" :tools="block.tools" :default-open="block.key === latest.run">
             <StepView v-for="step in block.steps" :key="step.key" :step="step" :latest-reasoning="latest.reasoning" :latest-tool="latest.tool" />
           </ProcessGroup>
 

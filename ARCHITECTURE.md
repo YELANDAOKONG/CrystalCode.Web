@@ -118,6 +118,11 @@ The conversation width is another browser preference. It controls the width
 of the transcript, progress row, and composer together, within the space left
 by the side panel. The default keeps their centered maximum width.
 
+The transcript uses the conversation position at `turn.started` to limit
+automatic expansion to the active reply when folding after a reply. A
+snapshot uses the most recent user message as the boundary. Manual
+disclosure state belongs to the individual transcript blocks.
+
 While the server state is not `ready`, requests that need the session return
 503. The client shows the state and an `awaiting_operator` interaction if one
 is pending, and waits.

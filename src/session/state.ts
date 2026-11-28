@@ -82,6 +82,8 @@ export class SessionModel {
   conversation: ConversationItem[] = []
   live: LiveRound | null = null
   turnActive = false
+  /** Index of the first item produced by the latest turn. */
+  turnStart = 0
   activity = 'idle'
   /** What the main session is doing now, for the progress row. Null when idle. */
   step: Step | null = null
@@ -124,6 +126,16 @@ export class SessionModel {
     this.promptHistory = snapshot.promptHistory
     this.conversation = snapshot.conversation
     this.turnActive = snapshot.turnActive
+    // Snapshots lack a turn boundary. The latest prompt is the boundary
+    // available when we did not see turn.started.
+    this.turnStart = this.conversation.length
+    for (let index = this.conversation.length - 1; index >= 0; index -= 1) {
+      const item = this.conversation[index]
+      if (item?.kind === 'message' && item.role === 'user') {
+        this.turnStart = index + 1
+        break
+      }
+    }
     this.activity = snapshot.activity
     this.step = stepFromSnapshot(snapshot.activity, snapshot.turnActive, snapshot.live)
     this.queue = snapshot.queue
@@ -242,6 +254,7 @@ export class SessionModel {
         this.recalledDraft = { seq: event.seq, text: str(d.draft) }
         break
       case 'turn.started':
+        this.turnStart = this.conversation.length
         this.turnActive = true
         this.resetRound(true)
         this.setStep({ kind: 'waiting' })
@@ -293,6 +306,7 @@ export class SessionModel {
       }
       case 'conversation.cleared':
         this.conversation = []
+        this.turnStart = 0
         this.notices = []
         this.statsPage = null
         this.clearChildren()
@@ -303,6 +317,7 @@ export class SessionModel {
         break
       case 'conversation.replayed':
         this.conversation = parseItems(d.items)
+        this.turnStart = this.conversation.length
         this.notices = []
         this.clearChildren()
         this.round.reset(false)
@@ -586,6 +601,7 @@ export class SessionModel {
       const item = this.conversation[i]
       if (item && item.kind === 'message' && item.role === 'user' && item.text === text) {
         this.conversation = this.conversation.filter((_, index) => index !== i)
+        if (i < this.turnStart) this.turnStart -= 1
         return
       }
     }

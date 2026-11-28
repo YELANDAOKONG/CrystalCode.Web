@@ -26,8 +26,8 @@ export type Block =
   | { kind: 'message'; key: string; role: string; text: string; images: number[]; streaming?: boolean }
   | { kind: 'summary'; key: string; text: string }
   | { kind: 'turn_failure'; key: string; text: string }
-  | { kind: 'reasoning'; key: string; text: string; streaming?: boolean }
-  | { kind: 'tool'; key: string; call: ToolCall; result: ToolResult | null; running?: boolean }
+  | { kind: 'reasoning'; key: string; index?: number; text: string; streaming?: boolean }
+  | { kind: 'tool'; key: string; index?: number; call: ToolCall; result: ToolResult | null; running?: boolean }
   | { kind: 'notice'; key: string; notice: Notice }
 
 export type ToolEntry = Extract<Block, { kind: 'tool' }>
@@ -132,7 +132,7 @@ export function toBlocks(items: ConversationItem[], notices: Notice[] = []): Blo
         break
       case 'reasoning': {
         const text = item.segments.map((segment) => segment.text).join('\n\n').trim()
-        if (text !== '') blocks.push({ kind: 'reasoning', key: `r${index}`, text })
+        if (text !== '') blocks.push({ kind: 'reasoning', key: `r${index}`, index, text })
         break
       }
       case 'tool_call':
@@ -140,6 +140,7 @@ export function toBlocks(items: ConversationItem[], notices: Notice[] = []): Blo
         blocks.push({
           kind: 'tool',
           key: `t${item.callId}`,
+          index,
           call: { callId: item.callId, name: item.name, arguments: item.arguments, inputKind: item.inputKind },
           result: results.get(item.callId) ?? null,
         })
@@ -149,6 +150,7 @@ export function toBlocks(items: ConversationItem[], notices: Notice[] = []): Blo
           blocks.push({
             kind: 'tool',
             key: `o${index}`,
+            index,
             call: { callId: item.callId, name: '', arguments: '', inputKind: '' },
             result: results.get(item.callId) ?? null,
           })

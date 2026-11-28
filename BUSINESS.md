@@ -306,7 +306,8 @@ Interface:
   tool calls fold into one line, a single call is a group of one, and while a
   reply runs the newest tool call, thinking block, and run of steps stay open
   while earlier ones fold unless the reader opened them. Once the reply is done
-  they all fold. Conversation settings choose how tool calls appear (one card
+  its steps fold automatically and stay folded when another reply starts.
+  Conversation settings choose how tool calls appear (one card
   per call; consecutive calls folded with a single call as a card, a quiet line,
   or a group), and for tool calls, thinking blocks, and runs of steps whether
   and when they fold (never, all but the newest, or all after the reply). A run
