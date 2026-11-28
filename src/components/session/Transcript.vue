@@ -150,7 +150,15 @@ const isEmpty = computed(() => model.loaded && blocks.value.length === 0 && !liv
             <CircleAlert class="mt-0.5 size-4 shrink-0" />
             <span class="wrap-anywhere whitespace-pre-wrap">
               <strong>{{ t('session.notice.error') }}</strong>
-              {{ block.kind === 'turn_failure' ? block.text : block.notice.text }}
+              <template v-if="block.kind === 'turn_failure' && block.failure">
+                <span class="block">{{ block.failure.summary }}</span>
+                <span v-if="block.failure.httpStatusCode !== null" class="block">{{ t('session.failure.httpStatus', { status: block.failure.httpStatusCode }) }}</span>
+                <span v-if="block.failure.errorCode" class="block">{{ t('session.failure.providerCode', { code: block.failure.errorCode }) }}</span>
+                <span v-if="block.failure.providerMessage || block.failure.message" class="block">
+                  {{ t(block.failure.providerMessage ? 'session.failure.providerMessage' : 'session.failure.message', { message: block.failure.providerMessage || block.failure.message }) }}
+                </span>
+              </template>
+              <span v-else class="block">{{ block.kind === 'turn_failure' ? block.text : block.notice.text }}</span>
             </span>
           </div>
 

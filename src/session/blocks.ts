@@ -1,4 +1,4 @@
-import type { ConversationItem, ToolCall } from '@/protocol/types'
+import type { ConversationItem, ToolCall, TurnFailureDetails } from '@/protocol/types'
 import type { Notice } from './state'
 
 // Turns the flat conversation list into what the transcript draws: a tool call
@@ -25,7 +25,7 @@ export interface ToolResult {
 export type Block =
   | { kind: 'message'; key: string; role: string; text: string; images: number[]; streaming?: boolean }
   | { kind: 'summary'; key: string; text: string }
-  | { kind: 'turn_failure'; key: string; text: string }
+  | { kind: 'turn_failure'; key: string; text: string; failure: TurnFailureDetails | null }
   | { kind: 'reasoning'; key: string; index?: number; text: string; streaming?: boolean }
   | { kind: 'tool'; key: string; index?: number; call: ToolCall; result: ToolResult | null; running?: boolean }
   | { kind: 'notice'; key: string; notice: Notice }
@@ -128,7 +128,7 @@ export function toBlocks(items: ConversationItem[], notices: Notice[] = []): Blo
         break
       }
       case 'turn_failure':
-        blocks.push({ kind: 'turn_failure', key: `f${index}`, text: item.text })
+        blocks.push({ kind: 'turn_failure', key: `f${index}`, text: item.text, failure: item.failure })
         break
       case 'reasoning': {
         const text = item.segments.map((segment) => segment.text).join('\n\n').trim()

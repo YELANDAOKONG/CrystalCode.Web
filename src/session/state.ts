@@ -12,6 +12,7 @@ import {
   parseSide,
   parseStatusFields,
   parseTodos,
+  parseTurnFailure,
   parseToolCall,
   parseUsage,
 } from '@/protocol/parse'
@@ -338,7 +339,7 @@ export class SessionModel {
           this.commitRound()
           this.resetRound(false)
           this.setStep(null)
-          this.conversation = [...this.conversation, { kind: 'turn_failure', text: str(d.text) }]
+          this.conversation = [...this.conversation, { kind: 'turn_failure', text: str(d.text), failure: parseTurnFailure(d.failure) }]
         } else {
           this.pushNotice(event, 'error', str(d.text))
         }

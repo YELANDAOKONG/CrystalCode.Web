@@ -26,6 +26,7 @@ import type {
   StatusField,
   Todo,
   ToolCall,
+  TurnFailureDetails,
   Usage,
   Verdict,
   StatusReport,
@@ -210,7 +211,7 @@ export function parseItem(value: unknown): ConversationItem {
     case 'message':
       return { kind: 'message', role: str(o.role), text: str(o.text), images: numbers(o.images) }
     case 'turn_failure':
-      return { kind: 'turn_failure', text: str(o.text) }
+      return { kind: 'turn_failure', text: str(o.text), failure: parseTurnFailure(o.failure) }
     case 'reasoning':
       return {
         kind: 'reasoning',
@@ -232,6 +233,17 @@ export function parseItem(value: unknown): ConversationItem {
       }
     default:
       return { kind: 'unknown' }
+  }
+}
+
+export function parseTurnFailure(value: unknown): TurnFailureDetails | null {
+  if (!isObject(value) || typeof value.summary !== 'string') return null
+  return {
+    summary: value.summary,
+    httpStatusCode: optNum(value.httpStatusCode),
+    errorCode: optStr(value.errorCode),
+    message: str(value.message),
+    providerMessage: optStr(value.providerMessage),
   }
 }
 

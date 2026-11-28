@@ -124,9 +124,17 @@ export interface ToolCall {
   inputKind: string
 }
 
+export interface TurnFailureDetails {
+  summary: string
+  httpStatusCode: number | null
+  errorCode: string | null
+  message: string
+  providerMessage: string | null
+}
+
 export type ConversationItem =
   | { kind: 'message'; role: string; text: string; images: number[] }
-  | { kind: 'turn_failure'; text: string }
+  | { kind: 'turn_failure'; text: string; failure: TurnFailureDetails | null }
   | { kind: 'reasoning'; segments: { kind: string; text: string }[]; hasState: boolean }
   | ({ kind: 'tool_call' } & ToolCall)
   | { kind: 'tool_result'; callId: string; status: string; text: string; images: number[] }
