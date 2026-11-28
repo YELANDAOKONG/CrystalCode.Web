@@ -372,6 +372,20 @@ body::before {
   --site-button-ink: light-dark(#faf9f5, #141413);
 }
 
+:root[data-palette='deep-sea-thought'] {
+  --pal-bg: light-dark(#f5f7ff, #171d35);
+  --pal-surface: light-dark(#eaf0ff, #1e2743);
+  --pal-raised: light-dark(#dbe5ff, #273354);
+  --pal-field: light-dark(transparent, #202a48);
+  --pal-field-hover: light-dark(color-mix(in srgb, var(--site-ink) 4%, transparent), #273354);
+  --site-ink: light-dark(#151d38, #e9edff);
+  --site-muted: light-dark(#46516e, #b6c0df);
+  --site-faint: light-dark(#596583, #98a5c8);
+  --site-accent: light-dark(#3451cc, #4d6bfe);
+  --site-button-bg: light-dark(#3451cc, #aebeff);
+  --site-button-ink: light-dark(#ffffff, #151d38);
+}
+
 /* Sakura. Day is blossom paper under plum-brown ink; night is an aubergine
    dusk with lit pink. Every text pair holds 4.5:1 on the raised surface, and
    the accent holds 5.2:1 on it by day. The finish below the palette is part

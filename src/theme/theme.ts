@@ -3,7 +3,7 @@ import { loadPreference, savePreference } from '@/connection/storage'
 import type { MessageKey } from '@/i18n'
 import { applyFavicon } from './favicon'
 
-export type ThemeSetting = 'default' | 'ocean' | 'forest' | 'graphite' | 'crystal-intelligence' | 'frontier-intelligence' | 'sakura' | 'pride' | 'ink' | 'lavender'
+export type ThemeSetting = 'default' | 'ocean' | 'forest' | 'graphite' | 'crystal-intelligence' | 'frontier-intelligence' | 'deep-sea-thought' | 'sakura' | 'pride' | 'ink' | 'lavender'
 export type ThemeGroup = 'color' | 'combination' | 'product'
 export type ColorMode = 'auto' | 'light' | 'dark'
 
@@ -26,6 +26,7 @@ export const THEMES: readonly ThemeInfo[] = [
   { id: 'lavender', group: 'combination', label: 'settings.palette.lavender', hasSettings: true },
   { id: 'crystal-intelligence', group: 'product', label: 'settings.palette.crystalIntelligence', hasSettings: false },
   { id: 'frontier-intelligence', group: 'product', label: 'settings.palette.frontierIntelligence', hasSettings: false },
+  { id: 'deep-sea-thought', group: 'product', label: 'settings.palette.deepSeaThought', hasSettings: false },
 ]
 
 const setting = ref<ThemeSetting>('default')
