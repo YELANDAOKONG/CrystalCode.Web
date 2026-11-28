@@ -657,6 +657,7 @@ export const zhCn: Record<MessageKey, string> = {
   'settings.palette.deepSeaThought': '深海思维',
   'settings.palette.deepExploration': '深度探索',
   'settings.palette.boundlessDark': '无垠黑域',
+  'settings.palette.emberCurrent': '炽焰流风',
   'settings.background.enabled': '显示背景图片',
   'settings.background.enabled.help': '关闭后隐藏背景，但不会删除已保存的图片。再次开启即可恢复。',
   'settings.background.separate': '亮色和暗色分别设置背景',

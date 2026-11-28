@@ -210,10 +210,11 @@ Interface:
   product's name), Frontier Intelligence (warm ivory and clay), Deep Sea
   Thought (blue-gray surfaces with periwinkle accents in light mode and navy
   surfaces in dark mode), Deep Exploration (cool gray-green surfaces with
-  teal accents in light mode and dark teal surfaces in dark mode), and
-  Boundless Dark (crisp white and true-black surfaces with restrained gray
-  contrast). Color and Product themes set colors only. Sakura and Pride can
-  also set a
+  teal accents in light mode and dark teal surfaces in dark mode), Boundless
+  Dark (crisp white and true-black surfaces with restrained gray contrast),
+  and Ember Current (warm parchment surfaces with flame-orange accents, shifting
+  to ember-lit brown at night). Color and Product themes set colors only.
+  Sakura and Pride can also set a
   font: Resource Han Rounded (SIL OFL 1.1), all five regions (CN, TW, HK, JP,
   KR), each a variable font of weights 200 to 900 with the rounded axis on.
   Only a Sakura or Pride page using the rounded face downloads them, and a

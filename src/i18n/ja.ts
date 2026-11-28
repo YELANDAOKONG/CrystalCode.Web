@@ -657,6 +657,7 @@ export const ja: Record<MessageKey, string> = {
   'settings.palette.deepSeaThought': '深海の思考',
   'settings.palette.deepExploration': '深い探究',
   'settings.palette.boundlessDark': '果てなき闇',
+  'settings.palette.emberCurrent': '炎の流れ',
   'settings.background.enabled': '背景画像を表示',
   'settings.background.enabled.help': 'オフにすると、保存済みの画像を消さずに背景を隠します。オンにすると再び表示されます。',
   'settings.background.separate': 'ライトとダークで背景を分ける',
