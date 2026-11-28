@@ -373,31 +373,41 @@ body::before {
 }
 
 :root[data-palette='deep-sea-thought'] {
-  --pal-bg: light-dark(#f5f7ff, #161719);
-  --pal-surface: light-dark(#eaf0ff, #1c1d20);
-  --pal-raised: light-dark(#dbe5ff, #242629);
-  --pal-field: light-dark(transparent, #191a1d);
-  --pal-field-hover: light-dark(color-mix(in srgb, var(--site-ink) 4%, transparent), #242629);
-  --site-ink: light-dark(#151d38, #e5e5e5);
-  --site-muted: light-dark(#46516e, #a1a1a1);
-  --site-faint: light-dark(#596583, #858585);
-  --site-accent: light-dark(#3451cc, #4d6bfe);
-  --site-button-bg: light-dark(#3451cc, #aebeff);
-  --site-button-ink: light-dark(#ffffff, #151d38);
+  --pal-bg: light-dark(#f5f7ff, #101525);
+  --pal-surface: light-dark(#eaf0ff, #141b2e);
+  --pal-raised: light-dark(#ffffff, #192238);
+  --pal-field: light-dark(#ffffff, #192238);
+  --pal-field-hover: light-dark(#e3eafc, #23304c);
+  --site-ink: light-dark(#18213d, #e6ecff);
+  --site-muted: light-dark(#65718d, #98a6c7);
+  --site-faint: light-dark(#68748f, #8491ae);
+  --site-line: light-dark(#d9e1f2, #2b3855);
+  --site-line-strong: light-dark(#d9e1f2, #2b3855);
+  --site-control-line: light-dark(#d9e1f2, #2b3855);
+  --site-accent: light-dark(#4d6bfe, #8498ff);
+  --site-button-bg: light-dark(#4059e8, #8498ff);
+  --site-button-ink: light-dark(#ffffff, #101525);
+  --site-hover: light-dark(#e3eafc, #23304c);
+  --site-tint: light-dark(#edf1fc, #1c2740);
 }
 
 :root[data-palette='deep-exploration'] {
-  --pal-bg: light-dark(#f3f6f5, #161719);
-  --pal-surface: light-dark(#e6efee, #1c1d20);
-  --pal-raised: light-dark(#d4e5e4, #242629);
-  --pal-field: light-dark(transparent, #191a1d);
-  --pal-field-hover: light-dark(color-mix(in srgb, var(--site-ink) 4%, transparent), #242629);
-  --site-ink: light-dark(#132b30, #e5e5e5);
-  --site-muted: light-dark(#42595b, #a1a1a1);
-  --site-faint: light-dark(#53696b, #858585);
-  --site-accent: light-dark(#164e57, #20808d);
-  --site-button-bg: light-dark(#164e57, #20808d);
-  --site-button-ink: #ffffff;
+  --pal-bg: light-dark(#f6f8f7, #101c1e);
+  --pal-surface: light-dark(#ebf0ef, #142527);
+  --pal-raised: light-dark(#ffffff, #1a2d30);
+  --pal-field: light-dark(#ffffff, #1a2d30);
+  --pal-field-hover: light-dark(#dfe9e7, #263e41);
+  --site-ink: light-dark(#193437, #e1eeec);
+  --site-muted: light-dark(#5e7477, #94adad);
+  --site-faint: light-dark(#697f80, #809b9c);
+  --site-line: light-dark(#d2dedc, #30494c);
+  --site-line-strong: light-dark(#d2dedc, #30494c);
+  --site-control-line: light-dark(#d2dedc, #30494c);
+  --site-accent: light-dark(#20808d, #62c6cc);
+  --site-button-bg: light-dark(#167580, #62c6cc);
+  --site-button-ink: light-dark(#ffffff, #101c1e);
+  --site-hover: light-dark(#dfe9e7, #263e41);
+  --site-tint: light-dark(#e8efee, #203437);
 }
 
 /* Sakura. Day is blossom paper under plum-brown ink; night is an aubergine
