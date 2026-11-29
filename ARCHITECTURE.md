@@ -53,7 +53,7 @@ binding.
 | `render` | Markdown to safe output, code highlighting, link handling, image policy | Fetching remote content |
 | `components` | Layout, composer, transcript, cards, dialogs, shadcn-vue UI primitives under `components/ui`, decorative theme effects under `components/ambient` | Network calls, storage |
 | `i18n` | Hand-written message tables for `en`, `zh-cn`, `zh-tw`, `ja`, the lookup, and the fallback to English | Server-authored text |
-| `theme` | Design tokens, fonts, light, dark, and auto themes, the theme registry, bundled theme artwork, theme preferences | Behavior |
+| `theme` | Design tokens, fonts, light, dark, and auto themes, the theme registry, bundled theme artwork and marks, theme preferences (a product theme's few switches live beside the combination themes' larger ones) | Behavior |
 
 ## Runtime flow
 

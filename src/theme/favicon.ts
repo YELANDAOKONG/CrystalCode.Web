@@ -1,5 +1,6 @@
 import type { ThemeSetting } from './theme'
 import { LAVENDER_FLOWERS, LAVENDER_LEAVES, LAVENDER_STEM } from './lavenderMark'
+import { DEEP_SEA_WHALE } from './deepSeaMark'
 import { INK_BRUSH_RING } from './inkMark'
 import { PRIDE_BRUSH_HIGHLIGHT, PRIDE_SPIRAL } from './prideMark'
 
@@ -34,9 +35,14 @@ const LAVENDER = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
 <path d="${LAVENDER_FLOWERS}" fill="#69428d"/>
 </svg>`
 
+const DEEP_SEA = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<rect width="32" height="32" rx="6" fill="#17181c"/>
+<path d="${DEEP_SEA_WHALE}" fill="none" stroke="#8c9fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`
+
 let original: string | null = null
 
-export function applyFavicon(theme: ThemeSetting): void {
+export function applyFavicon(theme: ThemeSetting, deepSeaMark: boolean): void {
   const link = document.querySelector<HTMLLinkElement>('link[rel="icon"]')
   if (!link) return
   original ??= link.getAttribute('href')
@@ -44,5 +50,6 @@ export function applyFavicon(theme: ThemeSetting): void {
   else if (theme === 'pride') link.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(PRIDE)}`)
   else if (theme === 'ink') link.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(INK)}`)
   else if (theme === 'lavender') link.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(LAVENDER)}`)
+  else if (theme === 'deep-sea-thought' && deepSeaMark) link.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(DEEP_SEA)}`)
   else if (original) link.setAttribute('href', original)
 }

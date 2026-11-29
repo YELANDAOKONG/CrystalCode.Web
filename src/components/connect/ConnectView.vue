@@ -13,10 +13,17 @@ import { Spinner } from '@/components/ui/spinner'
 import { server } from '@/app/server'
 import { inspectAddress } from '@/connection/page'
 import { t, type MessageKey } from '@/i18n'
+import { useDeepSea } from '@/theme/deepSea'
+import { useTheme } from '@/theme/theme'
 import AdvisoryNotice from './AdvisoryNotice.vue'
 import DiagnosisPanel from './DiagnosisPanel.vue'
 
 const host = server.hosted.value
+const { theme } = useTheme()
+const deepSea = useDeepSea()
+const heading = computed(() =>
+  theme.value === 'deep-sea-thought' && deepSea.slogan.current.value ? t('connect.title.deepSea') : t('connect.title'),
+)
 const address = ref(host?.url ?? server.savedServers.value[0]?.url ?? '')
 const token = ref('')
 const showToken = ref(false)
@@ -123,7 +130,7 @@ async function copyServerCommand(): Promise<void> {
           <span class="connect-mark-motion shrink-0" aria-hidden="true">
             <LogoMark crystal class="connect-large-mark" />
           </span>
-          <h1 class="text-[2.5rem] leading-[1.08] font-semibold">{{ t('connect.title') }}</h1>
+          <h1 class="text-[2.5rem] leading-[1.08] font-semibold">{{ heading }}</h1>
         </div>
         <p class="connect-lead text-muted-foreground text-base leading-7">
           {{ host ? t('connect.lead.hosted') : t('connect.lead') }}
@@ -151,7 +158,7 @@ async function copyServerCommand(): Promise<void> {
         </div>
       </section>
 
-      <section ref="cardEl" class="connect-workspace" :aria-label="t('connect.title')">
+      <section ref="cardEl" class="connect-workspace" :aria-label="heading">
         <div v-if="host && busy && !server.diagnosis.value" class="connecting-state flex items-center gap-3" role="status">
           <Spinner />
           <span>{{ t('connect.connecting') }}</span>

@@ -1,6 +1,7 @@
-import { computed, nextTick, ref } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import { loadPreference, savePreference } from '@/connection/storage'
 import type { MessageKey } from '@/i18n'
+import { useDeepSea } from './deepSea'
 import { applyFavicon } from './favicon'
 
 export type ThemeSetting = 'default' | 'ocean' | 'forest' | 'graphite' | 'crystal-intelligence' | 'frontier-intelligence' | 'deep-sea-thought' | 'deep-exploration' | 'boundless-dark' | 'ember-current' | 'sakura' | 'pride' | 'ink' | 'lavender'
@@ -26,7 +27,7 @@ export const THEMES: readonly ThemeInfo[] = [
   { id: 'lavender', group: 'combination', label: 'settings.palette.lavender', hasSettings: true },
   { id: 'crystal-intelligence', group: 'product', label: 'settings.palette.crystalIntelligence', hasSettings: false },
   { id: 'frontier-intelligence', group: 'product', label: 'settings.palette.frontierIntelligence', hasSettings: false },
-  { id: 'deep-sea-thought', group: 'product', label: 'settings.palette.deepSeaThought', hasSettings: false },
+  { id: 'deep-sea-thought', group: 'product', label: 'settings.palette.deepSeaThought', hasSettings: true },
   { id: 'deep-exploration', group: 'product', label: 'settings.palette.deepExploration', hasSettings: false },
   { id: 'boundless-dark', group: 'product', label: 'settings.palette.boundlessDark', hasSettings: false },
   { id: 'ember-current', group: 'product', label: 'settings.palette.emberCurrent', hasSettings: false },
@@ -45,7 +46,7 @@ function apply(): void {
   root.dataset.palette = setting.value
   root.dataset.theme = isDark.value ? 'dark' : 'light'
   root.classList.toggle('dark', isDark.value)
-  applyFavicon(setting.value)
+  applyFavicon(setting.value, useDeepSea().mark.current.value)
 }
 
 interface AppearanceChange {
@@ -96,6 +97,7 @@ export function initTheme(): void {
   query.addEventListener('change', (event) => {
     changeAppearance({ systemDark: event.matches })
   })
+  watch(useDeepSea().mark.current, apply)
   apply()
 }
 

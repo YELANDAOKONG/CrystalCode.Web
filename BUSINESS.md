@@ -214,8 +214,15 @@ Interface:
   accent being the ink itself), and Ember Current (cream by day and warm
   near-black by night, with an orange accent). The four are inspired by the
   color character of DeepSeek, Perplexity, Grok, and Mistral AI; they use
-  none of those products' logos, marks, or names. Color and Product themes
-  set colors only.
+  none of those products' logos, marks, or names. Color themes set colors
+  only. A product theme sets colors by default and may carry a few light
+  switches of its own; it stays a product theme and does not become a
+  combination theme with artwork, particles, and many settings.
+  Deep Sea Thought has two, both on by default: the connection page heading
+  becomes the slogan ("Into the Unknown", "探索未至之境" in Chinese, and a
+  hand-written Japanese line) instead of "Connect to a server", and the header and
+  browser tab mark becomes a whale drawn only with lines in the accent blue.
+  The whale is original line work, not a copy of any product's mark.
   Sakura and Pride can also set a
   font: Resource Han Rounded (SIL OFL 1.1), all five regions (CN, TW, HK, JP,
   KR), each a variable font of weights 200 to 900 with the rounded axis on.
@@ -288,7 +295,7 @@ Interface:
   front of everything, behind the panels, in front on idle screens (connect
   page and empty session), or both behind the panels and in front on idle
   screens. The default is in front of everything.
-- A theme with choices of its own gets a Theme tab in Settings. The tab exists
+- A theme with choices of its own, including Deep Sea Thought, gets a Theme tab in Settings. The tab exists
   only while such a theme is selected. Its choices are browser-only and are
   kept when the operator switches away and back.
 - Settings have four tabs, and a fifth Theme tab while the chosen theme has
