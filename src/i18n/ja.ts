@@ -574,7 +574,7 @@ export const ja: Record<MessageKey, string> = {
   'settings.sakura.spinnerStyle.orbit.help': '三枚の花びらが中心のまわりを回ります。',
   'settings.sakura.spinnerStyle.breathe.help': '一枚の花びらが回らずに大きくなったり消えたりします。',
   'settings.palette.pride': 'Pride（プライド）',
-  'settings.pride.artwork.help': '水色、ピンク、白のサテンリボンが画面を縁取ります。ライトとダークで絵柄が切り替わります。',
+  'settings.pride.artwork.help': '水色、ピンク、白の大地に朝日が昇ります。ライトは朝、ダークは夜明け前の空です。',
   'settings.pride.font': '丸みのある書体',
   'settings.pride.font.help': '丸みのある書体でテキストを表示します。',
   'settings.pride.particles': '漂うハートとなると巻き',

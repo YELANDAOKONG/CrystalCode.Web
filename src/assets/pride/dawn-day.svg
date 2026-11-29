@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop offset="0" stop-color="#cde6f8"/><stop offset="0.42" stop-color="#eef2fb"/><stop offset="0.7" stop-color="#fcf1f7"/><stop offset="1" stop-color="#f8d6e5"/>
+    </linearGradient>
+    <radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="800" cy="745" r="640" gradientTransform="translate(800 745) scale(1.75 .72) translate(-800 -745)">
+      <stop stop-color="#fff" stop-opacity=".95"/>
+      <stop offset=".24" stop-color="#ffeaf3" stop-opacity=".7"/>
+      <stop offset=".6" stop-color="#f9cfe0" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#f9cfe0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cool" gradientUnits="userSpaceOnUse" cx="170" cy="120" r="620">
+      <stop stop-color="#a9d6f3" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#a9d6f3" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="blue-far" x2="0" y2="1">
+      <stop stop-color="#b4dcf3"/><stop offset="1" stop-color="#dff1fb"/>
+    </linearGradient>
+    <linearGradient id="pink-far" x2="0" y2="1">
+      <stop stop-color="#f1b5cf"/><stop offset="1" stop-color="#fad8e6"/>
+    </linearGradient>
+    <linearGradient id="pearl" x2="0" y2="1">
+      <stop stop-color="#fffbfd"/><stop offset="1" stop-color="#f1e8f6"/>
+    </linearGradient>
+    <linearGradient id="pink-near" x2="0" y2="1">
+      <stop stop-color="#e99fc1"/><stop offset="1" stop-color="#f6c8dc"/>
+    </linearGradient>
+    <linearGradient id="blue-near" x2="0" y2="1">
+      <stop stop-color="#86c3e7"/><stop offset="1" stop-color="#b3dcf2"/>
+    </linearGradient>
+    <linearGradient id="cloud" x2="1">
+      <stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="cloud-pink" x2="1">
+      <stop stop-color="#f6c3d8" stop-opacity="0"/><stop offset=".5" stop-color="#f6c3d8" stop-opacity=".7"/><stop offset="1" stop-color="#f6c3d8" stop-opacity="0"/>
+    </linearGradient>
+    <path id="star" d="M0-9Q1-1 9 0Q1 1 0 9Q-1 1-9 0Q-1-1 0-9Z"/>
+  </defs>
+
+  <!-- The light sits low and centered, so the conversation keeps a calm sky. -->
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <rect width="1600" height="1000" fill="url(#cool)"/>
+  <rect width="1600" height="1000" fill="url(#glow)"/>
+
+  <g fill="url(#cloud)">
+    <rect x="140" y="470" width="520" height="18" rx="9"/>
+    <rect x="260" y="504" width="360" height="12" rx="6"/>
+    <rect x="1010" y="430" width="470" height="16" rx="8"/>
+    <rect x="1120" y="464" width="330" height="11" rx="5.5"/>
+  </g>
+  <g fill="url(#cloud-pink)">
+    <rect x="60" y="610" width="600" height="20" rx="10"/>
+    <rect x="950" y="590" width="590" height="22" rx="11"/>
+    <rect x="1080" y="628" width="400" height="12" rx="6"/>
+  </g>
+
+  <circle cx="800" cy="748" r="160" fill="#fff" opacity=".22"/>
+  <circle cx="800" cy="748" r="112" fill="#fff" opacity=".4"/>
+  <circle cx="800" cy="748" r="76" fill="#fffafc"/>
+
+  <!-- Five bands of land, from the horizon down, carry the flag's order. -->
+  <path d="M-20 806C190 774 360 792 560 808S950 782 1180 792S1500 804 1620 788V1000H-20Z" fill="url(#blue-far)"/>
+  <path d="M-20 806C190 774 360 792 560 808S950 782 1180 792S1500 804 1620 788" fill="none" stroke="#fff" stroke-width="1.6" opacity=".7"/>
+  <path d="M-20 852C240 826 430 850 640 858S1010 832 1250 842S1520 856 1620 840V1000H-20Z" fill="url(#pink-far)"/>
+  <path d="M-20 852C240 826 430 850 640 858S1010 832 1250 842S1520 856 1620 840" fill="none" stroke="#fff" stroke-width="1.6" opacity=".7"/>
+  <path d="M-20 900C170 880 400 896 620 908S1030 884 1260 892S1510 904 1620 890V1000H-20Z" fill="url(#pearl)"/>
+  <path d="M-20 900C170 880 400 896 620 908S1030 884 1260 892S1510 904 1620 890" fill="none" stroke="#fff" stroke-width="1.6" opacity=".9"/>
+  <path d="M-20 946C220 924 440 944 660 952S1040 930 1280 938S1520 950 1620 936V1000H-20Z" fill="url(#pink-near)"/>
+  <path d="M-20 946C220 924 440 944 660 952S1040 930 1280 938S1520 950 1620 936" fill="none" stroke="#fff" stroke-width="1.6" opacity=".6"/>
+  <path d="M-20 982C260 966 480 980 700 986S1060 972 1300 978S1530 986 1620 976V1000H-20Z" fill="url(#blue-near)"/>
+
+  <g fill="#fff" opacity=".9">
+    <use href="#star" transform="translate(250 150) scale(.9)"/>
+    <use href="#star" transform="translate(1350 190) scale(1.1)"/>
+    <use href="#star" transform="translate(1010 90) scale(.5)"/>
+    <use href="#star" transform="translate(520 300) scale(.55)"/>
+    <circle cx="214" cy="171" r="2"/>
+    <circle cx="1396" cy="212" r="2.2"/>
+    <circle cx="1060" cy="120" r="1.8"/>
+    <circle cx="470" cy="66" r="2"/>
+    <circle cx="700" cy="210" r="1.6"/>
+  </g>
+</svg>

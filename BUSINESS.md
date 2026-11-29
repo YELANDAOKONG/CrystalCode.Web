@@ -238,10 +238,11 @@ Interface:
   decorative: hidden from assistive technology and paused in a hidden tab.
 - Pride is a combination theme based on the transgender flag. Pearl and
   lilac surfaces by day become ink violet at night, with rose accents and
-  blue details. The default artwork frames the conversation with folds of
-  blue, pink, and white satin, small bows, and hearts. Its panel blur
-  defaults to 2 px to keep the fabric details visible. The ribbon and glass
-  artwork pairs remain available as source assets. Drifting glints,
+  blue details. The default artwork is a sunrise over five bands of
+  land in blue, pink, white, pink, and blue, with no figures. Light mode is
+  the morning and dark mode is the hour before sunrise, so the conversation
+  keeps a calm sky. Its panel blur defaults to 2 px. The earlier satin
+  ribbon, bow, and glass artwork pairs stay in the assets folder, unused. Drifting glints,
   hearts, and narutomaki can appear together or individually. A completed
   turn sends a brief shower with its own count and speed. The pink brush
   spiral, called narutomaki in the theme controls, draws on the spiral on

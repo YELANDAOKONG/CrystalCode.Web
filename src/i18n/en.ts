@@ -573,7 +573,7 @@ export const en = {
   'settings.sakura.spinnerStyle.orbit.help': 'Three petals circle the center.',
   'settings.sakura.spinnerStyle.breathe.help': 'One petal swells and fades without turning.',
   'settings.palette.pride': 'Pride',
-  'settings.pride.artwork.help': 'Blue, pink, and white satin ribbons behind the interface, with artwork for light and dark mode.',
+  'settings.pride.artwork.help': 'A sunrise over bands of blue, pink, and white land. Light mode shows the morning, dark mode the hour before it.',
   'settings.pride.font': 'Rounded font',
   'settings.pride.font.help': 'Show text in a rounded typeface.',
   'settings.pride.particles': 'Floating hearts and narutomaki',

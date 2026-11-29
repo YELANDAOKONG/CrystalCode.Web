@@ -574,7 +574,7 @@ export const zhCn: Record<MessageKey, string> = {
   'settings.sakura.spinnerStyle.orbit.help': '三片花瓣绕中心转动。',
   'settings.sakura.spinnerStyle.breathe.help': '一片花瓣涨缩且淡入淡出，不旋转。',
   'settings.palette.pride': 'Pride（骄傲）',
-  'settings.pride.artwork.help': '蓝、粉、白三色缎带围绕界面，亮色和暗色各有一幅插画。',
+  'settings.pride.artwork.help': '蓝、粉、白三色的大地上，天光正在亮起。亮色是清晨，暗色是黎明前。',
   'settings.pride.font': '圆体字体',
   'settings.pride.font.help': '文字使用圆体显示。',
   'settings.pride.particles': '飘浮的爱心和鱼板',

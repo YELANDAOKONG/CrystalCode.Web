@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop offset="0" stop-color="#121530"/><stop offset="0.4" stop-color="#201d43"/><stop offset="0.68" stop-color="#47376a"/><stop offset="0.86" stop-color="#9c5f8c"/><stop offset="1" stop-color="#e29ab5"/>
+    </linearGradient>
+    <radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="800" cy="790" r="640" gradientTransform="translate(800 790) scale(1.75 .7) translate(-800 -790)">
+      <stop stop-color="#ffdce8" stop-opacity=".95"/>
+      <stop offset=".2" stop-color="#f6a9c6" stop-opacity=".6"/>
+      <stop offset=".52" stop-color="#b87fb0" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#b87fb0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cool" gradientUnits="userSpaceOnUse" cx="170" cy="640" r="560">
+      <stop stop-color="#7fb4e6" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#7fb4e6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="blue-far" x2="0" y2="1">
+      <stop stop-color="#6d98c8"/><stop offset="1" stop-color="#445d93"/>
+    </linearGradient>
+    <linearGradient id="pink-far" x2="0" y2="1">
+      <stop stop-color="#c47ba5"/><stop offset="1" stop-color="#8a5190"/>
+    </linearGradient>
+    <linearGradient id="pearl" x2="0" y2="1">
+      <stop stop-color="#e4e4f4"/><stop offset="1" stop-color="#a9a6cb"/>
+    </linearGradient>
+    <linearGradient id="pink-near" x2="0" y2="1">
+      <stop stop-color="#955590"/><stop offset="1" stop-color="#613d77"/>
+    </linearGradient>
+    <linearGradient id="blue-near" x2="0" y2="1">
+      <stop stop-color="#3a4c82"/><stop offset="1" stop-color="#262d5a"/>
+    </linearGradient>
+    <linearGradient id="mist" x2="1">
+      <stop stop-color="#ffdce8" stop-opacity="0"/><stop offset=".5" stop-color="#ffdce8" stop-opacity=".4"/><stop offset="1" stop-color="#ffdce8" stop-opacity="0"/>
+    </linearGradient>
+    <path id="star" d="M0-9Q1-1 9 0Q1 1 0 9Q-1 1-9 0Q-1-1 0-9Z"/>
+  </defs>
+
+  <!-- Just before sunrise: the light is below the land, and the stars are still out. -->
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <rect width="1600" height="1000" fill="url(#cool)"/>
+  <rect width="1600" height="1000" fill="url(#glow)"/>
+
+  <g fill="#f6efff">
+    <circle cx="120" cy="90" r="1.6" opacity=".8"/><circle cx="290" cy="210" r="1.4" opacity=".6"/>
+    <circle cx="360" cy="60" r="1.8" opacity=".9"/><circle cx="560" cy="150" r="1.4" opacity=".7"/>
+    <circle cx="640" cy="320" r="1.2" opacity=".5"/><circle cx="740" cy="70" r="1.6" opacity=".8"/>
+    <circle cx="880" cy="190" r="1.4" opacity=".6"/><circle cx="960" cy="40" r="1.8" opacity=".9"/>
+    <circle cx="1090" cy="260" r="1.2" opacity=".5"/><circle cx="1180" cy="110" r="1.6" opacity=".8"/>
+    <circle cx="1290" cy="330" r="1.2" opacity=".45"/><circle cx="1400" cy="80" r="1.8" opacity=".9"/>
+    <circle cx="1500" cy="230" r="1.4" opacity=".6"/><circle cx="60" cy="380" r="1.2" opacity=".45"/>
+    <circle cx="210" cy="470" r="1.1" opacity=".35"/><circle cx="1540" cy="450" r="1.1" opacity=".35"/>
+    <circle cx="460" cy="430" r="1" opacity=".3"/><circle cx="1210" cy="500" r="1" opacity=".3"/>
+    <use href="#star" transform="translate(450 250) scale(1.15)" opacity=".95"/>
+    <use href="#star" transform="translate(1320 160) scale(.7)" opacity=".8"/>
+    <use href="#star" transform="translate(170 300) scale(.5)" opacity=".7"/>
+    <use href="#star" transform="translate(1030 370) scale(.45)" opacity=".6"/>
+  </g>
+
+  <g fill="url(#mist)">
+    <rect x="80" y="640" width="640" height="18" rx="9"/>
+    <rect x="900" y="620" width="620" height="20" rx="10"/>
+    <rect x="1020" y="660" width="420" height="12" rx="6"/>
+  </g>
+
+  <path d="M-20 806C190 774 360 792 560 808S950 782 1180 792S1500 804 1620 788V1000H-20Z" fill="url(#blue-far)"/>
+  <path d="M-20 806C190 774 360 792 560 808S950 782 1180 792S1500 804 1620 788" fill="none" stroke="#ffe3ee" stroke-width="1.6" opacity=".55"/>
+  <path d="M-20 852C240 826 430 850 640 858S1010 832 1250 842S1520 856 1620 840V1000H-20Z" fill="url(#pink-far)"/>
+  <path d="M-20 852C240 826 430 850 640 858S1010 832 1250 842S1520 856 1620 840" fill="none" stroke="#ffe3ee" stroke-width="1.6" opacity=".45"/>
+  <path d="M-20 900C170 880 400 896 620 908S1030 884 1260 892S1510 904 1620 890V1000H-20Z" fill="url(#pearl)"/>
+  <path d="M-20 900C170 880 400 896 620 908S1030 884 1260 892S1510 904 1620 890" fill="none" stroke="#fff" stroke-width="1.6" opacity=".6"/>
+  <path d="M-20 946C220 924 440 944 660 952S1040 930 1280 938S1520 950 1620 936V1000H-20Z" fill="url(#pink-near)"/>
+  <path d="M-20 946C220 924 440 944 660 952S1040 930 1280 938S1520 950 1620 936" fill="none" stroke="#f3b6d0" stroke-width="1.6" opacity=".4"/>
+  <path d="M-20 982C260 966 480 980 700 986S1060 972 1300 978S1530 986 1620 976V1000H-20Z" fill="url(#blue-near)"/>
+</svg>
