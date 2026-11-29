@@ -233,6 +233,11 @@ Interface:
   Japanese line), and the mark becomes a ring open at the upper right with a
   small moon in the opening, in the theme's plain ink. It is original
   geometry, not a copy of the product's mark.
+  Ember Current has the same two, both on by default: the heading becomes
+  "Intelligence Without Borders" ("智慧不设疆界" in Chinese, and a
+  hand-written Japanese line), and the mark becomes a flame built from square
+  pixels in the accent orange that cool toward the tip. It is original pixel
+  art, not a copy of the product's mark.
   Sakura and Pride can also set a
   font: Resource Han Rounded (SIL OFL 1.1), all five regions (CN, TW, HK, JP,
   KR), each a variable font of weights 200 to 900 with the rounded axis on.

@@ -2,6 +2,7 @@ import { computed, nextTick, ref, watch } from 'vue'
 import { loadPreference, savePreference } from '@/connection/storage'
 import type { MessageKey } from '@/i18n'
 import { useBoundlessDark } from './boundlessDark'
+import { useEmberCurrent } from './emberCurrent'
 import { useDeepExploration } from './deepExploration'
 import { useDeepSea } from './deepSea'
 import { applyFavicon } from './favicon'
@@ -32,7 +33,7 @@ export const THEMES: readonly ThemeInfo[] = [
   { id: 'deep-sea-thought', group: 'product', label: 'settings.palette.deepSeaThought', hasSettings: true },
   { id: 'deep-exploration', group: 'product', label: 'settings.palette.deepExploration', hasSettings: true },
   { id: 'boundless-dark', group: 'product', label: 'settings.palette.boundlessDark', hasSettings: true },
-  { id: 'ember-current', group: 'product', label: 'settings.palette.emberCurrent', hasSettings: false },
+  { id: 'ember-current', group: 'product', label: 'settings.palette.emberCurrent', hasSettings: true },
 ]
 
 const setting = ref<ThemeSetting>('default')
@@ -48,7 +49,7 @@ function apply(): void {
   root.dataset.palette = setting.value
   root.dataset.theme = isDark.value ? 'dark' : 'light'
   root.classList.toggle('dark', isDark.value)
-  const mark = { 'deep-sea-thought': useDeepSea, 'deep-exploration': useDeepExploration, 'boundless-dark': useBoundlessDark }[setting.value as string]
+  const mark = { 'deep-sea-thought': useDeepSea, 'deep-exploration': useDeepExploration, 'boundless-dark': useBoundlessDark, 'ember-current': useEmberCurrent }[setting.value as string]
   applyFavicon(setting.value, mark?.().mark.current.value === true)
 }
 
@@ -100,7 +101,7 @@ export function initTheme(): void {
   query.addEventListener('change', (event) => {
     changeAppearance({ systemDark: event.matches })
   })
-  watch([useDeepSea().mark.current, useDeepExploration().mark.current, useBoundlessDark().mark.current], apply)
+  watch([useDeepSea().mark.current, useDeepExploration().mark.current, useBoundlessDark().mark.current, useEmberCurrent().mark.current], apply)
   apply()
 }
 

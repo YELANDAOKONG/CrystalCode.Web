@@ -10,6 +10,7 @@ import { t, type MessageKey } from '@/i18n'
 import { useTheme } from '@/theme/theme'
 import AppearanceSettings from './AppearanceSettings.vue'
 import BoundlessDarkSettings from './BoundlessDarkSettings.vue'
+import EmberCurrentSettings from './EmberCurrentSettings.vue'
 import ConversationSettings from './ConversationSettings.vue'
 import DeepExplorationSettings from './DeepExplorationSettings.vue'
 import DeepSeaSettings from './DeepSeaSettings.vue'
@@ -95,6 +96,7 @@ watch(tab, (id) => {
           <TabsContent v-else-if="theme === 'deep-sea-thought'" value="theme" class="mt-0"><DeepSeaSettings /></TabsContent>
           <TabsContent v-else-if="theme === 'deep-exploration'" value="theme" class="mt-0"><DeepExplorationSettings /></TabsContent>
           <TabsContent v-else-if="theme === 'boundless-dark'" value="theme" class="mt-0"><BoundlessDarkSettings /></TabsContent>
+          <TabsContent v-else-if="theme === 'ember-current'" value="theme" class="mt-0"><EmberCurrentSettings /></TabsContent>
           <TabsContent value="server" class="mt-0"><ServerSettings @leave="open = false" /></TabsContent>
         </div>
       </Tabs>
