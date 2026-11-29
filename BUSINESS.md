@@ -208,12 +208,14 @@ Interface:
 - The theme picker is grouped. Color holds Crystal (default), Ocean, Forest, and
   Graphite. Product holds Crystal Intelligence (the Crystal palette under the
   product's name), Frontier Intelligence (warm ivory and clay), Deep Sea
-  Thought (blue-gray surfaces with periwinkle accents in light mode and navy
-  surfaces in dark mode), Deep Exploration (cool gray-green surfaces with
-  teal accents in light mode and dark teal surfaces in dark mode), Boundless
-  Dark (crisp white and true-black surfaces with restrained gray contrast),
-  and Ember Current (warm parchment surfaces with flame-orange accents, shifting
-  to ember-lit brown at night). Color and Product themes set colors only.
+  Thought (cool neutral gray surfaces with one electric blue accent), Deep
+  Exploration (paper-white surfaces by day and ink-teal black by night, with a
+  turquoise accent), Boundless Dark (true black and white with no hue, the
+  accent being the ink itself), and Ember Current (cream by day and warm
+  near-black by night, with an orange accent). The four are inspired by the
+  color character of DeepSeek, Perplexity, Grok, and Mistral AI; they use
+  none of those products' logos, marks, or names. Color and Product themes
+  set colors only.
   Sakura and Pride can also set a
   font: Resource Han Rounded (SIL OFL 1.1), all five regions (CN, TW, HK, JP,
   KR), each a variable font of weights 200 to 900 with the rounded axis on.

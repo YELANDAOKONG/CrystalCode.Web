@@ -372,80 +372,68 @@ body::before {
   --site-button-ink: light-dark(#faf9f5, #141413);
 }
 
+/* Deep Sea Thought. Cool neutral gray surfaces with a single electric blue
+   accent. Only the accent carries hue; lines and hovers derive from the ink. */
 :root[data-palette='deep-sea-thought'] {
-  --pal-bg: light-dark(#f5f7ff, #101525);
-  --pal-surface: light-dark(#eaf0ff, #141b2e);
-  --pal-raised: light-dark(#ffffff, #192238);
-  --pal-field: light-dark(#ffffff, #192238);
-  --pal-field-hover: light-dark(#e3eafc, #23304c);
-  --site-ink: light-dark(#18213d, #e6ecff);
-  --site-muted: light-dark(#65718d, #98a6c7);
-  --site-faint: light-dark(#68748f, #8491ae);
-  --site-line: light-dark(#d9e1f2, #2b3855);
-  --site-line-strong: light-dark(#d9e1f2, #2b3855);
-  --site-control-line: light-dark(#d9e1f2, #2b3855);
-  --site-accent: light-dark(#4d6bfe, #8498ff);
-  --site-button-bg: light-dark(#4059e8, #8498ff);
-  --site-button-ink: light-dark(#ffffff, #101525);
-  --site-hover: light-dark(#e3eafc, #23304c);
-  --site-tint: light-dark(#edf1fc, #1c2740);
+  --pal-bg: light-dark(#f5f6f8, #17181c);
+  --pal-surface: light-dark(#eceef2, #1d1f24);
+  --pal-raised: light-dark(#e3e6eb, #272a31);
+  --pal-field: light-dark(transparent, #1f2127);
+  --pal-field-hover: light-dark(color-mix(in srgb, var(--site-ink) 4%, transparent), #272a31);
+  --site-ink: light-dark(#0f1218, #eceef3);
+  --site-muted: light-dark(#4b5565, #b0b6c3);
+  --site-faint: light-dark(#5b6575, #8d94a3);
+  --site-accent: light-dark(#3149d6, #8c9fff);
+  --site-button-bg: light-dark(#3d56e6, #8c9fff);
+  --site-button-ink: light-dark(#ffffff, #0f1218);
 }
 
+/* Deep Exploration. Paper-white surfaces by day and ink-teal black by night,
+   with a single turquoise accent. */
 :root[data-palette='deep-exploration'] {
-  --pal-bg: light-dark(#f6f8f7, #101c1e);
-  --pal-surface: light-dark(#ebf0ef, #142527);
-  --pal-raised: light-dark(#ffffff, #1a2d30);
-  --pal-field: light-dark(#ffffff, #1a2d30);
-  --pal-field-hover: light-dark(#dfe9e7, #263e41);
-  --site-ink: light-dark(#193437, #e1eeec);
-  --site-muted: light-dark(#5e7477, #94adad);
-  --site-faint: light-dark(#697f80, #809b9c);
-  --site-line: light-dark(#d2dedc, #30494c);
-  --site-line-strong: light-dark(#d2dedc, #30494c);
-  --site-control-line: light-dark(#d2dedc, #30494c);
-  --site-accent: light-dark(#20808d, #62c6cc);
-  --site-button-bg: light-dark(#167580, #62c6cc);
-  --site-button-ink: light-dark(#ffffff, #101c1e);
-  --site-hover: light-dark(#dfe9e7, #263e41);
-  --site-tint: light-dark(#e8efee, #203437);
+  --pal-bg: light-dark(#fbfaf4, #0b1819);
+  --pal-surface: light-dark(#f3f3ee, #112123);
+  --pal-raised: light-dark(#eaeae2, #17292c);
+  --pal-field: light-dark(transparent, #0f1e20);
+  --pal-field-hover: light-dark(color-mix(in srgb, var(--site-ink) 4%, transparent), #17292c);
+  --site-ink: light-dark(#091717, #e9f1ef);
+  --site-muted: light-dark(#4a5b5c, #a8bcbb);
+  --site-faint: light-dark(#5a6a6b, #86a0a0);
+  --site-accent: light-dark(#17707c, #3fc0cd);
+  --site-button-bg: light-dark(#1b6f7b, #3fc0cd);
+  --site-button-ink: light-dark(#fbfaf4, #071314);
 }
 
+/* Boundless Dark. True black and white with no hue at all. The accent is the
+   ink itself, so the only emphasis is contrast. */
 :root[data-palette='boundless-dark'] {
   --pal-bg: light-dark(#ffffff, #000000);
-  --pal-surface: light-dark(#f4f4f4, #0d0d0d);
-  --pal-raised: light-dark(#fafafa, #141414);
-  --pal-field: light-dark(#fafafa, #141414);
-  --pal-field-hover: light-dark(#eaeaea, #202020);
-  --site-ink: light-dark(#141414, #f2f2f2);
-  --site-muted: light-dark(#666666, #999999);
-  --site-faint: light-dark(#757575, #808080);
-  --site-line: light-dark(#dedede, #292929);
-  --site-line-strong: light-dark(#dedede, #292929);
-  --site-control-line: light-dark(#8c8c8c, #666666);
-  --site-accent: light-dark(#171717, #bfbfbf);
-  --site-button-bg: light-dark(#171717, #e8e8e8);
+  --pal-surface: light-dark(#f4f4f4, #0a0a0a);
+  --pal-raised: light-dark(#e8e8e8, #161616);
+  --pal-field: light-dark(transparent, #0d0d0d);
+  --pal-field-hover: light-dark(color-mix(in srgb, var(--site-ink) 4%, transparent), #161616);
+  --site-ink: light-dark(#0a0a0a, #fafafa);
+  --site-muted: light-dark(#505050, #b0b0b0);
+  --site-faint: light-dark(#616161, #8a8a8a);
+  --site-accent: light-dark(#0a0a0a, #e6e6e6);
+  --site-button-bg: light-dark(#0a0a0a, #fafafa);
   --site-button-ink: light-dark(#ffffff, #000000);
-  --site-hover: light-dark(#eaeaea, #202020);
-  --site-tint: light-dark(#f0f0f0, #191919);
 }
 
+/* Ember Current. Cream by day and warm near-black by night, with an orange
+   accent that darkens to a burnt orange on light surfaces to keep 4.5:1. */
 :root[data-palette='ember-current'] {
-  --pal-bg: light-dark(#fff9f0, #1c1410);
-  --pal-surface: light-dark(#f8ecdd, #241911);
-  --pal-raised: light-dark(#fffcf7, #2e2119);
-  --pal-field: light-dark(#fffcf7, #2e2119);
-  --pal-field-hover: light-dark(#f3e2cc, #402d20);
-  --site-ink: light-dark(#35231b, #fff0dc);
-  --site-muted: light-dark(#806b5c, #bca18a);
-  --site-faint: light-dark(#8a7462, #a68c76);
-  --site-line: light-dark(#e9d6c1, #493326);
-  --site-line-strong: light-dark(#e9d6c1, #493326);
-  --site-control-line: light-dark(#806b5c, #806b5c);
-  --site-accent: light-dark(#e84c0a, #ff9c43);
-  --site-button-bg: light-dark(#c43e09, #ff9c43);
-  --site-button-ink: light-dark(#ffffff, #241911);
-  --site-hover: light-dark(#f3e2cc, #402d20);
-  --site-tint: light-dark(#f7eadb, #35271d);
+  --pal-bg: light-dark(#fffaf0, #151413);
+  --pal-surface: light-dark(#fbf0d8, #1c1a18);
+  --pal-raised: light-dark(#f5e6c3, #272320);
+  --pal-field: light-dark(transparent, #1a1816);
+  --pal-field-hover: light-dark(color-mix(in srgb, var(--site-ink) 4%, transparent), #272320);
+  --site-ink: light-dark(#1f1a12, #f6efe2);
+  --site-muted: light-dark(#5d513d, #bdb3a2);
+  --site-faint: light-dark(#6b5e47, #978d7d);
+  --site-accent: light-dark(#b23a00, #ff8a3d);
+  --site-button-bg: light-dark(#c23d00, #ff8a3d);
+  --site-button-ink: light-dark(#fffaf0, #1a1208);
 }
 
 /* Sakura. Day is blossom paper under plum-brown ink; night is an aubergine
