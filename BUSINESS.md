@@ -223,6 +223,11 @@ Interface:
   hand-written Japanese line) instead of "Connect to a server", and the header and
   browser tab mark becomes a whale drawn only with lines in the accent blue.
   The whale is original line work, not a copy of any product's mark.
+  Deep Exploration has the same two, both on by default: the heading becomes
+  "Where Knowledge Begins" ("求知自此启程" in Chinese, and a hand-written
+  Japanese line), and the mark becomes straight lines in the accent turquoise,
+  a six-sided frame open at the top with a rising stem. It is original line
+  work in the geometric spirit of the product, not a copy of its mark.
   Sakura and Pride can also set a
   font: Resource Han Rounded (SIL OFL 1.1), all five regions (CN, TW, HK, JP,
   KR), each a variable font of weights 200 to 900 with the rounded axis on.

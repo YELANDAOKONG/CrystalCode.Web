@@ -1,5 +1,6 @@
 import type { ThemeSetting } from './theme'
 import { LAVENDER_FLOWERS, LAVENDER_LEAVES, LAVENDER_STEM } from './lavenderMark'
+import { DEEP_EXPLORATION_STAR } from './deepExplorationMark'
 import { DEEP_SEA_WHALE } from './deepSeaMark'
 import { INK_BRUSH_RING } from './inkMark'
 import { PRIDE_BRUSH_HIGHLIGHT, PRIDE_SPIRAL } from './prideMark'
@@ -40,9 +41,14 @@ const DEEP_SEA = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
 <path d="${DEEP_SEA_WHALE}" fill="none" stroke="#8c9fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>`
 
+const DEEP_EXPLORATION = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<rect width="32" height="32" rx="6" fill="#0b1819"/>
+<path d="${DEEP_EXPLORATION_STAR}" fill="none" stroke="#3fc0cd" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"/>
+</svg>`
+
 let original: string | null = null
 
-export function applyFavicon(theme: ThemeSetting, deepSeaMark: boolean): void {
+export function applyFavicon(theme: ThemeSetting, deepSeaMark: boolean, deepExplorationMark: boolean): void {
   const link = document.querySelector<HTMLLinkElement>('link[rel="icon"]')
   if (!link) return
   original ??= link.getAttribute('href')
@@ -51,5 +57,6 @@ export function applyFavicon(theme: ThemeSetting, deepSeaMark: boolean): void {
   else if (theme === 'ink') link.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(INK)}`)
   else if (theme === 'lavender') link.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(LAVENDER)}`)
   else if (theme === 'deep-sea-thought' && deepSeaMark) link.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(DEEP_SEA)}`)
+  else if (theme === 'deep-exploration' && deepExplorationMark) link.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(DEEP_EXPLORATION)}`)
   else if (original) link.setAttribute('href', original)
 }

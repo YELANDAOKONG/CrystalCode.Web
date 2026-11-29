@@ -13,6 +13,7 @@ import { Spinner } from '@/components/ui/spinner'
 import { server } from '@/app/server'
 import { inspectAddress } from '@/connection/page'
 import { t, type MessageKey } from '@/i18n'
+import { useDeepExploration } from '@/theme/deepExploration'
 import { useDeepSea } from '@/theme/deepSea'
 import { useTheme } from '@/theme/theme'
 import AdvisoryNotice from './AdvisoryNotice.vue'
@@ -21,9 +22,13 @@ import DiagnosisPanel from './DiagnosisPanel.vue'
 const host = server.hosted.value
 const { theme } = useTheme()
 const deepSea = useDeepSea()
-const heading = computed(() =>
-  theme.value === 'deep-sea-thought' && deepSea.slogan.current.value ? t('connect.title.deepSea') : t('connect.title'),
-)
+const deepExploration = useDeepExploration()
+// A product theme may replace the heading with its slogan.
+const heading = computed(() => {
+  if (theme.value === 'deep-sea-thought' && deepSea.slogan.current.value) return t('connect.title.deepSea')
+  if (theme.value === 'deep-exploration' && deepExploration.slogan.current.value) return t('connect.title.deepExploration')
+  return t('connect.title')
+})
 const address = ref(host?.url ?? server.savedServers.value[0]?.url ?? '')
 const token = ref('')
 const showToken = ref(false)
