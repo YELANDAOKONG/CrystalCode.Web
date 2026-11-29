@@ -90,8 +90,13 @@ const loginLink = computed(() => {
 
 <template>
   <AlertDialog v-model:open="open">
-    <AlertDialogContent class="max-h-[90dvh] overflow-y-auto overscroll-contain sm:max-w-xl" @escape-key-down.prevent="open = false" @close-auto-focus.prevent="emit('hidden')">
-      <AlertDialogHeader>
+    <AlertDialogContent
+      class="overflow-y-auto overscroll-contain"
+      :class="sessions ? 'flex max-h-[calc(100dvh-2rem)] flex-col sm:w-[calc(100%-2rem)] sm:max-w-4xl' : 'max-h-[90dvh] sm:max-w-xl'"
+      @escape-key-down.prevent="open = false"
+      @close-auto-focus.prevent="emit('hidden')"
+    >
+      <AlertDialogHeader class="shrink-0">
         <AlertDialogTitle>{{ t(title) }}</AlertDialogTitle>
         <AlertDialogDescription v-if="waiting > 0">{{ t('interaction.more', { count: waiting }) }}</AlertDialogDescription>
         <AlertDialogDescription v-else class="sr-only">{{ t('interaction.pending') }}</AlertDialogDescription>
@@ -155,29 +160,24 @@ const loginLink = computed(() => {
         </div>
       </div>
 
-      <div v-else-if="sessions" class="min-w-0 space-y-2">
-        <ul class="max-h-80 space-y-1 overflow-y-auto">
-          <li v-for="item in sessions.sessions" :key="item.id">
-            <button
-              type="button"
-              class="hover:bg-accent focus-visible:ring-ring w-full rounded-md border px-3 py-2 text-left text-sm outline-none focus-visible:ring-2 disabled:opacity-50"
-              :disabled="disabled"
-              @click="answer({ sessionId: item.id })"
-            >
-              <span class="flex items-center gap-2">
-                <span class="truncate font-medium">{{ item.preview || item.id }}</span>
-                <Badge v-if="item.id === sessions.currentId" variant="secondary">{{ t('interaction.session.current') }}</Badge>
-              </span>
-              <span class="text-muted-foreground block truncate font-mono text-xs">
-                {{ item.workspace }} · {{ modeLabel(item.mode) }} · {{ t('interaction.session.turns', { count: item.userTurns }) }}
-              </span>
-            </button>
-          </li>
-        </ul>
-        <div class="flex justify-end">
-          <Button variant="ghost" :disabled="disabled" @click="answer({ sessionId: null })">{{ t('interaction.decline') }}</Button>
-        </div>
-      </div>
+      <ul v-else-if="sessions" class="min-h-0 min-w-0 space-y-1 overflow-y-auto overscroll-contain">
+        <li v-for="item in sessions.sessions" :key="item.id">
+          <button
+            type="button"
+            class="hover:bg-accent focus-visible:ring-ring w-full rounded-md border px-3 py-2 text-left text-sm outline-none focus-visible:ring-2 disabled:opacity-50"
+            :disabled="disabled"
+            @click="answer({ sessionId: item.id })"
+          >
+            <span class="flex items-center gap-2">
+              <span class="truncate font-medium">{{ item.preview || item.id }}</span>
+              <Badge v-if="item.id === sessions.currentId" variant="secondary">{{ t('interaction.session.current') }}</Badge>
+            </span>
+            <span class="text-muted-foreground block truncate font-mono text-xs">
+              {{ item.workspace }} · {{ modeLabel(item.mode) }} · {{ t('interaction.session.turns', { count: item.userTurns }) }}
+            </span>
+          </button>
+        </li>
+      </ul>
 
       <div v-else-if="children" class="space-y-2">
         <ul class="max-h-80 space-y-1 overflow-y-auto">
@@ -239,7 +239,8 @@ const loginLink = computed(() => {
       </div>
 
       <p v-else class="text-sm">{{ t('interaction.unknown', { kind: interaction.kind }) }}</p>
-      <div class="flex justify-end border-t pt-3">
+      <div class="flex shrink-0 flex-wrap justify-end gap-2 border-t pt-3">
+        <Button v-if="sessions" variant="ghost" :disabled="disabled" @click="answer({ sessionId: null })">{{ t('interaction.decline') }}</Button>
         <Button variant="ghost" @click="open = false">{{ t('interaction.hide') }}</Button>
       </div>
     </AlertDialogContent>

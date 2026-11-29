@@ -320,7 +320,10 @@ Interface:
   on the server or only in this browser.
 - Pending interactions can be hidden locally and reopened from a persistent
   request banner. Hiding does not answer or cancel the server's request, and
-  remains available to clients without permission to answer.
+  remains available to clients without permission to answer. The `/resume`
+  picker grows with the session list up to the available viewport height and
+  uses a wider layout on desktop. The list scrolls above a shared footer for
+  declining the selection and hiding the dialog.
 - Settings show server-confirmed active and pending values. A global request
   counter is not a save-success signal; failures use the existing error notice.
 - Responsive on desktop, tablet, and phone. On phones, the composer keeps the
