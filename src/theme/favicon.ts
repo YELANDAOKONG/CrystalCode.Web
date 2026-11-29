@@ -1,5 +1,6 @@
 import type { ThemeSetting } from './theme'
 import { LAVENDER_FLOWERS, LAVENDER_LEAVES, LAVENDER_STEM } from './lavenderMark'
+import { BOUNDLESS_MOON, BOUNDLESS_RING } from './boundlessDarkMark'
 import { DEEP_EXPLORATION_STAR } from './deepExplorationMark'
 import { DEEP_SEA_WHALE } from './deepSeaMark'
 import { INK_BRUSH_RING } from './inkMark'
@@ -46,9 +47,16 @@ const DEEP_EXPLORATION = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3
 <path d="${DEEP_EXPLORATION_STAR}" fill="none" stroke="#3fc0cd" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"/>
 </svg>`
 
+const BOUNDLESS = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<rect width="32" height="32" rx="6" fill="#000"/>
+<path d="${BOUNDLESS_RING}" fill="none" stroke="#e6e6e6" stroke-width="3"/>
+<path d="${BOUNDLESS_MOON}" fill="#e6e6e6"/>
+</svg>`
+
 let original: string | null = null
 
-export function applyFavicon(theme: ThemeSetting, deepSeaMark: boolean, deepExplorationMark: boolean): void {
+// `ownMark` is the chosen product theme's mark switch.
+export function applyFavicon(theme: ThemeSetting, ownMark: boolean): void {
   const link = document.querySelector<HTMLLinkElement>('link[rel="icon"]')
   if (!link) return
   original ??= link.getAttribute('href')
@@ -56,7 +64,8 @@ export function applyFavicon(theme: ThemeSetting, deepSeaMark: boolean, deepExpl
   else if (theme === 'pride') link.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(PRIDE)}`)
   else if (theme === 'ink') link.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(INK)}`)
   else if (theme === 'lavender') link.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(LAVENDER)}`)
-  else if (theme === 'deep-sea-thought' && deepSeaMark) link.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(DEEP_SEA)}`)
-  else if (theme === 'deep-exploration' && deepExplorationMark) link.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(DEEP_EXPLORATION)}`)
+  else if (theme === 'deep-sea-thought' && ownMark) link.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(DEEP_SEA)}`)
+  else if (theme === 'deep-exploration' && ownMark) link.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(DEEP_EXPLORATION)}`)
+  else if (theme === 'boundless-dark' && ownMark) link.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(BOUNDLESS)}`)
   else if (original) link.setAttribute('href', original)
 }

@@ -2,11 +2,13 @@
 // The site's mark, drawn with currentColor so it follows the theme. Sakura
 // swaps the diamond for a five-petal blossom unless the caller asks for the
 // diamond. Pride draws a narutomaki, Ink a brush ring, and Lavender a sprig.
-// Deep Sea Thought draws a line whale and Deep Exploration a line frame while
-// their mark switches are on.
+// Deep Sea Thought draws a line whale, Deep Exploration a line frame, and
+// Boundless Dark a ring with a moon while their mark switches are on.
+import { useBoundlessDark } from '@/theme/boundlessDark'
 import { useDeepExploration } from '@/theme/deepExploration'
 import { useDeepSea } from '@/theme/deepSea'
 import { useTheme } from '@/theme/theme'
+import BoundlessDarkMark from './BoundlessDarkMark.vue'
 import DeepExplorationMark from './DeepExplorationMark.vue'
 import DeepSeaMark from './DeepSeaMark.vue'
 import InkMark from './InkMark.vue'
@@ -17,12 +19,14 @@ const props = defineProps<{ crystal?: boolean }>()
 const { theme } = useTheme()
 const deepSea = useDeepSea()
 const deepExploration = useDeepExploration()
+const boundlessDark = useBoundlessDark()
 const ANGLES = [0, 72, 144, 216, 288]
 </script>
 
 <template>
   <DeepSeaMark v-if="theme === 'deep-sea-thought' && deepSea.mark.current.value && !props.crystal" class="size-6" />
   <DeepExplorationMark v-else-if="theme === 'deep-exploration' && deepExploration.mark.current.value && !props.crystal" class="size-6" />
+  <BoundlessDarkMark v-else-if="theme === 'boundless-dark' && boundlessDark.mark.current.value && !props.crystal" class="size-6" />
   <NarutomakiMark v-else-if="theme === 'pride' && !props.crystal" class="size-6" />
   <InkMark v-else-if="theme === 'ink' && !props.crystal" class="size-6" />
   <LavenderMark v-else-if="theme === 'lavender' && !props.crystal" class="size-6" />

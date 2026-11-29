@@ -228,6 +228,11 @@ Interface:
   Japanese line), and the mark becomes straight lines in the accent turquoise,
   a six-sided frame open at the top with a rising stem. It is original line
   work in the geometric spirit of the product, not a copy of its mark.
+  Boundless Dark has the same two, both on by default: the heading becomes
+  "Understand the Universe" ("洞悉宇宙之理" in Chinese, and a hand-written
+  Japanese line), and the mark becomes a ring open at the upper right with a
+  small moon in the opening, in the theme's plain ink. It is original
+  geometry, not a copy of the product's mark.
   Sakura and Pride can also set a
   font: Resource Han Rounded (SIL OFL 1.1), all five regions (CN, TW, HK, JP,
   KR), each a variable font of weights 200 to 900 with the rounded axis on.

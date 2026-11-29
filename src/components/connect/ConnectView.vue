@@ -13,6 +13,7 @@ import { Spinner } from '@/components/ui/spinner'
 import { server } from '@/app/server'
 import { inspectAddress } from '@/connection/page'
 import { t, type MessageKey } from '@/i18n'
+import { useBoundlessDark } from '@/theme/boundlessDark'
 import { useDeepExploration } from '@/theme/deepExploration'
 import { useDeepSea } from '@/theme/deepSea'
 import { useTheme } from '@/theme/theme'
@@ -23,10 +24,12 @@ const host = server.hosted.value
 const { theme } = useTheme()
 const deepSea = useDeepSea()
 const deepExploration = useDeepExploration()
+const boundlessDark = useBoundlessDark()
 // A product theme may replace the heading with its slogan.
 const heading = computed(() => {
   if (theme.value === 'deep-sea-thought' && deepSea.slogan.current.value) return t('connect.title.deepSea')
   if (theme.value === 'deep-exploration' && deepExploration.slogan.current.value) return t('connect.title.deepExploration')
+  if (theme.value === 'boundless-dark' && boundlessDark.slogan.current.value) return t('connect.title.boundlessDark')
   return t('connect.title')
 })
 const address = ref(host?.url ?? server.savedServers.value[0]?.url ?? '')
