@@ -3,7 +3,7 @@
     <linearGradient id="sky" x2="0" y2="1">
       <stop offset="0" stop-color="#cde6f8"/><stop offset="0.42" stop-color="#eef2fb"/><stop offset="0.7" stop-color="#fcf1f7"/><stop offset="1" stop-color="#f8d6e5"/>
     </linearGradient>
-    <radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="800" cy="745" r="640" gradientTransform="translate(800 745) scale(1.75 .72) translate(-800 -745)">
+    <radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="800" cy="655" r="640" gradientTransform="translate(800 655) scale(1.75 .72) translate(-800 -655)">
       <stop stop-color="#fff" stop-opacity=".95"/>
       <stop offset=".24" stop-color="#ffeaf3" stop-opacity=".7"/>
       <stop offset=".6" stop-color="#f9cfe0" stop-opacity=".24"/>
@@ -54,20 +54,21 @@
     <rect x="1080" y="628" width="400" height="12" rx="6"/>
   </g>
 
-  <circle cx="800" cy="748" r="160" fill="#fff" opacity=".22"/>
-  <circle cx="800" cy="748" r="112" fill="#fff" opacity=".4"/>
-  <circle cx="800" cy="748" r="76" fill="#fffafc"/>
+  <circle cx="800" cy="658" r="160" fill="#fff" opacity=".22"/>
+  <circle cx="800" cy="658" r="112" fill="#fff" opacity=".4"/>
+  <circle cx="800" cy="658" r="76" fill="#fffafc"/>
 
   <!-- Five bands of land, from the horizon down, carry the flag's order. -->
-  <path d="M-20 806C190 774 360 792 560 808S950 782 1180 792S1500 804 1620 788V1000H-20Z" fill="url(#blue-far)"/>
+  <g transform="translate(0 -90)">
+  <path d="M-20 806C190 774 360 792 560 808S950 782 1180 792S1500 804 1620 788V1090H-20Z" fill="url(#blue-far)"/>
   <path d="M-20 806C190 774 360 792 560 808S950 782 1180 792S1500 804 1620 788" fill="none" stroke="#fff" stroke-width="1.6" opacity=".7"/>
-  <path d="M-20 852C240 826 430 850 640 858S1010 832 1250 842S1520 856 1620 840V1000H-20Z" fill="url(#pink-far)"/>
+  <path d="M-20 852C240 826 430 850 640 858S1010 832 1250 842S1520 856 1620 840V1090H-20Z" fill="url(#pink-far)"/>
   <path d="M-20 852C240 826 430 850 640 858S1010 832 1250 842S1520 856 1620 840" fill="none" stroke="#fff" stroke-width="1.6" opacity=".7"/>
-  <path d="M-20 900C170 880 400 896 620 908S1030 884 1260 892S1510 904 1620 890V1000H-20Z" fill="url(#pearl)"/>
+  <path d="M-20 900C170 880 400 896 620 908S1030 884 1260 892S1510 904 1620 890V1090H-20Z" fill="url(#pearl)"/>
   <path d="M-20 900C170 880 400 896 620 908S1030 884 1260 892S1510 904 1620 890" fill="none" stroke="#fff" stroke-width="1.6" opacity=".9"/>
-  <path d="M-20 946C220 924 440 944 660 952S1040 930 1280 938S1520 950 1620 936V1000H-20Z" fill="url(#pink-near)"/>
+  <path d="M-20 946C220 924 440 944 660 952S1040 930 1280 938S1520 950 1620 936V1090H-20Z" fill="url(#pink-near)"/>
   <path d="M-20 946C220 924 440 944 660 952S1040 930 1280 938S1520 950 1620 936" fill="none" stroke="#fff" stroke-width="1.6" opacity=".6"/>
-  <path d="M-20 982C260 966 480 980 700 986S1060 972 1300 978S1530 986 1620 976V1000H-20Z" fill="url(#blue-near)"/>
+  <path d="M-20 982C260 966 480 980 700 986S1060 972 1300 978S1530 986 1620 976V1090H-20Z" fill="url(#blue-near)"/>
 
   <g fill="#fff" opacity=".9">
     <use href="#star" transform="translate(250 150) scale(.9)"/>
@@ -79,5 +80,6 @@
     <circle cx="1060" cy="120" r="1.8"/>
     <circle cx="470" cy="66" r="2"/>
     <circle cx="700" cy="210" r="1.6"/>
+  </g>
   </g>
 </svg>

@@ -241,7 +241,8 @@ Interface:
   blue details. The default artwork is a sunrise over five bands of
   land in blue, pink, white, pink, and blue, with no figures. Light mode is
   the morning and dark mode is the hour before sunrise, so the conversation
-  keeps a calm sky. Its panel blur defaults to 2 px. The earlier satin
+  keeps a calm sky. Its panel opacity defaults to 62% and its panel blur to 2 px,
+  each kept separately from the operator's own background. The earlier satin
   ribbon, bow, and glass artwork pairs stay in the assets folder, unused. Drifting glints,
   hearts, and narutomaki can appear together or individually. A completed
   turn sends a brief shower with its own count and speed. The pink brush

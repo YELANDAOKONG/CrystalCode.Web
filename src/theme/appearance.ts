@@ -28,6 +28,7 @@ interface BackgroundSettings {
 const MAX_IMAGE_BYTES = 50 * 1024 * 1024
 const DEFAULT_PANEL_OPACITY = 76
 const INK_ARTWORK_PANEL_OPACITY = 60
+const PRIDE_ARTWORK_PANEL_OPACITY = 62
 const LAVENDER_ARTWORK_PANEL_OPACITY = 66
 const DEFAULT_PANEL_BLUR = 16
 const SAKURA_ARTWORK_PANEL_BLUR = 3
@@ -73,6 +74,7 @@ const slots: Record<BackgroundSlot, Ref<BackgroundSettings>> = {
 // Object URLs for the stored files. They exist only while the page is open.
 const fileUrls = reactive<Record<BackgroundSlot, string>>({ shared: '', light: '', dark: '' })
 const sharedOpacity = ref(readNumber('acrylic-opacity', DEFAULT_PANEL_OPACITY, 50, 95))
+const prideArtworkOpacity = ref(readNumber('pride-artwork-opacity', PRIDE_ARTWORK_PANEL_OPACITY, 50, 95))
 const inkArtworkOpacity = ref(readNumber('ink-artwork-opacity', INK_ARTWORK_PANEL_OPACITY, 50, 95))
 const lavenderArtworkOpacity = ref(readNumber('lavender-artwork-opacity', LAVENDER_ARTWORK_PANEL_OPACITY, 50, 95))
 const sharedPanelBlur = ref(readNumber('acrylic-blur', DEFAULT_PANEL_BLUR, 0, 32))
@@ -130,9 +132,11 @@ const artworkBlur = computed(() => {
 })
 const panelBlur = computed(() => artworkBlur.value?.setting.value ?? sharedPanelBlur.value)
 const defaultPanelBlur = computed(() => artworkBlur.value?.fallback ?? DEFAULT_PANEL_BLUR)
+const showingPrideArtwork = computed(() => enabled.value && !shownOperator.value && theme.value === 'pride' && themeArtwork.value !== '')
 const showingInkArtwork = computed(() => enabled.value && !shownOperator.value && theme.value === 'ink' && themeArtwork.value !== '')
 const showingLavenderArtwork = computed(() => enabled.value && !shownOperator.value && theme.value === 'lavender' && themeArtwork.value !== '')
 const opacityPreference = computed(() => {
+  if (showingPrideArtwork.value) return { setting: prideArtworkOpacity, key: 'pride-artwork-opacity', fallback: PRIDE_ARTWORK_PANEL_OPACITY }
   if (showingInkArtwork.value) return { setting: inkArtworkOpacity, key: 'ink-artwork-opacity', fallback: INK_ARTWORK_PANEL_OPACITY }
   if (showingLavenderArtwork.value) return { setting: lavenderArtworkOpacity, key: 'lavender-artwork-opacity', fallback: LAVENDER_ARTWORK_PANEL_OPACITY }
   return { setting: sharedOpacity, key: 'acrylic-opacity', fallback: DEFAULT_PANEL_OPACITY }
@@ -191,7 +195,7 @@ function store(slot: BackgroundSlot, next: BackgroundSettings): boolean {
   return true
 }
 
-watch([currentImage, currentSlot, opacity, panelBlur, showingInkArtwork, showingLavenderArtwork, () => slots[currentSlot.value].value.blur], applyBackground, { immediate: true })
+watch([currentImage, currentSlot, opacity, panelBlur, showingPrideArtwork, showingInkArtwork, showingLavenderArtwork, () => slots[currentSlot.value].value.blur], applyBackground, { immediate: true })
 
 export function useAppearance() {
   return {

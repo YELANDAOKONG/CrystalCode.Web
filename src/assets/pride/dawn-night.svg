@@ -3,7 +3,7 @@
     <linearGradient id="sky" x2="0" y2="1">
       <stop offset="0" stop-color="#121530"/><stop offset="0.4" stop-color="#201d43"/><stop offset="0.68" stop-color="#47376a"/><stop offset="0.86" stop-color="#9c5f8c"/><stop offset="1" stop-color="#e29ab5"/>
     </linearGradient>
-    <radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="800" cy="790" r="640" gradientTransform="translate(800 790) scale(1.75 .7) translate(-800 -790)">
+    <radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="800" cy="700" r="640" gradientTransform="translate(800 700) scale(1.75 .7) translate(-800 -700)">
       <stop stop-color="#ffdce8" stop-opacity=".95"/>
       <stop offset=".2" stop-color="#f6a9c6" stop-opacity=".6"/>
       <stop offset=".52" stop-color="#b87fb0" stop-opacity=".22"/>
@@ -61,13 +61,15 @@
     <rect x="1020" y="660" width="420" height="12" rx="6"/>
   </g>
 
-  <path d="M-20 806C190 774 360 792 560 808S950 782 1180 792S1500 804 1620 788V1000H-20Z" fill="url(#blue-far)"/>
+  <g transform="translate(0 -90)">
+  <path d="M-20 806C190 774 360 792 560 808S950 782 1180 792S1500 804 1620 788V1090H-20Z" fill="url(#blue-far)"/>
   <path d="M-20 806C190 774 360 792 560 808S950 782 1180 792S1500 804 1620 788" fill="none" stroke="#ffe3ee" stroke-width="1.6" opacity=".55"/>
-  <path d="M-20 852C240 826 430 850 640 858S1010 832 1250 842S1520 856 1620 840V1000H-20Z" fill="url(#pink-far)"/>
+  <path d="M-20 852C240 826 430 850 640 858S1010 832 1250 842S1520 856 1620 840V1090H-20Z" fill="url(#pink-far)"/>
   <path d="M-20 852C240 826 430 850 640 858S1010 832 1250 842S1520 856 1620 840" fill="none" stroke="#ffe3ee" stroke-width="1.6" opacity=".45"/>
-  <path d="M-20 900C170 880 400 896 620 908S1030 884 1260 892S1510 904 1620 890V1000H-20Z" fill="url(#pearl)"/>
+  <path d="M-20 900C170 880 400 896 620 908S1030 884 1260 892S1510 904 1620 890V1090H-20Z" fill="url(#pearl)"/>
   <path d="M-20 900C170 880 400 896 620 908S1030 884 1260 892S1510 904 1620 890" fill="none" stroke="#fff" stroke-width="1.6" opacity=".6"/>
-  <path d="M-20 946C220 924 440 944 660 952S1040 930 1280 938S1520 950 1620 936V1000H-20Z" fill="url(#pink-near)"/>
+  <path d="M-20 946C220 924 440 944 660 952S1040 930 1280 938S1520 950 1620 936V1090H-20Z" fill="url(#pink-near)"/>
   <path d="M-20 946C220 924 440 944 660 952S1040 930 1280 938S1520 950 1620 936" fill="none" stroke="#f3b6d0" stroke-width="1.6" opacity=".4"/>
-  <path d="M-20 982C260 966 480 980 700 986S1060 972 1300 978S1530 986 1620 976V1000H-20Z" fill="url(#blue-near)"/>
+  <path d="M-20 982C260 966 480 980 700 986S1060 972 1300 978S1530 986 1620 976V1090H-20Z" fill="url(#blue-near)"/>
+  </g>
 </svg>
