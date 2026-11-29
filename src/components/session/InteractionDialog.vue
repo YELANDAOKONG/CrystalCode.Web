@@ -92,7 +92,7 @@ const loginLink = computed(() => {
   <AlertDialog v-model:open="open">
     <AlertDialogContent
       class="overflow-y-auto overscroll-contain"
-      :class="sessions ? 'flex max-h-[calc(100dvh-2rem)] flex-col sm:w-[calc(100%-2rem)] sm:max-w-4xl' : 'max-h-[90dvh] sm:max-w-xl'"
+      :class="sessions ? 'flex max-h-[min(88dvh,46rem)] flex-col sm:w-[88dvw] sm:max-w-4xl' : 'max-h-[90dvh] sm:max-w-xl'"
       @escape-key-down.prevent="open = false"
       @close-auto-focus.prevent="emit('hidden')"
     >
