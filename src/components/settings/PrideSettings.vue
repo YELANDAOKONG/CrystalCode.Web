@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { t } from '@/i18n'
-import { DEFAULT_PRIDE_COUNT, DEFAULT_PRIDE_SHOWER_COUNT, DEFAULT_PRIDE_SHOWER_SPEED, DEFAULT_PRIDE_SPEED, isPrideShape, isPrideSpinnerStyle, usePride } from '@/theme/pride'
+import { DEFAULT_PRIDE_COUNT, DEFAULT_PRIDE_SHOWER_COUNT, DEFAULT_PRIDE_SHOWER_SPEED, DEFAULT_PRIDE_SPEED, isPrideArtworkStyle, isPrideShape, isPrideSpinnerStyle, usePride } from '@/theme/pride'
 import { isPetalPlacement } from '@/theme/sakura'
 import { Switch } from '@/components/ui/switch'
 import ChoiceSelect from './ChoiceSelect.vue'
@@ -36,6 +36,18 @@ const spinnerOptions = () => [
   { value: 'breathe', label: t('settings.pride.spinnerStyle.breathe'), help: t('settings.pride.spinnerStyle.breathe.help') },
 ]
 
+const artworkStyleOptions = () => [
+  { value: 'classic', label: t('settings.pride.artworkStyle.classic'), help: t('settings.pride.artworkStyle.classic.help') },
+  { value: 'ribbon', label: t('settings.pride.artworkStyle.ribbon'), help: t('settings.pride.artworkStyle.ribbon.help') },
+  { value: 'dawn', label: t('settings.pride.artworkStyle.dawn'), help: t('settings.pride.artworkStyle.dawn.help') },
+  { value: 'window', label: t('settings.pride.artworkStyle.window'), help: t('settings.pride.artworkStyle.window.help') },
+  { value: 'garden', label: t('settings.pride.artworkStyle.garden'), help: t('settings.pride.artworkStyle.garden.help') },
+]
+
+function setArtworkStyle(value: string): void {
+  if (isPrideArtworkStyle(value)) pride.setArtworkStyle(value)
+}
+
 function setShape(value: string): void {
   if (isPrideShape(value)) pride.setShape(value)
 }
@@ -56,6 +68,9 @@ function setSpinnerStyle(value: string): void {
       <div class="flex items-center sm:justify-end">
         <Switch id="set-pride-artwork" :model-value="pride.artwork.value" @update:model-value="(value) => pride.setArtwork(value === true)" />
       </div>
+    </SettingRow>
+    <SettingRow :label="t('settings.pride.artworkStyle')" label-for="set-pride-artwork-style">
+      <ChoiceSelect id="set-pride-artwork-style" :options="artworkStyleOptions()" :model-value="pride.artworkStyle.value" :disabled="!pride.artwork.value" @change="setArtworkStyle" />
     </SettingRow>
     <SettingRow :label="t('settings.artworkFirst')" :help="t('settings.artworkFirst.help')" label-for="set-pride-artwork-first">
       <div class="flex items-center sm:justify-end">

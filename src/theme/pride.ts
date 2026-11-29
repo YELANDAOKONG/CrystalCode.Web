@@ -14,6 +14,10 @@ export const DEFAULT_PRIDE_SHOWER_SPEED = 100
 export type PrideShape = 'mix' | 'heart' | 'sparkle' | 'naruto'
 const SHAPES: readonly PrideShape[] = ['mix', 'heart', 'sparkle', 'naruto']
 
+// Which built-in picture is drawn behind the interface.
+export type PrideArtworkStyle = 'classic' | 'ribbon' | 'dawn' | 'window' | 'garden'
+const ARTWORK_STYLES: readonly PrideArtworkStyle[] = ['classic', 'ribbon', 'dawn', 'window', 'garden']
+
 // The working indicator. `spin` is the turning narutomaki and the default.
 export type PrideSpinnerStyle = 'spin' | 'beat' | 'orbit' | 'breathe'
 const SPINNER_STYLES: readonly PrideSpinnerStyle[] = ['spin', 'beat', 'orbit', 'breathe']
@@ -41,6 +45,7 @@ const spinnerStyle = ref<PrideSpinnerStyle>(SPINNER_STYLES.find((item) => item =
 const shower = ref(flag('pride-shower', true))
 const spinner = ref(flag('pride-spinner', true))
 const artwork = ref(flag('pride-artwork', true))
+const artworkStyle = ref<PrideArtworkStyle>(ARTWORK_STYLES.find((item) => item === loadPreference('pride-artwork-style')) ?? 'dawn')
 const artworkFirst = ref(flag('pride-artwork-first', true))
 const roundedFont = ref(flag('pride-font', true))
 
@@ -55,6 +60,10 @@ function onOff(value: boolean): string {
 
 export function isPrideShape(value: string): value is PrideShape {
   return SHAPES.some((item) => item === value)
+}
+
+export function isPrideArtworkStyle(value: string): value is PrideArtworkStyle {
+  return ARTWORK_STYLES.some((item) => item === value)
 }
 
 export function isPrideSpinnerStyle(value: string): value is PrideSpinnerStyle {
@@ -74,6 +83,7 @@ export function usePride() {
     shower,
     spinner,
     artwork,
+    artworkStyle,
     artworkFirst,
     roundedFont,
     setParticles(value: boolean) {
@@ -123,6 +133,10 @@ export function usePride() {
     setArtworkFirst(value: boolean) {
       artworkFirst.value = value
       savePreference('pride-artwork-first', onOff(value))
+    },
+    setArtworkStyle(value: PrideArtworkStyle) {
+      artworkStyle.value = value
+      savePreference('pride-artwork-style', value)
     },
     setArtwork(value: boolean) {
       artwork.value = value

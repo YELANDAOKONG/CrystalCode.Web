@@ -3,12 +3,20 @@ import { deleteBlob, loadBlob, loadPreference, saveBlob, savePreference } from '
 import { isDark, useTheme } from './theme'
 import { useInk } from './ink'
 import { useLavender } from './lavender'
-import { usePride } from './pride'
+import { usePride, type PrideArtworkStyle } from './pride'
 import { useSakura } from './sakura'
 import sakuraDay from '@/assets/sakura/day.svg'
 import sakuraNight from '@/assets/sakura/night.svg'
-import prideDay from '@/assets/pride/dawn-day.svg'
-import prideNight from '@/assets/pride/dawn-night.svg'
+import prideClassicDay from '@/assets/pride/day.svg'
+import prideClassicNight from '@/assets/pride/night.svg'
+import prideRibbonDay from '@/assets/pride/ribbon-day.svg'
+import prideRibbonNight from '@/assets/pride/ribbon-night.svg'
+import prideDawnDay from '@/assets/pride/dawn-day.svg'
+import prideDawnNight from '@/assets/pride/dawn-night.svg'
+import prideWindowDay from '@/assets/pride/window-day.svg'
+import prideWindowNight from '@/assets/pride/window-night.svg'
+import prideGardenDay from '@/assets/pride/garden-day.svg'
+import prideGardenNight from '@/assets/pride/garden-night.svg'
 import inkLandscape from '@/assets/ink/landscape.svg?inline'
 import lavenderDay from '@/assets/lavender/day.svg'
 import lavenderNight from '@/assets/lavender/night.svg'
@@ -35,6 +43,13 @@ const SAKURA_ARTWORK_PANEL_BLUR = 3
 const PRIDE_ARTWORK_PANEL_BLUR = 2
 const INK_ARTWORK_PANEL_BLUR = 1
 const LAVENDER_ARTWORK_PANEL_BLUR = 5
+const PRIDE_ARTWORK: Record<PrideArtworkStyle, { day: string; night: string }> = {
+  classic: { day: prideClassicDay, night: prideClassicNight },
+  ribbon: { day: prideRibbonDay, night: prideRibbonNight },
+  dawn: { day: prideDawnDay, night: prideDawnNight },
+  window: { day: prideWindowDay, night: prideWindowNight },
+  garden: { day: prideGardenDay, night: prideGardenNight },
+}
 const SLOTS: BackgroundSlot[] = ['shared', 'light', 'dark']
 const EMPTY: BackgroundSettings = { source: 'none', value: '', name: '', blur: 0 }
 
@@ -98,7 +113,10 @@ const ink = useInk()
 const lavender = useLavender()
 const themeArtwork = computed(() => {
   if (theme.value === 'sakura' && sakura.artwork.value) return isDark.value ? sakuraNight : sakuraDay
-  if (theme.value === 'pride' && pride.artwork.value) return isDark.value ? prideNight : prideDay
+  if (theme.value === 'pride' && pride.artwork.value) {
+    const picture = PRIDE_ARTWORK[pride.artworkStyle.value]
+    return isDark.value ? picture.night : picture.day
+  }
   if (theme.value === 'ink' && ink.artwork.current.value) return inkLandscape
   if (theme.value === 'lavender' && lavender.artwork.current.value) return isDark.value ? lavenderNight : lavenderDay
   return ''
