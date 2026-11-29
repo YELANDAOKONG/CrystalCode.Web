@@ -155,7 +155,7 @@ const loginLink = computed(() => {
         </div>
       </div>
 
-      <div v-else-if="sessions" class="space-y-2">
+      <div v-else-if="sessions" class="min-w-0 space-y-2">
         <ul class="max-h-80 space-y-1 overflow-y-auto">
           <li v-for="item in sessions.sessions" :key="item.id">
             <button
