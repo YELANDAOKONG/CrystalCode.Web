@@ -74,7 +74,7 @@ function clear(): void {
     <div class="flex flex-wrap items-center justify-between gap-2">
       <Label :for="urlId" class="text-sm font-medium">{{ t(TITLES[which]) }}</Label>
       <div class="flex gap-2">
-        <input ref="fileInput" class="sr-only" type="file" accept="image/*" tabindex="-1" @change="readFile">
+        <input ref="fileInput" class="sr-only" type="file" accept="image/*,.svg" tabindex="-1" @change="readFile">
         <Button type="button" variant="outline" size="sm" @click="fileInput?.click()"><ImagePlus class="size-4" />{{ t('settings.background.upload') }}</Button>
         <Button type="button" variant="ghost" size="icon" :disabled="background.source === 'none'" :aria-label="t('settings.background.clear')" :title="t('settings.background.clear')" @click="clear"><RotateCcw class="size-4" /></Button>
       </div>

@@ -195,9 +195,9 @@ Interface:
   the crystal mark. Planned; the current stylesheet is still the starter.
 - Rounded corners use continuous curvature (`corner-shape: squircle`) where the
   browser supports it, and circular arcs elsewhere. It is not a setting.
-- Appearance settings let the operator pick a background image (uploaded, or
-  by HTTP or HTTPS URL), one shared or one each for light and dark, with a blur
-  amount per image. A show switch hides the background without deleting the
+- Appearance settings let the operator pick a background image, including SVG,
+  from a local file or an HTTP or HTTPS URL. The operator can use one shared
+  image or one each for light and dark, with a blur amount per image. A show switch hides the background without deleting the
   saved images. There is no acrylic switch: while an image is set, the
   panels are translucent over it and panel opacity and panel blur sliders
   appear; with no

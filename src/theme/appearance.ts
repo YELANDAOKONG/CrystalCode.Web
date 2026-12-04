@@ -34,6 +34,7 @@ interface BackgroundSettings {
 }
 
 const MAX_IMAGE_BYTES = 50 * 1024 * 1024
+const SVG_MIME_TYPE = 'image/svg+xml'
 const DEFAULT_PANEL_OPACITY = 76
 const INK_ARTWORK_PANEL_OPACITY = 60
 const PRIDE_ARTWORK_PANEL_OPACITY = 62
@@ -190,6 +191,21 @@ function validate(next: BackgroundSettings): void {
   if (url.protocol !== 'https:' && url.protocol !== 'http:') throw new Error('Background URL must use HTTP or HTTPS')
 }
 
+async function decodeSvg(blob: Blob): Promise<boolean> {
+  // Use an image resource so the browser applies its SVG image restrictions.
+  const url = URL.createObjectURL(blob)
+  try {
+    const image = new Image()
+    image.src = url
+    await image.decode()
+    return true
+  } catch {
+    return false
+  } finally {
+    URL.revokeObjectURL(url)
+  }
+}
+
 function setFileUrl(slot: BackgroundSlot, blob: Blob | null): void {
   if (fileUrls[slot]) URL.revokeObjectURL(fileUrls[slot])
   fileUrls[slot] = blob ? URL.createObjectURL(blob) : ''
@@ -255,15 +271,22 @@ export function useAppearance() {
       return store(slot, next)
     },
     async setFile(slot: BackgroundSlot, file: File): Promise<boolean> {
-      if (!file.type.startsWith('image/') || file.size > MAX_IMAGE_BYTES) return false
+      if (file.size > MAX_IMAGE_BYTES) return false
+      const isSvg = file.type === SVG_MIME_TYPE || /\.svg$/i.test(file.name)
+      if (!isSvg && !file.type.startsWith('image/')) return false
+
+      // Some file pickers report XML, a generic type, or no MIME type for SVG.
+      const blob = isSvg && file.type !== SVG_MIME_TYPE ? file.slice(0, file.size, SVG_MIME_TYPE) : file
+      if (isSvg && !(await decodeSvg(blob))) return false
+
       try {
-        await saveBlob(`background-${slot}`, file)
+        await saveBlob(`background-${slot}`, blob)
       } catch {
         return false
       }
       const next: BackgroundSettings = { source: 'file', value: '', name: file.name, blur: slots[slot].value.blur }
       if (!store(slot, next)) return false
-      setFileUrl(slot, file)
+      setFileUrl(slot, blob)
       return true
     },
     clearBackground(slot: BackgroundSlot) {

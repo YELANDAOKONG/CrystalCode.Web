@@ -229,7 +229,11 @@ The deployment must not weaken this:
   question; a `<meta>` CSP cannot set `frame-ancestors`.
 - The `img-src` directive allows `'self'`, `data:` for embedded SVG artwork
   and tab icons, `blob:` for local uploads, and HTTP(S) for background URLs
-  entered by the operator.
+  entered by the operator. The background picker recognizes .svg file names
+  when the platform reports a generic file type. It normalizes the type to
+  `image/svg+xml` and checks that the browser can decode the file before saving.
+  The editor preview and page background use image URLs, so uploaded SVGs
+  stay in the browser's image processing mode.
 - Dependencies are pinned and audited (see STANDARDS.md).
 - The client sends the token only to the address the operator entered and
   confirmed. A link, a query parameter, or a fragment never pre-fills and
