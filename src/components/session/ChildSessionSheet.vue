@@ -173,7 +173,7 @@ const activityText = computed(() => {
       </SheetHeader>
 
       <div class="relative min-h-0 flex-1">
-        <div :ref="bind" class="h-full space-y-5 overflow-x-hidden overflow-y-auto px-4 py-4" tabindex="0" @scroll.passive="onScroll">
+        <div :ref="bind" data-transcript-scroll class="h-full space-y-5 overflow-x-hidden overflow-y-auto px-4 py-4" tabindex="0" @scroll.passive="onScroll">
           <p v-if="loading && !child?.archive" class="text-muted-foreground text-sm">{{ t('child.loading') }}</p>
           <p v-else-if="failed" role="alert" class="text-destructive text-sm">{{ t('child.failed') }}</p>
           <p v-else-if="child && !hasContent && !running" class="text-muted-foreground text-sm">{{ t('child.empty') }}</p>

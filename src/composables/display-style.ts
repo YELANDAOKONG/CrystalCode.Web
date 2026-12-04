@@ -31,10 +31,10 @@ const runFolding = ref<StepFolding>(loadStepFolding('run-fold', 'fold', 'keep'))
 const foldRuns = computed(() => runFolding.value !== 'off')
 const keepNewestRun = computed(() => runFolding.value === 'earlier')
 const reopenPreviousSteps = ref(loadPreference('reopen-previous-steps') === 'on')
-export const MESSAGE_PREVIEWS = ['4', '8', '12', '16', 'off'] as const
+export const MESSAGE_PREVIEWS = ['4', '8', '12', '16', '24', '32', '64', 'off'] as const
 export type MessagePreview = (typeof MESSAGE_PREVIEWS)[number]
 const savedMessagePreview = loadPreference('message-preview')
-const messagePreview = ref<MessagePreview>(MESSAGE_PREVIEWS.find((value) => value === savedMessagePreview) ?? '8')
+const messagePreview = ref<MessagePreview>(MESSAGE_PREVIEWS.find((value) => value === savedMessagePreview) ?? '16')
 
 const fadeIn = ref(loadPreference('block-fade') !== 'off')
 

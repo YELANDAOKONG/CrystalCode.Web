@@ -61,7 +61,14 @@ async function toggleExpanded(): Promise<void> {
   if (expanded.value) return
 
   await nextTick()
-  bubble.value?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' })
+  const element = bubble.value
+  if (!element) return
+
+  const transcript = element.closest('[data-transcript-scroll]')
+  // If the preview fills the viewport, nearest can leave its first line above
+  // the scrollport. Align to the start when the whole bubble cannot fit.
+  const block = transcript && element.offsetHeight > transcript.clientHeight ? 'start' : 'nearest'
+  element.scrollIntoView({ block, inline: 'nearest', behavior: 'instant' })
 }
 
 const copied = ref(false)

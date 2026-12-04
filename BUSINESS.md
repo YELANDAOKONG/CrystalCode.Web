@@ -355,10 +355,10 @@ Interface:
   lets the latest automatically folded steps reopen when another reply starts
   and fold again as newer steps replace them. It defaults to off. These
   preferences are stored in the browser. Every message has a copy action.
-- Long user messages default to an eight-line preview based on rendered line
+- Long user messages default to a 16-line preview based on rendered line
   breaks. Each preview can be expanded or collapsed with a keyboard-accessible
-  control. Conversation layout settings offer four, eight, twelve, or sixteen
-  lines, or always showing full text. The browser remembers the choice. Copy
+  control. Conversation layout settings offer 4, 8, 12, 16, 24, 32, or 64 lines,
+  or always showing full text. The browser remembers the choice. Copy
   always returns the full text, and attached image thumbnails stay visible.
 - Browser tab titles default to the server-provided session topic, falling back
   to the first user message with whitespace collapsed as in the saved-session
