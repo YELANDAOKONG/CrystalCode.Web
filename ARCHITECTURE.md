@@ -124,6 +124,12 @@ browser can opt in to considering earlier steps for automatic expansion
 while a reply is active. A snapshot uses the most recent user message as the
 boundary. Manual disclosure state belongs to the individual transcript blocks.
 
+`MessageBlock` caps only the user text preview, measuring the full paragraph
+as its layout changes. Expansion is local to the message. The preview line limit
+is a browser preference owned by `display-style` and shared by the conversation
+and child transcript. The message data used for copying and the image strip are
+independent of the preview.
+
 While the server state is not `ready`, requests that need the session return
 503. The client shows the state and an `awaiting_operator` interaction if one
 is pending, and waits.

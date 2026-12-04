@@ -31,6 +31,11 @@ const runFolding = ref<StepFolding>(loadStepFolding('run-fold', 'fold', 'keep'))
 const foldRuns = computed(() => runFolding.value !== 'off')
 const keepNewestRun = computed(() => runFolding.value === 'earlier')
 const reopenPreviousSteps = ref(loadPreference('reopen-previous-steps') === 'on')
+export const MESSAGE_PREVIEWS = ['4', '8', '12', '16', 'off'] as const
+export type MessagePreview = (typeof MESSAGE_PREVIEWS)[number]
+const savedMessagePreview = loadPreference('message-preview')
+const messagePreview = ref<MessagePreview>(MESSAGE_PREVIEWS.find((value) => value === savedMessagePreview) ?? '8')
+
 const fadeIn = ref(loadPreference('block-fade') !== 'off')
 
 export function useDisplayStyle() {
@@ -45,6 +50,7 @@ export function useDisplayStyle() {
     foldRuns,
     keepNewestRun,
     reopenPreviousSteps,
+    messagePreview,
     fadeIn,
     setToolFolding(value: ToolFolding) {
       toolFolding.value = value
@@ -61,6 +67,10 @@ export function useDisplayStyle() {
     setReopenPreviousSteps(value: boolean) {
       reopenPreviousSteps.value = value
       savePreference('reopen-previous-steps', value ? 'on' : 'off')
+    },
+    setMessagePreview(value: MessagePreview) {
+      messagePreview.value = value
+      savePreference('message-preview', value)
     },
     setFadeIn(value: boolean) {
       fadeIn.value = value

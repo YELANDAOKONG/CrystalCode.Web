@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref } from 'vue'
-import { Check, Copy } from '@lucide/vue'
+import { computed, nextTick, onBeforeUnmount, ref, useId, watch } from 'vue'
+import { useResizeObserver } from '@vueuse/core'
+import { Check, ChevronDown, ChevronUp, Copy } from '@lucide/vue'
 import MarkdownView from '@/components/render/MarkdownView.vue'
 import { Button } from '@/components/ui/button'
+import { useDisplayStyle } from '@/composables/display-style'
 import { t } from '@/i18n'
 import ImageStrip from './ImageStrip.vue'
 
@@ -19,6 +21,48 @@ const ordered = computed(() => {
   const first = [...new Set(marked)].filter((number) => props.images.includes(number))
   return [...first, ...props.images.filter((number) => !first.includes(number))]
 })
+
+const { messagePreview } = useDisplayStyle()
+const textId = useId()
+const bubble = ref<HTMLElement | null>(null)
+const body = ref<HTMLParagraphElement | null>(null)
+const expanded = ref(false)
+const overflows = ref(false)
+const previewHeight = computed(() =>
+  expanded.value || messagePreview.value === 'off' ? undefined : `${messagePreview.value}lh`,
+)
+
+function measure(): void {
+  const paragraph = body.value
+  if (!paragraph || messagePreview.value === 'off') {
+    overflows.value = false
+    return
+  }
+
+  const lineHeight = Number.parseFloat(getComputedStyle(paragraph).lineHeight)
+  overflows.value = paragraph.getBoundingClientRect().height > lineHeight * Number(messagePreview.value) + 0.5
+}
+
+// The toggle can change the bubble width. Measure outside the observer's
+// delivery cycle so inserting the toggle cannot trigger a resize loop.
+let measurementFrame = 0
+useResizeObserver(body, () => {
+  cancelAnimationFrame(measurementFrame)
+  measurementFrame = requestAnimationFrame(measure)
+})
+onBeforeUnmount(() => cancelAnimationFrame(measurementFrame))
+watch(messagePreview, measure, { flush: 'post' })
+watch(() => props.text, () => {
+  expanded.value = false
+})
+
+async function toggleExpanded(): Promise<void> {
+  expanded.value = !expanded.value
+  if (expanded.value) return
+
+  await nextTick()
+  bubble.value?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' })
+}
 
 const copied = ref(false)
 let timer: ReturnType<typeof setTimeout> | undefined
@@ -38,8 +82,23 @@ async function copy(): Promise<void> {
 
 <template>
   <section class="group/message relative min-w-0" :class="role === 'user' ? 'max-w-[85%] self-end' : 'mr-4'">
-    <div v-if="role === 'user'" class="bg-secondary rounded-2xl px-4 py-2.5">
-      <p class="wrap-anywhere whitespace-pre-wrap">{{ text }}</p>
+    <div v-if="role === 'user'" ref="bubble" class="bg-secondary rounded-2xl px-4 py-2.5">
+      <div :id="textId" class="overflow-clip leading-normal" :style="{ maxBlockSize: previewHeight }">
+        <p ref="body" class="wrap-anywhere whitespace-pre-wrap">{{ text }}</p>
+      </div>
+      <Button
+        v-if="overflows"
+        type="button"
+        variant="ghost"
+        size="sm"
+        class="mt-1 -ml-2 text-secondary-foreground"
+        :aria-expanded="expanded"
+        :aria-controls="textId"
+        @click="toggleExpanded"
+      >
+        <component :is="expanded ? ChevronUp : ChevronDown" aria-hidden="true" />
+        {{ t(expanded ? 'message.collapse' : 'message.expand') }}
+      </Button>
     </div>
     <MarkdownView v-else :source="text" />
     <ImageStrip v-if="images.length" :numbers="ordered" :thumb="role === 'user'" class="mt-2" :class="role === 'user' && 'justify-end'" />

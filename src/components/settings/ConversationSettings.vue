@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { server } from '@/app/server'
 import { Switch } from '@/components/ui/switch'
-import { useDisplayStyle, type StepFolding, type ToolFolding } from '@/composables/display-style'
+import { MESSAGE_PREVIEWS, useDisplayStyle, type MessagePreview, type StepFolding, type ToolFolding } from '@/composables/display-style'
 import { t, type MessageKey } from '@/i18n'
 import type { Preferences } from '@/protocol/types'
 import ChoiceSelect from './ChoiceSelect.vue'
@@ -12,8 +12,8 @@ import SettingsGroup from './SettingsGroup.vue'
 const model = server.model
 const { canOperate, isAdmin } = server
 const {
-  toolFolding, foldTools, foldThinking, runFolding, reopenPreviousSteps,
-  setToolFolding, setFoldTools, setFoldThinking, setRunFolding, setReopenPreviousSteps,
+  toolFolding, foldTools, foldThinking, runFolding, reopenPreviousSteps, messagePreview,
+  setToolFolding, setFoldTools, setFoldThinking, setRunFolding, setReopenPreviousSteps, setMessagePreview,
 } = useDisplayStyle()
 
 const foldingOptions = (): { value: string; label: string; help: string }[] => [
@@ -28,6 +28,12 @@ const stepOptions = (): { value: string; label: string; help: string }[] => [
   { value: 'earlier', label: t('settings.stepFolding.earlier'), help: '' },
   { value: 'done', label: t('settings.stepFolding.done'), help: '' },
 ]
+
+const messagePreviewOptions = () => MESSAGE_PREVIEWS.map((value) => ({
+  value,
+  label: value === 'off' ? t('settings.messagePreview.off') : t('settings.messagePreview.lines', { count: value }),
+  help: '',
+}))
 
 // The wire names are the engine's `VerboseTarget` values.
 const TARGETS = [
@@ -81,6 +87,9 @@ const setTokens = (on: boolean | 'indeterminate') => void server.send(`/tokens $
     </SettingsGroup>
 
     <SettingsGroup :title="t('settings.group.layout')" scope="browser">
+      <SettingRow :label="t('settings.messagePreview')" :help="t('settings.messagePreview.help')" label-for="set-message-preview">
+        <ChoiceSelect id="set-message-preview" :options="messagePreviewOptions()" :model-value="messagePreview" @change="(value) => setMessagePreview(value as MessagePreview)" />
+      </SettingRow>
       <SettingRow :label="t('settings.toolFolding')" :help="t('settings.toolFolding.help')" label-for="set-tool-folding">
         <ChoiceSelect id="set-tool-folding" :options="foldingOptions()" :model-value="toolFolding" @change="(v) => setToolFolding(v as ToolFolding)" />
       </SettingRow>
