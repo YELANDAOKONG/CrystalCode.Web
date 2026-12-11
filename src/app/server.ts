@@ -17,6 +17,9 @@ import {
 import { CrystalClient } from '@/protocol/client'
 import { ProtocolError, isAbort } from '@/protocol/errors'
 import type {
+  AttachmentPart,
+  ContentPart,
+  ResourceKind,
   AgentsReport,
   BackgroundTask,
   ChildSummary,
@@ -411,10 +414,10 @@ function createServer() {
     }
   }
 
-  const send = (text: string) => act((c) => c.input(text, newRequestId()))
+  const send = (input: string | ContentPart[]) => act((c) => c.input(input, newRequestId(), run?.signal))
   const interrupt = () => act((c) => c.interrupt())
-  const recall = () => act((c) => c.recall())
-  const retractQueue = () => act((c) => c.retractQueue())
+  const recall = () => act((c) => c.recall(run?.signal))
+  const retractQueue = () => act((c) => c.retractQueue(run?.signal))
   const setMode = (action: 'cycle' | 'toggle-plan' | 'set', name?: string) =>
     act((c) => c.setMode(action, name, newRequestId()))
   const setVerbose = (targetName: string, enabled: boolean) =>
@@ -432,8 +435,18 @@ function createServer() {
     if (done) model.interactions = model.interactions.filter((item) => item.id !== id)
     return done === true
   }
-  const uploadImage = (blob: Blob) => act((c) => c.uploadImage(blob, newRequestId()))
-  const loadImage = (number: number) => act((c) => c.image(number))
+  const uploadResource = (kind: ResourceKind, blob: Blob, name: string) =>
+    act((c) => c.uploadResource(kind, blob, name, newRequestId(), run?.signal))
+  async function loadResource(reference: AttachmentPart, signal: AbortSignal) {
+    const c = client
+    if (!c) return undefined
+    try {
+      return await c.resource(reference, run ? AbortSignal.any([run.signal, signal]) : signal)
+    } catch {
+      // Each attachment displays its own load failure and retry action.
+      return undefined
+    }
+  }
   const loadChild = (id: string): Promise<ChildSummary | undefined> => act((c) => c.child(id))
   const readPursue = <T>(task: (c: CrystalClient, signal: AbortSignal) => Promise<T>, signal: AbortSignal) =>
     act((c) => task(c, run ? AbortSignal.any([run.signal, signal]) : signal))
@@ -479,12 +492,12 @@ function createServer() {
     return true
   }
 
-  /** The draft only matters for image bookkeeping on the server, so failures stay quiet. */
-  async function syncDraft(text: string): Promise<void> {
+  /** The draft only matters for attachment bookkeeping on the server, so failures stay quiet. */
+  async function syncDraft(content: AttachmentPart[]): Promise<void> {
     const c = client
     if (!c || !canOperate.value || !can('PUT /draft')) return
     try {
-      await c.draft(text, newRequestId())
+      await c.draft(content, newRequestId(), run?.signal)
     } catch {
       // A missed draft update loses nothing the next one does not restore.
     }
@@ -523,8 +536,8 @@ function createServer() {
     cancelSide,
     clearSide,
     answer,
-    uploadImage,
-    loadImage,
+    uploadResource,
+    loadResource,
     loadChild,
     loadPursue,
     loadPursueChecks,

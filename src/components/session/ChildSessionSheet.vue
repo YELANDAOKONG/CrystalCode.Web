@@ -179,7 +179,7 @@ const activityText = computed(() => {
           <p v-else-if="child && !hasContent && !running" class="text-muted-foreground text-sm">{{ t('child.empty') }}</p>
 
           <template v-for="block in archiveBlocks" :key="block.key">
-            <MessageBlock v-if="block.kind === 'message'" :role="block.role" :text="block.text" :images="block.images" />
+            <MessageBlock v-if="block.kind === 'message'" :role="block.role" :text="block.text" :content="block.content" />
             <ReasoningBlock v-else-if="block.kind === 'reasoning'" :text="block.text" :default-open="thinkingOpen" :folded="false" />
             <ToolGroup v-else-if="block.kind === 'toolgroup'" :calls="block.calls" />
             <ToolBlock v-else-if="block.kind === 'tool'" :call="block.call" :result="block.result" :quiet="quietTools" />
@@ -190,7 +190,7 @@ const activityText = computed(() => {
             <p v-if="trace && !trace.complete" class="text-muted-foreground text-xs">{{ t('child.partial') }}</p>
 
             <template v-for="block in traceBlocks" :key="block.key">
-              <MessageBlock v-if="block.kind === 'message'" :role="block.role" :text="block.text" :images="block.images" />
+              <MessageBlock v-if="block.kind === 'message'" :role="block.role" :text="block.text" :content="block.content" />
               <ReasoningBlock v-else-if="block.kind === 'reasoning'" :text="block.text" :default-open="thinkingOpen" :folded="false" />
               <ToolGroup v-else-if="block.kind === 'toolgroup'" :calls="block.calls" />
               <ToolBlock v-else-if="block.kind === 'tool'" :call="block.call" :result="block.result" :running="block.result === null && running" :quiet="quietTools" />

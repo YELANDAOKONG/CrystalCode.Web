@@ -124,11 +124,11 @@ browser can opt in to considering earlier steps for automatic expansion
 while a reply is active. A snapshot uses the most recent user message as the
 boundary. Manual disclosure state belongs to the individual transcript blocks.
 
-`MessageBlock` caps only the user text preview, measuring the full paragraph
-as its layout changes. Expansion is local to the message. The preview line limit
-is a browser preference owned by `display-style` and shared by the conversation
-and child transcript. The message data used for copying and the image strip are
-independent of the preview.
+`MessageBlock` caps the preview for text-only user messages. Expansion is
+local to the message. The line limit is a browser preference owned by
+`display-style` and shared by the conversation and child transcript.
+`OrderedContent` renders text and attachment runs in the order received.
+Copy uses the plain text projection.
 
 While the server state is not `ready`, requests that need the session return
 503. The client shows the state and an `awaiting_operator` interaction if one
@@ -228,8 +228,10 @@ The deployment must not weaken this:
   `http:`. Whether the hosting platform allows setting headers is an Open
   question; a `<meta>` CSP cannot set `frame-ancestors`.
 - The `img-src` directive allows `'self'`, `data:` for embedded SVG artwork
-  and tab icons, `blob:` for local uploads, and HTTP(S) for background URLs
-  entered by the operator. The background picker recognizes .svg file names
+  and tab icons, `blob:` for attachment previews, and HTTP(S) for background URLs
+  entered by the operator. Use `media-src 'self' blob:` for audio and video.
+  PDF opens through an explicit browser viewer link to a local blob. The
+  background picker recognizes .svg file names
   when the platform reports a generic file type. It normalizes the type to
   `image/svg+xml` and checks that the browser can decode the file before saving.
   The editor preview and page background use image URLs, so uploaded SVGs
@@ -356,22 +358,37 @@ The client reports the matching failure; it cannot fix any of them.
   copy. When present, its structured `failure` details show the summary, HTTP
   status, provider code, and provider message; older servers fall back to
   `text`. Ordinary errors and notes use the live notice list.
-- Follow-up queue. `POST /input` returns when the text has been accepted, not
+- Follow-up queue. `POST /input` returns when the prompt has been accepted, not
   when the turn ends. Another `POST /input` while a turn or compaction is
   running is queued. Empty text releases the queue. The snapshot and
   `queue.changed` list every waiting item, oldest first. Deferred `/clear`,
   `/resume`, and `/fork` stay at the front of that list. `prompt-history.loaded`
   is sent once, at session start, so prompts submitted later are remembered
-  only in the page. `POST /queue/retract` returns the newest follow-up, raw
-  text with trusted image markers kept. It does not interrupt, and a deferred
+  only in the page. `POST /queue/retract` returns the newest follow-up with its
+  ordered content parts. It does not interrupt, and a deferred
   `/clear`, `/resume`, or `/fork` stays queued. `queue.changed` then goes to
   every client. Ctrl+C in an empty composer calls it when `GET /info` lists
-  the route, and puts that text in the box. When the route is absent, that
+  the route, and restores that draft. When the route is absent, that
   key does nothing while the queue is non-empty, because an interrupt sends
   the queue. A retract in flight ignores repeated Ctrl+C; with a non-empty
   draft and a remaining queue, Ctrl+C leaves both alone. A retract that returns
   after the operator starts typing is kept as a recoverable draft. Failed
   concurrent submissions are likewise retained individually until restored.
+- The composer keeps plain text and attachment positions separately. A
+  native text edit adjusts the attachment positions in the draft. Native
+  text undo leaves the set of attached files alone. The compact and full
+  editors share the same draft. Attachment uploads, draft cleanup, and
+  prompt acceptance are serialized while the composer remains editable.
+  Ready files are retained in memory while the draft is active, being sent,
+  or awaiting recovery. The client can upload them again if an accepted
+  prompt releases their drafts on the server.
+- Upload and preview use `/resources/{kind}` and `/resources/{kind}/{number}`
+  with the same client identity as submission. Draft cleanup and mixed
+  submissions send `content` arrays. Restored transcript items, tool results,
+  recalls, and queue items use the same parts. An image URL from a message
+  remains an explicit link. The client revokes blob URLs when previews or
+  drafts leave use and invalidates attachment state on
+  `attachments.invalidated` or a new session.
 - The composer and session settings share the mode choices from the server's
   `/mode` arguments. Work and Plan appear first when offered, in that order.
   Custom modes follow in server order.

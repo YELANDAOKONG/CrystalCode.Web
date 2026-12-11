@@ -6,7 +6,7 @@ import { t } from '@/i18n'
 import { displayToken } from '@/session/display-case'
 import { argumentSummary, prettyArguments, type ToolResult } from '@/session/blocks'
 import type { ToolCall } from '@/protocol/types'
-import ImageStrip from './ImageStrip.vue'
+import OrderedContent from './OrderedContent.vue'
 
 const props = defineProps<{
   call: ToolCall
@@ -48,11 +48,7 @@ const failed = computed(() => (props.result ? /error|fail|denied|reject|timeout|
       </div>
       <div v-if="result">
         <div class="text-muted-foreground mb-1 text-xs">{{ t('session.tool.output') }}</div>
-        <pre
-          v-if="result.text"
-          class="bg-muted max-h-80 overflow-auto rounded-md p-2 font-mono text-xs wrap-anywhere whitespace-pre-wrap"
-        >{{ result.text }}</pre>
-        <ImageStrip v-if="result.images.length" :numbers="result.images" class="mt-2" />
+        <OrderedContent :content="result.content" presentation="code" />
       </div>
     </div>
   </details>

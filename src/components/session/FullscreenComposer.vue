@@ -1,17 +1,28 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
-import { ArrowUp, Minimize2 } from '@lucide/vue'
+import { ArrowUp, Minimize2, Paperclip } from '@lucide/vue'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import { Textarea } from '@/components/ui/textarea'
 import { t } from '@/i18n'
-import { bodyBytes, formatBytes, MAX_BODY_BYTES, sizeState } from '@/session/draft-size'
+import { formatBytes, MAX_BODY_BYTES, type DraftSize } from '@/session/draft-size'
 
 const open = defineModel<boolean>('open', { required: true })
 const text = defineModel<string>('text', { required: true })
 
-const props = defineProps<{ busy: boolean; blocked: boolean }>()
-const emit = defineEmits<{ send: []; cancel: [] }>()
+const props = defineProps<{
+  busy: boolean
+  blocked: boolean
+  canSend: boolean
+  empty: boolean
+  canAttach: boolean
+  draftSize: DraftSize
+  draftBytes: string
+}>()
+const emit = defineEmits<{
+  send: []; cancel: []; discard: []; beforeinput: [event: InputEvent]; paste: [event: ClipboardEvent]
+  choose: [offset: number]; files: [files: File[], offset: number]
+}>()
 
 const area = ref<InstanceType<typeof Textarea> | null>(null)
 const composing = ref(false)
@@ -19,10 +30,8 @@ const composing = ref(false)
 const isApple = /Mac|iPhone|iPad/.test(navigator.platform)
 const shortcut = isApple ? '⌘ Enter' : 'Ctrl Enter'
 
-const state = computed(() => sizeState(text.value))
-const bytes = computed(() => bodyBytes(text.value))
 const limit = formatBytes(MAX_BODY_BYTES)
-const canSend = computed(() => !props.blocked && text.value.trim() !== '' && state.value !== 'over')
+
 
 // Opening moves focus to the end of the draft, where the writer left off.
 watch(open, async (isOpen) => {
@@ -51,9 +60,22 @@ function onKeydown(event: KeyboardEvent): void {
 }
 
 function send(): void {
-  if (!canSend.value) return
+  if (!props.canSend || props.blocked) return
   emit('send')
   open.value = false
+}
+
+const cursor = () => (area.value?.$el as HTMLTextAreaElement | undefined)?.selectionStart ?? text.value.length
+
+function allowDrop(event: DragEvent): void {
+  if (event.dataTransfer?.types.includes('Files')) event.preventDefault()
+}
+
+function drop(event: DragEvent): void {
+  const files = [...(event.dataTransfer?.files ?? [])]
+  if (!files.length) return
+  event.preventDefault()
+  if (props.canAttach) emit('files', files, cursor())
 }
 
 const chars = computed(() => new Intl.NumberFormat().format([...text.value].length))
@@ -76,29 +98,37 @@ const chars = computed(() => new Intl.NumberFormat().format([...text.value].leng
         </Button>
       </header>
 
-      <div class="min-h-0 flex-1 overflow-hidden p-3 md:p-6">
-        <Textarea
-          ref="area"
-          v-model="text"
-          :disabled="blocked"
-          :placeholder="t('full.placeholder')"
-          :aria-label="t('full.title')"
-          class="mx-auto block h-full w-full max-w-3xl resize-none border-0 bg-transparent px-0 dark:bg-transparent text-base leading-relaxed shadow-none focus-visible:ring-0 md:text-base"
-          @keydown="onKeydown"
-          @compositionstart="composing = true"
-          @compositionend="composing = false"
-        />
+      <div class="flex min-h-0 flex-1 flex-col overflow-hidden" @dragover="allowDrop" @drop="drop">
+        <div class="mx-auto w-full max-w-3xl"><slot /></div>
+        <div class="min-h-0 flex-1 p-3 md:p-6">
+          <Textarea
+            ref="area"
+            v-model="text"
+            :disabled="blocked"
+            :placeholder="t('full.placeholder')"
+            :aria-label="t('full.title')"
+            class="mx-auto block h-full w-full max-w-3xl resize-none border-0 bg-transparent px-0 dark:bg-transparent text-base leading-relaxed shadow-none focus-visible:ring-0 md:text-base"
+            @keydown="onKeydown"
+            @beforeinput="emit('beforeinput', $event as InputEvent)"
+            @paste="emit('paste', $event)"
+            @compositionstart="composing = true"
+            @compositionend="composing = false"
+          />
+        </div>
       </div>
 
       <footer class="flex flex-wrap items-center gap-x-4 gap-y-2 border-t px-3 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
-        <p class="text-muted-foreground text-xs tabular-nums">{{ t('full.count', { chars, size: formatBytes(bytes) }) }}</p>
-        <p v-if="state === 'over'" role="alert" class="text-destructive min-w-0 flex-1 text-xs">{{ t('full.tooLarge', { limit }) }}</p>
-        <p v-else-if="state === 'near'" role="status" class="min-w-0 flex-1 text-xs text-warn">
+        <p class="text-muted-foreground text-xs tabular-nums">{{ t('full.count', { chars, size: draftBytes }) }}</p>
+        <p v-if="draftSize === 'over'" role="alert" class="text-destructive min-w-0 flex-1 text-xs">{{ t('full.tooLarge', { limit }) }}</p>
+        <p v-else-if="draftSize === 'near'" role="status" class="min-w-0 flex-1 text-xs text-warn">
           {{ t('full.nearLimit', { limit }) }}
         </p>
         <span v-else class="flex-1" />
-        <Button variant="ghost" class="h-10 sm:h-9" :disabled="text === '' || blocked" @click="text = ''">{{ t('full.discard') }}</Button>
-        <Button class="h-10 sm:h-9" :disabled="!canSend" @click="send">
+        <Button v-if="canAttach" variant="ghost" size="icon" :aria-label="t('composer.attach')" @click="emit('choose', cursor())">
+          <Paperclip />
+        </Button>
+        <Button variant="ghost" class="h-10 sm:h-9" :disabled="empty || blocked" @click="emit('discard')">{{ t('full.discard') }}</Button>
+        <Button class="h-10 sm:h-9" :disabled="!canSend || blocked" @click="send">
           <ArrowUp class="size-4" />
           {{ busy ? t('composer.queue.add') : t('full.send') }}
         </Button>

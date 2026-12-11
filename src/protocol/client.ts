@@ -1,7 +1,9 @@
 import { ProtocolError, isAbort, kindForStatus } from './errors'
 import { arr, asObject, bool, optStr, str } from './json'
 import {
+  parseAttachment,
   parseEvent,
+  parseMessageContent,
   parseInfo,
   parseInteraction,
   parseQuickPrompts,
@@ -25,6 +27,11 @@ import {
 import { SseParser } from './sse'
 import type {
   AgentsReport,
+  AttachmentPart,
+  ContentPart,
+  MessageContent,
+  ResourceKind,
+  ResourceMedia,
   BackgroundTask,
   ChildSummary,
   Interaction,
@@ -204,16 +211,13 @@ export class CrystalClient {
     return { blob, fileName: fileNameFrom(response.headers.get('Content-Disposition')) }
   }
 
-  /** Image bytes from `GET /images/{number}`, or a remote URI the server reports. */
-  async image(number: number, signal?: AbortSignal): Promise<{ blob: Blob } | { uri: string }> {
-    const response = await this.request('GET', `/images/${number}`, undefined, signal)
-    const type = response.headers.get('Content-Type') ?? ''
-    if (type.startsWith('application/json')) {
+  async resource(reference: AttachmentPart, signal?: AbortSignal): Promise<ResourceMedia> {
+    const response = await this.request('GET', `/resources/${reference.kind}/${reference.number}`, undefined, signal)
+    if (response.headers.get('Content-Type')?.startsWith('application/json')) {
       const body = asObject(await response.json())
       return { uri: str(body.uri) }
     }
-
-    return { blob: await response.blob() }
+    return { blob: await response.blob(), fileName: fileNameFrom(response.headers.get('Content-Disposition')) }
   }
 
   // --- commands ------------------------------------------------------------
@@ -224,11 +228,12 @@ export class CrystalClient {
    * next turn.
    */
   async input(
-    text: string,
+    input: string | ContentPart[],
     requestId: string,
     signal?: AbortSignal,
   ): Promise<{ accepted: boolean; pending: boolean; error: string | null; turnActive: boolean; quit: boolean }> {
-    const body = asObject(await this.json('POST', '/input', { text, clientRequestId: requestId }, signal))
+    const payload = typeof input === 'string' ? { text: input } : { content: input }
+    const body = asObject(await this.json('POST', '/input', { ...payload, clientRequestId: requestId }, signal))
     return {
       accepted: bool(body.accepted, true),
       pending: bool(body.pending),
@@ -247,9 +252,9 @@ export class CrystalClient {
   }
 
   /** The newest queued follow-up, or null when the queue has none. Does not interrupt. */
-  async retractQueue(signal?: AbortSignal): Promise<{ retracted: boolean; text: string | null }> {
+  async retractQueue(signal?: AbortSignal): Promise<MessageContent | null> {
     const body = asObject(await this.json('POST', '/queue/retract', {}, signal))
-    return { retracted: bool(body.retracted), text: optStr(body.text) }
+    return bool(body.retracted) ? parseMessageContent(body) : null
   }
 
   async setMode(
@@ -266,29 +271,20 @@ export class CrystalClient {
     await this.json('POST', '/verbose', { target, enabled, clientRequestId: requestId }, signal)
   }
 
-  async draft(text: string, requestId: string, signal?: AbortSignal): Promise<void> {
-    await this.json('PUT', '/draft', { text, clientRequestId: requestId }, signal)
+  async draft(content: ContentPart[], requestId: string, signal?: AbortSignal): Promise<void> {
+    await this.json('PUT', '/draft', { content, clientRequestId: requestId }, signal)
   }
 
-  async uploadImage(
-    data: Blob,
-    requestId: string,
-    signal?: AbortSignal,
-  ): Promise<{ number: number; mimeType: string; marker: string; trustedMarker: string }> {
-    const response = await this.request(
-      'POST',
-      `/images?clientRequestId=${encodeURIComponent(requestId)}`,
-      data,
-      signal,
-      data.type || 'application/octet-stream',
-    )
+  async uploadResource(kind: ResourceKind, data: Blob, name: string, requestId: string, signal?: AbortSignal):
+    Promise<{ reference: AttachmentPart; mimeType: string }> {
+    const query = new URLSearchParams({ name, clientRequestId: requestId })
+    const response = await this.request('POST', `/resources/${kind}?${query}`, data, signal, 'application/octet-stream')
     const body = asObject(await response.json())
-    return {
-      number: typeof body.number === 'number' ? body.number : 0,
-      mimeType: str(body.mimeType),
-      marker: str(body.marker),
-      trustedMarker: str(body.trustedMarker),
+    const reference = parseAttachment(body)
+    if (reference?.kind !== kind) {
+      throw new ProtocolError('invalid-response', 'The server did not return a valid attachment reference.')
     }
+    return { reference, mimeType: str(body.mimeType) }
   }
 
   async sendQuickPrompt(name: string, requestId: string, signal?: AbortSignal): Promise<boolean> {

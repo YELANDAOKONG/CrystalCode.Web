@@ -110,7 +110,7 @@ export class RoundAssembler {
     }
 
     if (this.text.length > 0) {
-      items.push({ kind: 'message', role: 'assistant', text: this.text, images: [] })
+      items.push({ kind: 'message', role: 'assistant', text: this.text, content: [] })
     }
 
     for (const call of this.toolCalls()) items.push({ kind: 'tool_call', ...call })

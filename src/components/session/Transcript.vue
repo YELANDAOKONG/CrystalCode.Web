@@ -31,7 +31,7 @@ const liveBlocks = computed<Block[]>(() => {
   if (!current) return []
   const list: Block[] = []
   if (current.reasoning) list.push({ kind: 'reasoning', key: 'live-reasoning', text: current.reasoning, streaming: true })
-  if (current.text) list.push({ kind: 'message', key: 'live-text', role: 'assistant', text: current.text, images: [], streaming: true })
+  if (current.text) list.push({ kind: 'message', key: 'live-text', role: 'assistant', text: current.text, content: [], streaming: true })
   for (const call of current.toolCalls) list.push({ kind: 'tool', key: `live-${call.callId}`, call, result: null, running: true })
   return list
 })
@@ -127,7 +127,7 @@ const isEmpty = computed(() => model.loaded && blocks.value.length === 0 && !liv
           <section v-if="block.kind === 'message' && block.streaming" class="mr-4">
             <MarkdownView :source="block.text" streaming />
           </section>
-          <MessageBlock v-else-if="block.kind === 'message'" :role="block.role" :text="block.text" :images="block.images" />
+          <MessageBlock v-else-if="block.kind === 'message'" :role="block.role" :text="block.text" :content="block.content" />
 
           <ProcessGroup v-else-if="block.kind === 'process'" :thinking="block.thinking" :tools="block.tools" :default-open="block.key === latest.run">
             <StepView v-for="step in block.steps" :key="step.key" :step="step" :latest-reasoning="latest.reasoning" :latest-tool="latest.tool" />

@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, ref, useId, useTemplateRef, watch } from 'vue'
+import { computed, nextTick, ref, useId, useTemplateRef, watch } from 'vue'
 import { toast } from 'vue-sonner'
 import { Spinner } from '@/components/ui/spinner'
 import { useBusy } from '@/composables/busy'
 import { useConversationWidth } from '@/composables/conversation-width'
-import { ArrowUp, ImagePlus, Maximize2, ShieldCheck, SlidersHorizontal, Sparkles, Square, Zap } from '@lucide/vue'
+import { ArrowUp, Paperclip, Maximize2, ShieldCheck, SlidersHorizontal, Sparkles, Square, Zap } from '@lucide/vue'
 import { server } from '@/app/server'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
@@ -12,7 +12,10 @@ import { t } from '@/i18n'
 import { displayToken } from '@/session/display-case'
 import { modeLabel } from '@/session/mode'
 import { approvalModes, currentByLabel, findArguments, modeChoices, toOptions } from '@/session/settings'
-import { insertMarker, MAX_IMAGE_BYTES, removeMarker, type Attachment } from '@/session/attachment'
+import { ATTACHMENT_ACCEPT, editPlacements, type AttachmentDraft, type TextEdit } from '@/session/attachment'
+import { useComposerAttachments } from '@/composables/composer-attachments'
+import type { MessageContent } from '@/protocol/types'
+import OrderedContent from './OrderedContent.vue'
 import { bodyBytes, formatBytes, MAX_BODY_BYTES, sizeState } from '@/session/draft-size'
 import { promptHistory, rememberPrompt } from '@/session/prompt-history'
 import { aliasesOf, completedText, createPicker, isExact } from '@/session/slash'
@@ -29,8 +32,8 @@ const text = ref('')
 const composerId = useId()
 const commandsId = `${composerId}-commands`
 const sizeId = `${composerId}-size`
-const draftSize = computed(() => sizeState(text.value))
-const draftBytes = computed(() => formatBytes(bodyBytes(text.value)))
+const draftSize = computed(() => sizeState(inputFor(currentDraft(), true)))
+const draftBytes = computed(() => formatBytes(bodyBytes(inputFor(currentDraft(), true))))
 const limit = formatBytes(MAX_BODY_BYTES)
 const field = ref<InstanceType<typeof Textarea> | null>(null)
 const fileInput = ref<HTMLInputElement | null>(null)
@@ -38,12 +41,22 @@ const composing = ref(false)
 const fullOpen = ref(false)
 const choice = ref(0)
 const historyIndex = ref<number | null>(null)
-const savedDraft = ref('')
 const remembered = ref<string[]>([])
-const recovered = ref<{ id: number; text: string }[]>([])
-let recoveryId = 0
-// True while the box is being filled from history, so that fill is not an edit.
-let fromHistory = false
+const attachments = useComposerAttachments()
+const { placements, savedDraft, recovered, tray, uploading, failed, canAttach } = attachments
+const isEmpty = computed(() => text.value.trim() === '' && placements.value.length === 0)
+let replacingDraft = false
+let editHint: TextEdit | undefined
+let pickerOffset: number | undefined
+
+function currentDraft(): AttachmentDraft {
+  return { text: text.value, placements: placements.value }
+}
+
+function inputFor(draft: AttachmentDraft, measure = false) {
+  if (!draft.placements.length && (draft.text.trimStart().startsWith('/') || !draft.text.trim())) return draft.text
+  return attachments.wireDraft(draft, measure)
+}
 
 const prompts = computed(() => promptHistory(model.promptHistory, remembered.value))
 const busy = computed(() => model.turnActive || model.activity === 'compacting')
@@ -56,7 +69,7 @@ const blocked = computed(() => !canOperate.value)
 // A recalled slash command stays text until it is edited, as in the terminal.
 const pickerDismissed = ref(false)
 watch(text, () => { pickerDismissed.value = false }, { flush: 'sync' })
-const picker = computed(() => (historyIndex.value === null && !pickerDismissed.value ? createPicker(text.value, model.commands) : null))
+const picker = computed(() => (historyIndex.value === null && !placements.value.length && !pickerDismissed.value ? createPicker(text.value, model.commands) : null))
 const suggestions = computed(() => picker.value?.matches ?? [])
 const options = useTemplateRef<HTMLLIElement[]>('options')
 
@@ -96,50 +109,36 @@ const stop = () => void track('stop', () => server.interrupt())
 let latestSend = 0
 
 async function submit(): Promise<void> {
-  const value = text.value
+  const draft = currentDraft()
   if (blocked.value || draftSize.value === 'over') return
-  if (uploading.value) {
-    toast.message(t('composer.attach.wait'))
+  if (uploading.value || failed.value) {
+    toast.message(t(uploading.value ? 'composer.attach.wait' : 'composer.attach.resolve'))
     return
   }
-  // Empty text does not enqueue. While something is queued it interrupts, so
-  // the queue is sent now. The same key starts a prompt when the box has text.
-  if (value.trim() === '') {
-    if (busy.value && model.queue.length > 0) void server.send('')
+  if (isEmpty.value) {
+    if (busy.value && model.queue.length > 0) void attachments.serialize(() => server.send(''))
     return
   }
 
-  // Do not wait on this request. The server accepts a follow-up while an
-  // earlier POST /input is still open, and a lock here dropped that follow-up.
-  text.value = ''
-  historyIndex.value = null
-  remembered.value = rememberPrompt(remembered.value, value)
-  const sent = takeSent(value)
+  showDraft(null, attachments.emptyDraft(), 'start')
+  savedDraft.value = null
   const ticket = ++latestSend
   if (!busy.value) awaiting.value = true
-  const result = await server.send(value)
+  const accepted = await attachments.send(draft, inputFor, keepDraft)
   if (ticket === latestSend) awaiting.value = false
-  // A refused input (the reason arrives as an error notice) keeps its text and
-  // its thumbnails.
-  if (!result || !result.accepted) {
-    keepDraft(value)
-    attachments.value.push(...sent)
-  } else {
-    sent.forEach(release)
-  }
+  if (accepted && !draft.placements.length) remembered.value = rememberPrompt(remembered.value, draft.text)
 }
 
-function keepDraft(value: string): void {
-  if (text.value === '') text.value = value
-  else recovered.value.push({ id: ++recoveryId, text: value })
+function keepDraft(draft: AttachmentDraft): void {
+  if (text.value === '' && !placements.value.length) showDraft(null, draft, 'end')
+  else attachments.recover(draft)
 }
 
 function restoreDraft(id: number): void {
-  if (text.value !== '') return
-  const draft = recovered.value.find((item) => item.id === id)
+  if (text.value !== '' || placements.value.length) return
+  const draft = attachments.takeRecovered(id)
   if (!draft) return
-  recovered.value = recovered.value.filter((item) => item.id !== id)
-  showHistory(null, draft.text, 'end')
+  showDraft(null, draft, 'end')
   void nextTick(() => element()?.focus())
 }
 
@@ -148,18 +147,29 @@ function element(): HTMLTextAreaElement | null {
   return root instanceof HTMLTextAreaElement ? root : (root?.querySelector('textarea') ?? null)
 }
 
-function showHistory(index: number | null, value: string, cursor: 'start' | 'end'): void {
-  // The text watch is not synchronous. Leave the flag set until it runs, or a
-  // history fill is treated as an edit and the walk stops.
-  fromHistory = true
+function showDraft(index: number | null, draft: AttachmentDraft, cursor: 'start' | 'end'): void {
+  replacingDraft = true
   historyIndex.value = index
-  if (text.value === value) fromHistory = false
-  else text.value = value
+  editHint = undefined
+  text.value = draft.text
+  placements.value = draft.placements
+  replacingDraft = false
   void nextTick(() => {
     const target = element()
-    const at = cursor === 'start' ? 0 : target?.value.length ?? value.length
+    const at = cursor === 'start' ? 0 : draft.text.length
     target?.setSelectionRange(at, at)
   })
+}
+
+function beforeEdit(event: InputEvent): void {
+  if (event.inputType.startsWith('history')) {
+    editHint = undefined
+    return
+  }
+  const area = event.target as HTMLTextAreaElement
+  const deletion = event.inputType.endsWith('Backward') ? 'backward'
+    : event.inputType.endsWith('Forward') ? 'forward' : undefined
+  editHint = { start: area.selectionStart, end: area.selectionEnd, deletion }
 }
 
 function onFirstLine(area: HTMLTextAreaElement): boolean {
@@ -175,20 +185,27 @@ function onLastLine(area: HTMLTextAreaElement): boolean {
 // interrupts. A deferred /clear, /resume, or /fork stays queued.
 async function onCancel(): Promise<void> {
   if (blocked.value || acting('retract')) return
-  if (text.value.length === 0 && model.queue.length > 0) {
+  if (text.value === '' && !placements.value.length && model.queue.length > 0) {
     // Interrupt would send the queue. Without retract, leave it alone.
     if (!server.can('POST /queue/retract')) return
-    const popped = await track('retract', () => server.retractQueue())
-    if (!popped) return
-    if (popped.retracted && popped.text !== null) {
-      if (text.value === '') showHistory(null, popped.text, 'end')
-      else recovered.value.push({ id: ++recoveryId, text: popped.text })
+    const sessionId = model.sessionId
+    const revision = model.attachmentRevision
+    const sameSession = () => model.sessionId === sessionId && model.attachmentRevision === revision
+    const restored = await track('retract', () => attachments.serialize(async () => {
+      if (!sameSession()) return false
+      const popped = await server.retractQueue()
+      if (!popped || !sameSession()) return false
+      keepDraft(attachments.fromMessage(popped))
+      return true
+    }))
+    if (!sameSession()) return
+    if (restored) {
       if (!fullOpen.value) void nextTick(() => element()?.focus())
       return
     }
   }
 
-  const empty = text.value.length === 0
+  const empty = text.value === '' && !placements.value.length
   // A second press after a retract must not interrupt and release the rest.
   if (!empty && model.queue.length > 0) return
   if (empty && busy.value) {
@@ -201,7 +218,7 @@ async function onCancel(): Promise<void> {
     return
   }
 
-  if (!empty) showHistory(null, '', 'start')
+  if (!empty) discardDraft()
 }
 
 async function recallOrStop(): Promise<void> {
@@ -209,7 +226,7 @@ async function recallOrStop(): Promise<void> {
   if (recalled) return
   // Follow-up text is already gone. A deferred /clear, /resume, or /fork may
   // still be listed, and stopping the turn is what lets it run.
-  if (text.value.length === 0 && busy.value) void server.interrupt()
+  if (text.value === '' && !placements.value.length && busy.value) void server.interrupt()
 }
 
 function onKeydown(event: KeyboardEvent): void {
@@ -255,154 +272,79 @@ function onKeydown(event: KeyboardEvent): void {
   const plainArrow = !event.shiftKey && !event.altKey && !event.ctrlKey && !event.metaKey
   if (plainArrow && event.key === 'ArrowUp' && onFirstLine(area) && prompts.value.length > 0) {
     event.preventDefault()
-    if (historyIndex.value === null) savedDraft.value = text.value
+    if (historyIndex.value === null) savedDraft.value = currentDraft()
     const next = historyIndex.value === null ? prompts.value.length - 1 : Math.max(0, historyIndex.value - 1)
-    showHistory(next, prompts.value[next] ?? '', 'start')
+    showDraft(next, { text: prompts.value[next] ?? '', placements: [] }, 'start')
   } else if (plainArrow && event.key === 'ArrowDown' && historyIndex.value !== null && onLastLine(area)) {
     event.preventDefault()
     const next = historyIndex.value + 1
-    if (next >= prompts.value.length) showHistory(null, savedDraft.value, 'end')
-    else showHistory(next, prompts.value[next] ?? '', 'end')
+    if (next >= prompts.value.length) {
+      showDraft(null, savedDraft.value ?? attachments.emptyDraft(), 'end')
+      savedDraft.value = null
+    } else showDraft(next, { text: prompts.value[next] ?? '', placements: [] }, 'end')
   } else if (event.key === 'Escape' && busy.value) {
     void server.interrupt()
   }
 }
 
-// --- draft sync and recall -----------------------------------------------
-
-let draftTimer: ReturnType<typeof setTimeout> | undefined
-watch(text, (value) => {
-  if (fromHistory) {
-    fromHistory = false
-  } else if (historyIndex.value !== null) {
+// The textarea keeps its native text undo. Only typing moves attachment
+// positions. Inserting or removing a file never changes the textarea value.
+watch(text, (value, previous) => {
+  if (replacingDraft) return
+  placements.value = editPlacements(placements.value, previous, value, editHint)
+  editHint = undefined
+  if (historyIndex.value !== null) {
     historyIndex.value = null
-    savedDraft.value = value
+    savedDraft.value = null
+    attachments.scheduleSync()
   }
-
-  clearTimeout(draftTimer)
-  draftTimer = setTimeout(() => void server.syncDraft(value), 400)
-})
+}, { flush: 'sync' })
 
 watch(busy, (active) => {
   if (active) awaiting.value = false
 })
 
-// A new session has its own saved history. Prompts remembered here belong to the previous one.
-watch(
-  () => model.sessionId,
-  () => {
-    remembered.value = []
+watch(() => model.sessionId, () => {
+  remembered.value = []
+  historyIndex.value = null
+})
+
+watch(() => model.recalledDraft, (recalled: MessageContent | null) => {
+  if (!recalled) return
+  keepDraft(attachments.fromMessage(recalled))
+  if (!fullOpen.value) void nextTick(() => element()?.focus())
+})
+
+function discardDraft(): void {
+  showDraft(null, attachments.emptyDraft(), 'start')
+  savedDraft.value = null
+  attachments.scheduleSync()
+}
+
+function addFiles(files: File[], offset = element()?.selectionStart ?? text.value.length): void {
+  if (historyIndex.value !== null && files.length) {
     historyIndex.value = null
-    dropAll()
-  },
-)
-
-watch(
-  () => model.recalledDraft,
-  (recalled) => {
-    if (!recalled) return
-    text.value = recalled.text
-    void nextTick(() => element()?.focus())
-  },
-)
-
-// --- images ----------------------------------------------------------------
-
-const canAttach = computed(() => canOperate.value && server.can('POST /images'))
-
-// The marker in the text is what binds an image to the message. The list only
-// keeps what the thumbnails need: the local file, its state, and its marker.
-const attachments = ref<Attachment[]>([])
-let attachmentId = 0
-const uploading = computed(() => attachments.value.some((item) => item.status === 'uploading'))
-// A ready image whose marker was deleted from the text is no longer part of the draft.
-const tray = computed(() => attachments.value.filter((item) => item.status !== 'ready' || text.value.includes(item.marker)))
-
-function release(item: Attachment): void {
-  URL.revokeObjectURL(item.preview)
-}
-
-// Images the message carries leave the tray with it. Failed and unsent ones stay.
-function takeSent(value: string): Attachment[] {
-  const sent = attachments.value.filter((item) => item.status === 'ready' && value.includes(item.marker))
-  const stale = attachments.value.filter((item) => item.status === 'ready' && !sent.includes(item))
-  stale.forEach(release)
-  attachments.value = attachments.value.filter((item) => item.status !== 'ready')
-  return sent
-}
-
-function dropAll(): void {
-  attachments.value.forEach(release)
-  attachments.value = []
-}
-
-function placeMarker(marker: string): void {
-  const area = element()
-  // A caret only means something while the box has focus. Otherwise append.
-  const at = area && document.activeElement === area ? area.selectionStart : text.value.length
-  const next = insertMarker(text.value, marker, at)
-  text.value = next.text
-  if (area && document.activeElement === area) {
-    void nextTick(() => element()?.setSelectionRange(next.caret, next.caret))
+    savedDraft.value = null
   }
+  attachments.addFiles(files, Math.min(text.value.length, offset))
 }
 
-async function upload(id: number): Promise<void> {
-  const item = attachments.value.find((entry) => entry.id === id)
-  if (!item) return
-  item.status = 'uploading'
-  const uploaded = await server.uploadImage(item.file)
-  // Removed while it was uploading: leave the text alone.
-  const current = attachments.value.find((entry) => entry.id === id)
-  if (!current) return
-  if (!uploaded) {
-    current.status = 'failed'
-    return
-  }
-  current.marker = uploaded.trustedMarker || uploaded.marker
-  current.number = uploaded.number
-  current.status = 'ready'
-  placeMarker(current.marker)
-}
-
-function addFiles(files: File[]): void {
-  const images = files.filter((file) => file.type.startsWith('image/'))
-  if (images.length < files.length) toast.error(t('composer.attach.notImage'))
-  for (const file of images) {
-    if (file.size > MAX_IMAGE_BYTES) {
-      toast.error(t('composer.attach.tooLarge', { name: file.name, limit: formatBytes(MAX_IMAGE_BYTES) }))
-      continue
-    }
-    const id = ++attachmentId
-    attachments.value.push({
-      id,
-      name: file.name || t('composer.attach'),
-      file,
-      preview: URL.createObjectURL(file),
-      status: 'uploading',
-      marker: '',
-      number: 0,
-    })
-    void upload(id)
-  }
-}
-
-function removeAttachment(id: number): void {
-  const item = attachments.value.find((entry) => entry.id === id)
-  if (!item) return
-  if (item.marker) text.value = removeMarker(text.value, item.marker)
-  release(item)
-  attachments.value = attachments.value.filter((entry) => entry.id !== id)
+function chooseFiles(offset = element()?.selectionStart ?? text.value.length): void {
+  pickerOffset = offset
+  fileInput.value?.click()
 }
 
 const hasFiles = (event: DragEvent) => event.dataTransfer?.types.includes('Files') ?? false
+function allowDrop(event: DragEvent): void {
+  if (hasFiles(event)) event.preventDefault()
+}
 
 function onPaste(event: ClipboardEvent): void {
   if (!canAttach.value) return
-  const files = [...(event.clipboardData?.files ?? [])].filter((file) => file.type.startsWith('image/'))
+  const files = [...(event.clipboardData?.files ?? [])]
   if (files.length === 0) return
   event.preventDefault()
-  addFiles(files)
+  addFiles(files, (event.target as HTMLTextAreaElement).selectionStart)
 }
 
 // The overlay counts enter and leave events, because moving over a child fires
@@ -435,11 +377,11 @@ function onDrop(event: DragEvent): void {
 
 function onPick(event: Event): void {
   const input = event.target as HTMLInputElement
-  addFiles([...(input.files ?? [])])
+  addFiles([...(input.files ?? [])], pickerOffset)
+  pickerOffset = undefined
   input.value = ''
 }
 
-onBeforeUnmount(dropAll)
 
 // --- quick prompts and mode ------------------------------------------------
 
@@ -449,7 +391,9 @@ const quickOpen = ref(false)
 function fillQuick(template: string): void {
   const area = element()
   const at = area?.selectionStart ?? text.value.length
-  text.value = `${text.value.slice(0, at)}${template}${text.value.slice(area?.selectionEnd ?? at)}`
+  const end = area?.selectionEnd ?? at
+  editHint = { start: at, end }
+  text.value = `${text.value.slice(0, at)}${template}${text.value.slice(end)}`
   void nextTick(() => {
     const target = element()
     target?.focus()
@@ -478,7 +422,7 @@ const currentThinking = computed(() => currentByLabel(thinkingOptions.value, thi
 </script>
 
 <template>
-  <div class="conv-composer shrink-0 pt-2 pb-2 md:pt-3 md:pb-3" :data-full="fullWidth ? '' : undefined" @dragover.prevent @dragenter="onDragEnter" @dragleave="onDragLeave" @drop="onDrop">
+  <div class="conv-composer shrink-0 pt-2 pb-2 md:pt-3 md:pb-3" :data-full="fullWidth ? '' : undefined" @dragover="allowDrop" @dragenter="onDragEnter" @dragleave="onDragLeave" @drop="onDrop">
     <div class="relative">
       <ul
         v-if="suggestions.length"
@@ -513,9 +457,21 @@ const currentThinking = computed(() => currentByLabel(thinkingOptions.value, thi
         v-model:text="text"
         :busy="busy"
         :blocked="blocked"
+        :can-attach="canAttach"
+        :can-send="!isEmpty && !uploading && !failed && draftSize !== 'over'"
+        :empty="isEmpty"
+        :draft-size="draftSize"
+        :draft-bytes="draftBytes"
         @send="submit"
         @cancel="onCancel"
-      />
+        @discard="discardDraft"
+        @beforeinput="beforeEdit"
+        @paste="onPaste"
+        @choose="chooseFiles"
+        @files="addFiles"
+      >
+        <ComposerAttachments v-if="fullOpen" :items="tray" :disabled="blocked" @remove="attachments.remove" @retry="attachments.upload" />
+      </FullscreenComposer>
 
       <p v-if="blocked" class="text-muted-foreground mb-2 text-sm">{{ t('composer.readonly') }}</p>
 
@@ -525,14 +481,14 @@ const currentThinking = computed(() => currentByLabel(thinkingOptions.value, thi
           aria-hidden="true"
           class="bg-background/90 border-ring text-foreground pointer-events-none absolute inset-0 z-10 grid place-items-center rounded-2xl border-2 border-dashed text-sm font-medium"
         >
-          <span class="flex items-center gap-2"><ImagePlus class="size-4" />{{ t('composer.attach.drop') }}</span>
+          <span class="flex items-center gap-2"><Paperclip class="size-4" />{{ t('composer.attach.drop') }}</span>
         </div>
         <div v-if="recovered.length" class="border-b px-3 py-2" role="status">
           <p class="text-muted-foreground mb-1 text-xs font-medium">{{ t('composer.recovered') }}</p>
           <ul class="max-h-36 space-y-1 overflow-y-auto">
             <li v-for="item in recovered" :key="item.id" class="flex items-center gap-2 text-sm">
-              <span class="min-w-0 flex-1 truncate" :title="item.text">{{ item.text }}</span>
-              <Button variant="outline" size="sm" :disabled="text !== '' || blocked" @click="restoreDraft(item.id)">{{ t('composer.restore') }}</Button>
+              <span class="min-w-0 flex-1 truncate" :title="item.draft.text">{{ item.draft.text || t('composer.attach.list') }}</span>
+              <Button variant="outline" size="sm" :disabled="text !== '' || placements.length > 0 || blocked" @click="restoreDraft(item.id)">{{ t('composer.restore') }}</Button>
             </li>
           </ul>
         </div>
@@ -541,12 +497,12 @@ const currentThinking = computed(() => currentByLabel(thinkingOptions.value, thi
           <ol class="max-h-36 space-y-1 overflow-y-auto" :aria-label="t('composer.queued', { count: model.queue.length })">
             <li v-for="(item, index) in model.queue" :key="index" class="flex gap-2 text-sm">
               <span class="text-muted-foreground w-5 shrink-0 font-mono text-xs tabular-nums">{{ index + 1 }}.</span>
-              <span class="line-clamp-3 min-w-0 flex-1 break-words" :title="item">{{ item }}</span>
+              <OrderedContent :content="item.content" class="min-w-0 flex-1" compact />
             </li>
           </ol>
           <p class="text-muted-foreground mt-1 text-xs">{{ t('composer.queue.release') }}</p>
         </div>
-        <ComposerAttachments :items="tray" :disabled="blocked" @remove="removeAttachment" @retry="upload" />
+        <ComposerAttachments v-if="!fullOpen" :items="tray" :disabled="blocked" @remove="attachments.remove" @retry="attachments.upload" />
         <Textarea
           ref="field"
           v-model="text"
@@ -564,6 +520,7 @@ const currentThinking = computed(() => currentByLabel(thinkingOptions.value, thi
           :aria-describedby="draftSize !== 'ok' ? sizeId : undefined"
           class="max-h-[min(14rem,35dvh)] min-h-[3.5rem] resize-none border-0 bg-transparent shadow-none focus-visible:ring-0 dark:bg-transparent"
           @keydown="onKeydown"
+          @beforeinput="beforeEdit"
           @paste="onPaste"
           @compositionstart="composing = true"
           @compositionend="composing = false"
@@ -607,7 +564,7 @@ const currentThinking = computed(() => currentByLabel(thinkingOptions.value, thi
             @pick="pickThinking"
           />
 
-          <input ref="fileInput" type="file" accept="image/*" multiple class="hidden" @change="onPick" />
+          <input ref="fileInput" type="file" :accept="ATTACHMENT_ACCEPT" multiple class="hidden" @change="onPick" />
           <Button
             v-if="canAttach"
             variant="ghost"
@@ -615,9 +572,9 @@ const currentThinking = computed(() => currentByLabel(thinkingOptions.value, thi
             class="size-10 md:size-8"
             :title="t('composer.attach')"
             :aria-label="t('composer.attach')"
-            @click="fileInput?.click()"
+            @click="chooseFiles()"
           >
-            <ImagePlus class="size-4" />
+            <Paperclip class="size-4" />
           </Button>
 
           <Button
@@ -653,10 +610,10 @@ const currentThinking = computed(() => currentByLabel(thinkingOptions.value, thi
           <Button
             size="icon"
             class="size-10 rounded-full md:size-8"
-            :disabled="blocked || uploading || (text.trim() === '' && !(busy && model.queue.length)) || draftSize === 'over'"
+            :disabled="blocked || uploading || failed || (isEmpty && !(busy && model.queue.length)) || draftSize === 'over'"
             :aria-busy="sending || uploading || undefined"
             :title="uploading ? t('composer.attach.wait') : undefined"
-            :aria-label="text.trim() === '' ? t('composer.queue.release') : t('composer.send')"
+            :aria-label="isEmpty ? t('composer.queue.release') : t('composer.send')"
             @click="submit"
           >
             <Spinner v-if="sending" class="size-4 motion-reduce:animate-none" />

@@ -4,12 +4,9 @@
 
 const MAXIMUM = 200
 
-/** Invisible prefix of a trusted image marker. Those prompts are not history. */
-const IMAGE_PREFIX = '\u2063'
-
-/** Appends one submitted prompt. A blank, an image, or a repeat of the last entry is left out. */
+/** Appends one text-only prompt. Blank prompts and consecutive repeats are left out. */
 export function rememberPrompt(history: readonly string[], text: string): string[] {
-  if (text.trim() === '' || text.includes(IMAGE_PREFIX)) return [...history]
+  if (text.trim() === '') return [...history]
   if (history.length > 0 && history[history.length - 1] === text) return [...history]
   const next = [...history, text]
   return next.length > MAXIMUM ? next.slice(next.length - MAXIMUM) : next

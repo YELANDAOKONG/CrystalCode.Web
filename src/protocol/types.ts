@@ -132,12 +132,29 @@ export interface TurnFailureDetails {
   providerMessage: string | null
 }
 
+export type ResourceKind = 'image' | 'audio' | 'video' | 'document'
+
+export interface AttachmentPart {
+  type: 'attachment'
+  kind: ResourceKind
+  number: number
+}
+
+export type ContentPart = { type: 'text'; text: string } | AttachmentPart
+
+export interface MessageContent {
+  text: string
+  content: ContentPart[]
+}
+
+export type ResourceMedia = { blob: Blob; fileName: string | null } | { uri: string }
+
 export type ConversationItem =
-  | { kind: 'message'; role: string; text: string; images: number[] }
+  | { kind: 'message'; role: string; text: string; content: ContentPart[] }
   | { kind: 'turn_failure'; text: string; failure: TurnFailureDetails | null }
   | { kind: 'reasoning'; segments: { kind: string; text: string }[]; hasState: boolean }
   | ({ kind: 'tool_call' } & ToolCall)
-  | { kind: 'tool_result'; callId: string; status: string; text: string; images: number[] }
+  | { kind: 'tool_result'; callId: string; status: string; text: string; content: ContentPart[] }
   | { kind: 'unknown' }
 
 export interface LiveRound {
@@ -279,7 +296,7 @@ export interface Snapshot {
   live: LiveRound | null
   turnActive: boolean
   activity: string
-  queue: string[]
+  queue: MessageContent[]
   todos: Todo[]
   statusFields: StatusField[]
   usage: Usage | null

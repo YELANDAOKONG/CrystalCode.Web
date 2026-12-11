@@ -5,6 +5,7 @@ import {
   parseCommands,
   parseInteraction,
   parseItems,
+  parseMessageContent,
   parseOptions,
   parsePreferences,
   parsePursue,
@@ -23,6 +24,7 @@ import type {
   Interaction,
   LastTurn,
   LiveRound,
+  MessageContent,
   Preferences,
   Pursue,
   ServerEvent,
@@ -88,7 +90,8 @@ export class SessionModel {
   activity = 'idle'
   /** What the main session is doing now, for the progress row. Null when idle. */
   step: Step | null = null
-  queue: string[] = []
+  queue: MessageContent[] = []
+  attachmentRevision = 0
   todos: Todo[] = []
   statusFields: StatusField[] = []
   usage: Usage | null = null
@@ -106,7 +109,7 @@ export class SessionModel {
   /** The `/stats` page. It is a window of its own, not part of the conversation. */
   statsPage: { seq: number; data: Record<string, unknown> } | null = null
   /** Set by `message.recalled`: the text the composer should take back. */
-  recalledDraft: { seq: number; text: string } | null = null
+  recalledDraft: (MessageContent & { seq: number }) | null = null
 
   /** What each running child has done since this page started watching, by child id. */
   childTraces = new Map<string, ChildTrace>()
@@ -217,7 +220,7 @@ export class SessionModel {
         break
       }
       case 'queue.changed':
-        this.queue = arr(d.items).filter((e): e is string => typeof e === 'string')
+        this.queue = arr(d.items).map(parseMessageContent)
         break
       case 'todos.changed':
         this.todos = parseTodos(d.items)
@@ -244,16 +247,21 @@ export class SessionModel {
       case 'context.estimated':
         this.estimatedContextTokens = optNum(d.tokens)
         break
+      case 'attachments.invalidated':
+        this.attachmentRevision += 1
+        break
       case 'message.sent':
         this.conversation = [
           ...this.conversation,
-          { kind: 'message', role: 'user', text: str(d.text), images: numbers(d.images) },
+          { kind: 'message', role: 'user', ...parseMessageContent(d) },
         ]
         break
-      case 'message.recalled':
-        this.removeRecalled(str(d.text))
-        this.recalledDraft = { seq: event.seq, text: str(d.draft) }
+      case 'message.recalled': {
+        const message = parseMessageContent(d)
+        this.removeRecalled(message)
+        this.recalledDraft = { seq: event.seq, ...message }
         break
+      }
       case 'turn.started':
         this.turnStart = this.conversation.length
         this.turnActive = true
@@ -597,18 +605,14 @@ export class SessionModel {
     this.conversation = withIssuedCalls(this.conversation, calls)
   }
 
-  private removeRecalled(text: string): void {
+  private removeRecalled(message: MessageContent): void {
     for (let i = this.conversation.length - 1; i >= 0; i--) {
       const item = this.conversation[i]
-      if (item && item.kind === 'message' && item.role === 'user' && item.text === text) {
+      if (item && item.kind === 'message' && item.role === 'user' && item.text === message.text && JSON.stringify(item.content) === JSON.stringify(message.content)) {
         this.conversation = this.conversation.filter((_, index) => index !== i)
         if (i < this.turnStart) this.turnStart -= 1
         return
       }
     }
   }
-}
-
-function numbers(value: unknown): number[] {
-  return arr(value).filter((item): item is number => typeof item === 'number')
 }

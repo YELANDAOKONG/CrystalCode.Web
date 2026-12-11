@@ -1,4 +1,4 @@
-import type { ConversationItem, ToolCall, TurnFailureDetails } from '@/protocol/types'
+import type { ContentPart, ConversationItem, ToolCall, TurnFailureDetails } from '@/protocol/types'
 import type { Notice } from './state'
 
 // Turns the flat conversation list into what the transcript draws: a tool call
@@ -18,12 +18,12 @@ export function compactionSummary(text: string): string | null {
 export interface ToolResult {
   status: string
   text: string
-  images: number[]
+  content: ContentPart[]
 }
 
 // `streaming` and `running` mark a block that is still arriving from the live round.
 export type Block =
-  | { kind: 'message'; key: string; role: string; text: string; images: number[]; streaming?: boolean }
+  | { kind: 'message'; key: string; role: string; text: string; content: ContentPart[]; streaming?: boolean }
   | { kind: 'summary'; key: string; text: string }
   | { kind: 'turn_failure'; key: string; text: string; failure: TurnFailureDetails | null }
   | { kind: 'reasoning'; key: string; index?: number; text: string; streaming?: boolean }
@@ -103,7 +103,7 @@ export function toBlocks(items: ConversationItem[], notices: Notice[] = []): Blo
   const results = new Map<string, ToolResult>()
   for (const item of items) {
     if (item.kind === 'tool_result') {
-      results.set(item.callId, { status: item.status, text: item.text, images: item.images })
+      results.set(item.callId, { status: item.status, text: item.text, content: item.content })
     }
   }
 
@@ -124,7 +124,7 @@ export function toBlocks(items: ConversationItem[], notices: Notice[] = []): Blo
       case 'message': {
         const summary = item.role === 'system' ? compactionSummary(item.text) : null
         if (summary !== null) blocks.push({ kind: 'summary', key: `s${index}`, text: summary })
-        else blocks.push({ kind: 'message', key: `m${index}`, role: item.role, text: item.text, images: item.images })
+        else blocks.push({ kind: 'message', key: `m${index}`, role: item.role, text: item.text, content: item.content })
         break
       }
       case 'turn_failure':

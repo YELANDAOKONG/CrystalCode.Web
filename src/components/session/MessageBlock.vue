@@ -6,21 +6,14 @@ import MarkdownView from '@/components/render/MarkdownView.vue'
 import { Button } from '@/components/ui/button'
 import { useDisplayStyle } from '@/composables/display-style'
 import { t } from '@/i18n'
-import ImageStrip from './ImageStrip.vue'
+import type { ContentPart } from '@/protocol/types'
+import OrderedContent from './OrderedContent.vue'
 
 // One finished message. The reader's own text sits in a bubble on the right, the
 // model's reply is plain text. The copy action floats into the gap below it, so
 // it takes no room of its own.
-const props = defineProps<{ role: string; text: string; images: number[] }>()
-
-// The reader's images follow the order of their markers in the text. Images
-// without a marker keep the server's order after them.
-const ordered = computed(() => {
-  if (props.role !== 'user') return props.images
-  const marked = [...props.text.matchAll(/\[Image #(\d+)\]/g)].map((match) => Number(match[1]))
-  const first = [...new Set(marked)].filter((number) => props.images.includes(number))
-  return [...first, ...props.images.filter((number) => !first.includes(number))]
-})
+const props = defineProps<{ role: string; text: string; content: ContentPart[] }>()
+const hasAttachments = computed(() => props.content.some((part) => part.type === 'attachment'))
 
 const { messagePreview } = useDisplayStyle()
 const textId = useId()
@@ -90,11 +83,12 @@ async function copy(): Promise<void> {
 <template>
   <section class="group/message relative min-w-0" :class="role === 'user' ? 'max-w-[85%] self-end' : 'mr-4'">
     <div v-if="role === 'user'" ref="bubble" class="bg-secondary rounded-2xl px-4 py-2.5">
-      <div :id="textId" class="overflow-clip leading-normal" :style="{ maxBlockSize: previewHeight }">
+      <OrderedContent v-if="hasAttachments" :content="content" />
+      <div v-else :id="textId" class="overflow-clip leading-normal" :style="{ maxBlockSize: previewHeight }">
         <p ref="body" class="wrap-anywhere whitespace-pre-wrap">{{ text }}</p>
       </div>
       <Button
-        v-if="overflows"
+        v-if="!hasAttachments && overflows"
         type="button"
         variant="ghost"
         size="sm"
@@ -107,8 +101,8 @@ async function copy(): Promise<void> {
         {{ t(expanded ? 'message.collapse' : 'message.expand') }}
       </Button>
     </div>
+    <OrderedContent v-else-if="hasAttachments" :content="content" presentation="markdown" />
     <MarkdownView v-else :source="text" />
-    <ImageStrip v-if="images.length" :numbers="ordered" :thumb="role === 'user'" class="mt-2" :class="role === 'user' && 'justify-end'" />
     <div
       v-if="text"
       class="absolute top-full flex h-5 opacity-0 transition-opacity group-hover/message:opacity-100 group-focus-within/message:opacity-100 [@media(hover:none)]:static [@media(hover:none)]:mt-1 [@media(hover:none)]:h-auto [@media(hover:none)]:opacity-100"

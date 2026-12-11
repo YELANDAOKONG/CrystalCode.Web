@@ -10,6 +10,9 @@ import type {
   LiveRound,
   Preferences,
   Pursue,
+  AttachmentPart,
+  ContentPart,
+  MessageContent,
   PursueCheck,
   PursueCheckPage,
   PursueConfiguration,
@@ -205,11 +208,38 @@ function numbers(value: unknown): number[] {
   return arr(value).filter((item): item is number => typeof item === 'number')
 }
 
+export function parseAttachment(value: unknown): AttachmentPart | null {
+  const { kind, number } = asObject(value)
+  if (kind !== 'image' && kind !== 'audio' && kind !== 'video' && kind !== 'document') return null
+  if (typeof number !== 'number' || !Number.isSafeInteger(number) || number <= 0) return null
+  return { type: 'attachment', kind, number }
+}
+
+export function parseMessageContent(value: unknown): MessageContent {
+  const wire = asObject(value)
+  if (!Array.isArray(wire.content)) {
+    const text = str(wire.text)
+    return { text, content: text ? [{ type: 'text', text }] : [] }
+  }
+
+  const content: ContentPart[] = []
+  for (const value of wire.content) {
+    const part = asObject(value)
+    if (part.type === 'text' && typeof part.text === 'string') {
+      content.push({ type: 'text', text: part.text })
+    } else if (part.type === 'attachment') {
+      const attachment = parseAttachment(part)
+      if (attachment) content.push(attachment)
+    }
+  }
+  return { text: content.map((part) => part.type === 'text' ? part.text : '').join(''), content }
+}
+
 export function parseItem(value: unknown): ConversationItem {
   const o = asObject(value)
   switch (o.kind) {
     case 'message':
-      return { kind: 'message', role: str(o.role), text: str(o.text), images: numbers(o.images) }
+      return { kind: 'message', role: str(o.role), ...parseMessageContent(o) }
     case 'turn_failure':
       return { kind: 'turn_failure', text: str(o.text), failure: parseTurnFailure(o.failure) }
     case 'reasoning':
@@ -228,8 +258,7 @@ export function parseItem(value: unknown): ConversationItem {
         kind: 'tool_result',
         callId: str(o.callId),
         status: str(o.status),
-        text: str(o.text),
-        images: numbers(o.images),
+        ...parseMessageContent(o),
       }
     default:
       return { kind: 'unknown' }
@@ -507,7 +536,7 @@ export function parseSnapshot(value: unknown): Snapshot {
     live: parseLive(o.live),
     turnActive: bool(o.turnActive),
     activity: str(o.activity, 'idle'),
-    queue: strings(o.queue),
+    queue: arr(o.queue).map(parseMessageContent),
     todos: parseTodos(o.todos),
     statusFields: parseStatusFields(o.statusFields),
     usage: parseUsage(o.usage),

@@ -139,17 +139,18 @@ Session:
   the title of a saved session in the catalog.
 - Show `report.document` results, such as `/skills` and plugin commands.
 - Side questions (`/btw`) with cancel and clear.
-- Upload images and view session and tool images. A picked, pasted, or dropped
-  image shows as a thumbnail above the composer text with its upload state
-  (uploading, ready, failed with retry) and a remove action that also removes
-  its marker from the text. Sending waits for uploads to finish. Dragging
-  files over the composer shows a drop target. Files over 20 MiB and
-  non-image files are refused before upload. A ready draft thumbnail, a sent
-  message's images (square thumbnails in the order of their markers), and
-  session and tool images open a full-size view that steps through the images
-  of the same message, draft, or result with Left and Right. Thumbnails are local previews;
-  an image restored from history or a retracted follow-up keeps its marker
-  without a thumbnail.
+- Attach images, audio, video, and documents by choosing, pasting, or dropping
+  files. The attachment list sits above the editable text and shows upload
+  status, retry, and removal. Ctrl+Z and Cmd+Z edit the text only. A selected
+  file keeps its insertion position when the message is sent. Sending waits
+  for uploads and requires a failed upload to be retried or removed.
+- Open attachment previews from a draft, message, or tool result. Images
+  open full-size. Audio and video use the browser's playback controls.
+  Plain text opens in the dialog. PDF opens in the browser's viewer.
+  Attachments can be downloaded when the browser cannot preview their format.
+  The dialog supports keyboard navigation across attachments. History,
+  recalls, and queue retractions use the attachment references sent by
+  Server and preserve their order among text parts.
 - Quick prompts: list, fill into the composer, and send.
 - Pursue: the side panel shows an objective summary with status, phase, and
   retained check count above the child agents. The summary is available in the
@@ -355,11 +356,12 @@ Interface:
   lets the latest automatically folded steps reopen when another reply starts
   and fold again as newer steps replace them. It defaults to off. These
   preferences are stored in the browser. Every message has a copy action.
-- Long user messages default to a 16-line preview based on rendered line
+- Long text-only user messages default to a 16-line preview based on rendered line
   breaks. Each preview can be expanded or collapsed with a keyboard-accessible
   control. Conversation layout settings offer 4, 8, 12, 16, 24, 32, or 64 lines,
   or always showing full text. The browser remembers the choice. Copy
-  always returns the full text, and attached image thumbnails stay visible.
+  always returns the full text. Messages with attachments stay expanded so
+  the attachment and its surrounding text remain visible.
 - Browser tab titles default to the server-provided session topic, falling back
   to the first user message with whitespace collapsed as in the saved-session
   preview, followed by Crystal Code. For browser titles only, control characters,
@@ -426,8 +428,8 @@ These are not part of the product:
 - Product logic in the client: approval decisions, risk classification,
   compaction, budgets, trust, and the workspace fence.
 - Account sign-in, user management, and cloud sync.
-- Clipboard image paste through the server. `PasteClipboardImageAsync` reads
-  the server's clipboard and the server excludes it; image upload replaces it.
+- Reading the server's clipboard. The page uploads files it receives from
+  the browser's clipboard.
 - Status-line gauges and ordering (`statusLineRules`, `statusLineDrop`, theme
   gauges). The client draws the server's `statusFields` text as received and
   does not color or reorder it.

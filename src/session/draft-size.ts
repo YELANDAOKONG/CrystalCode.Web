@@ -1,3 +1,5 @@
+import type { ContentPart } from '@/protocol/types'
+
 // The server rejects a JSON body over 1 MiB (CrystalCode.Server/Endpoints/Json.cs).
 // The request wraps the message in a small object, so leave room for it.
 export const MAX_BODY_BYTES = 1024 * 1024
@@ -16,14 +18,14 @@ export function byteLength(text: string): number {
  * body bigger than the raw text. Count that, so the warning matches what the
  * server will measure.
  */
-export function bodyBytes(text: string): number {
-  return byteLength(JSON.stringify(text)) + ENVELOPE_BYTES
+export function bodyBytes(input: string | ContentPart[]): number {
+  return byteLength(JSON.stringify(input)) + ENVELOPE_BYTES
 }
 
 export type DraftSize = 'ok' | 'near' | 'over'
 
-export function sizeState(text: string): DraftSize {
-  const bytes = bodyBytes(text)
+export function sizeState(input: string | ContentPart[]): DraftSize {
+  const bytes = bodyBytes(input)
   if (bytes > MAX_BODY_BYTES) return 'over'
   return bytes >= MAX_BODY_BYTES * WARN_AT ? 'near' : 'ok'
 }

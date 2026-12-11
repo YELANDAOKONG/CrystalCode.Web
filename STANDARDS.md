@@ -45,8 +45,11 @@
   because `URL` rewrites dot segments and encodes characters.- Never concatenate user or server text into a URL without encoding.
 - Tokens: memory by default. `sessionStorage` only after an explicit choice.
   Never `localStorage`, cookies, URLs, or logs.
-- Images and exports are fetched with the `Authorization` header into a blob
-  and shown through an object URL. Revoke the object URL when done.
+- Attachments and exports are fetched with the `Authorization` header into
+  a blob. Use local object URLs for previews and revoke them when done.
+- Keep attachment identity and order in structured parts. The browser's
+  native undo edits text. The composer removes attachments through their
+  own controls.
 
 ## Hosted page security
 
