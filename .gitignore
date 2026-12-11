@@ -24,3 +24,18 @@ dist-ssr
 *.sw?
 
 .idea/
+.junie/
+
+temp.md
+TEMP.md
+TEMP.MD
+
+# macOS Finder metadata
+.DS_Store
+._*
+
+.worktree/
+.tree/
+.worktrees/
+.trees/
+
