@@ -608,6 +608,8 @@ export const zhCn: Record<MessageKey, string> = {
   'settings.pride.artworkStyle.garden.help': '安静山坡边缘的蓝、粉、白小花。白天，或有萤火虫的月夜。',
   'settings.pride.artworkStyle.plane': '纸飞机',
   'settings.pride.artworkStyle.plane.help': '纸飞机飞过云海，身后是跨性别旗配色的航迹。白天沐浴阳光，夜晚与星光相伴。',
+  'settings.pride.artworkStyle.letter': '写给未来的我',
+  'settings.pride.artworkStyle.letter.help': '蓝、粉、白三色干花旁，粉色信封上印着爱心火漆。白天洒满阳光，夜晚亮起暖黄的小灯。',
   'settings.pride.font': '圆体字体',
   'settings.pride.font.help': '文字使用圆体显示。',
   'settings.pride.particles': '飘浮的爱心和鱼板',

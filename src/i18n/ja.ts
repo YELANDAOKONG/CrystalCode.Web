@@ -608,6 +608,8 @@ export const ja: Record<MessageKey, string> = {
   'settings.pride.artworkStyle.garden.help': '静かな丘のふちに咲く水色、ピンク、白の花です。昼、または蛍の舞う月夜です。',
   'settings.pride.artworkStyle.plane': '紙飛行機',
   'settings.pride.artworkStyle.plane.help': '陽の光や星明かりの下、紙飛行機がトランスジェンダーフラッグの色の飛行機雲を描きます。',
+  'settings.pride.artworkStyle.letter': '未来の私へ',
+  'settings.pride.artworkStyle.letter.help': '青、ピンク、白のドライフラワーと、ハートの封蝋を押したピンクの封筒。昼は陽の光が差し込み、夜は小さな明かりが灯ります。',
   'settings.pride.font': '丸みのある書体',
   'settings.pride.font.help': '丸みのある書体でテキストを表示します。',
   'settings.pride.particles': '漂うハートとなると巻き',

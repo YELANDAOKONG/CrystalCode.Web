@@ -43,6 +43,7 @@ const artworkStyleOptions = () => [
   { value: 'window', label: t('settings.pride.artworkStyle.window'), help: t('settings.pride.artworkStyle.window.help') },
   { value: 'garden', label: t('settings.pride.artworkStyle.garden'), help: t('settings.pride.artworkStyle.garden.help') },
   { value: 'plane', label: t('settings.pride.artworkStyle.plane'), help: t('settings.pride.artworkStyle.plane.help') },
+  { value: 'letter', label: t('settings.pride.artworkStyle.letter'), help: t('settings.pride.artworkStyle.letter.help') },
 ]
 
 function setArtworkStyle(value: string): void {

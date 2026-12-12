@@ -608,6 +608,8 @@ export const zhTw: Record<MessageKey, string> = {
   'settings.pride.artworkStyle.garden.help': '安靜山坡邊緣的藍、粉、白小花。白天，或有螢火蟲的月夜。',
   'settings.pride.artworkStyle.plane': '紙飛機',
   'settings.pride.artworkStyle.plane.help': '紙飛機飛越雲海，身後是跨性別旗配色的航跡。白天沐浴陽光，夜晚與星光相伴。',
+  'settings.pride.artworkStyle.letter': '寫給未來的我',
+  'settings.pride.artworkStyle.letter.help': '藍、粉、白三色乾燥花旁，粉色信封上印著愛心火漆。白天灑滿陽光，夜晚亮起暖黃的小燈。',
   'settings.pride.font': '圓體字型',
   'settings.pride.font.help': '文字使用圓體顯示。',
   'settings.pride.particles': '飄浮的愛心和魚板',

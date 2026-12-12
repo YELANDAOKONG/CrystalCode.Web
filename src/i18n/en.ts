@@ -607,6 +607,8 @@ export const en = {
   'settings.pride.artworkStyle.garden.help': 'Blue, pink, and white flowers along the edges of a quiet hill. Daytime, or a moonlit night with fireflies.',
   'settings.pride.artworkStyle.plane': 'Paper Plane',
   'settings.pride.artworkStyle.plane.help': 'A paper plane trails the colors of the trans flag above the clouds, in sunlight or under the stars.',
+  'settings.pride.artworkStyle.letter': 'A Letter to My Future Self',
+  'settings.pride.artworkStyle.letter.help': 'A pink envelope with a heart-shaped wax seal rests beside dried flowers in sunlight or the warm glow of fairy lights.',
   'settings.pride.font': 'Rounded font',
   'settings.pride.font.help': 'Show text in a rounded typeface.',
   'settings.pride.particles': 'Floating hearts and narutomaki',
