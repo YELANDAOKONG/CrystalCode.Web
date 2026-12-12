@@ -1,226 +1,603 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" stroke-linecap="round" stroke-linejoin="round">
   <defs>
-    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#111430"/><stop offset=".5" stop-color="#211c46"/><stop offset=".82" stop-color="#3f3166"/><stop offset="1" stop-color="#6a4a82"/></linearGradient>
-    <radialGradient id="sun" gradientUnits="userSpaceOnUse" cx="1180" cy="260" r="520"><stop stop-color="#cfdcff" stop-opacity=".5"/><stop offset=".4" stop-color="#9fb4e8" stop-opacity=".18"/><stop offset="1" stop-color="#9fb4e8" stop-opacity="0"/></radialGradient>
-    <linearGradient id="far" x2="0" y2="1"><stop stop-color="#3a3f72"/><stop offset="1" stop-color="#2d3060"/></linearGradient>
-    <linearGradient id="mid" x2="0" y2="1"><stop stop-color="#50427f"/><stop offset="1" stop-color="#3c3366"/></linearGradient>
-    <linearGradient id="near" x2="0" y2="1"><stop stop-color="#2a3f5f"/><stop offset="1" stop-color="#1c2c4c"/></linearGradient>
-    <path id="star" d="M0-9Q1-1 9 0Q1 1 0 9Q-1 1-9 0Q-1-1 0-9Z"/>
-    <linearGradient id="ground" x2="0" y2="1"><stop stop-color="#243a58"/><stop offset="1" stop-color="#17233f"/></linearGradient>
-    <g id="bloom">
-      <ellipse cx="0" cy="-15" rx="7.5" ry="16" transform="rotate(0)"/>
-      <ellipse cx="0" cy="-15" rx="7.5" ry="16" transform="rotate(45)"/>
-      <ellipse cx="0" cy="-15" rx="7.5" ry="16" transform="rotate(90)"/>
-      <ellipse cx="0" cy="-15" rx="7.5" ry="16" transform="rotate(135)"/>
-      <ellipse cx="0" cy="-15" rx="7.5" ry="16" transform="rotate(180)"/>
-      <ellipse cx="0" cy="-15" rx="7.5" ry="16" transform="rotate(225)"/>
-      <ellipse cx="0" cy="-15" rx="7.5" ry="16" transform="rotate(270)"/>
-      <ellipse cx="0" cy="-15" rx="7.5" ry="16" transform="rotate(315)"/>
-      <circle r="7" fill="#f2cf8e" stroke="none"/>
+    <clipPath id="frame">
+      <path d="M0 0H1600V1000H0Z"/>
+    </clipPath>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop offset="0" stop-color="#161b44" stop-opacity="1"/>
+      <stop offset="0.5" stop-color="#363670" stop-opacity="1"/>
+      <stop offset="1" stop-color="#875995" stop-opacity="1"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#fff4d7" stop-opacity="1"/>
+      <stop offset="0.5" stop-color="#fbcde1" stop-opacity=".44"/>
+      <stop offset="1" stop-color="#cfa8fa" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lawn" x2="0" y2="1">
+      <stop offset="0" stop-color="#545387" stop-opacity="1"/>
+      <stop offset="0.5" stop-color="#2c506a" stop-opacity="1"/>
+      <stop offset="1" stop-color="#182e50" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="path" x2="0" y2="1">
+      <stop offset="0" stop-color="#9a86ae" stop-opacity="1"/>
+      <stop offset="1" stop-color="#554777" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="leaf" x2="0" y2="1">
+      <stop offset="0" stop-color="#638ca0" stop-opacity="1"/>
+      <stop offset="1" stop-color="#294f6d" stop-opacity="1"/>
+    </linearGradient>
+    <radialGradient id="fire">
+      <stop offset="0" stop-color="#fffec1" stop-opacity="1"/>
+      <stop offset="0.5" stop-color="#fffe8d" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#ffe793" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pinkFill" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6bbdf" stop-opacity="1"/>
+      <stop offset="1" stop-color="#d777a7" stop-opacity="1"/>
+    </linearGradient>
+    <g id="pinkPetal">
+      <path d="M0 2C-10-4-25-32-12-39Q-6-43 0-35Q7-43 13-38C26-28 10-4 0 2" fill="url(#pinkFill)" stroke="none" stroke-width="2" opacity="1"/>
+      <path d="M0-6L-1-22L3-9" fill="#fff" stroke="none" stroke-width="2" opacity="0.55"/>
+    </g>
+    <g id="pink">
+      <use href="#pinkPetal" transform="translate(0 0) rotate(0) scale(1)" opacity="1"/>
+      <use href="#pinkPetal" transform="translate(0 0) rotate(72) scale(1)" opacity="1"/>
+      <use href="#pinkPetal" transform="translate(0 0) rotate(144) scale(1)" opacity="1"/>
+      <use href="#pinkPetal" transform="translate(0 0) rotate(216) scale(1)" opacity="1"/>
+      <use href="#pinkPetal" transform="translate(0 0) rotate(288) scale(1)" opacity="1"/>
+      <ellipse cx="0" cy="0" rx="12" ry="12" fill="#ffe8cb" opacity="1"/>
+      <ellipse cx="0" cy="0" rx="8" ry="8" fill="#e99c79" opacity="1"/>
+      <ellipse cx="-2" cy="-3" rx="3" ry="2" fill="#fff5bf" opacity="1"/>
+    </g>
+    <linearGradient id="blueFill" x2="0" y2="1">
+      <stop offset="0" stop-color="#aedff9" stop-opacity="1"/>
+      <stop offset="1" stop-color="#6992e2" stop-opacity="1"/>
+    </linearGradient>
+    <g id="bluePetal">
+      <path d="M0 2C-10-4-25-32-12-39Q-6-43 0-35Q7-43 13-38C26-28 10-4 0 2" fill="url(#blueFill)" stroke="none" stroke-width="2" opacity="1"/>
+      <path d="M0-6L-1-22L3-9" fill="#fff" stroke="none" stroke-width="2" opacity="0.55"/>
+    </g>
+    <g id="blue">
+      <use href="#bluePetal" transform="translate(0 0) rotate(0) scale(1)" opacity="1"/>
+      <use href="#bluePetal" transform="translate(0 0) rotate(72) scale(1)" opacity="1"/>
+      <use href="#bluePetal" transform="translate(0 0) rotate(144) scale(1)" opacity="1"/>
+      <use href="#bluePetal" transform="translate(0 0) rotate(216) scale(1)" opacity="1"/>
+      <use href="#bluePetal" transform="translate(0 0) rotate(288) scale(1)" opacity="1"/>
+      <ellipse cx="0" cy="0" rx="12" ry="12" fill="#ffe8cb" opacity="1"/>
+      <ellipse cx="0" cy="0" rx="8" ry="8" fill="#e99c79" opacity="1"/>
+      <ellipse cx="-2" cy="-3" rx="3" ry="2" fill="#fff5bf" opacity="1"/>
+    </g>
+    <linearGradient id="whiteFill" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff1ff" stop-opacity="1"/>
+      <stop offset="1" stop-color="#c6c1ee" stop-opacity="1"/>
+    </linearGradient>
+    <g id="whitePetal">
+      <path d="M0 2C-10-4-25-32-12-39Q-6-43 0-35Q7-43 13-38C26-28 10-4 0 2" fill="url(#whiteFill)" stroke="none" stroke-width="2" opacity="1"/>
+      <path d="M0-6L-1-22L3-9" fill="#fff" stroke="none" stroke-width="2" opacity="0.55"/>
+    </g>
+    <g id="white">
+      <use href="#whitePetal" transform="translate(0 0) rotate(0) scale(1)" opacity="1"/>
+      <use href="#whitePetal" transform="translate(0 0) rotate(72) scale(1)" opacity="1"/>
+      <use href="#whitePetal" transform="translate(0 0) rotate(144) scale(1)" opacity="1"/>
+      <use href="#whitePetal" transform="translate(0 0) rotate(216) scale(1)" opacity="1"/>
+      <use href="#whitePetal" transform="translate(0 0) rotate(288) scale(1)" opacity="1"/>
+      <ellipse cx="0" cy="0" rx="12" ry="12" fill="#ffe8cb" opacity="1"/>
+      <ellipse cx="0" cy="0" rx="8" ry="8" fill="#e99c79" opacity="1"/>
+      <ellipse cx="-2" cy="-3" rx="3" ry="2" fill="#fff5bf" opacity="1"/>
+    </g>
+    <g id="sprout">
+      <path d="M0 0Q-5 76 10 445" fill="none" stroke="#43768a" stroke-width="4" opacity="1"/>
+      <path d="M1 94Q-43 85-52 48Q-11 47 1 94M4 129Q17 84 62 89Q48 127 4 129" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      <path d="M-37 63L1 94M4 129L47 99" fill="none" stroke="#77b5b9" stroke-width="2" opacity="0.55"/>
+    </g>
+    <g id="butterfly">
+      <g transform="scale(-1 1)">
+        <path d="M0 0C-28-75-78-52-44-12Q-40-5-29-3C-68 23-23 58 0 7Z" fill="url(#pinkFill)" stroke="#ffd8ee" stroke-width="4" opacity="1"/>
+        <path d="M-8 0Q-35-28-42-23Q-42-8-8 0M-7 6Q-31 7-26 22Q-14 21-7 6" fill="#f5ddff" stroke="none" stroke-width="2" opacity="1"/>
+        <path d="M0-5Q-2-23-13-24" fill="none" stroke="#fad8ed" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="scale(1 1)">
+        <path d="M0 0C-28-75-78-52-44-12Q-40-5-29-3C-68 23-23 58 0 7Z" fill="url(#pinkFill)" stroke="#ffd8ee" stroke-width="4" opacity="1"/>
+        <path d="M-8 0Q-35-28-42-23Q-42-8-8 0M-7 6Q-31 7-26 22Q-14 21-7 6" fill="#f5ddff" stroke="none" stroke-width="2" opacity="1"/>
+        <path d="M0-5Q-2-23-13-24" fill="none" stroke="#fad8ed" stroke-width="2" opacity="1"/>
+      </g>
+      <ellipse cx="0" cy="2" rx="4" ry="14" fill="#fff0e0" opacity="1"/>
+    </g>
+    <g id="fence">
+      <path d="M0 34H560v18H0Z" fill="#635f91" stroke="none" stroke-width="2" opacity="1"/>
+      <path d="M0 91H560v18H0Z" fill="#635f91" stroke="none" stroke-width="2" opacity="1"/>
+      <g transform="translate(0 0)">
+        <path d="M0 165V6L17-12Q20-15 23-12L40 6V165Z" fill="#a69aca" stroke="none" stroke-width="2" opacity="1"/>
+        <path d="M33 0L40 6V165H33Z" fill="#887fb1" stroke="none" stroke-width="2" opacity="1"/>
+        <path d="M20 31C-1 19 13 9 20 17C27 9 41 19 20 31" fill="#785b91" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(64 0)">
+        <path d="M0 165V6L17-12Q20-15 23-12L40 6V165Z" fill="#a69aca" stroke="none" stroke-width="2" opacity="1"/>
+        <path d="M33 0L40 6V165H33Z" fill="#887fb1" stroke="none" stroke-width="2" opacity="1"/>
+        <path d="M20 31C-1 19 13 9 20 17C27 9 41 19 20 31" fill="#785b91" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(128 0)">
+        <path d="M0 165V6L17-12Q20-15 23-12L40 6V165Z" fill="#a69aca" stroke="none" stroke-width="2" opacity="1"/>
+        <path d="M33 0L40 6V165H33Z" fill="#887fb1" stroke="none" stroke-width="2" opacity="1"/>
+        <path d="M20 31C-1 19 13 9 20 17C27 9 41 19 20 31" fill="#785b91" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(192 0)">
+        <path d="M0 165V6L17-12Q20-15 23-12L40 6V165Z" fill="#a69aca" stroke="none" stroke-width="2" opacity="1"/>
+        <path d="M33 0L40 6V165H33Z" fill="#887fb1" stroke="none" stroke-width="2" opacity="1"/>
+        <path d="M20 31C-1 19 13 9 20 17C27 9 41 19 20 31" fill="#785b91" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(256 0)">
+        <path d="M0 165V6L17-12Q20-15 23-12L40 6V165Z" fill="#a69aca" stroke="none" stroke-width="2" opacity="1"/>
+        <path d="M33 0L40 6V165H33Z" fill="#887fb1" stroke="none" stroke-width="2" opacity="1"/>
+        <path d="M20 31C-1 19 13 9 20 17C27 9 41 19 20 31" fill="#785b91" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(320 0)">
+        <path d="M0 165V6L17-12Q20-15 23-12L40 6V165Z" fill="#a69aca" stroke="none" stroke-width="2" opacity="1"/>
+        <path d="M33 0L40 6V165H33Z" fill="#887fb1" stroke="none" stroke-width="2" opacity="1"/>
+        <path d="M20 31C-1 19 13 9 20 17C27 9 41 19 20 31" fill="#785b91" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(384 0)">
+        <path d="M0 165V6L17-12Q20-15 23-12L40 6V165Z" fill="#a69aca" stroke="none" stroke-width="2" opacity="1"/>
+        <path d="M33 0L40 6V165H33Z" fill="#887fb1" stroke="none" stroke-width="2" opacity="1"/>
+        <path d="M20 31C-1 19 13 9 20 17C27 9 41 19 20 31" fill="#785b91" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(448 0)">
+        <path d="M0 165V6L17-12Q20-15 23-12L40 6V165Z" fill="#a69aca" stroke="none" stroke-width="2" opacity="1"/>
+        <path d="M33 0L40 6V165H33Z" fill="#887fb1" stroke="none" stroke-width="2" opacity="1"/>
+        <path d="M20 31C-1 19 13 9 20 17C27 9 41 19 20 31" fill="#785b91" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(512 0)">
+        <path d="M0 165V6L17-12Q20-15 23-12L40 6V165Z" fill="#a69aca" stroke="none" stroke-width="2" opacity="1"/>
+        <path d="M33 0L40 6V165H33Z" fill="#887fb1" stroke="none" stroke-width="2" opacity="1"/>
+        <path d="M20 31C-1 19 13 9 20 17C27 9 41 19 20 31" fill="#785b91" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+    </g>
+    <g id="spark">
+      <ellipse cx="0" cy="0" rx="34" ry="34" fill="url(#fire)" opacity="0.68"/>
+      <ellipse cx="0" cy="0" rx="4" ry="4" fill="#fffad4" opacity="1"/>
     </g>
   </defs>
-
-  <!-- Flowers keep to the edges and the foot of the page, so the middle stays open. -->
-  <rect width="1600" height="1000" fill="url(#sky)"/>
-  <rect width="1600" height="1000" fill="url(#sun)"/>
-  <path d="M1170.4 215.0L1167.3 215.8L1164.3 216.8L1161.3 218.0L1158.4 219.4L1155.7 221.0L1153.0 222.7L1150.5 224.7L1148.1 226.9L1145.9 229.1L1143.8 231.6L1141.9 234.2L1140.2 236.9L1138.7 239.7L1137.4 242.6L1136.3 245.6L1135.4 248.7L1134.7 251.8L1134.3 255.0L1134.0 258.2L1134.0 261.4L1134.2 264.6L1134.7 267.8L1135.3 270.9L1136.2 274.0L1137.3 277.0L1138.5 279.9L1140.0 282.8L1141.7 285.5L1143.6 288.1L1145.6 290.6L1147.8 292.9L1150.2 295.0L1152.7 297.0L1155.3 298.8L1158.1 300.5L1161.0 301.9L1163.9 303.1L1167.0 304.1L1170.1 304.9L1173.2 305.5L1176.4 305.9L1179.6 306.0L1182.8 305.9L1186.0 305.6L1189.1 305.1L1192.3 304.3L1195.3 303.4L1198.3 302.2L1201.2 300.8L1204.0 299.3L1206.6 297.5L1209.2 295.6L1211.6 293.4L1213.8 291.2L1215.9 288.7L1217.8 286.2L1219.6 283.5L1221.1 280.7L1222.4 277.8L1223.6 274.8L1223.6 274.8L1222.0 276.0L1220.3 277.2L1218.6 278.3L1216.8 279.3L1214.9 280.2L1213.1 281.1L1211.1 281.8L1209.2 282.4L1207.2 282.9L1205.2 283.3L1203.2 283.7L1201.1 283.9L1199.1 284.0L1197.0 284.0L1195.0 283.9L1192.9 283.7L1190.9 283.4L1188.9 283.0L1186.9 282.4L1185.0 281.8L1183.1 281.1L1181.2 280.3L1179.3 279.4L1177.5 278.4L1175.8 277.3L1174.1 276.1L1172.5 274.8L1171.0 273.5L1169.5 272.1L1168.1 270.6L1166.8 269.0L1165.5 267.4L1164.4 265.7L1163.3 263.9L1162.3 262.1L1161.5 260.3L1160.7 258.4L1160.0 256.5L1159.4 254.5L1158.9 252.5L1158.5 250.5L1158.2 248.5L1158.1 246.4L1158.0 244.4L1158.0 242.3L1158.2 240.3L1158.4 238.2L1158.8 236.2L1159.2 234.2L1159.8 232.2L1160.4 230.3L1161.2 228.4L1162.0 226.5L1163.0 224.7L1164.0 222.9L1165.1 221.2L1166.3 219.6L1167.6 218.0L1169.0 216.5L1170.4 215.0Z" fill="#fff4e8"/>
-  <g fill="#f6efff">
-    <circle cx="956" cy="463" r="1.7" opacity="0.6"/>
-    <circle cx="955" cy="280" r="1.7" opacity="0.4"/>
-    <circle cx="408" cy="431" r="1.7" opacity="0.6"/>
-    <circle cx="1319" cy="334" r="1.1" opacity="0.4"/>
-    <circle cx="944" cy="175" r="1.1" opacity="0.4"/>
-    <circle cx="1133" cy="434" r="1.7" opacity="0.8"/>
-    <circle cx="115" cy="324" r="1.4" opacity="0.6"/>
-    <circle cx="1369" cy="398" r="1.7" opacity="0.8"/>
-    <circle cx="352" cy="339" r="1.1" opacity="0.8"/>
-    <circle cx="159" cy="50" r="1.1" opacity="0.4"/>
-    <circle cx="525" cy="327" r="1.1" opacity="0.6"/>
-    <circle cx="698" cy="245" r="1.7" opacity="0.4"/>
-    <circle cx="1093" cy="139" r="1.7" opacity="0.6"/>
-    <circle cx="1053" cy="22" r="1.7" opacity="0.4"/>
-    <circle cx="966" cy="355" r="1.4" opacity="0.6"/>
-    <circle cx="1158" cy="497" r="1.1" opacity="0.8"/>
-    <circle cx="550" cy="181" r="1.1" opacity="0.8"/>
-    <circle cx="621" cy="35" r="1.1" opacity="0.8"/>
-    <circle cx="251" cy="225" r="1.1" opacity="0.6"/>
-    <circle cx="821" cy="54" r="1.1" opacity="0.8"/>
-    <circle cx="31" cy="129" r="1.1" opacity="0.4"/>
-    <circle cx="992" cy="212" r="1.7" opacity="0.6"/>
-    <circle cx="889" cy="57" r="1.7" opacity="0.8"/>
-    <circle cx="436" cy="418" r="1.7" opacity="0.6"/>
-    <circle cx="719" cy="64" r="1.4" opacity="0.6"/>
-    <circle cx="61" cy="513" r="1.4" opacity="0.4"/>
-    <circle cx="305" cy="146" r="1.7" opacity="0.4"/>
-    <circle cx="52" cy="50" r="1.4" opacity="0.6"/>
-    <circle cx="393" cy="369" r="1.7" opacity="0.4"/>
-    <circle cx="946" cy="280" r="1.1" opacity="0.8"/>
-    <circle cx="298" cy="234" r="1.7" opacity="0.6"/>
-    <circle cx="268" cy="222" r="1.4" opacity="0.4"/>
-    <circle cx="30" cy="158" r="1.7" opacity="0.6"/>
-    <circle cx="70" cy="127" r="1.1" opacity="0.6"/>
-    <use href="#star" transform="translate(300 150) scale(1.1)" opacity="0.95"/>
-    <use href="#star" transform="translate(620 90) scale(0.7)" opacity="0.8"/>
-    <use href="#star" transform="translate(900 230) scale(0.5)" opacity="0.7"/>
-    <use href="#star" transform="translate(1420 120) scale(0.8)" opacity="0.8"/>
-    <use href="#star" transform="translate(130 330) scale(0.55)" opacity="0.7"/>
+  <g clip-path="url(#frame)">
+    <path d="M0 0H1600V760H0Z" fill="url(#sky)" stroke="none" stroke-width="2" opacity="1"/>
+    <ellipse cx="924" cy="267" rx="378" ry="350" fill="url(#glow)" opacity="0.5"/>
+    <ellipse cx="663" cy="154" rx="2" ry="2" fill="#fffafe" opacity="0.7"/>
+    <ellipse cx="1333" cy="49" rx="2" ry="2" fill="#fffafe" opacity="0.38"/>
+    <ellipse cx="1097" cy="96" rx="2" ry="2" fill="#fffafe" opacity="0.7"/>
+    <ellipse cx="1193" cy="59" rx="2" ry="2" fill="#fffafe" opacity="0.9"/>
+    <ellipse cx="439" cy="38" rx="2" ry="2" fill="#fffafe" opacity="0.38"/>
+    <ellipse cx="888" cy="428" rx="2" ry="2" fill="#fffafe" opacity="0.38"/>
+    <ellipse cx="492" cy="92" rx="2" ry="2" fill="#fffafe" opacity="0.9"/>
+    <ellipse cx="869" cy="60" rx="2" ry="2" fill="#fffafe" opacity="0.9"/>
+    <ellipse cx="253" cy="228" rx="2" ry="2" fill="#fffafe" opacity="0.9"/>
+    <ellipse cx="1284" cy="63" rx="2" ry="2" fill="#fffafe" opacity="0.9"/>
+    <ellipse cx="1199" cy="406" rx="2" ry="2" fill="#fffafe" opacity="0.38"/>
+    <ellipse cx="452" cy="47" rx="2" ry="2" fill="#fffafe" opacity="0.9"/>
+    <ellipse cx="272" cy="296" rx="2" ry="2" fill="#fffafe" opacity="0.7"/>
+    <ellipse cx="295" cy="120" rx="2" ry="2" fill="#fffafe" opacity="0.9"/>
+    <ellipse cx="631" cy="185" rx="2" ry="2" fill="#fffafe" opacity="0.38"/>
+    <ellipse cx="1191" cy="192" rx="2" ry="2" fill="#fffafe" opacity="0.7"/>
+    <ellipse cx="199" cy="64" rx="2" ry="2" fill="#fffafe" opacity="0.9"/>
+    <ellipse cx="122" cy="210" rx="2" ry="2" fill="#fffafe" opacity="0.7"/>
+    <ellipse cx="1393" cy="544" rx="2" ry="2" fill="#fffafe" opacity="0.7"/>
+    <ellipse cx="1591" cy="321" rx="2" ry="2" fill="#fffafe" opacity="0.7"/>
+    <ellipse cx="1199" cy="464" rx="2" ry="2" fill="#fffafe" opacity="0.7"/>
+    <ellipse cx="613" cy="254" rx="2" ry="2" fill="#fffafe" opacity="0.38"/>
+    <ellipse cx="1431" cy="249" rx="2" ry="2" fill="#fffafe" opacity="0.38"/>
+    <ellipse cx="1176" cy="307" rx="2" ry="2" fill="#fffafe" opacity="0.9"/>
+    <ellipse cx="1013" cy="351" rx="2" ry="2" fill="#fffafe" opacity="0.9"/>
+    <ellipse cx="1247" cy="74" rx="2" ry="2" fill="#fffafe" opacity="0.38"/>
+    <ellipse cx="1048" cy="428" rx="2" ry="2" fill="#fffafe" opacity="0.38"/>
+    <ellipse cx="1550" cy="350" rx="2" ry="2" fill="#fffafe" opacity="0.38"/>
+    <ellipse cx="1001" cy="431" rx="2" ry="2" fill="#fffafe" opacity="0.38"/>
+    <ellipse cx="1368" cy="79" rx="2" ry="2" fill="#fffafe" opacity="0.9"/>
+    <ellipse cx="1173" cy="321" rx="2" ry="2" fill="#fffafe" opacity="0.7"/>
+    <ellipse cx="1423" cy="358" rx="2" ry="2" fill="#fffafe" opacity="0.9"/>
+    <ellipse cx="1017" cy="467" rx="2" ry="2" fill="#fffafe" opacity="0.38"/>
+    <ellipse cx="191" cy="276" rx="2" ry="2" fill="#fffafe" opacity="0.7"/>
+    <ellipse cx="1427" cy="66" rx="2" ry="2" fill="#fffafe" opacity="0.38"/>
+    <ellipse cx="1497" cy="317" rx="2" ry="2" fill="#fffafe" opacity="0.9"/>
+    <ellipse cx="1183" cy="456" rx="2" ry="2" fill="#fffafe" opacity="0.7"/>
+    <ellipse cx="1467" cy="395" rx="2" ry="2" fill="#fffafe" opacity="0.9"/>
+    <ellipse cx="710" cy="23" rx="2" ry="2" fill="#fffafe" opacity="0.7"/>
+    <ellipse cx="727" cy="172" rx="2" ry="2" fill="#fffafe" opacity="0.9"/>
+    <ellipse cx="239" cy="505" rx="2" ry="2" fill="#fffafe" opacity="0.38"/>
+    <ellipse cx="446" cy="294" rx="2" ry="2" fill="#fffafe" opacity="0.38"/>
+    <ellipse cx="1512" cy="253" rx="2" ry="2" fill="#fffafe" opacity="0.7"/>
+    <ellipse cx="800" cy="508" rx="2" ry="2" fill="#fffafe" opacity="0.38"/>
+    <ellipse cx="340" cy="459" rx="2" ry="2" fill="#fffafe" opacity="0.7"/>
+    <ellipse cx="1125" cy="284" rx="2" ry="2" fill="#fffafe" opacity="0.38"/>
+    <ellipse cx="1446" cy="425" rx="2" ry="2" fill="#fffafe" opacity="0.7"/>
+    <ellipse cx="1398" cy="389" rx="2" ry="2" fill="#fffafe" opacity="0.38"/>
+    <ellipse cx="309" cy="84" rx="2" ry="2" fill="#fffafe" opacity="0.38"/>
+    <ellipse cx="309" cy="237" rx="2" ry="2" fill="#fffafe" opacity="0.9"/>
+    <ellipse cx="477" cy="12" rx="2" ry="2" fill="#fffafe" opacity="0.7"/>
+    <ellipse cx="1206" cy="186" rx="2" ry="2" fill="#fffafe" opacity="0.7"/>
+    <ellipse cx="577" cy="4" rx="2" ry="2" fill="#fffafe" opacity="0.38"/>
+    <ellipse cx="858" cy="547" rx="2" ry="2" fill="#fffafe" opacity="0.7"/>
+    <ellipse cx="1248" cy="326" rx="2" ry="2" fill="#fffafe" opacity="0.38"/>
+    <ellipse cx="1414" cy="527" rx="2" ry="2" fill="#fffafe" opacity="0.9"/>
+    <ellipse cx="1341" cy="55" rx="2" ry="2" fill="#fffafe" opacity="0.7"/>
+    <ellipse cx="1597" cy="401" rx="2" ry="2" fill="#fffafe" opacity="0.7"/>
+    <ellipse cx="817" cy="403" rx="2" ry="2" fill="#fffafe" opacity="0.38"/>
+    <ellipse cx="986" cy="410" rx="2" ry="2" fill="#fffafe" opacity="0.38"/>
+    <ellipse cx="390" cy="68" rx="2" ry="2" fill="#fffafe" opacity="0.38"/>
+    <ellipse cx="902" cy="166" rx="2" ry="2" fill="#fffafe" opacity="0.38"/>
+    <ellipse cx="696" cy="53" rx="2" ry="2" fill="#fffafe" opacity="0.38"/>
+    <ellipse cx="0" cy="154" rx="2" ry="2" fill="#fffafe" opacity="0.9"/>
+    <ellipse cx="207" cy="372" rx="2" ry="2" fill="#fffafe" opacity="0.9"/>
+    <path d="M937 195A73 73 0 1 0 993 291A66 66 0 0 1 937 195" fill="#fff8d8" stroke="none" stroke-width="2" opacity="1"/>
+    <g transform="translate(84 335) scale(1)">
+      <path d="M0 0Q18-47 75-40C108-139 227-101 243-47Q320-63 366 0Q205 9 0 0" fill="#ead7ff" stroke="none" stroke-width="2" opacity="0.13"/>
+    </g>
+    <g transform="translate(1030 435) scale(1.16)">
+      <path d="M0 0Q18-47 75-40C108-139 227-101 243-47Q320-63 366 0Q205 9 0 0" fill="#ead7ff" stroke="none" stroke-width="2" opacity="0.13"/>
+    </g>
+    <g transform="translate(535 470) scale(0.58)">
+      <path d="M0 0Q18-47 75-40C108-139 227-101 243-47Q320-63 366 0Q205 9 0 0" fill="#ead7ff" stroke="none" stroke-width="2" opacity="0.13"/>
+    </g>
+    <path d="M0 519Q190 475 446 581T931 596Q1328 447 1600 534V840H0Z" fill="#44497c" stroke="none" stroke-width="2" opacity="1"/>
+    <path d="M0 641Q272 511 636 628T1117 646Q1360 529 1600 605V820H0Z" fill="#634b7c" stroke="none" stroke-width="2" opacity="1"/>
+    <path d="M0 620C474 777 1112 574 1600 636V1000H0Z" fill="url(#lawn)" stroke="none" stroke-width="2" opacity="1"/>
+    <path d="M910 672C677 730 1080 733 866 820Q702 886 953 1000H590C504 871 781 835 845 790S688 730 910 672" fill="url(#path)" stroke="none" stroke-width="2" opacity="1"/>
+    <g transform="translate(0 0)">
+      <use href="#fence" transform="translate(-20 584) rotate(10) scale(1)" opacity="1"/>
+      <path d="M-20 6Q143 142 368 112M145 88Q210 195 320 223M278 116Q395 61 473-10" fill="none" stroke="#544371" stroke-width="12" opacity="1"/>
+      <g transform="translate(20 140) rotate(0)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(20 140) rotate(100)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(20 140) rotate(210)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(122 114) rotate(0)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(122 114) rotate(100)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(122 114) rotate(210)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(190 47) rotate(0)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(190 47) rotate(100)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(190 47) rotate(210)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(225 183) rotate(0)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(225 183) rotate(100)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(225 183) rotate(210)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(354 92) rotate(0)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(354 92) rotate(100)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(354 92) rotate(210)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(404 36) rotate(0)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(404 36) rotate(100)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(404 36) rotate(210)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(78 252) rotate(0)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(78 252) rotate(100)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(78 252) rotate(210)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(494 0) rotate(0)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(494 0) rotate(100)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(494 0) rotate(210)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <use href="#blue" transform="translate(30 43) rotate(10) scale(2)" opacity="1"/>
+      <use href="#pink" transform="translate(122 65) rotate(39) scale(1.65)" opacity="1"/>
+      <use href="#pink" transform="translate(220 28) rotate(48) scale(1.9)" opacity="1"/>
+      <use href="#blue" transform="translate(298 92) rotate(16) scale(1.31)" opacity="1"/>
+      <use href="#white" transform="translate(395 35) rotate(34) scale(1.24)" opacity="1"/>
+      <use href="#pink" transform="translate(500 12) rotate(1) scale(0.88)" opacity="1"/>
+      <use href="#white" transform="translate(56 167) rotate(58) scale(1.54)" opacity="1"/>
+      <use href="#pink" transform="translate(144 151) rotate(13) scale(0.89)" opacity="1"/>
+      <use href="#pink" transform="translate(250 179) rotate(63) scale(0.92)" opacity="1"/>
+      <use href="#pink" transform="translate(321 218) rotate(2) scale(0.71)" opacity="1"/>
+      <use href="#pink" transform="translate(16 281) rotate(45) scale(1.1)" opacity="1"/>
+      <use href="#pink" transform="translate(110 245) rotate(26) scale(0.61)" opacity="1"/>
+    </g>
+    <g transform="translate(1600 0) scale(-1 1)">
+      <use href="#fence" transform="translate(-20 584) rotate(7) scale(1)" opacity="1"/>
+      <path d="M-20 6Q143 142 368 112M145 88Q210 195 320 223M278 116Q395 61 473-10" fill="none" stroke="#544371" stroke-width="12" opacity="1"/>
+      <g transform="translate(20 140) rotate(0)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(20 140) rotate(100)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(20 140) rotate(210)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(122 114) rotate(0)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(122 114) rotate(100)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(122 114) rotate(210)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(190 47) rotate(0)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(190 47) rotate(100)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(190 47) rotate(210)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(225 183) rotate(0)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(225 183) rotate(100)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(225 183) rotate(210)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(354 92) rotate(0)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(354 92) rotate(100)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(354 92) rotate(210)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(404 36) rotate(0)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(404 36) rotate(100)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(404 36) rotate(210)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(78 252) rotate(0)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(78 252) rotate(100)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(78 252) rotate(210)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(494 0) rotate(0)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(494 0) rotate(100)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <g transform="translate(494 0) rotate(210)">
+        <path d="M0 0Q-9-53 72-52Q62 8 0 0" fill="url(#leaf)" stroke="none" stroke-width="2" opacity="1"/>
+      </g>
+      <use href="#pink" transform="translate(30 43) rotate(47) scale(2)" opacity="1"/>
+      <use href="#white" transform="translate(122 65) rotate(27) scale(1.65)" opacity="1"/>
+      <use href="#blue" transform="translate(220 28) rotate(47) scale(1.9)" opacity="1"/>
+      <use href="#blue" transform="translate(298 92) rotate(40) scale(1.31)" opacity="1"/>
+      <use href="#pink" transform="translate(395 35) rotate(60) scale(1.24)" opacity="1"/>
+      <use href="#white" transform="translate(500 12) rotate(61) scale(0.88)" opacity="1"/>
+      <use href="#pink" transform="translate(56 167) rotate(20) scale(1.54)" opacity="1"/>
+      <use href="#white" transform="translate(144 151) rotate(22) scale(0.89)" opacity="1"/>
+      <use href="#blue" transform="translate(250 179) rotate(66) scale(0.92)" opacity="1"/>
+      <use href="#white" transform="translate(321 218) rotate(14) scale(0.71)" opacity="1"/>
+      <use href="#pink" transform="translate(16 281) rotate(12) scale(1.1)" opacity="1"/>
+      <use href="#pink" transform="translate(110 245) rotate(4) scale(0.61)" opacity="1"/>
+    </g>
+    <use href="#butterfly" transform="translate(371 412) rotate(-21) scale(0.92)" opacity="1"/>
+    <use href="#butterfly" transform="translate(671 333) rotate(21) scale(0.53)" opacity="1"/>
+    <use href="#butterfly" transform="translate(1250 516) rotate(24) scale(0.66)" opacity="1"/>
+    <g transform="translate(0 0)">
+      <use href="#sprout" transform="translate(3 562) rotate(17) scale(0.8)" opacity="1"/>
+      <use href="#pink" transform="translate(3 562) rotate(42) scale(0.8)" opacity="1"/>
+      <use href="#sprout" transform="translate(54 525) rotate(-1) scale(0.85)" opacity="1"/>
+      <use href="#white" transform="translate(54 525) rotate(39) scale(0.85)" opacity="1"/>
+      <use href="#sprout" transform="translate(105 633) rotate(-6) scale(0.9)" opacity="1"/>
+      <use href="#pink" transform="translate(105 633) rotate(19) scale(0.9)" opacity="1"/>
+      <use href="#sprout" transform="translate(156 569) rotate(-12) scale(0.99)" opacity="1"/>
+      <use href="#white" transform="translate(156 569) rotate(63) scale(0.99)" opacity="1"/>
+      <use href="#sprout" transform="translate(207 608) rotate(-10) scale(0.83)" opacity="1"/>
+      <use href="#white" transform="translate(207 608) rotate(12) scale(0.83)" opacity="1"/>
+      <use href="#sprout" transform="translate(258 648) rotate(-17) scale(0.74)" opacity="1"/>
+      <use href="#blue" transform="translate(258 648) rotate(53) scale(0.74)" opacity="1"/>
+      <use href="#sprout" transform="translate(309 671) rotate(-5) scale(0.66)" opacity="1"/>
+      <use href="#white" transform="translate(309 671) rotate(1) scale(0.66)" opacity="1"/>
+      <use href="#sprout" transform="translate(360 671) rotate(-16) scale(1.09)" opacity="1"/>
+      <use href="#white" transform="translate(360 671) rotate(56) scale(1.09)" opacity="1"/>
+      <use href="#sprout" transform="translate(411 760) rotate(-18) scale(0.7)" opacity="1"/>
+      <use href="#pink" transform="translate(411 760) rotate(62) scale(0.7)" opacity="1"/>
+      <use href="#sprout" transform="translate(462 711) rotate(-3) scale(0.67)" opacity="1"/>
+      <use href="#pink" transform="translate(462 711) rotate(70) scale(0.67)" opacity="1"/>
+      <use href="#sprout" transform="translate(513 734) rotate(10) scale(1.07)" opacity="1"/>
+      <use href="#pink" transform="translate(513 734) rotate(27) scale(1.07)" opacity="1"/>
+      <use href="#sprout" transform="translate(3 656) rotate(14) scale(1.05)" opacity="1"/>
+      <use href="#white" transform="translate(3 656) rotate(21) scale(1.05)" opacity="1"/>
+      <use href="#sprout" transform="translate(71 762) rotate(-4) scale(1.29)" opacity="1"/>
+      <use href="#pink" transform="translate(71 762) rotate(12) scale(1.29)" opacity="1"/>
+      <use href="#sprout" transform="translate(139 756) rotate(-19) scale(1.08)" opacity="1"/>
+      <use href="#pink" transform="translate(139 756) rotate(43) scale(1.08)" opacity="1"/>
+      <use href="#sprout" transform="translate(207 817) rotate(-9) scale(1.48)" opacity="1"/>
+      <use href="#white" transform="translate(207 817) rotate(52) scale(1.48)" opacity="1"/>
+      <use href="#sprout" transform="translate(275 770) rotate(-4) scale(1.37)" opacity="1"/>
+      <use href="#white" transform="translate(275 770) rotate(37) scale(1.37)" opacity="1"/>
+      <use href="#sprout" transform="translate(343 845) rotate(16) scale(1.22)" opacity="1"/>
+      <use href="#white" transform="translate(343 845) rotate(70) scale(1.22)" opacity="1"/>
+      <use href="#sprout" transform="translate(411 826) rotate(-13) scale(1.44)" opacity="1"/>
+      <use href="#blue" transform="translate(411 826) rotate(17) scale(1.44)" opacity="1"/>
+      <use href="#sprout" transform="translate(479 891) rotate(8) scale(1.52)" opacity="1"/>
+      <use href="#blue" transform="translate(479 891) rotate(21) scale(1.52)" opacity="1"/>
+      <use href="#sprout" transform="translate(547 963) rotate(16) scale(1.03)" opacity="1"/>
+      <use href="#white" transform="translate(547 963) rotate(69) scale(1.03)" opacity="1"/>
+      <use href="#sprout" transform="translate(3 814) rotate(16) scale(1.46)" opacity="1"/>
+      <use href="#pink" transform="translate(3 814) rotate(57) scale(1.46)" opacity="1"/>
+      <use href="#sprout" transform="translate(88 927) rotate(2) scale(1.48)" opacity="1"/>
+      <use href="#pink" transform="translate(88 927) rotate(3) scale(1.48)" opacity="1"/>
+      <use href="#sprout" transform="translate(173 973) rotate(6) scale(1.86)" opacity="1"/>
+      <use href="#blue" transform="translate(173 973) rotate(3) scale(1.86)" opacity="1"/>
+      <use href="#sprout" transform="translate(258 931) rotate(8) scale(1.69)" opacity="1"/>
+      <use href="#blue" transform="translate(258 931) rotate(53) scale(1.69)" opacity="1"/>
+      <use href="#sprout" transform="translate(343 1035) rotate(19) scale(1.48)" opacity="1"/>
+      <use href="#white" transform="translate(343 1035) rotate(69) scale(1.48)" opacity="1"/>
+    </g>
+    <g transform="translate(1600 0) scale(-1 1)">
+      <use href="#sprout" transform="translate(3 557) rotate(-3) scale(0.94)" opacity="1"/>
+      <use href="#blue" transform="translate(3 557) rotate(28) scale(0.94)" opacity="1"/>
+      <use href="#sprout" transform="translate(54 624) rotate(12) scale(0.68)" opacity="1"/>
+      <use href="#pink" transform="translate(54 624) rotate(2) scale(0.68)" opacity="1"/>
+      <use href="#sprout" transform="translate(105 620) rotate(7) scale(0.9)" opacity="1"/>
+      <use href="#pink" transform="translate(105 620) rotate(40) scale(0.9)" opacity="1"/>
+      <use href="#sprout" transform="translate(156 608) rotate(0) scale(0.84)" opacity="1"/>
+      <use href="#pink" transform="translate(156 608) rotate(43) scale(0.84)" opacity="1"/>
+      <use href="#sprout" transform="translate(207 598) rotate(7) scale(0.86)" opacity="1"/>
+      <use href="#white" transform="translate(207 598) rotate(61) scale(0.86)" opacity="1"/>
+      <use href="#sprout" transform="translate(258 695) rotate(-3) scale(0.95)" opacity="1"/>
+      <use href="#white" transform="translate(258 695) rotate(35) scale(0.95)" opacity="1"/>
+      <use href="#sprout" transform="translate(309 709) rotate(-6) scale(0.7)" opacity="1"/>
+      <use href="#pink" transform="translate(309 709) rotate(18) scale(0.7)" opacity="1"/>
+      <use href="#sprout" transform="translate(360 707) rotate(10) scale(0.85)" opacity="1"/>
+      <use href="#blue" transform="translate(360 707) rotate(35) scale(0.85)" opacity="1"/>
+      <use href="#sprout" transform="translate(411 737) rotate(-19) scale(1.07)" opacity="1"/>
+      <use href="#blue" transform="translate(411 737) rotate(33) scale(1.07)" opacity="1"/>
+      <use href="#sprout" transform="translate(462 787) rotate(-4) scale(1.12)" opacity="1"/>
+      <use href="#white" transform="translate(462 787) rotate(60) scale(1.12)" opacity="1"/>
+      <use href="#sprout" transform="translate(513 714) rotate(-14) scale(0.87)" opacity="1"/>
+      <use href="#pink" transform="translate(513 714) rotate(25) scale(0.87)" opacity="1"/>
+      <use href="#sprout" transform="translate(3 691) rotate(-14) scale(1.3)" opacity="1"/>
+      <use href="#blue" transform="translate(3 691) rotate(65) scale(1.3)" opacity="1"/>
+      <use href="#sprout" transform="translate(71 724) rotate(4) scale(1.33)" opacity="1"/>
+      <use href="#pink" transform="translate(71 724) rotate(10) scale(1.33)" opacity="1"/>
+      <use href="#sprout" transform="translate(139 782) rotate(19) scale(1.49)" opacity="1"/>
+      <use href="#blue" transform="translate(139 782) rotate(5) scale(1.49)" opacity="1"/>
+      <use href="#sprout" transform="translate(207 748) rotate(-8) scale(1.49)" opacity="1"/>
+      <use href="#blue" transform="translate(207 748) rotate(17) scale(1.49)" opacity="1"/>
+      <use href="#sprout" transform="translate(275 840) rotate(-1) scale(1.37)" opacity="1"/>
+      <use href="#pink" transform="translate(275 840) rotate(37) scale(1.37)" opacity="1"/>
+      <use href="#sprout" transform="translate(343 863) rotate(-16) scale(1.43)" opacity="1"/>
+      <use href="#blue" transform="translate(343 863) rotate(13) scale(1.43)" opacity="1"/>
+      <use href="#sprout" transform="translate(411 861) rotate(3) scale(1.01)" opacity="1"/>
+      <use href="#blue" transform="translate(411 861) rotate(20) scale(1.01)" opacity="1"/>
+      <use href="#sprout" transform="translate(479 958) rotate(8) scale(1.11)" opacity="1"/>
+      <use href="#pink" transform="translate(479 958) rotate(28) scale(1.11)" opacity="1"/>
+      <use href="#sprout" transform="translate(547 947) rotate(8) scale(1.31)" opacity="1"/>
+      <use href="#white" transform="translate(547 947) rotate(46) scale(1.31)" opacity="1"/>
+      <use href="#sprout" transform="translate(3 868) rotate(16) scale(1.69)" opacity="1"/>
+      <use href="#white" transform="translate(3 868) rotate(39) scale(1.69)" opacity="1"/>
+      <use href="#sprout" transform="translate(88 894) rotate(-11) scale(1.82)" opacity="1"/>
+      <use href="#pink" transform="translate(88 894) rotate(48) scale(1.82)" opacity="1"/>
+      <use href="#sprout" transform="translate(173 972) rotate(-17) scale(1.5)" opacity="1"/>
+      <use href="#pink" transform="translate(173 972) rotate(50) scale(1.5)" opacity="1"/>
+      <use href="#sprout" transform="translate(258 953) rotate(15) scale(1.73)" opacity="1"/>
+      <use href="#blue" transform="translate(258 953) rotate(26) scale(1.73)" opacity="1"/>
+      <use href="#sprout" transform="translate(343 986) rotate(-16) scale(1.55)" opacity="1"/>
+      <use href="#blue" transform="translate(343 986) rotate(40) scale(1.55)" opacity="1"/>
+    </g>
+    <use href="#pink" transform="translate(554 915) rotate(40) scale(0.33)" opacity="1"/>
+    <use href="#pink" transform="translate(425 936) rotate(22) scale(0.36)" opacity="1"/>
+    <use href="#pink" transform="translate(1028 926) rotate(23) scale(0.47)" opacity="1"/>
+    <use href="#pink" transform="translate(1066 962) rotate(58) scale(0.52)" opacity="1"/>
+    <use href="#white" transform="translate(393 865) rotate(7) scale(0.34)" opacity="1"/>
+    <use href="#pink" transform="translate(1144 773) rotate(34) scale(0.34)" opacity="1"/>
+    <use href="#blue" transform="translate(1126 808) rotate(8) scale(0.41)" opacity="1"/>
+    <use href="#white" transform="translate(1159 915) rotate(15) scale(0.36)" opacity="1"/>
+    <use href="#pink" transform="translate(459 873) rotate(39) scale(0.43)" opacity="1"/>
+    <use href="#blue" transform="translate(510 923) rotate(26) scale(0.45)" opacity="1"/>
+    <use href="#pink" transform="translate(1110 837) rotate(69) scale(0.37)" opacity="1"/>
+    <use href="#pink" transform="translate(1199 903) rotate(2) scale(0.32)" opacity="1"/>
+    <use href="#white" transform="translate(1074 910) rotate(17) scale(0.27)" opacity="1"/>
+    <use href="#white" transform="translate(1073 793) rotate(32) scale(0.51)" opacity="1"/>
+    <use href="#white" transform="translate(503 976) rotate(10) scale(0.24)" opacity="1"/>
+    <use href="#white" transform="translate(1204 773) rotate(4) scale(0.37)" opacity="1"/>
+    <use href="#white" transform="translate(976 872) rotate(25) scale(0.42)" opacity="1"/>
+    <use href="#white" transform="translate(1142 933) rotate(16) scale(0.43)" opacity="1"/>
+    <use href="#blue" transform="translate(570 978) rotate(18) scale(0.37)" opacity="1"/>
+    <use href="#pink" transform="translate(1004 972) rotate(53) scale(0.46)" opacity="1"/>
+    <use href="#white" transform="translate(1207 776) rotate(18) scale(0.23)" opacity="1"/>
+    <use href="#pink" transform="translate(1205 768) rotate(65) scale(0.42)" opacity="1"/>
+    <use href="#sprout" transform="translate(609 849) rotate(33) scale(0.33)" opacity="1"/>
+    <use href="#blue" transform="translate(609 849) rotate(33) scale(0.33)" opacity="1"/>
+    <use href="#sprout" transform="translate(631 831) rotate(33) scale(0.32)" opacity="1"/>
+    <use href="#pink" transform="translate(631 831) rotate(55) scale(0.32)" opacity="1"/>
+    <use href="#sprout" transform="translate(623 874) rotate(33) scale(0.38)" opacity="1"/>
+    <use href="#white" transform="translate(623 874) rotate(47) scale(0.38)" opacity="1"/>
+    <use href="#sprout" transform="translate(579 929) rotate(33) scale(0.56)" opacity="1"/>
+    <use href="#blue" transform="translate(579 929) rotate(3) scale(0.56)" opacity="1"/>
+    <use href="#sprout" transform="translate(600 955) rotate(33) scale(0.48)" opacity="1"/>
+    <use href="#blue" transform="translate(600 955) rotate(24) scale(0.48)" opacity="1"/>
+    <use href="#sprout" transform="translate(555 970) rotate(33) scale(0.66)" opacity="1"/>
+    <use href="#blue" transform="translate(555 970) rotate(51) scale(0.66)" opacity="1"/>
+    <use href="#sprout" transform="translate(896 885) rotate(-20) scale(0.31)" opacity="1"/>
+    <use href="#white" transform="translate(896 885) rotate(32) scale(0.31)" opacity="1"/>
+    <use href="#sprout" transform="translate(931 920) rotate(-20) scale(0.61)" opacity="1"/>
+    <use href="#pink" transform="translate(931 920) rotate(67) scale(0.61)" opacity="1"/>
+    <use href="#sprout" transform="translate(960 895) rotate(-20) scale(0.45)" opacity="1"/>
+    <use href="#blue" transform="translate(960 895) rotate(24) scale(0.45)" opacity="1"/>
+    <use href="#sprout" transform="translate(971 954) rotate(-20) scale(0.71)" opacity="1"/>
+    <use href="#white" transform="translate(971 954) rotate(35) scale(0.71)" opacity="1"/>
+    <use href="#sprout" transform="translate(1025 928) rotate(-20) scale(0.47)" opacity="1"/>
+    <use href="#white" transform="translate(1025 928) rotate(17) scale(0.47)" opacity="1"/>
+    <use href="#sprout" transform="translate(990 975) rotate(-20) scale(0.54)" opacity="1"/>
+    <use href="#blue" transform="translate(990 975) rotate(54) scale(0.54)" opacity="1"/>
+    <use href="#spark" transform="translate(1142 938) rotate(0) scale(1.1)" opacity="1"/>
+    <use href="#spark" transform="translate(17 912) rotate(0) scale(0.78)" opacity="1"/>
+    <use href="#spark" transform="translate(934 642) rotate(0) scale(0.63)" opacity="1"/>
+    <use href="#spark" transform="translate(1470 789) rotate(0) scale(0.46)" opacity="1"/>
+    <use href="#spark" transform="translate(340 582) rotate(0) scale(0.65)" opacity="1"/>
+    <use href="#spark" transform="translate(235 549) rotate(0) scale(0.55)" opacity="1"/>
+    <use href="#spark" transform="translate(1194 818) rotate(0) scale(1.1)" opacity="1"/>
+    <use href="#spark" transform="translate(1256 905) rotate(0) scale(0.73)" opacity="1"/>
+    <use href="#spark" transform="translate(1038 576) rotate(0) scale(0.99)" opacity="1"/>
+    <use href="#spark" transform="translate(1069 822) rotate(0) scale(0.8)" opacity="1"/>
+    <use href="#spark" transform="translate(1215 783) rotate(0) scale(1.07)" opacity="1"/>
+    <use href="#spark" transform="translate(422 905) rotate(0) scale(0.48)" opacity="1"/>
+    <use href="#spark" transform="translate(1345 783) rotate(0) scale(0.51)" opacity="1"/>
+    <use href="#spark" transform="translate(1196 843) rotate(0) scale(0.99)" opacity="1"/>
+    <use href="#spark" transform="translate(1541 541) rotate(0) scale(0.52)" opacity="1"/>
+    <use href="#spark" transform="translate(881 659) rotate(0) scale(0.48)" opacity="1"/>
+    <use href="#spark" transform="translate(1387 732) rotate(0) scale(0.7)" opacity="1"/>
+    <use href="#spark" transform="translate(684 869) rotate(0) scale(0.99)" opacity="1"/>
+    <use href="#spark" transform="translate(1456 602) rotate(0) scale(0.54)" opacity="1"/>
+    <use href="#spark" transform="translate(1292 929) rotate(0) scale(0.73)" opacity="1"/>
+    <use href="#spark" transform="translate(444 557) rotate(0) scale(0.82)" opacity="1"/>
+    <use href="#spark" transform="translate(506 647) rotate(0) scale(0.47)" opacity="1"/>
+    <use href="#spark" transform="translate(1213 525) rotate(0) scale(0.97)" opacity="1"/>
+    <use href="#spark" transform="translate(1507 918) rotate(0) scale(0.54)" opacity="1"/>
+    <use href="#spark" transform="translate(1150 666) rotate(0) scale(0.87)" opacity="1"/>
+    <use href="#spark" transform="translate(1554 494) rotate(0) scale(0.74)" opacity="1"/>
+    <use href="#spark" transform="translate(109 559) rotate(0) scale(1.07)" opacity="1"/>
+    <use href="#spark" transform="translate(543 654) rotate(0) scale(0.94)" opacity="1"/>
+    <use href="#spark" transform="translate(950 837) rotate(0) scale(0.97)" opacity="1"/>
+    <use href="#spark" transform="translate(691 629) rotate(0) scale(0.5)" opacity="1"/>
+    <use href="#spark" transform="translate(876 942) rotate(0) scale(0.77)" opacity="1"/>
   </g>
-  <path d="M-20 700C200 650 420 690 640 700S1000 660 1220 676S1500 700 1620 668V1000H-20Z" fill="url(#far)"/>
-  <path d="M-20 752C240 710 440 746 700 758S1060 722 1300 738S1520 758 1620 730V1000H-20Z" fill="url(#mid)"/>
-  <path d="M-20 806C220 774 480 800 720 812S1080 784 1320 796S1520 812 1620 790V1000H-20Z" fill="url(#near)"/>
-  <path d="M-20 868C260 846 520 866 760 876S1120 856 1340 864S1530 876 1620 860V1000H-20Z" fill="url(#ground)"/>
-  <g fill="#fff1c4">
-    <circle cx="1292" cy="888" r="9" opacity=".14"/><circle cx="1292" cy="888" r="2.4" opacity=".9"/>
-    <circle cx="1241" cy="611" r="9" opacity=".14"/><circle cx="1241" cy="611" r="2.4" opacity=".9"/>
-    <circle cx="146" cy="634" r="9" opacity=".14"/><circle cx="146" cy="634" r="2.4" opacity=".9"/>
-    <circle cx="496" cy="786" r="9" opacity=".14"/><circle cx="496" cy="786" r="2.4" opacity=".9"/>
-    <circle cx="588" cy="564" r="9" opacity=".14"/><circle cx="588" cy="564" r="2.4" opacity=".9"/>
-    <circle cx="1309" cy="728" r="9" opacity=".14"/><circle cx="1309" cy="728" r="2.4" opacity=".9"/>
-    <circle cx="666" cy="757" r="9" opacity=".14"/><circle cx="666" cy="757" r="2.4" opacity=".9"/>
-    <circle cx="210" cy="598" r="9" opacity=".14"/><circle cx="210" cy="598" r="2.4" opacity=".9"/>
-    <circle cx="244" cy="666" r="9" opacity=".14"/><circle cx="244" cy="666" r="2.4" opacity=".9"/>
-    <circle cx="1253" cy="885" r="9" opacity=".14"/><circle cx="1253" cy="885" r="2.4" opacity=".9"/>
-    <circle cx="557" cy="567" r="9" opacity=".14"/><circle cx="557" cy="567" r="2.4" opacity=".9"/>
-    <circle cx="1291" cy="748" r="9" opacity=".14"/><circle cx="1291" cy="748" r="2.4" opacity=".9"/>
-    <circle cx="821" cy="878" r="9" opacity=".14"/><circle cx="821" cy="878" r="2.4" opacity=".9"/>
-    <circle cx="988" cy="625" r="9" opacity=".14"/><circle cx="988" cy="625" r="2.4" opacity=".9"/>
-    <circle cx="1262" cy="807" r="9" opacity=".14"/><circle cx="1262" cy="807" r="2.4" opacity=".9"/>
-    <circle cx="1236" cy="629" r="9" opacity=".14"/><circle cx="1236" cy="629" r="2.4" opacity=".9"/>
-  </g>
-  <path d="M692 1010C715 958 681 937 674 905" fill="none" stroke="#4a7c78" stroke-width="2.1" stroke-linecap="round"/>
-  <ellipse cx="663" cy="952" rx="10" ry="3.5" transform="rotate(28 663 952)" fill="#4a7c78"/>
-  <ellipse cx="685" cy="952" rx="10" ry="3.5" transform="rotate(-28 685 952)" fill="#4a7c78"/>
-  <use href="#bloom" fill="#d68fb8" stroke="#8d80ae" stroke-width="1" transform="translate(674 905) rotate(-4) scale(0.71)"/>
-  <path d="M683 1010C682 961 689 942 701 913" fill="none" stroke="#4a7c78" stroke-width="2.1" stroke-linecap="round"/>
-  <ellipse cx="690" cy="956" rx="10" ry="3.6" transform="rotate(28 690 956)" fill="#4a7c78"/>
-  <ellipse cx="713" cy="956" rx="10" ry="3.6" transform="rotate(-28 713 956)" fill="#4a7c78"/>
-  <use href="#bloom" fill="#7fa8d8" stroke="#8d80ae" stroke-width="1" transform="translate(701 913) rotate(18) scale(0.71)"/>
-  <path d="M1090 1010C1089 934 1128 904 1119 858" fill="none" stroke="#4a7c78" stroke-width="2.2" stroke-linecap="round"/>
-  <ellipse cx="1108" cy="926" rx="10" ry="3.7" transform="rotate(28 1108 926)" fill="#4a7c78"/>
-  <ellipse cx="1131" cy="926" rx="10" ry="3.7" transform="rotate(-28 1131 926)" fill="#4a7c78"/>
-  <use href="#bloom" fill="#7fa8d8" stroke="#8d80ae" stroke-width="1" transform="translate(1119 858) rotate(6) scale(0.74)"/>
-  <path d="M898 1010C887 937 911 908 918 864" fill="none" stroke="#4a7c78" stroke-width="2.3" stroke-linecap="round"/>
-  <ellipse cx="905" cy="930" rx="11" ry="3.8" transform="rotate(28 905 930)" fill="#4a7c78"/>
-  <ellipse cx="930" cy="930" rx="11" ry="3.8" transform="rotate(-28 930 930)" fill="#4a7c78"/>
-  <use href="#bloom" fill="#e8e4f4" stroke="#8d80ae" stroke-width="1" transform="translate(918 864) rotate(6) scale(0.76)"/>
-  <path d="M607 1010C608 957 600 936 595 904" fill="none" stroke="#4a7c78" stroke-width="2.4" stroke-linecap="round"/>
-  <ellipse cx="583" cy="952" rx="11" ry="4.0" transform="rotate(28 583 952)" fill="#4a7c78"/>
-  <ellipse cx="608" cy="952" rx="11" ry="4.0" transform="rotate(-28 608 952)" fill="#4a7c78"/>
-  <use href="#bloom" fill="#d68fb8" stroke="#8d80ae" stroke-width="1" transform="translate(595 904) rotate(12) scale(0.79)"/>
-  <path d="M739 1010C734 950 735 927 724 891" fill="none" stroke="#4a7c78" stroke-width="2.4" stroke-linecap="round"/>
-  <ellipse cx="711" cy="944" rx="11" ry="4.1" transform="rotate(28 711 944)" fill="#4a7c78"/>
-  <ellipse cx="737" cy="944" rx="11" ry="4.1" transform="rotate(-28 737 944)" fill="#4a7c78"/>
-  <use href="#bloom" fill="#d68fb8" stroke="#8d80ae" stroke-width="1" transform="translate(724 891) rotate(-15) scale(0.81)"/>
-  <path d="M786 1010C765 961 779 942 762 912" fill="none" stroke="#4a7c78" stroke-width="2.4" stroke-linecap="round"/>
-  <ellipse cx="749" cy="956" rx="11" ry="4.1" transform="rotate(28 749 956)" fill="#4a7c78"/>
-  <ellipse cx="775" cy="956" rx="11" ry="4.1" transform="rotate(-28 775 956)" fill="#4a7c78"/>
-  <use href="#bloom" fill="#e8e4f4" stroke="#8d80ae" stroke-width="1" transform="translate(762 912) rotate(-10) scale(0.81)"/>
-  <path d="M666 1010C648 936 651 906 653 862" fill="none" stroke="#4a7c78" stroke-width="2.6" stroke-linecap="round"/>
-  <ellipse cx="639" cy="929" rx="12" ry="4.3" transform="rotate(28 639 929)" fill="#4a7c78"/>
-  <ellipse cx="666" cy="929" rx="12" ry="4.3" transform="rotate(-28 666 929)" fill="#4a7c78"/>
-  <use href="#bloom" fill="#e8e4f4" stroke="#8d80ae" stroke-width="1" transform="translate(653 862) rotate(17) scale(0.86)"/>
-  <path d="M1031 1010C1052 964 1019 946 1024 919" fill="none" stroke="#4a7c78" stroke-width="2.6" stroke-linecap="round"/>
-  <ellipse cx="1010" cy="960" rx="12" ry="4.3" transform="rotate(28 1010 960)" fill="#4a7c78"/>
-  <ellipse cx="1038" cy="960" rx="12" ry="4.3" transform="rotate(-28 1038 960)" fill="#4a7c78"/>
-  <use href="#bloom" fill="#7fa8d8" stroke="#8d80ae" stroke-width="1" transform="translate(1024 919) rotate(13) scale(0.86)"/>
-  <path d="M1023 1010C1041 943 1030 917 1018 877" fill="none" stroke="#4a7c78" stroke-width="2.6" stroke-linecap="round"/>
-  <ellipse cx="1004" cy="937" rx="12" ry="4.4" transform="rotate(28 1004 937)" fill="#4a7c78"/>
-  <ellipse cx="1033" cy="937" rx="12" ry="4.4" transform="rotate(-28 1033 937)" fill="#4a7c78"/>
-  <use href="#bloom" fill="#e8e4f4" stroke="#8d80ae" stroke-width="1" transform="translate(1018 877) rotate(-7) scale(0.88)"/>
-  <path d="M118 1010C117 790 98 702 92 570" fill="none" stroke="#4a7c78" stroke-width="2.7" stroke-linecap="round"/>
-  <ellipse cx="77" cy="768" rx="13" ry="4.6" transform="rotate(28 77 768)" fill="#4a7c78"/>
-  <ellipse cx="106" cy="768" rx="13" ry="4.6" transform="rotate(-28 106 768)" fill="#4a7c78"/>
-  <use href="#bloom" fill="#e8e4f4" stroke="#8d80ae" stroke-width="1" transform="translate(92 570) rotate(8) scale(0.91)"/>
-  <path d="M636 1010C647 951 666 928 654 893" fill="none" stroke="#4a7c78" stroke-width="2.8" stroke-linecap="round"/>
-  <ellipse cx="639" cy="945" rx="13" ry="4.7" transform="rotate(28 639 945)" fill="#4a7c78"/>
-  <ellipse cx="669" cy="945" rx="13" ry="4.7" transform="rotate(-28 669 945)" fill="#4a7c78"/>
-  <use href="#bloom" fill="#e8e4f4" stroke="#8d80ae" stroke-width="1" transform="translate(654 893) rotate(3) scale(0.94)"/>
-  <path d="M1275 1010C1286 804 1255 722 1267 598" fill="none" stroke="#4a7c78" stroke-width="2.9" stroke-linecap="round"/>
-  <ellipse cx="1252" cy="784" rx="13" ry="4.8" transform="rotate(28 1252 784)" fill="#4a7c78"/>
-  <ellipse cx="1282" cy="784" rx="13" ry="4.8" transform="rotate(-28 1282 784)" fill="#4a7c78"/>
-  <use href="#bloom" fill="#d68fb8" stroke="#8d80ae" stroke-width="1" transform="translate(1267 598) rotate(2) scale(0.95)"/>
-  <path d="M1578 1010C1602 833 1573 762 1554 656" fill="none" stroke="#4a7c78" stroke-width="2.9" stroke-linecap="round"/>
-  <ellipse cx="1539" cy="815" rx="13" ry="4.8" transform="rotate(28 1539 815)" fill="#4a7c78"/>
-  <ellipse cx="1569" cy="815" rx="13" ry="4.8" transform="rotate(-28 1569 815)" fill="#4a7c78"/>
-  <use href="#bloom" fill="#d68fb8" stroke="#8d80ae" stroke-width="1" transform="translate(1554 656) rotate(16) scale(0.96)"/>
-  <path d="M891 1010C905 958 881 937 889 906" fill="none" stroke="#4a7c78" stroke-width="2.9" stroke-linecap="round"/>
-  <ellipse cx="873" cy="953" rx="13" ry="4.8" transform="rotate(28 873 953)" fill="#4a7c78"/>
-  <ellipse cx="904" cy="953" rx="13" ry="4.8" transform="rotate(-28 904 953)" fill="#4a7c78"/>
-  <use href="#bloom" fill="#d68fb8" stroke="#8d80ae" stroke-width="1" transform="translate(889 906) rotate(15) scale(0.96)"/>
-  <path d="M463 1010C481 922 433 887 439 834" fill="none" stroke="#4a7c78" stroke-width="3.0" stroke-linecap="round"/>
-  <ellipse cx="423" cy="913" rx="14" ry="4.9" transform="rotate(28 423 913)" fill="#4a7c78"/>
-  <ellipse cx="455" cy="913" rx="14" ry="4.9" transform="rotate(-28 455 913)" fill="#4a7c78"/>
-  <use href="#bloom" fill="#d68fb8" stroke="#8d80ae" stroke-width="1" transform="translate(439 834) rotate(2) scale(0.99)"/>
-  <path d="M167 1010C164 865 194 807 192 720" fill="none" stroke="#4a7c78" stroke-width="3.0" stroke-linecap="round"/>
-  <ellipse cx="176" cy="851" rx="14" ry="5.0" transform="rotate(28 176 851)" fill="#4a7c78"/>
-  <ellipse cx="208" cy="851" rx="14" ry="5.0" transform="rotate(-28 208 851)" fill="#4a7c78"/>
-  <use href="#bloom" fill="#e8e4f4" stroke="#8d80ae" stroke-width="1" transform="translate(192 720) rotate(-14) scale(0.99)"/>
-  <path d="M427 1010C427 811 392 731 411 611" fill="none" stroke="#4a7c78" stroke-width="3.0" stroke-linecap="round"/>
-  <ellipse cx="395" cy="791" rx="14" ry="5.0" transform="rotate(28 395 791)" fill="#4a7c78"/>
-  <ellipse cx="427" cy="791" rx="14" ry="5.0" transform="rotate(-28 427 791)" fill="#4a7c78"/>
-  <use href="#bloom" fill="#d68fb8" stroke="#8d80ae" stroke-width="1" transform="translate(411 611) rotate(13) scale(1.01)"/>
-  <path d="M79 1010C57 843 72 776 60 675" fill="none" stroke="#4a7c78" stroke-width="3.2" stroke-linecap="round"/>
-  <ellipse cx="43" cy="826" rx="15" ry="5.4" transform="rotate(28 43 826)" fill="#4a7c78"/>
-  <ellipse cx="78" cy="826" rx="15" ry="5.4" transform="rotate(-28 78 826)" fill="#4a7c78"/>
-  <use href="#bloom" fill="#7fa8d8" stroke="#8d80ae" stroke-width="1" transform="translate(60 675) rotate(-13) scale(1.07)"/>
-  <path d="M58 1010C50 857 89 795 78 703" fill="none" stroke="#4a7c78" stroke-width="3.2" stroke-linecap="round"/>
-  <ellipse cx="61" cy="841" rx="15" ry="5.4" transform="rotate(28 61 841)" fill="#4a7c78"/>
-  <ellipse cx="95" cy="841" rx="15" ry="5.4" transform="rotate(-28 95 841)" fill="#4a7c78"/>
-  <use href="#bloom" fill="#e8e4f4" stroke="#8d80ae" stroke-width="1" transform="translate(78 703) rotate(8) scale(1.08)"/>
-  <path d="M1148 1010C1131 801 1171 718 1170 592" fill="none" stroke="#4a7c78" stroke-width="3.2" stroke-linecap="round"/>
-  <ellipse cx="1153" cy="780" rx="15" ry="5.4" transform="rotate(28 1153 780)" fill="#4a7c78"/>
-  <ellipse cx="1187" cy="780" rx="15" ry="5.4" transform="rotate(-28 1187 780)" fill="#4a7c78"/>
-  <use href="#bloom" fill="#d68fb8" stroke="#8d80ae" stroke-width="1" transform="translate(1170 592) rotate(9) scale(1.08)"/>
-  <path d="M418 1010C435 871 413 815 405 732" fill="none" stroke="#4a7c78" stroke-width="3.3" stroke-linecap="round"/>
-  <ellipse cx="388" cy="857" rx="15" ry="5.5" transform="rotate(28 388 857)" fill="#4a7c78"/>
-  <ellipse cx="423" cy="857" rx="15" ry="5.5" transform="rotate(-28 423 857)" fill="#4a7c78"/>
-  <use href="#bloom" fill="#d68fb8" stroke="#8d80ae" stroke-width="1" transform="translate(405 732) rotate(10) scale(1.10)"/>
-  <path d="M1395 1010C1395 858 1386 797 1368 705" fill="none" stroke="#4a7c78" stroke-width="3.8" stroke-linecap="round"/>
-  <ellipse cx="1348" cy="842" rx="18" ry="6.3" transform="rotate(28 1348 842)" fill="#4a7c78"/>
-  <ellipse cx="1388" cy="842" rx="18" ry="6.3" transform="rotate(-28 1388 842)" fill="#4a7c78"/>
-  <use href="#bloom" fill="#e8e4f4" stroke="#8d80ae" stroke-width="1" transform="translate(1368 705) rotate(4) scale(1.26)"/>
-  <path d="M1276 1010C1262 888 1302 839 1301 766" fill="none" stroke="#4a7c78" stroke-width="3.9" stroke-linecap="round"/>
-  <ellipse cx="1280" cy="876" rx="18" ry="6.5" transform="rotate(28 1280 876)" fill="#4a7c78"/>
-  <ellipse cx="1322" cy="876" rx="18" ry="6.5" transform="rotate(-28 1322 876)" fill="#4a7c78"/>
-  <use href="#bloom" fill="#d68fb8" stroke="#8d80ae" stroke-width="1" transform="translate(1301 766) rotate(-1) scale(1.31)"/>
-  <path d="M1392 1010C1404 839 1411 770 1405 667" fill="none" stroke="#4a7c78" stroke-width="3.9" stroke-linecap="round"/>
-  <ellipse cx="1384" cy="821" rx="18" ry="6.5" transform="rotate(28 1384 821)" fill="#4a7c78"/>
-  <ellipse cx="1426" cy="821" rx="18" ry="6.5" transform="rotate(-28 1426 821)" fill="#4a7c78"/>
-  <use href="#bloom" fill="#7fa8d8" stroke="#8d80ae" stroke-width="1" transform="translate(1405 667) rotate(-17) scale(1.31)"/>
-  <path d="M144 1010C162 900 145 856 143 791" fill="none" stroke="#4a7c78" stroke-width="4.0" stroke-linecap="round"/>
-  <ellipse cx="122" cy="889" rx="18" ry="6.6" transform="rotate(28 122 889)" fill="#4a7c78"/>
-  <ellipse cx="164" cy="889" rx="18" ry="6.6" transform="rotate(-28 164 889)" fill="#4a7c78"/>
-  <use href="#bloom" fill="#e8e4f4" stroke="#8d80ae" stroke-width="1" transform="translate(143 791) rotate(1) scale(1.32)"/>
-  <path d="M437 1010C431 909 462 868 448 807" fill="none" stroke="#4a7c78" stroke-width="4.0" stroke-linecap="round"/>
-  <ellipse cx="427" cy="898" rx="19" ry="6.6" transform="rotate(28 427 898)" fill="#4a7c78"/>
-  <ellipse cx="469" cy="898" rx="19" ry="6.6" transform="rotate(-28 469 898)" fill="#4a7c78"/>
-  <use href="#bloom" fill="#d68fb8" stroke="#8d80ae" stroke-width="1" transform="translate(448 807) rotate(-18) scale(1.32)"/>
-  <path d="M1578 1010C1563 788 1568 699 1554 566" fill="none" stroke="#4a7c78" stroke-width="4.0" stroke-linecap="round"/>
-  <ellipse cx="1532" cy="766" rx="19" ry="6.7" transform="rotate(28 1532 766)" fill="#4a7c78"/>
-  <ellipse cx="1575" cy="766" rx="19" ry="6.7" transform="rotate(-28 1575 766)" fill="#4a7c78"/>
-  <use href="#bloom" fill="#d68fb8" stroke="#8d80ae" stroke-width="1" transform="translate(1554 566) rotate(-17) scale(1.35)"/>
-  <path d="M1370 1010C1371 817 1345 740 1342 624" fill="none" stroke="#4a7c78" stroke-width="4.2" stroke-linecap="round"/>
-  <ellipse cx="1319" cy="798" rx="19" ry="6.9" transform="rotate(28 1319 798)" fill="#4a7c78"/>
-  <ellipse cx="1364" cy="798" rx="19" ry="6.9" transform="rotate(-28 1364 798)" fill="#4a7c78"/>
-  <use href="#bloom" fill="#d68fb8" stroke="#8d80ae" stroke-width="1" transform="translate(1342 624) rotate(11) scale(1.39)"/>
-  <path d="M210 1010C212 831 228 760 228 653" fill="none" stroke="#4a7c78" stroke-width="4.2" stroke-linecap="round"/>
-  <ellipse cx="206" cy="813" rx="20" ry="7.1" transform="rotate(28 206 813)" fill="#4a7c78"/>
-  <ellipse cx="251" cy="813" rx="20" ry="7.1" transform="rotate(-28 251 813)" fill="#4a7c78"/>
-  <use href="#bloom" fill="#7fa8d8" stroke="#8d80ae" stroke-width="1" transform="translate(228 653) rotate(3) scale(1.41)"/>
-  <path d="M1461 1010C1437 911 1473 871 1454 812" fill="none" stroke="#4a7c78" stroke-width="4.2" stroke-linecap="round"/>
-  <ellipse cx="1432" cy="901" rx="20" ry="7.1" transform="rotate(28 1432 901)" fill="#4a7c78"/>
-  <ellipse cx="1477" cy="901" rx="20" ry="7.1" transform="rotate(-28 1477 901)" fill="#4a7c78"/>
-  <use href="#bloom" fill="#e8e4f4" stroke="#8d80ae" stroke-width="1" transform="translate(1454 812) rotate(-15) scale(1.42)"/>
-  <path d="M141 1010C136 812 152 732 140 613" fill="none" stroke="#4a7c78" stroke-width="4.3" stroke-linecap="round"/>
-  <ellipse cx="117" cy="792" rx="20" ry="7.1" transform="rotate(28 117 792)" fill="#4a7c78"/>
-  <ellipse cx="162" cy="792" rx="20" ry="7.1" transform="rotate(-28 162 792)" fill="#4a7c78"/>
-  <use href="#bloom" fill="#7fa8d8" stroke="#8d80ae" stroke-width="1" transform="translate(140 613) rotate(-12) scale(1.42)"/>
-  <path d="M1517 1010C1517 843 1521 777 1513 677" fill="none" stroke="#4a7c78" stroke-width="4.4" stroke-linecap="round"/>
-  <ellipse cx="1490" cy="827" rx="20" ry="7.3" transform="rotate(28 1490 827)" fill="#4a7c78"/>
-  <ellipse cx="1537" cy="827" rx="20" ry="7.3" transform="rotate(-28 1537 827)" fill="#4a7c78"/>
-  <use href="#bloom" fill="#d68fb8" stroke="#8d80ae" stroke-width="1" transform="translate(1513 677) rotate(3) scale(1.45)"/>
-  <path d="M1394 1010C1396 853 1417 790 1420 696" fill="none" stroke="#4a7c78" stroke-width="4.6" stroke-linecap="round"/>
-  <ellipse cx="1396" cy="837" rx="21" ry="7.6" transform="rotate(28 1396 837)" fill="#4a7c78"/>
-  <ellipse cx="1445" cy="837" rx="21" ry="7.6" transform="rotate(-28 1445 837)" fill="#4a7c78"/>
-  <use href="#bloom" fill="#e8e4f4" stroke="#8d80ae" stroke-width="1" transform="translate(1420 696) rotate(-8) scale(1.53)"/>
 </svg>
