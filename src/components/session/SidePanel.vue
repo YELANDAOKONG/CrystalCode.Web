@@ -23,6 +23,8 @@ function activityText(id: string): string {
   switch (now.kind) {
     case 'tool':
       return t('child.activity.tool', { name: now.name })
+    case 'uploading':
+      return t('progress.uploading')
     case 'writing':
       return t('child.activity.writing')
     case 'thinking':

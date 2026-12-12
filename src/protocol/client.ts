@@ -431,10 +431,9 @@ export class CrystalClient {
     if (contentType) headers['Content-Type'] = contentType
     if (authenticated && this.options.token) headers.Authorization = `Bearer ${this.options.token}`
 
-    // The event stream is meant to stay open, so only ordinary requests time
-    // out. Without a limit a server that stops answering leaves the control
-    // that sent the request spinning for as long as the page lives.
-    const limited = path.startsWith('/events') ? signal : withTimeout(signal, REQUEST_TIMEOUT_MS)
+    // The event stream stays open. Media transfers get longer than JSON requests.
+    const timeout = path.startsWith('/resources/') ? MEDIA_TIMEOUT_MS : REQUEST_TIMEOUT_MS
+    const limited = path.startsWith('/events') ? signal : withTimeout(signal, timeout)
     const init: RequestInitWithSpace = { method, headers, body, signal: limited, mode: 'cors', credentials: 'omit', cache: 'no-store' }
     if (this.options.targetAddressSpace) init.targetAddressSpace = this.options.targetAddressSpace
 
@@ -456,6 +455,7 @@ export class CrystalClient {
 }
 
 const REQUEST_TIMEOUT_MS = 30_000
+const MEDIA_TIMEOUT_MS = 5 * 60 * 1000
 
 /** The caller's signal, plus a limit. A chat turn runs on the stream, so no request waits this long. */
 function withTimeout(signal: AbortSignal | undefined, ms: number): AbortSignal {

@@ -143,7 +143,10 @@ Session:
   files. The attachment list sits above the editable text and shows upload
   status, retry, and removal. Ctrl+Z and Cmd+Z edit the text only. A selected
   file keeps its insertion position when the message is sent. Sending waits
-  for uploads and requires a failed upload to be retried or removed.
+  for uploads and requires a failed upload to be retried or removed. The
+  server decides which attachment sizes it accepts for the active model.
+  The progress row shows Uploading while the server prepares provider files,
+  including after a reconnect during that activity.
 - Open attachment previews from a draft, message, or tool result. Images
   open full-size. Audio and video use the browser's playback controls.
   Plain text opens in the dialog. PDF opens in the browser's viewer.

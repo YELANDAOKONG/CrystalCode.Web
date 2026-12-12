@@ -270,6 +270,7 @@ export class SessionModel {
         break
       case 'turn.finished': {
         this.turnActive = false
+        if (this.activity === 'uploading' || this.activity === 'waiting_for_model') this.activity = 'idle'
         this.commitRound()
         this.round.reset(false)
         this.live = null
@@ -344,6 +345,7 @@ export class SessionModel {
       case 'error':
         if (d.turnFailure === true) {
           this.turnActive = false
+          if (this.activity === 'uploading' || this.activity === 'waiting_for_model') this.activity = 'idle'
           this.commitRound()
           this.resetRound(false)
           this.setStep(null)
@@ -451,6 +453,11 @@ export class SessionModel {
     this.childRounds.set(id, round)
     let next: ChildTrace | null = null
     switch (event.type) {
+      case 'activity.changed': {
+        const uploading = d.activity === 'uploading'
+        if (uploading !== trace.uploading) next = { ...trace, uploading }
+        break
+      }
       case 'stream.text':
       case 'stream.reasoning':
       case 'stream.tool-call':
@@ -482,7 +489,7 @@ export class SessionModel {
 
   private startTrace(id: string, invocationId: string, complete: boolean): ChildTrace {
     this.childRounds.set(id, new RoundAssembler())
-    const trace: ChildTrace = { invocationId, items: [], live: null, errors: [], complete, settled: false }
+    const trace: ChildTrace = { invocationId, items: [], live: null, errors: [], uploading: false, complete, settled: false }
     this.setTrace(id, trace)
     return trace
   }

@@ -28,8 +28,6 @@ export interface TextEdit {
   deletion?: 'backward' | 'forward'
 }
 
-export const MAX_ATTACHMENT_BYTES = 20 * 1024 * 1024
-
 // The picker suggests the Server's supported formats. The Server validates the bytes.
 const extensions: Record<ResourceKind, string[]> = {
   image: ['png', 'jpg', 'jpeg', 'gif', 'webp'],

@@ -8,6 +8,7 @@ import { displayToken } from './display-case'
 
 export type Step =
   | { kind: 'waiting' }
+  | { kind: 'uploading' }
   | { kind: 'thinking' }
   | { kind: 'writing' }
   | { kind: 'calling'; name: string }
@@ -42,6 +43,8 @@ export function stepForActivity(activity: string): Step | null {
       return { kind: 'compacting' }
     case 'naming_topic':
       return { kind: 'naming-topic' }
+    case 'uploading':
+      return { kind: 'uploading' }
     case 'waiting_for_model':
       return { kind: 'waiting' }
     case 'checking_objective':
@@ -54,6 +57,7 @@ export function stepForActivity(activity: string): Step | null {
 }
 
 const ACTIVITY_STEPS = new Set<Step['kind']>([
+  'uploading',
   'compacting',
   'naming-topic',
   'loading-tools',
@@ -136,6 +140,8 @@ export function describeProgress(step: Step | null, interactions: Interaction[],
   switch (step.kind) {
     case 'waiting':
       return plain('progress.waiting')
+    case 'uploading':
+      return plain('progress.uploading')
     case 'thinking':
       return plain('progress.thinking')
     case 'writing':

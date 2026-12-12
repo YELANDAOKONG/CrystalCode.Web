@@ -4,10 +4,9 @@ import { server } from '@/app/server'
 import { t } from '@/i18n'
 import type { AttachmentPart, ContentPart, MessageContent } from '@/protocol/types'
 import {
-  composeParts, draftFromParts, MAX_ATTACHMENT_BYTES, resourceKind,
+  composeParts, draftFromParts, resourceKind,
   type AttachmentDraft, type DraftAttachment, type Placement,
 } from '@/session/attachment'
-import { formatBytes } from '@/session/draft-size'
 
 const emptyDraft = (): AttachmentDraft => ({ text: '', placements: [] })
 
@@ -100,10 +99,6 @@ export function useComposerAttachments() {
       const kind = resourceKind(file)
       if (!kind) {
         toast.error(t('composer.attach.unsupported', { name: file.name }))
-        continue
-      }
-      if (file.size > MAX_ATTACHMENT_BYTES) {
-        toast.error(t('composer.attach.tooLarge', { name: file.name, limit: formatBytes(MAX_ATTACHMENT_BYTES) }))
         continue
       }
 

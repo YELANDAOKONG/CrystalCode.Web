@@ -331,7 +331,7 @@ The client reports the matching failure; it cannot fix any of them.
   stored model that left the catalog) appears only while current and is never
   offered as a change.
 - Progress. `activity.changed` reports loading, compaction, topic naming,
-  model waiting, pursue, and idle activities. `loading.progressed` names the
+  provider uploads, model waiting, pursue, and idle activities. `loading.progressed` names the
   tool set, plugin, or MCP server being loaded; a snapshot retains only the
   activity, so the name is unavailable after refresh until another event. The
   progress row reads everything else from events the way the terminal does
@@ -383,7 +383,10 @@ The client reports the matching failure; it cannot fix any of them.
   or awaiting recovery. The client can upload them again if an accepted
   prompt releases their drafts on the server.
 - Upload and preview use `/resources/{kind}` and `/resources/{kind}/{number}`
-  with the same client identity as submission. Draft cleanup and mixed
+  with the same client identity as submission. The server applies its current
+  model's size limits and the browser presents the returned error detail.
+  Media transfers have a longer request timeout than JSON operations.
+  Draft cleanup and mixed
   submissions send `content` arrays. Restored transcript items, tool results,
   recalls, and queue items use the same parts. An image URL from a message
   remains an explicit link. The client revokes blob URLs when previews or
