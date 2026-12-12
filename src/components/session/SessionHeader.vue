@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { Download, Ellipsis, LibraryBig, PanelRight, Settings } from '@lucide/vue'
+import { Download, Ellipsis, Languages, LibraryBig, Moon, PanelRight, Settings, Sun, SunMoon } from '@lucide/vue'
 import { server } from '@/app/server'
 import LanguageMenu from '@/components/common/LanguageMenu.vue'
 import LogoMark from '@/components/common/LogoMark.vue'
@@ -22,13 +22,14 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { useHeaderTitleSetting } from '@/composables/header-title'
 import { t, useLocale, type Locale } from '@/i18n'
-import { useTheme, type ThemeSetting } from '@/theme/theme'
+import { useTheme, type ColorMode } from '@/theme/theme'
 
 defineProps<{ panelOpen: boolean }>()
 const emit = defineEmits<{ togglePanel: []; openSettings: []; openCatalog: [] }>()
 
 const { locale, setLocale, locales } = useLocale()
-const { theme, setTheme } = useTheme()
+const { colorMode, setColorMode } = useTheme()
+const colorModeIcons = { auto: SunMoon, light: Sun, dark: Moon }
 const model = server.model
 const { headerTitle } = useHeaderTitleSetting()
 
@@ -147,18 +148,29 @@ async function download(format: 'markdown' | 'json'): Promise<void> {
         <DropdownMenuSeparator v-if="hasCatalog || server.can('GET /export')" />
         <DropdownMenuGroup>
           <DropdownMenuSub>
-            <DropdownMenuSubTrigger>{{ t('common.language') }}</DropdownMenuSubTrigger>
+            <DropdownMenuSubTrigger class="min-h-10">
+              <Languages aria-hidden="true" />
+              {{ t('common.language') }}
+            </DropdownMenuSubTrigger>
             <DropdownMenuSubContent>
               <DropdownMenuRadioGroup :model-value="locale" @update:model-value="setLocale($event as Locale)">
-                <DropdownMenuRadioItem v-for="item in locales" :key="item.id" :value="item.id" :lang="item.htmlLang">{{ item.label }}</DropdownMenuRadioItem>
+                <DropdownMenuRadioItem v-for="item in locales" :key="item.id" :value="item.id" :lang="item.htmlLang" class="min-h-10">
+                  {{ item.label }}
+                </DropdownMenuRadioItem>
               </DropdownMenuRadioGroup>
             </DropdownMenuSubContent>
           </DropdownMenuSub>
           <DropdownMenuSub>
-            <DropdownMenuSubTrigger>{{ t('common.theme') }}</DropdownMenuSubTrigger>
+            <DropdownMenuSubTrigger class="min-h-10">
+              <component :is="colorModeIcons[colorMode]" aria-hidden="true" />
+              {{ t('common.theme') }}
+            </DropdownMenuSubTrigger>
             <DropdownMenuSubContent>
-              <DropdownMenuRadioGroup :model-value="theme" @update:model-value="setTheme($event as ThemeSetting)">
-                <DropdownMenuRadioItem v-for="value in ['auto', 'light', 'dark'] as const" :key="value" :value="value">{{ t(`common.theme.${value}`) }}</DropdownMenuRadioItem>
+              <DropdownMenuRadioGroup :model-value="colorMode" @update:model-value="setColorMode($event as ColorMode)">
+                <DropdownMenuRadioItem v-for="(modeIcon, value) in colorModeIcons" :key="value" :value="value" class="min-h-10">
+                  <component :is="modeIcon" aria-hidden="true" />
+                  {{ t(`common.theme.${value}`) }}
+                </DropdownMenuRadioItem>
               </DropdownMenuRadioGroup>
             </DropdownMenuSubContent>
           </DropdownMenuSub>
