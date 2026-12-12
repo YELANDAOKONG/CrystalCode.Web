@@ -261,6 +261,19 @@ The manifest launches the site root in a standalone window. The 192 px and
 `theme/favicon.ts`. The installed app starts through the ordinary page entry
 point and uses the same connection flow.
 
+The production build generates a versioned service worker from the build
+output and the fixed public assets. Standalone launches register it after
+page load. The worker downloads its list sequentially and activates after the
+full version is cached. A completed update waits for the old clients to close
+before replacing the previous cache. Browser tabs on the same origin can
+share an existing registration.
+
+The worker serves the cached entry page and exact same-origin asset URLs
+from the build list. API requests, `/config`, event streams, and external
+resources use the page's normal network path. The installed frontend can
+start when the public host is unavailable and still connect to a reachable
+LAN server through the existing browser permission and connection flow.
+
 ## Hosted mode
 
 A Crystal Code server may serve this page itself. The page then asks its own

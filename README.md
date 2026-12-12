@@ -41,6 +41,11 @@ Safari's Share menu, choose Add to Home Screen, and enable Open as Web App
 when shown. The installed app opens in its own window and connects to your
 Crystal Code server using the same setup as the browser page.
 
+Open the installed app while online and wait for the offline-ready notice
+before relying on it without internet access. The background download includes
+the bundled fonts and themes. A running Crystal Code server must still be
+reachable from the device, for example over Wi-Fi on the local network.
+
 ## Connecting from a browser
 
 - Start the server with `--allow-origin` naming the site you opened, for

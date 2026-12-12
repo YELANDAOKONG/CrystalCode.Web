@@ -196,7 +196,10 @@ Interface:
   page by page. Missing translations fall back to English.
 - A supporting browser can install Crystal Code as a standalone web app from
   the HTTPS site or a loopback address. Its installed icon always uses the
-  default Crystal Code mark. The app connects to a running server as usual.
+  default Crystal Code mark. On its first online launch in standalone mode,
+  the app prepares all bundled resources in the background and reports when
+  it can open without internet access. It can connect to a reachable LAN
+  server subject to the usual browser permissions.
 - Visual language follows `../CrystalCode.Website`: Archivo and IBM Plex Mono,
   the cool ivory, blue-gray, and ice palette, light, dark, and auto themes,
   the crystal mark. Planned; the current stylesheet is still the starter.
@@ -463,7 +466,7 @@ Forbidden:
 
 Not scheduled. Do not implement without a new decision.
 
-- Offline use and service worker.
+- Offline session history and queued submissions.
 - A browser-side permission to remember tokens beyond the tab.
 - A desktop or mobile wrapper.
 
