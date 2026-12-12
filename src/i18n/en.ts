@@ -611,6 +611,8 @@ export const en = {
   'settings.pride.artworkStyle.letter.help': 'A pink envelope with a heart-shaped wax seal rests beside dried flowers in sunlight or the warm glow of fairy lights.',
   'settings.pride.artworkStyle.wish': 'Star Wish',
   'settings.pride.artworkStyle.wish.help': 'A shooting star crosses a blue, pink, and white aurora above a still lake at first light or under the night sky.',
+  'settings.pride.artworkStyle.dream': 'Dream in the Clouds',
+  'settings.pride.artworkStyle.dream.help': 'A crescent moon and tiny hanging stars above a sea of blue, pink, and white clouds in daylight or under a violet night sky.',
   'settings.pride.font': 'Rounded font',
   'settings.pride.font.help': 'Show text in a rounded typeface.',
   'settings.pride.particles': 'Floating hearts and narutomaki',

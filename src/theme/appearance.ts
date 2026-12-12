@@ -23,6 +23,8 @@ import prideLetterDay from '@/assets/themes/pride/letter-day.svg'
 import prideLetterNight from '@/assets/themes/pride/letter-night.svg'
 import prideWishDay from '@/assets/themes/pride/wish-day.svg'
 import prideWishNight from '@/assets/themes/pride/wish-night.svg'
+import prideDreamDay from '@/assets/themes/pride/dream-day.svg'
+import prideDreamNight from '@/assets/themes/pride/dream-night.svg'
 import inkLandscape from '@/assets/themes/ink/landscape.svg?inline'
 import lavenderDay from '@/assets/themes/lavender/day.svg'
 import lavenderNight from '@/assets/themes/lavender/night.svg'
@@ -59,6 +61,7 @@ const PRIDE_ARTWORK: Record<PrideArtworkStyle, { day: string; night: string }> =
   plane: { day: pridePlaneDay, night: pridePlaneNight },
   letter: { day: prideLetterDay, night: prideLetterNight },
   wish: { day: prideWishDay, night: prideWishNight },
+  dream: { day: prideDreamDay, night: prideDreamNight },
 }
 const SLOTS: BackgroundSlot[] = ['shared', 'light', 'dark']
 const EMPTY: BackgroundSettings = { source: 'none', value: '', name: '', blur: 0 }

@@ -612,6 +612,8 @@ export const zhCn: Record<MessageKey, string> = {
   'settings.pride.artworkStyle.letter.help': '蓝、粉、白三色干花旁，粉色信封上印着爱心火漆。白天洒满阳光，夜晚亮起暖黄的小灯。',
   'settings.pride.artworkStyle.wish': '星愿',
   'settings.pride.artworkStyle.wish.help': '流星划过蓝、粉、白三色极光，湖面映着晨曦或星夜。',
+  'settings.pride.artworkStyle.dream': '云端梦境',
+  'settings.pride.artworkStyle.dream.help': '弯月悬在蓝、粉、白三色云海上，星星从云边垂下。白天是柔和的晴空，夜晚是深紫色的星空。',
   'settings.pride.font': '圆体字体',
   'settings.pride.font.help': '文字使用圆体显示。',
   'settings.pride.particles': '飘浮的爱心和鱼板',
