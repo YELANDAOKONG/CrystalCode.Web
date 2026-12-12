@@ -614,6 +614,8 @@ export const ja: Record<MessageKey, string> = {
   'settings.pride.artworkStyle.wish.help': '水色、ピンク、白のオーロラを流れ星が横切ります。静かな湖に映るのは、朝焼けや満天の星。',
   'settings.pride.artworkStyle.dream': '雲の上の夢',
   'settings.pride.artworkStyle.dream.help': '水色、ピンク、白の雲海に浮かぶ三日月と、雲の端からつり下がる小さな星。昼は淡い青空、夜は深い紫の星空です。',
+  'settings.pride.artworkStyle.sky': '晴れた空の下で',
+  'settings.pride.artworkStyle.sky.help': '雲の上で風になびくトランスジェンダーフラッグ。昼は陽の光が降り注ぎ、夜は月明かりが旗の縁を照らします。',
   'settings.pride.font': '丸みのある書体',
   'settings.pride.font.help': '丸みのある書体でテキストを表示します。',
   'settings.pride.particles': '漂うハートとなると巻き',

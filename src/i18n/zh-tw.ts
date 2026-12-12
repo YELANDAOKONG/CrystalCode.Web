@@ -614,6 +614,8 @@ export const zhTw: Record<MessageKey, string> = {
   'settings.pride.artworkStyle.wish.help': '流星劃過藍、粉、白三色極光，湖面映著晨曦或星夜。',
   'settings.pride.artworkStyle.dream': '雲端夢境',
   'settings.pride.artworkStyle.dream.help': '彎月懸在藍、粉、白三色雲海上，星星從雲邊垂下。白天是柔和的晴空，夜晚是深紫色的星空。',
+  'settings.pride.artworkStyle.sky': '晴空之下',
+  'settings.pride.artworkStyle.sky.help': '跨性別旗在雲端迎風舒展。白天陽光明亮，夜晚旗緣泛著柔和的月光。',
   'settings.pride.font': '圓體字型',
   'settings.pride.font.help': '文字使用圓體顯示。',
   'settings.pride.particles': '飄浮的愛心和魚板',

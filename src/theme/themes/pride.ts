@@ -15,8 +15,8 @@ export type PrideShape = 'mix' | 'heart' | 'sparkle' | 'naruto'
 const SHAPES: readonly PrideShape[] = ['mix', 'heart', 'sparkle', 'naruto']
 
 // Which built-in picture is drawn behind the interface.
-export type PrideArtworkStyle = 'classic' | 'ribbon' | 'dawn' | 'window' | 'garden' | 'plane' | 'letter' | 'wish' | 'dream'
-const ARTWORK_STYLES: readonly PrideArtworkStyle[] = ['classic', 'ribbon', 'dawn', 'window', 'garden', 'plane', 'letter', 'wish', 'dream']
+export type PrideArtworkStyle = 'classic' | 'ribbon' | 'dawn' | 'window' | 'garden' | 'plane' | 'letter' | 'wish' | 'dream' | 'sky'
+const ARTWORK_STYLES: readonly PrideArtworkStyle[] = ['classic', 'ribbon', 'dawn', 'window', 'garden', 'plane', 'letter', 'wish', 'dream', 'sky']
 
 // The working indicator. `spin` is the turning narutomaki and the default.
 export type PrideSpinnerStyle = 'spin' | 'beat' | 'orbit' | 'breathe'
