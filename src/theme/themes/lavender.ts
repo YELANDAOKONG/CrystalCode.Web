@@ -22,8 +22,8 @@ function save(key: string, value: string): void {
   savePreference(`lavender-${key}`, value)
 }
 
-function flag(key: string) {
-  const value = ref((read(key) ?? 'on') === 'on')
+function flag(key: string, fallback = true) {
+  const value = ref((read(key) ?? (fallback ? 'on' : 'off')) === 'on')
   return {
     current: value,
     set(next: boolean) {
@@ -59,9 +59,12 @@ function choice<T extends string>(key: string, options: readonly T[], fallback: 
   }
 }
 
-const font = flag('font')
+// The original serif switch stored 'on' for serif and 'off' for the page font.
+const font = choice('font', ['serif', 'default', 'rounded'] as const, read('font') === 'off' ? 'default' : 'serif')
+const roundedCorners = flag('rounded-corners', false)
 const preferences = {
   font,
+  roundedCorners,
   artwork: flag('artwork'),
   artworkFirst: flag('artwork-first'),
   particles: flag('particles'),
@@ -77,7 +80,8 @@ const preferences = {
 }
 
 watchEffect(() => {
-  document.documentElement.dataset.lavenderFont = font.current.value ? 'on' : 'off'
+  document.documentElement.dataset.lavenderFont = font.current.value
+  document.documentElement.dataset.lavenderCorners = roundedCorners.current.value ? 'on' : 'off'
 })
 
 export function useLavender() {

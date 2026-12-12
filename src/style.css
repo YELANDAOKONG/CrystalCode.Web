@@ -85,7 +85,7 @@
   font-display: swap;
 }
 
-/* Resource Han Rounded, for the Sakura and Pride themes only. The faces are declared here
+/* Resource Han Rounded for Sakura, Pride, and Lavender. The faces are declared here
    but the browser fetches one only when a page shows a character it covers, and
    the theme stacks them only while one of those themes is selected. Each region is a variable
    font covering weights 200 to 900; ROND 100 selects the rounded forms. */
@@ -441,6 +441,12 @@ body::before {
    the accent holds 5.2:1 on it by day. The finish below the palette is part
    of the theme: a softer radius, rose-tinted shadows, a petal-colored
    selection and scrollbar. */
+:root[data-palette='sakura'],
+:root[data-palette='pride'],
+:root[data-palette='lavender'][data-lavender-corners='on'] {
+  --radius: 0.875rem;
+}
+
 :root[data-palette='sakura'] {
   --pal-bg: light-dark(#fdf4f6, #1e111b);
   --pal-surface: light-dark(#faecef, #281824);
@@ -454,7 +460,6 @@ body::before {
   --site-button-bg: light-dark(#962750, #f7a0bd);
   --site-button-ink: light-dark(#fdf4f6, #1e111b);
 
-  --radius: 0.875rem;
   --site-menu-shadow: 0 18px 40px light-dark(rgb(164 52 91 / 0.18), rgb(0 0 0 / 0.5));
   --shadow-xs: 0 1px 2px 0 color-mix(in srgb, var(--site-accent) 14%, transparent);
   --shadow-sm: 0 1px 3px 0 color-mix(in srgb, var(--site-accent) 18%, transparent), 0 1px 2px -1px color-mix(in srgb, var(--site-accent) 14%, transparent);
@@ -482,7 +487,6 @@ body::before {
   --site-button-bg: light-dark(#8f2c60, #ffc1d7);
   --site-button-ink: light-dark(#fff, #241a30);
 
-  --radius: 0.875rem;
   --site-menu-shadow: 0 18px 40px light-dark(rgb(85 61 114 / 0.18), rgb(0 0 0 / 0.5));
   --shadow-xs: 0 1px 2px 0 color-mix(in srgb, var(--pride-blue) 22%, transparent);
   --shadow-sm: 0 1px 3px 0 color-mix(in srgb, var(--pride-blue) 26%, transparent), 0 1px 2px -1px color-mix(in srgb, var(--pride-pink) 24%, transparent);
@@ -578,42 +582,42 @@ html:lang(ja) {
   --mono: 'IBM Plex Mono', 'Noto Sans Mono', 'Noto Sans JP', ui-monospace, monospace;
 }
 
-/* The rounded stack, for Sakura and Pride. Each region's face covers Latin, kana, and Han in its own
+/* The shared rounded stack. Each region's face covers Latin, kana, and Han in its own
    glyph forms, so the page language picks the first one and the rest follow as
    fallbacks. English starts with the smallest face that has Latin, KR, so a
    first English page does not download the largest file. A later face is
    fetched only for a character the earlier ones lack. */
-:root:is([data-palette='sakura'][data-sakura-font='on'], [data-palette='pride'][data-pride-font='on']) {
+:root:is([data-palette='sakura'][data-sakura-font='on'], [data-palette='pride'][data-pride-font='on'], [data-palette='lavender'][data-lavender-font='rounded']) {
   --sans: 'Resource Han Rounded KR', 'Resource Han Rounded JP', 'Resource Han Rounded CN', 'Resource Han Rounded TW', 'Resource Han Rounded HK', 'Noto Sans', 'Noto Sans SC', 'Noto Sans TC', 'Noto Sans HK', 'Noto Sans JP', system-ui, sans-serif;
   font-variation-settings: 'ROND' 100;
 }
 
-:root:is([data-palette='sakura'][data-sakura-font='on'], [data-palette='pride'][data-pride-font='on']):lang(zh-CN) {
+:root:is([data-palette='sakura'][data-sakura-font='on'], [data-palette='pride'][data-pride-font='on'], [data-palette='lavender'][data-lavender-font='rounded']):lang(zh-CN) {
   --sans: 'Resource Han Rounded CN', 'Resource Han Rounded TW', 'Resource Han Rounded HK', 'Resource Han Rounded JP', 'Resource Han Rounded KR', 'Noto Sans', 'Noto Sans SC', 'Noto Sans TC', 'Noto Sans HK', 'Noto Sans JP', system-ui, sans-serif;
 }
 
-:root:is([data-palette='sakura'][data-sakura-font='on'], [data-palette='pride'][data-pride-font='on']):lang(ja) {
+:root:is([data-palette='sakura'][data-sakura-font='on'], [data-palette='pride'][data-pride-font='on'], [data-palette='lavender'][data-lavender-font='rounded']):lang(ja) {
   --sans: 'Resource Han Rounded JP', 'Resource Han Rounded KR', 'Resource Han Rounded CN', 'Resource Han Rounded TW', 'Resource Han Rounded HK', 'Noto Sans', 'Noto Sans JP', 'Noto Sans SC', 'Noto Sans TC', 'Noto Sans HK', system-ui, sans-serif;
 }
 
-:root:is([data-palette='sakura'][data-sakura-font='on'], [data-palette='pride'][data-pride-font='on']):lang(zh-TW) {
+:root:is([data-palette='sakura'][data-sakura-font='on'], [data-palette='pride'][data-pride-font='on'], [data-palette='lavender'][data-lavender-font='rounded']):lang(zh-TW) {
   --sans: 'Resource Han Rounded TW', 'Resource Han Rounded HK', 'Resource Han Rounded CN', 'Resource Han Rounded JP', 'Resource Han Rounded KR', 'Noto Sans', 'Noto Sans TC', 'Noto Sans SC', 'Noto Sans HK', 'Noto Sans JP', system-ui, sans-serif;
 }
 
-:root:is([data-palette='ink'][data-ink-font='on'], [data-palette='lavender'][data-lavender-font='on']) {
+:root:is([data-palette='ink'][data-ink-font='on'], [data-palette='lavender'][data-lavender-font='serif']) {
   --theme-serif-han: 'Songti SC', SimSun, 'Noto Serif CJK SC', 'Noto Sans SC';
   --sans: var(--theme-serif-latin, Georgia), 'Times New Roman', var(--theme-serif-han), 'Noto Sans', serif;
 }
 
-:root[data-palette='lavender'][data-lavender-font='on'] {
+:root[data-palette='lavender'][data-lavender-font='serif'] {
   --theme-serif-latin: Baskerville, Georgia;
 }
 
-:root:is([data-palette='ink'][data-ink-font='on'], [data-palette='lavender'][data-lavender-font='on']):lang(zh-TW) {
+:root:is([data-palette='ink'][data-ink-font='on'], [data-palette='lavender'][data-lavender-font='serif']):lang(zh-TW) {
   --theme-serif-han: 'Songti TC', PMingLiU, 'Noto Serif CJK TC', 'Noto Sans TC';
 }
 
-:root:is([data-palette='ink'][data-ink-font='on'], [data-palette='lavender'][data-lavender-font='on']):lang(ja) {
+:root:is([data-palette='ink'][data-ink-font='on'], [data-palette='lavender'][data-lavender-font='serif']):lang(ja) {
   --theme-serif-han: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif CJK JP', 'Noto Sans JP';
 }
 

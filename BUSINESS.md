@@ -248,13 +248,11 @@ Interface:
   hand-written Japanese line), and the mark becomes a flame built from square
   pixels in the accent orange that cool toward the tip. It is original pixel
   art, not a copy of the product's mark.
-  Sakura and Pride can also set a
+  Sakura, Pride, and Lavender can also set a
   font: Resource Han Rounded (SIL OFL 1.1), all five regions (CN, TW, HK, JP,
   KR), each a variable font of weights 200 to 900 with the rounded axis on.
-  Only a Sakura or Pride page using the rounded face downloads them, and a
-  region's file is fetched when a
-  character needs it. A switch in the Theme tab turns the rounded face off,
-  which restores the page's own faces and downloads nothing. Ink and Lavender
+  The browser fetches a region's file only when the rounded face is
+  selected and a character needs it. Ink and Lavender
   offer local serif faces. The other themes use the bundled Archivo and Noto
   faces.
   Custom themes may follow.
@@ -314,8 +312,10 @@ Interface:
   of lavender under a pale sun, and at dusk, the same field under a crescent
   moon with fireflies. The middle stays calm for the conversation. The artwork
   has its own opacity and panel blur settings, with a default blur of 5 px.
-  Lavender offers an optional book-style serif face that uses local fonts and
-  keeps code monospaced. Drifting buds, small blossoms, and leaves use the same
+  Lavender defaults to a local book-style serif. The Theme tab also offers
+  the default page font and the rounded font shared with Sakura and Pride.
+  Code stays monospaced. A separate switch, off by default, applies the
+  larger corner radius shared by Sakura and Pride. Drifting buds, small blossoms, and leaves use the same
   placement, count, speed, completion shower, and reduced-motion rules as Ink
   and Pride. The sprig mark appears in the header and browser tab. The progress
   indicator offers a swaying sprig, a breathing sprig, orbiting buds, and a
