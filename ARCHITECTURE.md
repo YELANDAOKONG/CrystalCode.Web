@@ -55,6 +55,9 @@ binding.
 | `i18n` | Hand-written message tables for `en`, `zh-cn`, `zh-tw`, `ja`, the lookup, and the fallback to English | Server-authored text |
 | `theme` | Design tokens, fonts, light, dark, and auto themes, the theme registry, bundled theme artwork and marks, theme preferences (a product theme's few switches live beside the combination themes' larger ones) | Behavior |
 
+Theme artwork lives in `src/assets/themes/<theme>/`. Bundled fonts live in
+`src/assets/fonts/`, including fonts shared by multiple themes.
+
 ## Runtime flow
 
 1. The operator enters an address and optionally a token. `connection`
