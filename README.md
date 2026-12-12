@@ -34,6 +34,13 @@ deployment is one public HTTPS site. Operators open it and type their own
 server address, public or on a local network. The same build can be served
 over HTTP on a local network.
 
+## Install the web app
+
+Open the HTTPS site and use your browser's install option. On iPhone, open
+Safari's Share menu, choose Add to Home Screen, and enable Open as Web App
+when shown. The installed app opens in its own window and connects to your
+Crystal Code server using the same setup as the browser page.
+
 ## Connecting from a browser
 
 - Start the server with `--allow-origin` naming the site you opened, for

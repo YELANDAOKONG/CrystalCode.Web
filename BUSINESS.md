@@ -194,6 +194,9 @@ Interface:
 
 - English is the source language. `zh-cn`, `zh-tw`, and `ja` are written by hand,
   page by page. Missing translations fall back to English.
+- A supporting browser can install Crystal Code as a standalone web app from
+  the HTTPS site or a loopback address. Its installed icon always uses the
+  default Crystal Code mark. The app connects to a running server as usual.
 - Visual language follows `../CrystalCode.Website`: Archivo and IBM Plex Mono,
   the cool ivory, blue-gray, and ice palette, light, dark, and auto themes,
   the crystal mark. Planned; the current stylesheet is still the starter.
@@ -460,7 +463,7 @@ Forbidden:
 
 Not scheduled. Do not implement without a new decision.
 
-- Offline use, service worker, and installable app.
+- Offline use and service worker.
 - A browser-side permission to remember tokens beyond the tab.
 - A desktop or mobile wrapper.
 

@@ -252,6 +252,15 @@ The deployment must not weaken this:
 - Because any operator-chosen server can return arbitrary content, every
   server-supplied string is untrusted (see Invariants).
 
+## Installed web app
+
+The page links to the same-origin `manifest.json` and an Apple touch icon.
+The manifest launches the site root in a standalone window. The 192 px and
+512 px manifest icons and the 180 px Apple touch icon are fixed PNG exports of
+`public/favicon.svg`. Theme changes update the browser tab icon through
+`theme/favicon.ts`. The installed app starts through the ordinary page entry
+point and uses the same connection flow.
+
 ## Hosted mode
 
 A Crystal Code server may serve this page itself. The page then asks its own
