@@ -312,10 +312,12 @@ Interface:
   of lavender under a pale sun, and at dusk, the same field under a crescent
   moon with fireflies. The middle stays calm for the conversation. The artwork
   has its own opacity and panel blur settings, with a default blur of 5 px.
-  Lavender defaults to a local book-style serif. The Theme tab also offers
-  the default page font and the rounded font shared with Sakura and Pride.
-  Code stays monospaced. A separate switch, off by default, applies the
-  larger corner radius shared by Sakura and Pride. Drifting buds, small blossoms, and leaves use the same
+  Lavender defaults to a local book-style serif with standard corners.
+  Turning the serif switch off restores the default page font. A second
+  switch, off by default, applies the rounded font and corner radius shared
+  with Sakura and Pride together. It disables the serif switch until turned
+  off, then restores the saved serif preference. Code stays monospaced.
+  Drifting buds, small blossoms, and leaves use the same
   placement, count, speed, completion shower, and reduced-motion rules as Ink
   and Pride. The sprig mark appears in the header and browser tab. The progress
   indicator offers a swaying sprig, a breathing sprig, orbiting buds, and a

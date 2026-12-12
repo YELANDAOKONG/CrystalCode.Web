@@ -443,7 +443,7 @@ body::before {
    selection and scrollbar. */
 :root[data-palette='sakura'],
 :root[data-palette='pride'],
-:root[data-palette='lavender'][data-lavender-corners='on'] {
+:root[data-palette='lavender'][data-lavender-font='rounded'] {
   --radius: 0.875rem;
 }
 

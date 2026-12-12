@@ -10,11 +10,6 @@ import SettingsGroup from './SettingsGroup.vue'
 const lavender = useLavender()
 const { locale } = useLocale()
 
-const fontOptions = () => [
-  { value: 'serif', label: t('settings.lavender.font.serif'), help: '' },
-  { value: 'default', label: t('settings.lavender.font.default'), help: '' },
-  { value: 'rounded', label: t('settings.sakura.font'), help: '' },
-]
 const placementOptions = () => [
   { value: 'behind', label: t('settings.sakura.placement.behind'), help: t('settings.sakura.placement.behind.help') },
   { value: 'idle', label: t('settings.sakura.placement.idle'), help: t('settings.sakura.placement.idle.help') },
@@ -27,12 +22,14 @@ const spinnerOptions = () => LAVENDER_SPINNER_STYLES.map((value) => ({ value, la
 
 <template>
   <SettingsGroup :title="t('settings.palette.lavender')" scope="browser">
-    <SettingRow :label="t('settings.lavender.font')" :help="t('settings.lavender.font.help')" label-for="set-lavender-font">
-      <ChoiceSelect id="set-lavender-font" :key="locale" :options="fontOptions()" :model-value="lavender.font.current.value" @change="lavender.font.set" />
-    </SettingRow>
-    <SettingRow :label="t('settings.lavender.corners')" label-for="set-lavender-corners">
+    <SettingRow :label="t('settings.lavender.font')" :help="lavender.rounded.current.value ? t('settings.lavender.font.disabled') : t('settings.lavender.font.help')" label-for="set-lavender-font">
       <div class="flex items-center sm:justify-end">
-        <Switch id="set-lavender-corners" :model-value="lavender.roundedCorners.current.value" @update:model-value="lavender.roundedCorners.set" />
+        <Switch id="set-lavender-font" :model-value="!lavender.rounded.current.value && lavender.font.current.value" :disabled="lavender.rounded.current.value" @update:model-value="lavender.font.set" />
+      </div>
+    </SettingRow>
+    <SettingRow :label="t('settings.lavender.rounded')" :help="t('settings.lavender.rounded.help')" label-for="set-lavender-rounded">
+      <div class="flex items-center sm:justify-end">
+        <Switch id="set-lavender-rounded" :model-value="lavender.rounded.current.value" @update:model-value="lavender.rounded.set" />
       </div>
     </SettingRow>
     <SettingRow :label="t('settings.artwork')" :help="t('settings.lavender.artwork.help')" label-for="set-lavender-artwork">
