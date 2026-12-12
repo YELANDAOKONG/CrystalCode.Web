@@ -222,12 +222,16 @@ Interface:
   Exploration (paper-white surfaces by day and ink-teal black by night, with a
   turquoise accent), Boundless Dark (true black and white with no hue, the
   accent being the ink itself), and Ember Current (cream by day and warm
-  near-black by night, with an orange accent). The four are inspired by the
-  color character of DeepSeek, Perplexity, Grok, and Mistral AI; they use
-  none of those products' logos, marks, or names. Color themes set colors
+  near-black by night, with an orange accent). Crystal Intelligence keeps the
+  Crystal Code diamond. The other five themes take visual cues from Claude,
+  DeepSeek, Perplexity, Grok, and Mistral AI respectively. They use original
+  drawings and keep commercial names and logos out of the interface. Color themes set colors
   only. A product theme sets colors by default and may carry a few light
   switches of its own; it stays a product theme and does not become a
   combination theme with artwork, particles, and many settings.
+  Frontier Intelligence has one switch, on by default. A clay sunburst with
+  alternating rays around an open centre replaces the diamond in the header
+  and browser tab. The large connection page diamond stays the same.
   Deep Sea Thought has two, both on by default: the connection page heading
   becomes the slogan ("Into the Unknown", "探索未至之境" in Chinese, and a
   hand-written Japanese line) instead of "Connect to a server", and the header and
@@ -236,12 +240,12 @@ Interface:
   Deep Exploration has the same two, both on by default: the heading becomes
   "Where Knowledge Begins" ("求知自此启程" in Chinese, and a hand-written
   Japanese line), and the mark becomes straight lines in the accent turquoise,
-  a six-sided frame open at the top with a rising stem. It is original line
+  two folded pages with a rising spine. It is original line
   work in the geometric spirit of the product, not a copy of its mark.
   Boundless Dark has the same two, both on by default: the heading becomes
   "Understand the Universe" ("洞悉宇宙之理" in Chinese, and a hand-written
   Japanese line), and the mark becomes a ring open at the upper right with a
-  small moon in the opening, in the theme's plain ink. It is original
+  small moon in the opening and a tapered diagonal sweep, in the theme's plain ink. It is original
   geometry, not a copy of the product's mark.
   Ember Current has the same two, both on by default: the heading becomes
   "Intelligence Without Borders" ("智慧不设疆界" in Chinese, and a

@@ -1,12 +1,9 @@
-// A flame leaning into the wind, built from square pixels with gaps between
-// them that cool toward the tip. Original pixel art in the blocky spirit of the
-// product, not a copy of its mark.
-export const EMBER_CELL = 4.2
+// Four-unit cells align to whole pixels in a 16px tab icon.
+export const EMBER_CELL = 4
 
-const PITCH = 4.8
-const ROWS: readonly (readonly number[])[] = [[3], [2, 3], [1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 3, 4], [1, 2, 3]]
-const OPACITY = [0.4, 0.55, 0.7, 0.85, 1, 1]
+const ROWS: readonly (readonly number[])[] = [[4], [3, 4], [1, 2, 3, 4], [1, 2, 3, 4, 5], [0, 1, 2, 4, 5], [0, 1, 4, 5], [1, 2, 3, 4]]
+const OPACITY = [0.5, 0.6, 0.7, 0.8, 0.9, 1, 1]
 
 export const EMBER_PIXELS = ROWS.flatMap((columns, row) =>
-  columns.map((column) => ({ x: 4.3 + column * PITCH, y: 1.9 + row * PITCH, opacity: OPACITY[row] })),
+  columns.map((column) => ({ x: 4 + column * EMBER_CELL, y: 2 + row * EMBER_CELL, opacity: OPACITY[row] })),
 )

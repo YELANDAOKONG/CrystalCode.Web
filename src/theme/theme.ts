@@ -4,6 +4,7 @@ import type { MessageKey } from '@/i18n'
 import { useBoundlessDark } from './themes/boundlessDark'
 import { useEmberCurrent } from './themes/emberCurrent'
 import { useDeepExploration } from './themes/deepExploration'
+import { useFrontier } from './themes/frontier'
 import { useDeepSea } from './themes/deepSea'
 import { applyFavicon } from './favicon'
 
@@ -29,7 +30,7 @@ export const THEMES: readonly ThemeInfo[] = [
   { id: 'lavender', group: 'combination', label: 'settings.palette.lavender', hasSettings: true },
   { id: 'ink', group: 'combination', label: 'settings.palette.ink', hasSettings: true },
   { id: 'crystal-intelligence', group: 'product', label: 'settings.palette.crystalIntelligence', hasSettings: false },
-  { id: 'frontier-intelligence', group: 'product', label: 'settings.palette.frontierIntelligence', hasSettings: false },
+  { id: 'frontier-intelligence', group: 'product', label: 'settings.palette.frontierIntelligence', hasSettings: true },
   { id: 'deep-sea-thought', group: 'product', label: 'settings.palette.deepSeaThought', hasSettings: true },
   { id: 'deep-exploration', group: 'product', label: 'settings.palette.deepExploration', hasSettings: true },
   { id: 'boundless-dark', group: 'product', label: 'settings.palette.boundlessDark', hasSettings: true },
@@ -49,7 +50,7 @@ function apply(): void {
   root.dataset.palette = setting.value
   root.dataset.theme = isDark.value ? 'dark' : 'light'
   root.classList.toggle('dark', isDark.value)
-  const mark = { 'deep-sea-thought': useDeepSea, 'deep-exploration': useDeepExploration, 'boundless-dark': useBoundlessDark, 'ember-current': useEmberCurrent }[setting.value as string]
+  const mark = { 'frontier-intelligence': useFrontier, 'deep-sea-thought': useDeepSea, 'deep-exploration': useDeepExploration, 'boundless-dark': useBoundlessDark, 'ember-current': useEmberCurrent }[setting.value as string]
   applyFavicon(setting.value, mark?.().mark.current.value === true)
 }
 
@@ -101,7 +102,7 @@ export function initTheme(): void {
   query.addEventListener('change', (event) => {
     changeAppearance({ systemDark: event.matches })
   })
-  watch([useDeepSea().mark.current, useDeepExploration().mark.current, useBoundlessDark().mark.current, useEmberCurrent().mark.current], apply)
+  watch([useFrontier().mark.current, useDeepSea().mark.current, useDeepExploration().mark.current, useBoundlessDark().mark.current, useEmberCurrent().mark.current], apply)
   apply()
 }
 

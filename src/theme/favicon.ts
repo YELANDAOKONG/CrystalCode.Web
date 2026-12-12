@@ -1,3 +1,4 @@
+import { FRONTIER_ANGLES, FRONTIER_RAYS } from './themes/frontier-mark'
 import type { ThemeSetting } from './theme'
 import { LAVENDER_FLOWERS, LAVENDER_LEAVES, LAVENDER_STEM } from './themes/lavenderMark'
 import { BOUNDLESS_MOON, BOUNDLESS_RING } from './themes/boundlessDarkMark'
@@ -38,14 +39,19 @@ const LAVENDER = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
 <path d="${LAVENDER_FLOWERS}" fill="#69428d"/>
 </svg>`
 
+const FRONTIER = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="#e08b6d">
+<rect width="32" height="32" rx="6" fill="#1f1e1d"/>
+${FRONTIER_ANGLES.map((angle) => `<path transform="rotate(${angle} 16 16)" d="${FRONTIER_RAYS}"/>`).join('\n')}
+</svg>`
+
 const DEEP_SEA = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
 <rect width="32" height="32" rx="6" fill="#17181c"/>
-<path d="${DEEP_SEA_WHALE}" fill="none" stroke="#8c9fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="${DEEP_SEA_WHALE}" fill="none" stroke="#8c9fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>`
 
 const DEEP_EXPLORATION = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
 <rect width="32" height="32" rx="6" fill="#0b1819"/>
-<path d="${DEEP_EXPLORATION_STAR}" fill="none" stroke="#3fc0cd" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"/>
+<path d="${DEEP_EXPLORATION_STAR}" fill="none" stroke="#3fc0cd" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
 </svg>`
 
 const BOUNDLESS = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
@@ -72,6 +78,7 @@ export function applyFavicon(theme: ThemeSetting, ownMark: boolean): void {
   else if (theme === 'pride') link.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(PRIDE)}`)
   else if (theme === 'ink') link.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(INK)}`)
   else if (theme === 'lavender') link.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(LAVENDER)}`)
+  else if (theme === 'frontier-intelligence' && ownMark) link.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(FRONTIER)}`)
   else if (theme === 'deep-sea-thought' && ownMark) link.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(DEEP_SEA)}`)
   else if (theme === 'deep-exploration' && ownMark) link.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(DEEP_EXPLORATION)}`)
   else if (theme === 'boundless-dark' && ownMark) link.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(BOUNDLESS)}`)

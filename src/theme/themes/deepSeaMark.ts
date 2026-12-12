@@ -1,3 +1,2 @@
-// A whale drawn only with strokes: back, belly, mouth, tail, spout, and two
-// waves. It is original line work, not a trace of any product's logo.
-export const DEEP_SEA_WHALE = 'M3.5 18.5C4.5 12.5 11 9.5 17 11.5 21.5 13 24 16.5 25.5 20 24 17.5 24.5 15.5 27 14.5M25.5 20C27 18.5 29 18.5 30.5 20M3.5 18.5C5 23 11 25.5 17 24 21 23 24 21.5 25.5 20M4.5 19.8C7.5 21 10.5 21 13 19.8M13 10.4V7M13 7C13 5.4 11.4 4.9 10.4 5.9M13 7C13 5.4 14.6 4.9 15.6 5.9M8 28.2q2-1.4 4 0t4 0 4 0'
+// The tail curls up from the back, leaving the flukes above the waterline.
+export const DEEP_SEA_WHALE = 'M2.5 17C4 10 13 8 18 13C21 16 24 16 25 12Q19 11 19 5Q24 5 26 9Q27 6 29 6Q29 10 27 12C27 21 21 26 14 26C8 26 3 22 2.5 17Q7 20 12 17M9 14.5h.3'

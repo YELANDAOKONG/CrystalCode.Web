@@ -8,6 +8,8 @@
 import { useBoundlessDark } from '@/theme/themes/boundlessDark'
 import { useEmberCurrent } from '@/theme/themes/emberCurrent'
 import { useDeepExploration } from '@/theme/themes/deepExploration'
+import { FRONTIER_ANGLES, FRONTIER_RAYS } from '@/theme/themes/frontier-mark'
+import { useFrontier } from '@/theme/themes/frontier'
 import { useDeepSea } from '@/theme/themes/deepSea'
 import { useTheme } from '@/theme/theme'
 import BoundlessDarkMark from './BoundlessDarkMark.vue'
@@ -20,6 +22,7 @@ import NarutomakiMark from './NarutomakiMark.vue'
 
 const props = defineProps<{ crystal?: boolean }>()
 const { theme } = useTheme()
+const frontier = useFrontier()
 const deepSea = useDeepSea()
 const deepExploration = useDeepExploration()
 const boundlessDark = useBoundlessDark()
@@ -28,7 +31,10 @@ const ANGLES = [0, 72, 144, 216, 288]
 </script>
 
 <template>
-  <DeepSeaMark v-if="theme === 'deep-sea-thought' && deepSea.mark.current.value && !props.crystal" class="size-6" />
+  <svg v-if="theme === 'frontier-intelligence' && frontier.mark.current.value && !props.crystal" viewBox="0 0 32 32" class="size-6" aria-hidden="true" fill="var(--site-accent)">
+    <path v-for="angle in FRONTIER_ANGLES" :key="angle" :transform="`rotate(${angle} 16 16)`" :d="FRONTIER_RAYS" />
+  </svg>
+  <DeepSeaMark v-else-if="theme === 'deep-sea-thought' && deepSea.mark.current.value && !props.crystal" class="size-6" />
   <DeepExplorationMark v-else-if="theme === 'deep-exploration' && deepExploration.mark.current.value && !props.crystal" class="size-6" />
   <BoundlessDarkMark v-else-if="theme === 'boundless-dark' && boundlessDark.mark.current.value && !props.crystal" class="size-6" />
   <EmberCurrentMark v-else-if="theme === 'ember-current' && emberCurrent.mark.current.value && !props.crystal" class="size-6" />

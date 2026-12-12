@@ -1,5 +1,3 @@
-// A ring open at the upper right and a small moon in the opening, in one ink.
-// Original geometry in the plain monochrome spirit of the product, not a copy
-// of its mark.
-export const BOUNDLESS_RING = 'M24.46 13.92A9 9 0 1 1 19.08 8.54'
-export const BOUNDLESS_MOON = 'M22.4 8.4a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 1 0 0-4.8Z'
+// A tapered orbital sweep crosses the open ring toward the satellite.
+export const BOUNDLESS_RING = 'M26 14A10.5 10.5 0 1 1 18 6'
+export const BOUNDLESS_MOON = 'M2 29Q10 18 21 12Q15 21 2 29ZM24 3a3 3 0 1 0 0 6 3 3 0 1 0 0-6Z'
