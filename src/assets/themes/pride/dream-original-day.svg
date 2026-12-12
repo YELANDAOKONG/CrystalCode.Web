@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <clipPath id="frame">
+      <rect width="1600" height="1000"/>
+    </clipPath>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop offset="0" stop-color="#78b9f3" stop-opacity="1"/>
+      <stop offset="0.25" stop-color="#9ad8fe" stop-opacity="1"/>
+      <stop offset="0.5" stop-color="#c3e6ff" stop-opacity="1"/>
+      <stop offset="0.75" stop-color="#f7d8f4" stop-opacity="1"/>
+      <stop offset="1" stop-color="#ffb9d9" stop-opacity="1"/>
+    </linearGradient>
+    <radialGradient id="pearl">
+      <stop offset="0" stop-color="#fffef9" stop-opacity="1"/>
+      <stop offset="0.5" stop-color="#fff4cf" stop-opacity=".56"/>
+      <stop offset="1" stop-color="#fff2da" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="haze">
+      <stop offset="0" stop-color="#fff1e6" stop-opacity="1"/>
+      <stop offset="0.5" stop-color="#ffe5ed" stop-opacity=".68"/>
+      <stop offset="1" stop-color="#ffd5f5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="aura">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.5" stop-color="#ffe9d4" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#fff3e7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="moon" x2=".35" y2="1">
+      <stop offset="0" stop-color="#fffefb" stop-opacity="1"/>
+      <stop offset="0.5" stop-color="#fff6d6" stop-opacity="1"/>
+      <stop offset="1" stop-color="#ffdfab" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="star" x2=".35" y2="1">
+      <stop offset="0" stop-color="#fff8c8" stop-opacity="1"/>
+      <stop offset="0.5" stop-color="#ffd98b" stop-opacity="1"/>
+      <stop offset="1" stop-color="#ffb780" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="ice" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8ffff" stop-opacity="1"/>
+      <stop offset="0.333" stop-color="#bce9ff" stop-opacity="1"/>
+      <stop offset="0.667" stop-color="#92cafd" stop-opacity="1"/>
+      <stop offset="1" stop-color="#93a7ed" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="rose" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff9f9" stop-opacity="1"/>
+      <stop offset="0.333" stop-color="#ffd5e4" stop-opacity="1"/>
+      <stop offset="0.667" stop-color="#ffaece" stop-opacity="1"/>
+      <stop offset="1" stop-color="#cf9ada" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="snow" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.333" stop-color="#fffaff" stop-opacity="1"/>
+      <stop offset="0.667" stop-color="#eedff8" stop-opacity="1"/>
+      <stop offset="1" stop-color="#b9ceff" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="far" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffaff" stop-opacity="1"/>
+      <stop offset="0.5" stop-color="#ffe4f5" stop-opacity="1"/>
+      <stop offset="1" stop-color="#e6dcff" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="dusk" x2="0" y2="1">
+      <stop offset="0" stop-color="#d2f4ff" stop-opacity="1"/>
+      <stop offset="0.5" stop-color="#a4d4ff" stop-opacity="1"/>
+      <stop offset="1" stop-color="#88b6f1" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="top" x2="0" y2="1">
+      <stop offset="0" stop-color="#b8d7ff" stop-opacity="1"/>
+      <stop offset="0.5" stop-color="#f4e9ff" stop-opacity="1"/>
+      <stop offset="1" stop-color="#fffcff" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="topPink" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd1ea" stop-opacity="1"/>
+      <stop offset="0.5" stop-color="#ffe8f7" stop-opacity="1"/>
+      <stop offset="1" stop-color="#fff9fb" stop-opacity="1"/>
+    </linearGradient>
+    <g id="glint">
+      <ellipse cx="0" cy="0" rx="35" ry="35" fill="url(#aura)" opacity="0.45"/>
+      <path d="M0-19C1-6 3-2 13 0C3 2 1 6 0 19C-1 6-3 2-13 0C-3-2-1-6 0-19" fill="#fffeff"/>
+    </g>
+    <g id="starDrop">
+      <ellipse cx="0" cy="0" rx="78" ry="78" fill="url(#aura)" opacity="0.42"/>
+      <path d="M-6-32Q0-45 6-32L14-16L32-13Q45-11 35-1L22 12L25 31Q26 42 15 36L0 28L-16 36Q-27 41-25 28L-22 11L-35-2Q-44-12-31-14L-14-16Z" fill="url(#star)" stroke="#fffdf4" stroke-width="3"/>
+      <path d="M-28-6L-10-10L-2-25" fill="none" stroke="#fffbed" stroke-width="4" opacity="0.88"/>
+    </g>
+    <g id="pearlDrop">
+      <ellipse cx="0" cy="1" rx="6" ry="6" fill="#d0acdb" opacity="1"/>
+      <ellipse cx="0" cy="0" rx="6" ry="6" fill="#fffaf7" opacity="1"/>
+      <ellipse cx="-2" cy="-2" rx="3" ry="3" fill="#fff" opacity="1"/>
+    </g>
+  </defs>
+  <g clip-path="url(#frame)">
+    <path d="M0 0H1600V1000H0Z" fill="url(#sky)"/>
+    <ellipse cx="815" cy="254" rx="435" ry="413" fill="url(#pearl)" opacity="0.54"/>
+    <ellipse cx="745" cy="668" rx="818" ry="287" fill="url(#haze)" opacity="0.92"/>
+    <path d="M427 11h.1M1067 37h.1M323 244h.1M34 56h.1M1395 150h.1M1422 376h.1M490 119h.1M692 477h.1M1450 364h.1M574 401h.1M539 352h.1M468 211h.1M457 312h.1M1488 523h.1M1182 466h.1M859 501h.1M161 472h.1M1156 368h.1M899 583h.1M645 661h.1M922 414h.1M1591 67h.1M1004 19h.1M400 143h.1M1093 176h.1M1257 17h.1M586 542h.1M1013 155h.1M204 119h.1M809 48h.1M150 479h.1M1485 568h.1M605 411h.1M1028 237h.1M367 556h.1M1024 362h.1M160 240h.1M635 318h.1M336 641h.1M651 396h.1M975 344h.1M904 75h.1M1550 278h.1M971 145h.1M236 504h.1M798 385h.1M31 266h.1M1517 94h.1M588 65h.1M84 461h.1" fill="none" stroke="#fffaff" stroke-width="2.5" opacity="0.54"/>
+    <path d="M121 261h.1M324 511h.1M1157 492h.1M1020 44h.1M1024 63h.1M971 83h.1M1166 473h.1M474 607h.1M919 261h.1M1389 86h.1M1250 9h.1M115 341h.1M1543 664h.1M777 444h.1M711 57h.1M1266 309h.1M1219 456h.1M638 561h.1M63 441h.1M788 15h.1M1370 356h.1M1262 397h.1M1061 2h.1M294 257h.1M510 510h.1M1049 338h.1M1401 600h.1M644 503h.1M652 2h.1M1238 363h.1M1437 230h.1M696 60h.1M352 656h.1M1035 110h.1M1482 589h.1M263 343h.1" fill="none" stroke="#fffaff" stroke-width="4" opacity="0.73"/>
+    <path d="M201 322h.1M703 469h.1M1510 628h.1M1121 632h.1M991 585h.1M248 403h.1M1190 4h.1M205 159h.1M1450 671h.1M946 163h.1M1342 200h.1M1185 557h.1M1126 632h.1M1538 329h.1M755 415h.1M478 570h.1" fill="none" stroke="#fffaff" stroke-width="6" opacity="0.86"/>
+    <use href="#glint" transform="translate(103 262) rotate(0) scale(1)" opacity="1"/>
+    <use href="#glint" transform="translate(240 434) rotate(0) scale(0.7)" opacity="1"/>
+    <use href="#glint" transform="translate(446 236) rotate(0) scale(0.71)" opacity="1"/>
+    <use href="#glint" transform="translate(575 409) rotate(0) scale(1.13)" opacity="1"/>
+    <use href="#glint" transform="translate(625 162) rotate(0) scale(0.55)" opacity="1"/>
+    <use href="#glint" transform="translate(730 518) rotate(0) scale(0.46)" opacity="1"/>
+    <use href="#glint" transform="translate(843 406) rotate(0) scale(0.64)" opacity="1"/>
+    <use href="#glint" transform="translate(945 233) rotate(0) scale(0.84)" opacity="1"/>
+    <use href="#glint" transform="translate(1010 115) rotate(0) scale(0.55)" opacity="1"/>
+    <use href="#glint" transform="translate(1082 475) rotate(0) scale(1.04)" opacity="1"/>
+    <use href="#glint" transform="translate(1272 325) rotate(0) scale(0.65)" opacity="1"/>
+    <use href="#glint" transform="translate(1460 480) rotate(0) scale(0.9)" opacity="1"/>
+    <use href="#glint" transform="translate(530 95) rotate(0) scale(0.98)" opacity="1"/>
+    <use href="#glint" transform="translate(1108 144) rotate(0) scale(0.85)" opacity="1"/>
+    <path d="M164 70V322" fill="none" stroke="#fffefa" stroke-width="2.3" opacity="0.9"/>
+    <use href="#pearlDrop" transform="translate(164 295) rotate(0) scale(0.72)" opacity="1"/>
+    <use href="#pearlDrop" transform="translate(164 265) rotate(0) scale(0.98)" opacity="1"/>
+    <use href="#pearlDrop" transform="translate(164 248) rotate(0) scale(0.47)" opacity="1"/>
+    <use href="#starDrop" transform="translate(164 355) rotate(8) scale(0.98)" opacity="1"/>
+    <path d="M341 49V279" fill="none" stroke="#fffefa" stroke-width="2.3" opacity="0.9"/>
+    <use href="#pearlDrop" transform="translate(341 259) rotate(0) scale(0.53)" opacity="1"/>
+    <use href="#pearlDrop" transform="translate(341 237) rotate(0) scale(0.72)" opacity="1"/>
+    <use href="#pearlDrop" transform="translate(341 225) rotate(0) scale(0.35)" opacity="1"/>
+    <use href="#starDrop" transform="translate(341 303) rotate(-8) scale(0.72)" opacity="1"/>
+    <path d="M476 0V176" fill="none" stroke="#fffefa" stroke-width="2.3" opacity="0.9"/>
+    <use href="#pearlDrop" transform="translate(476 162) rotate(0) scale(0.37)" opacity="1"/>
+    <use href="#pearlDrop" transform="translate(476 146) rotate(0) scale(0.51)" opacity="1"/>
+    <use href="#pearlDrop" transform="translate(476 137) rotate(0) scale(0.24)" opacity="1"/>
+    <use href="#starDrop" transform="translate(476 193) rotate(10) scale(0.51)" opacity="1"/>
+    <path d="M1175 0V203" fill="none" stroke="#fffefa" stroke-width="2.3" opacity="0.9"/>
+    <use href="#pearlDrop" transform="translate(1175 187) rotate(0) scale(0.45)" opacity="1"/>
+    <use href="#pearlDrop" transform="translate(1175 168) rotate(0) scale(0.61)" opacity="1"/>
+    <use href="#pearlDrop" transform="translate(1175 158) rotate(0) scale(0.29)" opacity="1"/>
+    <use href="#starDrop" transform="translate(1175 224) rotate(-6) scale(0.61)" opacity="1"/>
+    <path d="M1340 82V346" fill="none" stroke="#fffefa" stroke-width="2.3" opacity="0.9"/>
+    <use href="#pearlDrop" transform="translate(1340 317) rotate(0) scale(0.77)" opacity="1"/>
+    <use href="#pearlDrop" transform="translate(1340 284) rotate(0) scale(1.06)" opacity="1"/>
+    <use href="#pearlDrop" transform="translate(1340 266) rotate(0) scale(0.51)" opacity="1"/>
+    <use href="#starDrop" transform="translate(1340 382) rotate(9) scale(1.06)" opacity="1"/>
+    <path d="M1530 95V270" fill="none" stroke="#fffefa" stroke-width="2.3" opacity="0.9"/>
+    <use href="#pearlDrop" transform="translate(1530 252) rotate(0) scale(0.47)" opacity="1"/>
+    <use href="#pearlDrop" transform="translate(1530 232) rotate(0) scale(0.65)" opacity="1"/>
+    <use href="#pearlDrop" transform="translate(1530 221) rotate(0) scale(0.31)" opacity="1"/>
+    <use href="#starDrop" transform="translate(1530 292) rotate(-10) scale(0.65)" opacity="1"/>
+    <ellipse cx="800" cy="235" rx="219" ry="219" fill="url(#pearl)" opacity="0.56"/>
+    <path d="M806 115A112 112 0 1 0 901 262Q903 254 895 258C795 301 725 181 809 122Q815 115 806 115Z" fill="url(#moon)" stroke="#fffeef" stroke-width="4"/>
+    <path d="M715 176Q688 255 748 295" fill="none" stroke="#fffdf5" stroke-width="6" opacity="0.85"/>
+    <path d="M879 277V354" fill="none" stroke="#fffefa" stroke-width="2.3" opacity="0.9"/>
+    <use href="#pearlDrop" transform="translate(879 338) rotate(0) scale(0.42)" opacity="1"/>
+    <use href="#pearlDrop" transform="translate(879 321) rotate(0) scale(0.57)" opacity="1"/>
+    <use href="#pearlDrop" transform="translate(879 311) rotate(0) scale(0.27)" opacity="1"/>
+    <use href="#starDrop" transform="translate(879 373) rotate(-8) scale(0.57)" opacity="1"/>
+    <use href="#glint" transform="translate(832 204) rotate(-9) scale(1.13)" opacity="1"/>
+    <use href="#glint" transform="translate(859 165) rotate(0) scale(0.5)" opacity="1"/>
+    <path d="M-24-50H549C525 28 450 68 371 53C362 132 271 149 209 123C161 225 47 180-24 207Z" fill="url(#top)" stroke="#fffaff" stroke-width="4" opacity="0.95"/>
+    <path d="M-35-45H310C292 11 258 42 172 36C144 118 86 122 39 109Q7 147-35 141Z" fill="url(#topPink)" stroke="#fffafb" stroke-width="4"/>
+    <path d="M1038-33H1640V187C1560 212 1481 196 1454 149C1374 185 1277 140 1269 83Q1204 96 1184 51C1109 77 1058 30 1038-33Z" fill="url(#topPink)" stroke="#fffafd" stroke-width="4"/>
+    <path d="M1265-39H1640V119C1544 144 1472 108 1461 66C1392 92 1286 50 1265-39Z" fill="url(#top)" stroke="#fffaff" stroke-width="4"/>
+    <g id="mist">
+      <path d="M-60 491Q95 422 199 533Q325 436 409 558Q518 491 598 601Q694 555 766 645Q831 593 895 624Q938 549 1008 571Q1058 485 1180 533Q1247 417 1386 511Q1507 392 1660 417V1120H-60Z" fill="url(#far)" stroke="#fffefe" stroke-width="3"/>
+    </g>
+    <g id="blue">
+      <path d="M-60 361C41 300 128 352 137 442C248 403 342 495 321 578Q390 559 421 635C533 578 611 604 641 673Q743 635 795 708Q898 651 973 697Q1001 617 1094 623C1076 546 1170 484 1247 521Q1313 449 1397 476C1402 381 1530 314 1660 393V1120H-60Z" fill="url(#ice)" stroke="#e8fcff" stroke-width="4"/>
+    </g>
+    <g id="pink">
+      <path d="M-60 491C35 387 187 458 193 570Q315 569 336 684C430 600 558 646 568 732Q667 688 727 747Q817 710 875 772C918 705 1000 696 1051 731C1044 651 1160 578 1240 633Q1261 551 1354 572C1389 444 1536 437 1589 520Q1619 489 1660 493V1120H-60Z" fill="url(#rose)" stroke="#fff4fc" stroke-width="4"/>
+    </g>
+    <ellipse cx="757" cy="674" rx="504" ry="151" fill="url(#haze)" opacity="0.46"/>
+    <g id="white">
+      <path d="M-60 669C4 570 135 566 201 678C294 625 390 709 373 796Q464 740 543 803C592 742 728 749 754 836Q836 783 919 828Q949 768 1017 795Q1032 701 1139 732C1208 609 1344 658 1370 706C1387 599 1547 536 1660 627V1120H-60Z" fill="url(#snow)" stroke="#fffdfb" stroke-width="5"/>
+    </g>
+    <g id="candy">
+      <path d="M-60 762C40 650 165 719 171 800Q250 766 304 842Q420 785 473 889Q528 819 619 860Q664 808 715 847C832 822 846 910 884 910Q940 837 1037 863C1109 785 1224 780 1283 873C1311 769 1419 728 1488 758Q1544 682 1660 714V1120H-60Z" fill="url(#rose)" stroke="#fff4fb" stroke-width="4"/>
+    </g>
+    <g id="foreground">
+      <path d="M-60 866C37 764 187 844 208 897Q281 836 377 902Q430 889 486 960Q560 900 654 956C710 879 842 931 861 979Q924 945 979 966Q1054 863 1176 936Q1245 842 1354 884C1409 810 1537 781 1660 864V1120H-60Z" fill="url(#dusk)" stroke="#e6fbff" stroke-width="5"/>
+    </g>
+    <path d="M10 355Q71 335 109 395" fill="none" stroke="#fffefd" stroke-width="5" opacity="0.7"/>
+    <path d="M165 452Q235 430 279 484" fill="none" stroke="#fffefd" stroke-width="5" opacity="0.7"/>
+    <path d="M65 460Q132 454 165 523" fill="none" stroke="#fffefd" stroke-width="5" opacity="0.7"/>
+    <path d="M363 682Q423 643 477 667" fill="none" stroke="#fffefd" stroke-width="5" opacity="0.7"/>
+    <path d="M1352 507Q1319 485 1270 514" fill="none" stroke="#fffefd" stroke-width="5" opacity="0.7"/>
+    <path d="M1435 505Q1494 467 1550 510" fill="none" stroke="#fffefd" stroke-width="5" opacity="0.7"/>
+    <path d="M1271 608Q1297 582 1332 587" fill="none" stroke="#fffefd" stroke-width="5" opacity="0.7"/>
+    <path d="M1398 692Q1422 633 1507 617" fill="none" stroke="#fffefd" stroke-width="5" opacity="0.7"/>
+    <path d="M42 737Q103 710 143 769" fill="none" stroke="#fffefd" stroke-width="5" opacity="0.7"/>
+    <path d="M573 802Q636 765 698 802" fill="none" stroke="#fffefd" stroke-width="5" opacity="0.7"/>
+    <path d="M867 829Q894 826 910 838" fill="none" stroke="#fffefd" stroke-width="5" opacity="0.7"/>
+    <path d="M1154 858Q1192 843 1236 871" fill="none" stroke="#fffefd" stroke-width="5" opacity="0.7"/>
+    <path d="M1322 829Q1370 758 1442 777" fill="none" stroke="#fffefd" stroke-width="5" opacity="0.7"/>
+    <path d="M681 946Q737 913 789 948" fill="none" stroke="#fffefd" stroke-width="5" opacity="0.7"/>
+    <path d="M216 912Q249 886 285 890" fill="none" stroke="#fffefd" stroke-width="5" opacity="0.7"/>
+    <path d="M1411 854Q1464 817 1539 834" fill="none" stroke="#fffefd" stroke-width="5" opacity="0.7"/>
+    <use href="#starDrop" transform="translate(131 587) rotate(-12) scale(0.58)" opacity="1"/>
+    <use href="#starDrop" transform="translate(327 745) rotate(8) scale(0.35)" opacity="1"/>
+    <use href="#starDrop" transform="translate(655 722) rotate(-11) scale(0.47)" opacity="1"/>
+    <use href="#starDrop" transform="translate(983 881) rotate(12) scale(0.58)" opacity="1"/>
+    <use href="#starDrop" transform="translate(1292 614) rotate(16) scale(0.61)" opacity="1"/>
+    <use href="#starDrop" transform="translate(1517 785) rotate(-13) scale(0.77)" opacity="1"/>
+    <use href="#glint" transform="translate(307 597) rotate(0) scale(0.7)" opacity="1"/>
+    <use href="#glint" transform="translate(553 766) rotate(0) scale(0.69)" opacity="1"/>
+    <use href="#glint" transform="translate(702 704) rotate(0) scale(0.5)" opacity="1"/>
+    <use href="#glint" transform="translate(789 879) rotate(0) scale(0.98)" opacity="1"/>
+    <use href="#glint" transform="translate(908 713) rotate(0) scale(0.78)" opacity="1"/>
+    <use href="#glint" transform="translate(1174 819) rotate(0) scale(1)" opacity="1"/>
+    <use href="#glint" transform="translate(1420 578) rotate(0) scale(0.72)" opacity="1"/>
+    <use href="#glint" transform="translate(152 866) rotate(0) scale(0.7)" opacity="1"/>
+    <use href="#glint" transform="translate(495 903) rotate(0) scale(0.59)" opacity="1"/>
+    <use href="#glint" transform="translate(1388 947) rotate(0) scale(0.88)" opacity="1"/>
+  </g>
+</svg>

@@ -277,19 +277,20 @@ Interface:
   blue), Room by the window (curtains, an arched window, a plant, and a cup),
   Garden (flowers along the edges of a hill, with fireflies at night),
   Paper Plane (a flight above the clouds with a trail in the five bands of
-  the transgender flag), A Letter to My Future Self (a pink envelope
-  with a heart-shaped wax seal, blank stationery, dried flowers, and warm
-  lights at night), Star Wish (a shooting star and a blue, pink, and
-  white aurora reflected in a still lake at first light or at night),
-  Dream in the Clouds (a crescent moon and hanging stars over a sea of
-  blue, pink, and white clouds), and Under Clear Skies (the transgender flag
-  billowing above the clouds in sunlight or moonlight).
+  the transgender flag), A Letter to My Future Self (a pink envelope with
+  a heart on its wax seal, blank stationery, dried flowers, a blue fountain
+  pen, and warm lights at night), Star Wish (a shooting star and a blue,
+  pink, and white aurora reflected in a still lake at first light or at night),
+  Dream in the Clouds (a crescent moon between four hanging stars above
+  five banks of clouds in the flag colors), and Under Clear Skies (the
+  transgender flag billowing above the clouds in sunlight or moonlight).
   None contains a figure or a before-and-after story. Each keeps the middle
   open for the conversation. The artwork's panel opacity defaults to 62% and
   its panel blur to 2 px, each kept separately from the operator's own
-  background. The glass artwork pair remains in the assets folder, unused.
-  Drifting glints,
-  hearts, and narutomaki can appear together or individually. A completed
+  background. The assets folder retains the glass pair, the original Letter
+  and Dream pairs, and the ornate Dream pair. The picker and production
+  build omit these archived versions. Drifting glints, hearts, and
+  narutomaki can appear together or individually. A completed
   turn sends a brief shower with its own count and speed. The pink brush
   spiral, called narutomaki in the theme controls, draws on the spiral on
   the Progynova packaging. It appears in the header and browser tab and

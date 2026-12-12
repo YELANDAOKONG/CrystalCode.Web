@@ -1,0 +1,467 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#fffce7"/>
+      <stop offset=".19" stop-color="#fff1bf" stop-opacity=".56"/>
+      <stop offset=".52" stop-color="#ffc58a" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#ffb686" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shine">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".26" stop-color="#fffbff" stop-opacity=".46"/>
+      <stop offset="1" stop-color="#fff8ff" stop-opacity="0"/>
+    </radialGradient>
+    <g id="spark">
+      <circle cx="0" cy="0" r="33" fill="url(#shine)" opacity="0.84"/>
+      <path d="M0-22Q1-2 15 0Q1 2 0 22Q-1 2-15 0Q-1-2 0-22" fill="#fffdf3"/>
+    </g>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop offset="0" stop-color="#638ee3"/>
+      <stop offset=".19" stop-color="#81bff8"/>
+      <stop offset=".42" stop-color="#b2e5ff"/>
+      <stop offset=".66" stop-color="#ffe5ed"/>
+      <stop offset=".78" stop-color="#f9c6e6"/>
+      <stop offset="1" stop-color="#91b5ec"/>
+    </linearGradient>
+    <radialGradient id="mist">
+      <stop offset="0" stop-color="#fff5f3"/>
+      <stop offset="0.5" stop-color="#ffdff4" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#ffc9ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="aura">
+      <stop offset="0" stop-color="#fffcce"/>
+      <stop offset=".27" stop-color="#fff6dc" stop-opacity=".6"/>
+      <stop offset=".56" stop-color="#ffe7fa" stop-opacity=".29"/>
+      <stop offset="1" stop-color="#dfeaff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="veil">
+      <stop offset="0" stop-color="#f9ffff" stop-opacity=".78"/>
+      <stop offset="1" stop-color="#e5fdff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="moon" x2=".28" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".37" stop-color="#ffffdc"/>
+      <stop offset=".79" stop-color="#ffedb5"/>
+      <stop offset="1" stop-color="#ffd3a4"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".34" y2="1">
+      <stop offset="0" stop-color="#fffcec"/>
+      <stop offset=".28" stop-color="#fff4b2"/>
+      <stop offset=".76" stop-color="#ffc273"/>
+      <stop offset="1" stop-color="#f7987d"/>
+    </linearGradient>
+    <linearGradient id="opal" x2=".62" y2="1">
+      <stop offset="0" stop-color="#fdffff"/>
+      <stop offset=".32" stop-color="#d7f8ff"/>
+      <stop offset=".65" stop-color="#92d9ff"/>
+      <stop offset="1" stop-color="#8e94ed"/>
+    </linearGradient>
+    <linearGradient id="quartz" x2=".36" y2="1">
+      <stop offset="0" stop-color="#fffdf8"/>
+      <stop offset=".31" stop-color="#ffddeb"/>
+      <stop offset=".7" stop-color="#fda5c8"/>
+      <stop offset="1" stop-color="#de7ab9"/>
+    </linearGradient>
+    <linearGradient id="thread" gradientUnits="userSpaceOnUse" x2="0" y1="-320" y2="-32">
+      <stop offset="0" stop-color="#fff7df" stop-opacity=".24"/>
+      <stop offset="0.5" stop-color="#fffcf3" stop-opacity=".92"/>
+      <stop offset="1" stop-color="#ffe7ad"/>
+    </linearGradient>
+    <linearGradient id="trail" x2="1" y2="0">
+      <stop offset="0" stop-color="#fffaff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#fffaff" stop-opacity=".29"/>
+      <stop offset="1" stop-color="#ffffe3"/>
+    </linearGradient>
+    <linearGradient id="powder" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffefa"/>
+      <stop offset=".14" stop-color="#d7f6ff"/>
+      <stop offset=".38" stop-color="#b5e1ff"/>
+      <stop offset=".68" stop-color="#8ebcfa"/>
+      <stop offset="1" stop-color="#939de9"/>
+    </linearGradient>
+    <radialGradient id="powderLight" cx=".49" cy=".15" r=".7">
+      <stop offset="0" stop-color="#fffefa"/>
+      <stop offset=".28" stop-color="#d7f6ff" stop-opacity=".87"/>
+      <stop offset=".74" stop-color="#b5e1ff" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#b5e1ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="blush" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffaf6"/>
+      <stop offset=".14" stop-color="#ffd6ea"/>
+      <stop offset=".38" stop-color="#ffaed3"/>
+      <stop offset=".68" stop-color="#e78bca"/>
+      <stop offset="1" stop-color="#b98acf"/>
+    </linearGradient>
+    <radialGradient id="blushLight" cx=".49" cy=".15" r=".7">
+      <stop offset="0" stop-color="#fffaf6"/>
+      <stop offset=".28" stop-color="#ffd6ea" stop-opacity=".87"/>
+      <stop offset=".74" stop-color="#ffaed3" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#ffaed3" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pearl" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffdf5"/>
+      <stop offset=".14" stop-color="#ffffff"/>
+      <stop offset=".38" stop-color="#fdeaff"/>
+      <stop offset=".68" stop-color="#d5d8ff"/>
+      <stop offset="1" stop-color="#b1adef"/>
+    </linearGradient>
+    <radialGradient id="pearlLight" cx=".49" cy=".15" r=".7">
+      <stop offset="0" stop-color="#fffdf5"/>
+      <stop offset=".28" stop-color="#ffffff" stop-opacity=".87"/>
+      <stop offset=".74" stop-color="#fdeaff" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#fdeaff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lilac" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff9ee"/>
+      <stop offset=".14" stop-color="#fde6fb"/>
+      <stop offset=".38" stop-color="#decffb"/>
+      <stop offset=".68" stop-color="#c5b9ef"/>
+      <stop offset="1" stop-color="#b1a7e6"/>
+    </linearGradient>
+    <radialGradient id="lilacLight" cx=".49" cy=".15" r=".7">
+      <stop offset="0" stop-color="#fff9ee"/>
+      <stop offset=".28" stop-color="#fde6fb" stop-opacity=".87"/>
+      <stop offset=".74" stop-color="#decffb" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#decffb" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2ffff"/>
+      <stop offset=".14" stop-color="#abedff"/>
+      <stop offset=".38" stop-color="#87ceff"/>
+      <stop offset=".68" stop-color="#729cf5"/>
+      <stop offset="1" stop-color="#6375da"/>
+    </linearGradient>
+    <radialGradient id="waterLight" cx=".49" cy=".15" r=".7">
+      <stop offset="0" stop-color="#f2ffff"/>
+      <stop offset=".28" stop-color="#abedff" stop-opacity=".87"/>
+      <stop offset=".74" stop-color="#87ceff" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#87ceff" stop-opacity="0"/>
+    </radialGradient>
+    <g id="billow">
+      <path d="M-219 147Q-222 68-205 34C-194 4-170-1-150 0C-143-30-113-49-87-39C-75-68-47-81-29-78C-12-104 51-112 74-61C111-65 136-43 145-19Q183-24 205 23Q229 65 221 155Z" fill="inherit"/>
+      <path d="M-190 17Q-176 1-148 5C-144-18-121-40-89-34Q-75-57-54-63Q-42-67-24-66C-8-97 52-104 74-58C54-113-12-104-29-78C-47-81-75-68-87-39C-113-49-143-30-150 0Q-174-2-190 17" fill="#fff" opacity="0.7"/>
+      <path d="M-151 4Q-130-31-96-22C-120-26-133-3-145 6M-18-78Q9-102 43-83Q12-93-18-78M85-56Q119-55 135-28Q110-53 85-56" fill="#fff" opacity="0.52"/>
+    </g>
+    <g id="wisp">
+      <path d="M-251 8C-207 8-200-7-180-4Q-166-27-134-19Q-118-58-81-48C-76-77-38-93-8-78C24-120 99-103 99-44Q120-54 130-31Q169-47 194-7C207-12 230 7 251 5Q168 22 96 16Q-89 32-251 8" fill="inherit"/>
+      <path d="M-175-6Q-158-22-133-16Q-117-50-78-43C-73-73-40-84-8-73C24-108 86-103 99-44C99-103 24-120-8-78C-38-93-76-77-81-48Q-118-58-134-19Q-166-27-175-6M-65-48Q-54-71-30-65Q-48-64-65-48M121-20Q154-45 182-16Q160-39 121-20" fill="#fff" opacity="0.8"/>
+    </g>
+    <g id="peaks">
+      <path d="M-231 143Q-243 64-221 22Q-201-11-165-6C-167-37-127-68-96-54Q-88-68-72-69C-65-110-16-141 25-123C54-117 73-92 70-64C87-71 100-62 105-51Q144-59 160-24Q207-24 221 17Q246 51 238 143Z" fill="inherit"/>
+      <path d="M-165 3Q-153-52-93-48C-82-69-63-68-55-65Q-64-69-72-69C-57-128 56-154 70-64C73-92 54-117 25-123C-16-141-65-110-72-69Q-88-68-96-54C-127-68-167-37-165 3M-53-75Q-41-105-16-105Q-43-96-53-75M99-45Q131-52 158-21Q139-57 99-45" fill="#fff" opacity="0.69"/>
+    </g>
+    <g id="powderBank">
+      <use href="#billow" fill="url(#powder)"/>
+      <ellipse cx="-85" cy="25" rx="76" ry="61" fill="url(#powderLight)" opacity="0.76"/>
+      <ellipse cx="76" cy="28" rx="101" ry="76" fill="url(#powderLight)" opacity="0.6"/>
+      <path d="M-151 16Q-125-11-89 0Q-61-25-39-13Q-73-10-81 23Q-111 0-151 16M-6 23Q11-23 53-12Q72-39 108-22Q71-23 62-1Q15-6-6 23" fill="#fff" opacity="0.32"/>
+    </g>
+    <g id="powderTower">
+      <use href="#peaks" fill="url(#powder)"/>
+      <ellipse cx="5" cy="-18" rx="72" ry="55" fill="url(#powderLight)" opacity="0.58"/>
+      <ellipse cx="82" cy="4" rx="67" ry="53" fill="url(#powderLight)" opacity="0.63"/>
+      <ellipse cx="-95" cy="43" rx="98" ry="77" fill="url(#powderLight)" opacity="0.6"/>
+      <path d="M-62-23Q-51-79 5-71Q-34-69-46-24Q-63-19-80 0Q-78-14-62-23M38-26Q64-68 114-28Q68-54 38-26M-150 30Q-132-14-92 0Q-129-4-150 30" fill="#fff" opacity="0.33"/>
+    </g>
+    <g id="blushBank">
+      <use href="#billow" fill="url(#blush)"/>
+      <ellipse cx="-85" cy="25" rx="76" ry="61" fill="url(#blushLight)" opacity="0.76"/>
+      <ellipse cx="76" cy="28" rx="101" ry="76" fill="url(#blushLight)" opacity="0.6"/>
+      <path d="M-151 16Q-125-11-89 0Q-61-25-39-13Q-73-10-81 23Q-111 0-151 16M-6 23Q11-23 53-12Q72-39 108-22Q71-23 62-1Q15-6-6 23" fill="#fff" opacity="0.32"/>
+    </g>
+    <g id="blushTower">
+      <use href="#peaks" fill="url(#blush)"/>
+      <ellipse cx="5" cy="-18" rx="72" ry="55" fill="url(#blushLight)" opacity="0.58"/>
+      <ellipse cx="82" cy="4" rx="67" ry="53" fill="url(#blushLight)" opacity="0.63"/>
+      <ellipse cx="-95" cy="43" rx="98" ry="77" fill="url(#blushLight)" opacity="0.6"/>
+      <path d="M-62-23Q-51-79 5-71Q-34-69-46-24Q-63-19-80 0Q-78-14-62-23M38-26Q64-68 114-28Q68-54 38-26M-150 30Q-132-14-92 0Q-129-4-150 30" fill="#fff" opacity="0.33"/>
+    </g>
+    <g id="pearlBank">
+      <use href="#billow" fill="url(#pearl)"/>
+      <ellipse cx="-85" cy="25" rx="76" ry="61" fill="url(#pearlLight)" opacity="0.76"/>
+      <ellipse cx="76" cy="28" rx="101" ry="76" fill="url(#pearlLight)" opacity="0.6"/>
+      <path d="M-151 16Q-125-11-89 0Q-61-25-39-13Q-73-10-81 23Q-111 0-151 16M-6 23Q11-23 53-12Q72-39 108-22Q71-23 62-1Q15-6-6 23" fill="#fff" opacity="0.32"/>
+    </g>
+    <g id="pearlTower">
+      <use href="#peaks" fill="url(#pearl)"/>
+      <ellipse cx="5" cy="-18" rx="72" ry="55" fill="url(#pearlLight)" opacity="0.58"/>
+      <ellipse cx="82" cy="4" rx="67" ry="53" fill="url(#pearlLight)" opacity="0.63"/>
+      <ellipse cx="-95" cy="43" rx="98" ry="77" fill="url(#pearlLight)" opacity="0.6"/>
+      <path d="M-62-23Q-51-79 5-71Q-34-69-46-24Q-63-19-80 0Q-78-14-62-23M38-26Q64-68 114-28Q68-54 38-26M-150 30Q-132-14-92 0Q-129-4-150 30" fill="#fff" opacity="0.33"/>
+    </g>
+    <g id="lilacBank">
+      <use href="#billow" fill="url(#lilac)"/>
+      <ellipse cx="-85" cy="25" rx="76" ry="61" fill="url(#lilacLight)" opacity="0.76"/>
+      <ellipse cx="76" cy="28" rx="101" ry="76" fill="url(#lilacLight)" opacity="0.6"/>
+      <path d="M-151 16Q-125-11-89 0Q-61-25-39-13Q-73-10-81 23Q-111 0-151 16M-6 23Q11-23 53-12Q72-39 108-22Q71-23 62-1Q15-6-6 23" fill="#fff" opacity="0.32"/>
+    </g>
+    <g id="lilacTower">
+      <use href="#peaks" fill="url(#lilac)"/>
+      <ellipse cx="5" cy="-18" rx="72" ry="55" fill="url(#lilacLight)" opacity="0.58"/>
+      <ellipse cx="82" cy="4" rx="67" ry="53" fill="url(#lilacLight)" opacity="0.63"/>
+      <ellipse cx="-95" cy="43" rx="98" ry="77" fill="url(#lilacLight)" opacity="0.6"/>
+      <path d="M-62-23Q-51-79 5-71Q-34-69-46-24Q-63-19-80 0Q-78-14-62-23M38-26Q64-68 114-28Q68-54 38-26M-150 30Q-132-14-92 0Q-129-4-150 30" fill="#fff" opacity="0.33"/>
+    </g>
+    <g id="waterBank">
+      <use href="#billow" fill="url(#water)"/>
+      <ellipse cx="-85" cy="25" rx="76" ry="61" fill="url(#waterLight)" opacity="0.76"/>
+      <ellipse cx="76" cy="28" rx="101" ry="76" fill="url(#waterLight)" opacity="0.6"/>
+      <path d="M-151 16Q-125-11-89 0Q-61-25-39-13Q-73-10-81 23Q-111 0-151 16M-6 23Q11-23 53-12Q72-39 108-22Q71-23 62-1Q15-6-6 23" fill="#fff" opacity="0.32"/>
+    </g>
+    <g id="waterTower">
+      <use href="#peaks" fill="url(#water)"/>
+      <ellipse cx="5" cy="-18" rx="72" ry="55" fill="url(#waterLight)" opacity="0.58"/>
+      <ellipse cx="82" cy="4" rx="67" ry="53" fill="url(#waterLight)" opacity="0.63"/>
+      <ellipse cx="-95" cy="43" rx="98" ry="77" fill="url(#waterLight)" opacity="0.6"/>
+      <path d="M-62-23Q-51-79 5-71Q-34-69-46-24Q-63-19-80 0Q-78-14-62-23M38-26Q64-68 114-28Q68-54 38-26M-150 30Q-132-14-92 0Q-129-4-150 30" fill="#fff" opacity="0.33"/>
+    </g>
+    <g id="star">
+      <circle cx="0" cy="0" r="108" fill="url(#glow)" opacity="0.8"/>
+      <path d="M0-39C6-39 10-17 14-15C20-12 39-14 40-8Q41-4 24 11C22 16 32 35 26 38C22 41 5 27 0 27S-22 41-26 38C-32 35-22 16-24 11Q-41-4-40-8C-39-14-20-12-14-15C-10-17-6-39 0-39Z" fill="inherit" stroke="#fff6da" stroke-width="2.4"/>
+      <path d="M0-36L0 4L-14-13ZM0 4L38-8L21 10ZM0 4L25 35L0 23ZM0 4L-25 35L-21 9ZM0 4L-37-8L-13-12Z" fill="#fffef4" opacity="0.4"/>
+      <path d="M-34-7L-11-11L-1-33L-8-9Z" fill="#fff"/>
+    </g>
+    <g id="crystal">
+      <path d="M0-16L9 0L0 16L-9 0Z" fill="inherit" stroke="#fff8ed" stroke-width="1.3"/>
+      <path d="M0-16V0H-9L0 16V0H9Z" fill="#fff" opacity="0.6"/>
+    </g>
+    <g id="drift">
+      <circle cx="336" cy="142" r="1.66" fill="#fff" opacity="0.94"/>
+      <circle cx="295" cy="118" r="1.36" fill="#fff" opacity="0.76"/>
+      <circle cx="156" cy="23" r="0.85" fill="#fff" opacity="0.76"/>
+      <circle cx="106" cy="64" r="2.28" fill="#fff" opacity="0.48"/>
+      <circle cx="329" cy="97" r="1.29" fill="#fff" opacity="0.49"/>
+      <circle cx="373" cy="104" r="1.6" fill="#fff" opacity="0.65"/>
+      <circle cx="228" cy="80" r="2.11" fill="#fff" opacity="0.74"/>
+      <circle cx="157" cy="76" r="0.9" fill="#fff" opacity="0.53"/>
+      <circle cx="374" cy="50" r="2.01" fill="#fff" opacity="0.92"/>
+      <circle cx="48" cy="20" r="1.3" fill="#fff" opacity="0.63"/>
+      <circle cx="203" cy="155" r="1.64" fill="#fff" opacity="0.66"/>
+      <circle cx="77" cy="103" r="2.12" fill="#fff" opacity="0.67"/>
+      <circle cx="7" cy="161" r="2.01" fill="#fff" opacity="0.7"/>
+      <circle cx="84" cy="69" r="1.73" fill="#fff" opacity="0.89"/>
+      <circle cx="236" cy="161" r="1.67" fill="#fff" opacity="0.5"/>
+      <circle cx="334" cy="59" r="0.89" fill="#fff" opacity="0.86"/>
+      <circle cx="46" cy="124" r="2.54" fill="#fff" opacity="0.63"/>
+      <circle cx="38" cy="57" r="1.9" fill="#fff" opacity="0.45"/>
+      <circle cx="208" cy="18" r="1.61" fill="#fff" opacity="0.94"/>
+      <circle cx="122" cy="57" r="2.16" fill="#fff" opacity="0.94"/>
+      <circle cx="38" cy="42" r="1.85" fill="#fff" opacity="0.62"/>
+      <circle cx="154" cy="110" r="2.65" fill="#fff" opacity="0.59"/>
+      <circle cx="231" cy="9" r="2.24" fill="#fff" opacity="0.69"/>
+      <circle cx="92" cy="21" r="1.57" fill="#fff" opacity="0.45"/>
+      <circle cx="344" cy="109" r="2.8" fill="#fff" opacity="0.97"/>
+      <circle cx="367" cy="146" r="1.08" fill="#fff" opacity="0.94"/>
+      <circle cx="72" cy="21" r="0.77" fill="#fff" opacity="0.54"/>
+      <circle cx="183" cy="153" r="1.2" fill="#fff" opacity="0.77"/>
+      <use href="#spark" transform="translate(32 68) scale(0.6)"/>
+      <use href="#spark" transform="translate(81 108) scale(0.28)"/>
+      <use href="#spark" transform="translate(187 128) scale(0.49)"/>
+      <use href="#spark" transform="translate(296 15) scale(0.38)"/>
+      <use href="#spark" transform="translate(323 45) scale(0.23)"/>
+    </g>
+    <g id="pendant">
+      <path d="M0-700V-32" fill="none" stroke="url(#thread)" stroke-width="2.6"/>
+      <circle cx="0" cy="-258" r="3.5" fill="#fffaed"/>
+      <circle cx="0" cy="-164" r="3.5" fill="#fffaed"/>
+      <circle cx="0" cy="-151" r="3.5" fill="#fffaed"/>
+      <circle cx="0" cy="-73" r="5" fill="#fffaed"/>
+      <circle cx="0" cy="-58" r="3.5" fill="#fffaed"/>
+      <use href="#crystal" transform="translate(0 -119) scale(0.98)"/>
+      <use href="#star"/>
+    </g>
+    <g id="luna">
+      <circle cx="0" cy="0" r="324" fill="url(#aura)"/>
+      <circle cx="0" cy="0" r="197" fill="url(#glow)" opacity="0.49"/>
+      <path d="M-143 57A154 154 0 0 1 56-143M105-112A154 154 0 0 1 134 76M118 99A154 154 0 0 1-125 90" fill="none" stroke="#ffe9c2" stroke-width="1.4" opacity="0.62"/>
+      <path d="M-112-123A166 166 0 0 1 11-166M165 19A166 166 0 0 1 70 151M50 158A166 166 0 0 1-164 27" fill="none" stroke="#fffaf2" stroke-width="2" opacity="0.64" stroke-dasharray="1 11"/>
+      <path d="M10-123C-26-104-51-57-34-10C-14 46 57 66 110 26Q125 14 121 31A125 125 0 1 1 5-125Q15-125 10-123Z" fill="url(#moon)" stroke="#fffde7" stroke-width="3"/>
+      <path d="M-24-116C-76-85-84-6-30 41C4 71 78 69 111 39Q62 128-41 102C-129 74-143-80-24-116" fill="#fff7d9" opacity="0.35"/>
+      <path d="M-44-102C-149-54-126 108 3 112Q64 112 100 58" fill="none" stroke="#fffefd" stroke-width="3" opacity="0.86"/>
+      <path d="M-74-81A112 112 0 0 0 69 88" fill="none" stroke="#ffb776" stroke-width="1.7" opacity="0.86" stroke-dasharray=".8 7"/>
+      <use href="#spark" transform="translate(-86 -31) scale(0.55)"/>
+      <use href="#spark" transform="translate(-79 8) scale(0.28)"/>
+      <use href="#spark" transform="translate(-52 45) scale(0.72)"/>
+      <use href="#spark" transform="translate(-28 79) scale(0.32)"/>
+      <use href="#spark" transform="translate(37 85) scale(0.55)"/>
+      <use href="#spark" transform="translate(11 73) scale(0.23)"/>
+      <use href="#spark" transform="translate(-117 72) scale(1.25)"/>
+      <use href="#spark" transform="translate(82 -128) scale(1.02)"/>
+      <circle cx="136" cy="72" r="4" fill="#fff7da"/>
+      <path d="M54-142V-75" fill="none" stroke="#fff5da" stroke-width="1.8" opacity="0.85"/>
+      <circle cx="54" cy="-100" r="3.5" fill="#fff"/>
+      <use href="#star" transform="translate(54 -43) rotate(12) scale(0.87)" fill="url(#gold)"/>
+      <use href="#spark" transform="translate(18 -83) scale(0.55)"/>
+      <use href="#spark" transform="translate(110 -59) scale(0.49)"/>
+      <use href="#spark" transform="translate(122 22) scale(0.9)"/>
+    </g>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#sky)"/>
+  <svg viewBox="0 0 1600 1000" preserveAspectRatio="none">
+    <ellipse cx="390" cy="321" rx="760" ry="328" fill="url(#veil)" opacity="0.59"/>
+    <ellipse cx="1220" cy="585" rx="930" ry="309" fill="url(#mist)" opacity="0.79"/>
+    <ellipse cx="630" cy="687" rx="830" ry="243" fill="url(#mist)"/>
+  </svg>
+  <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMin slice">
+    <g transform="translate(1255 148)" opacity="0.78">
+      <use href="#spark" transform="translate(0 0) scale(0.78)"/>
+      <path d="M0 0L-251 112.95L-1-3Z" fill="url(#trail)"/>
+    </g>
+    <g transform="translate(1186 151)" opacity="0.78">
+      <use href="#spark" transform="translate(0 0) scale(0.78)"/>
+      <path d="M0 0L-84 37.8L-1-3Z" fill="url(#trail)"/>
+    </g>
+    <g transform="translate(483 85)" opacity="0.78">
+      <use href="#spark" transform="translate(0 0) scale(0.78)"/>
+      <path d="M0 0L-191 85.95L-1-3Z" fill="url(#trail)"/>
+    </g>
+  </svg>
+  <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMin slice">
+    <use href="#drift" transform="translate(10 48) rotate(5) scale(0.95)" opacity="0.83"/>
+    <use href="#drift" transform="translate(372 153) rotate(-22) scale(0.78)" opacity="0.83"/>
+    <use href="#drift" transform="translate(639 34) rotate(12) scale(0.91)" opacity="0.83"/>
+    <use href="#drift" transform="translate(977 120) rotate(-15)" opacity="0.83"/>
+    <use href="#drift" transform="translate(1253 36) rotate(2) scale(1.2)" opacity="0.83"/>
+    <use href="#drift" transform="translate(125 307) rotate(10)" opacity="0.83"/>
+    <use href="#drift" transform="translate(570 361) rotate(-5) scale(0.63)" opacity="0.83"/>
+    <use href="#drift" transform="translate(1150 257) rotate(20)" opacity="0.83"/>
+    <use href="#drift" transform="translate(1550 392) rotate(-15) scale(-0.8)" opacity="0.83"/>
+    <use href="#drift" transform="translate(978 460) scale(0.71)" opacity="0.83"/>
+  </svg>
+  <!-- The cloud banks continue past both sides of the sky on wide screens. -->
+  <svg viewBox="-500 0 2600 1000" preserveAspectRatio="xMidYMax slice">
+    <use href="#wisp" transform="translate(65 463) scale(1.2 0.77)" opacity="0.67" fill="url(#pearl)"/>
+    <use href="#wisp" transform="translate(419 543) scale(0.78 0.47)" opacity="0.52" fill="url(#pearl)"/>
+    <use href="#wisp" transform="translate(1260 497) scale(-0.91 0.56)" opacity="0.57" fill="url(#blush)"/>
+    <use href="#wisp" transform="translate(1568 419) scale(-1.12 0.87)" opacity="0.67" fill="url(#pearl)"/>
+    <use href="#wisp" transform="translate(907 593) scale(-0.57 0.22)" opacity="0.51" fill="url(#pearl)"/>
+    <use href="#lilacBank" transform="translate(-174 684) scale(1.3 1)" opacity="0.69"/>
+    <use href="#lilacBank" transform="translate(283 660) scale(1.35 1.04)" opacity="0.69"/>
+    <use href="#lilacBank" transform="translate(601 692) scale(0.72 0.55)" opacity="0.69"/>
+    <use href="#lilacBank" transform="translate(802 708) scale(0.62 0.48)" opacity="0.69"/>
+    <use href="#lilacBank" transform="translate(1028 680) scale(0.81 0.62)" opacity="0.69"/>
+    <use href="#lilacBank" transform="translate(1320 663) scale(1.04 0.8)" opacity="0.69"/>
+    <use href="#lilacBank" transform="translate(1710 620) scale(1.39 1.07)" opacity="0.69"/>
+    <ellipse cx="822" cy="681" rx="643" ry="128" fill="url(#mist)" opacity="0.8"/>
+    <use href="#powderBank" transform="translate(-430 598) scale(1.64 1.94)"/>
+    <use href="#powderBank" transform="translate(-46 602) scale(1.15 1.5)"/>
+    <use href="#powderTower" transform="translate(258 613) scale(0.97 1.18)"/>
+    <use href="#powderBank" transform="translate(477 696) scale(0.77 0.75)"/>
+    <use href="#powderBank" transform="translate(659 728) scale(0.6 0.51)"/>
+    <use href="#powderBank" transform="translate(861 744) scale(-0.76 0.54)"/>
+    <use href="#powderBank" transform="translate(1080 714) scale(-0.8 0.78)"/>
+    <use href="#powderBank" transform="translate(1294 645) scale(-1.08 1.38)"/>
+    <use href="#powderTower" transform="translate(1514 559) scale(-0.96 1.22)"/>
+    <use href="#powderBank" transform="translate(1830 542) scale(-1.6 1.78)"/>
+    <use href="#blushBank" transform="translate(-352 656) scale(-1.62 1.5)"/>
+    <use href="#blushTower" transform="translate(26 641) scale(-1.25 1.55)"/>
+    <use href="#blushBank" transform="translate(304 720) scale(-1.1 1.1)"/>
+    <use href="#blushBank" transform="translate(559 765) scale(-0.87 0.75)"/>
+    <use href="#blushBank" transform="translate(768 795) scale(-0.7 0.67)"/>
+    <use href="#blushBank" transform="translate(999 776) scale(0.83 0.62)"/>
+    <use href="#blushTower" transform="translate(1220 730) scale(0.86 0.96)"/>
+    <use href="#blushBank" transform="translate(1457 660) scale(1.12 1.26)"/>
+    <use href="#blushBank" transform="translate(1779 645) scale(1.65 1.83)"/>
+    <use href="#pearlBank" transform="translate(-305 795) scale(1.66 1.85)"/>
+    <use href="#pearlBank" transform="translate(44 769) scale(1.28 1.32)"/>
+    <use href="#pearlBank" transform="translate(318 783) scale(0.88 0.75)"/>
+    <use href="#pearlTower" transform="translate(525 844) scale(1.02 1.12)"/>
+    <use href="#pearlBank" transform="translate(804 834) scale(0.9 0.61)"/>
+    <use href="#pearlBank" transform="translate(1024 869) scale(-0.67 0.74)"/>
+    <use href="#pearlBank" transform="translate(1212 808) scale(-0.87 0.9)"/>
+    <use href="#pearlTower" transform="translate(1473 747) scale(-1.37 1.29)"/>
+    <use href="#pearlBank" transform="translate(1845 758) scale(-1.56 1.61)"/>
+    <use href="#blushBank" transform="translate(-380 908) scale(-1.64 2)"/>
+    <use href="#blushBank" transform="translate(-1 847) scale(-1.22 1.25)"/>
+    <use href="#blushTower" transform="translate(245 880) scale(-1.18 1.3)"/>
+    <use href="#blushBank" transform="translate(566 906) scale(-1.12 0.96)"/>
+    <use href="#blushBank" transform="translate(850 933) scale(1.02 1.07)"/>
+    <use href="#blushTower" transform="translate(1134 903) scale(1.06 1.19)"/>
+    <use href="#blushBank" transform="translate(1365 849) scale(0.94 0.91)"/>
+    <use href="#blushBank" transform="translate(1620 848) scale(1.1 1.52)"/>
+    <use href="#blushBank" transform="translate(1904 898) scale(1.5 1.5)"/>
+    <use href="#waterBank" transform="translate(-352 1014) scale(-1.59 1.41)"/>
+    <use href="#waterTower" transform="translate(28 993) scale(-1.42 1.62)"/>
+    <use href="#waterBank" transform="translate(374 997) scale(-1.38 1.22)"/>
+    <use href="#waterBank" transform="translate(734 1043) scale(-1.09 0.95)"/>
+    <use href="#waterBank" transform="translate(1003 991) scale(1.07 0.94)"/>
+    <use href="#waterTower" transform="translate(1271 1004) scale(1.03 1.42)"/>
+    <use href="#waterBank" transform="translate(1566 969) scale(1.27 1.61)"/>
+    <use href="#waterBank" transform="translate(1888 1001) scale(1.31 1.7)"/>
+    <use href="#star" transform="translate(92 644) rotate(-14) scale(0.55)" opacity="0.97" fill="url(#gold)"/>
+    <use href="#star" transform="translate(501 795) rotate(9) scale(0.43)" opacity="0.97" fill="url(#gold)"/>
+    <use href="#star" transform="translate(747 706) rotate(22) scale(0.31)" opacity="0.97" fill="url(#gold)"/>
+    <use href="#star" transform="translate(950 912) rotate(-9) scale(0.52)" opacity="0.97" fill="url(#gold)"/>
+    <use href="#star" transform="translate(1268 670) rotate(19) scale(0.69)" opacity="0.97" fill="url(#gold)"/>
+    <use href="#star" transform="translate(1516 806) rotate(-15) scale(0.54)" opacity="0.97" fill="url(#gold)"/>
+    <use href="#spark" transform="translate(44 559)"/>
+    <use href="#spark" transform="translate(64 533) scale(0.42)"/>
+    <circle cx="26" cy="572" r="3.2" fill="#fffae8"/>
+    <use href="#spark" transform="translate(220 464) scale(0.76)"/>
+    <use href="#spark" transform="translate(235.2 444.24) scale(0.32)"/>
+    <circle cx="206" cy="474" r="2.43" fill="#fffae8"/>
+    <use href="#spark" transform="translate(336 684) scale(1.23)"/>
+    <use href="#spark" transform="translate(360.6 652.02) scale(0.52)"/>
+    <circle cx="314" cy="700" r="3.94" fill="#fffae8"/>
+    <use href="#spark" transform="translate(150 873) scale(1.4)"/>
+    <use href="#spark" transform="translate(178 836.6) scale(0.59)"/>
+    <circle cx="125" cy="891" r="4.48" fill="#fffae8"/>
+    <use href="#spark" transform="translate(456 897) scale(0.7)"/>
+    <use href="#spark" transform="translate(470 878.8) scale(0.29)"/>
+    <circle cx="443" cy="906" r="2.24" fill="#fffae8"/>
+    <use href="#spark" transform="translate(620 728) scale(0.83)"/>
+    <use href="#spark" transform="translate(636.6 706.42) scale(0.35)"/>
+    <circle cx="605" cy="739" r="2.66" fill="#fffae8"/>
+    <use href="#spark" transform="translate(742 848) scale(1.16)"/>
+    <use href="#spark" transform="translate(765.2 817.84) scale(0.49)"/>
+    <circle cx="721" cy="863" r="3.71" fill="#fffae8"/>
+    <use href="#spark" transform="translate(896 774) scale(0.54)"/>
+    <use href="#spark" transform="translate(906.8 759.96) scale(0.23)"/>
+    <circle cx="886" cy="781" r="1.73" fill="#fffae8"/>
+    <use href="#spark" transform="translate(1031 698) scale(0.8)"/>
+    <use href="#spark" transform="translate(1047 677.2) scale(0.34)"/>
+    <circle cx="1017" cy="708" r="2.56" fill="#fffae8"/>
+    <use href="#spark" transform="translate(1051 859) scale(0.57)"/>
+    <use href="#spark" transform="translate(1062.4 844.18) scale(0.24)"/>
+    <circle cx="1041" cy="866" r="1.82" fill="#fffae8"/>
+    <use href="#spark" transform="translate(1229 570)"/>
+    <use href="#spark" transform="translate(1249 544) scale(0.42)"/>
+    <circle cx="1211" cy="583" r="3.2" fill="#fffae8"/>
+    <use href="#spark" transform="translate(1417 750) scale(1.1)"/>
+    <use href="#spark" transform="translate(1439 721.4) scale(0.46)"/>
+    <circle cx="1397" cy="764" r="3.52" fill="#fffae8"/>
+    <use href="#spark" transform="translate(1338 915) scale(1.34)"/>
+    <use href="#spark" transform="translate(1364.8 880.16) scale(0.56)"/>
+    <circle cx="1314" cy="932" r="4.29" fill="#fffae8"/>
+    <use href="#spark" transform="translate(1552 452) scale(0.68)"/>
+    <use href="#spark" transform="translate(1565.6 434.32) scale(0.29)"/>
+    <circle cx="1540" cy="461" r="2.18" fill="#fffae8"/>
+    <use href="#spark" transform="translate(1480 531) scale(1.17)"/>
+    <use href="#spark" transform="translate(1503.4 500.58) scale(0.49)"/>
+    <circle cx="1459" cy="546" r="3.74" fill="#fffae8"/>
+  </svg>
+  <!-- Offset the ornaments from the top as their scale follows the narrower dimension. -->
+  <svg viewBox="0 112 1480 1000" preserveAspectRatio="xMinYMin meet" y="11.2%" overflow="visible">
+    <g>
+      <use href="#pendant" transform="translate(80 183) scale(0.73)" fill="url(#quartz)"/>
+      <use href="#pendant" transform="translate(201 325) scale(1.06)" fill="url(#gold)"/>
+      <use href="#pendant" transform="translate(347 153) scale(0.8)" fill="url(#opal)"/>
+      <use href="#pendant" transform="translate(444 223) scale(0.68)" fill="url(#gold)"/>
+    </g>
+  </svg>
+  <svg viewBox="0 112 1480 1000" preserveAspectRatio="xMaxYMin meet" y="11.2%" overflow="visible">
+    <g transform="translate(1480 0) scale(-1 1)">
+      <use href="#pendant" transform="translate(79 267) scale(0.82)" fill="url(#gold)"/>
+      <use href="#pendant" transform="translate(225 209) scale(1.04)" fill="url(#quartz)"/>
+      <use href="#pendant" transform="translate(358 289) scale(0.72)" fill="url(#opal)"/>
+      <use href="#pendant" transform="translate(445 116) scale(0.74)" fill="url(#gold)"/>
+    </g>
+  </svg>
+  <svg viewBox="0 160 920 1000" preserveAspectRatio="xMidYMin meet" y="16%" overflow="visible">
+    <use href="#luna" transform="translate(460 213) rotate(-9)"/>
+    <path d="M477 336V402M390 320V369" fill="none" stroke="#fff6de" stroke-width="2" opacity="0.88"/>
+    <use href="#crystal" transform="translate(390 375) scale(0.82)" fill="url(#opal)"/>
+    <circle cx="477" cy="358" r="4" fill="#fff"/>
+    <use href="#star" transform="translate(477 415) rotate(-5) scale(0.48)" fill="url(#quartz)"/>
+  </svg>
+</svg>

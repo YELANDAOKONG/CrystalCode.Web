@@ -1,377 +1,332 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" stroke-linecap="round" stroke-linejoin="round">
   <defs>
-    <clipPath id="frame">
-      <rect width="1600" height="1000"/>
-    </clipPath>
-    <linearGradient id="desk" x2="1" y2="1">
-      <stop offset="0" stop-color="#172443" stop-opacity="1"/>
-      <stop offset="0.5" stop-color="#352b54" stop-opacity="1"/>
-      <stop offset="1" stop-color="#512e54" stop-opacity="1"/>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#fffce7"/>
+      <stop offset=".19" stop-color="#fff1bf" stop-opacity=".56"/>
+      <stop offset=".52" stop-color="#ffc58a" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#ffb686" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="desk" x2=".73" y2="1">
+      <stop offset="0" stop-color="#21325a"/>
+      <stop offset=".24" stop-color="#344779"/>
+      <stop offset=".52" stop-color="#392e5e"/>
+      <stop offset=".86" stop-color="#522957"/>
+      <stop offset="1" stop-color="#3a204a"/>
     </linearGradient>
-    <linearGradient id="paper" x2="1" y2="1">
-      <stop offset="0" stop-color="#51476b" stop-opacity="1"/>
-      <stop offset="0.5" stop-color="#463856" stop-opacity="1"/>
-      <stop offset="1" stop-color="#5b425b" stop-opacity="1"/>
+    <radialGradient id="sun">
+      <stop offset="0" stop-color="#ffc06e" stop-opacity=".7"/>
+      <stop offset="0.5" stop-color="#ff997a" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#ff6e82" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="haze">
+      <stop offset="0" stop-color="#8486fe" stop-opacity=".49"/>
+      <stop offset="0.5" stop-color="#7e89e5" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#729cff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="paper" x2=".73" y2="1">
+      <stop offset="0" stop-color="#85607b"/>
+      <stop offset=".37" stop-color="#56476c"/>
+      <stop offset=".71" stop-color="#483a5e"/>
+      <stop offset="1" stop-color="#634569"/>
+    </linearGradient>
+    <linearGradient id="blue" x2=".73" y2="1">
+      <stop offset="0" stop-color="#afd8ff"/>
+      <stop offset="0.5" stop-color="#678ace"/>
+      <stop offset="1" stop-color="#414280"/>
+    </linearGradient>
+    <linearGradient id="pink" x2=".73" y2="1">
+      <stop offset="0" stop-color="#f9b3ce"/>
+      <stop offset="0.5" stop-color="#bb6194"/>
+      <stop offset="1" stop-color="#763874"/>
+    </linearGradient>
+    <linearGradient id="pocket" x2=".73" y2="1">
+      <stop offset="0" stop-color="#923e71"/>
+      <stop offset="0.5" stop-color="#da80a0"/>
+      <stop offset="1" stop-color="#a54c82"/>
+    </linearGradient>
+    <linearGradient id="side" x2="0" y2="1">
+      <stop offset="0" stop-color="#cb6691"/>
+      <stop offset="0.5" stop-color="#86346d"/>
+      <stop offset="1" stop-color="#bf6790"/>
     </linearGradient>
     <linearGradient id="flap" x2="0" y2="1">
-      <stop offset="0" stop-color="#b87aa6" stop-opacity="1"/>
-      <stop offset="1" stop-color="#985885" stop-opacity="1"/>
+      <stop offset="0" stop-color="#ffb9c6"/>
+      <stop offset=".3" stop-color="#d583a7"/>
+      <stop offset=".78" stop-color="#b46094"/>
+      <stop offset="1" stop-color="#9a447e"/>
     </linearGradient>
-    <linearGradient id="pocket" x2="0" y2="1">
-      <stop offset="0" stop-color="#a45f8b" stop-opacity="1"/>
-      <stop offset="1" stop-color="#ba7498" stop-opacity="1"/>
+    <linearGradient id="gold" x2="1" y2=".1">
+      <stop offset="0" stop-color="#d2855c"/>
+      <stop offset="0.5" stop-color="#fff3b7"/>
+      <stop offset="1" stop-color="#db9062"/>
     </linearGradient>
-    <linearGradient id="wax" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffa6bd" stop-opacity="1"/>
-      <stop offset="0.5" stop-color="#b93d74" stop-opacity="1"/>
-      <stop offset="1" stop-color="#742356" stop-opacity="1"/>
+    <linearGradient id="metal" x2="1" y2="0">
+      <stop offset="0" stop-color="#b56e50"/>
+      <stop offset="0.33" stop-color="#ffe8aa"/>
+      <stop offset="0.67" stop-color="#f8be79"/>
+      <stop offset="1" stop-color="#b26d52"/>
     </linearGradient>
-    <linearGradient id="gold">
-      <stop offset="0" stop-color="#945c5b" stop-opacity="1"/>
-      <stop offset="0.5" stop-color="#ffe2a5" stop-opacity="1"/>
-      <stop offset="1" stop-color="#c7886d" stop-opacity="1"/>
+    <linearGradient id="wax" x2=".73" y2="1">
+      <stop offset="0" stop-color="#ffb6b8"/>
+      <stop offset=".24" stop-color="#ff6e8e"/>
+      <stop offset=".48" stop-color="#ec3d6c"/>
+      <stop offset=".82" stop-color="#b41851"/>
+      <stop offset="1" stop-color="#821142"/>
     </linearGradient>
-    <linearGradient id="pen">
-      <stop offset="0" stop-color="#3c5286" stop-opacity="1"/>
-      <stop offset="0.5" stop-color="#8badd9" stop-opacity="1"/>
-      <stop offset="1" stop-color="#46588b" stop-opacity="1"/>
-    </linearGradient>
-    <radialGradient id="light">
-      <stop offset="0" stop-color="#ffebad" stop-opacity="1"/>
-      <stop offset="0.333" stop-color="#ffbd69" stop-opacity=".46"/>
-      <stop offset="0.667" stop-color="#ff955e" stop-opacity=".14"/>
-      <stop offset="1" stop-color="#ff9a63" stop-opacity="0"/>
+    <radialGradient id="seal" cx=".41" cy=".31" r=".72">
+      <stop offset="0" stop-color="#ffadbc"/>
+      <stop offset="0.33" stop-color="#e64574"/>
+      <stop offset="0.67" stop-color="#c33165"/>
+      <stop offset="1" stop-color="#981547"/>
     </radialGradient>
-    <linearGradient id="foliage" x2="0" y2="1">
-      <stop offset="0" stop-color="#839bb3" stop-opacity="1"/>
-      <stop offset="1" stop-color="#476686" stop-opacity="1"/>
+    <linearGradient id="heart" x2=".73" y2="1">
+      <stop offset="0" stop-color="#fffbe7"/>
+      <stop offset="0.33" stop-color="#ffd5cf"/>
+      <stop offset="0.67" stop-color="#ffa7bd"/>
+      <stop offset="1" stop-color="#fb7389"/>
     </linearGradient>
-    <linearGradient id="pink" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffd1db" stop-opacity="1"/>
-      <stop offset="1" stop-color="#b95489" stop-opacity="1"/>
+    <linearGradient id="barrel" x2="1" y2="0">
+      <stop offset="0" stop-color="#34487d"/>
+      <stop offset="0.25" stop-color="#8ec6ff"/>
+      <stop offset="0.5" stop-color="#6998de"/>
+      <stop offset="0.75" stop-color="#565fae"/>
+      <stop offset="1" stop-color="#433365"/>
     </linearGradient>
-    <g id="pinkFlower">
-      <g transform="rotate(0)">
-        <path d="M0 0C-11-8-16-39-2-34C13-40 13-14 0 0" fill="url(#pink)" stroke="none" stroke-width="2" opacity="1"/>
-        <path d="M0-5L-2-22L2-10" fill="#fff" stroke="none" stroke-width="2" opacity="0.47"/>
-      </g>
-      <g transform="rotate(45)">
-        <path d="M0 0C-11-8-16-39-2-34C13-40 13-14 0 0" fill="url(#pink)" stroke="none" stroke-width="2" opacity="1"/>
-        <path d="M0-5L-2-22L2-10" fill="#fff" stroke="none" stroke-width="2" opacity="0.47"/>
-      </g>
-      <g transform="rotate(90)">
-        <path d="M0 0C-11-8-16-39-2-34C13-40 13-14 0 0" fill="url(#pink)" stroke="none" stroke-width="2" opacity="1"/>
-        <path d="M0-5L-2-22L2-10" fill="#fff" stroke="none" stroke-width="2" opacity="0.47"/>
-      </g>
-      <g transform="rotate(135)">
-        <path d="M0 0C-11-8-16-39-2-34C13-40 13-14 0 0" fill="url(#pink)" stroke="none" stroke-width="2" opacity="1"/>
-        <path d="M0-5L-2-22L2-10" fill="#fff" stroke="none" stroke-width="2" opacity="0.47"/>
-      </g>
-      <g transform="rotate(180)">
-        <path d="M0 0C-11-8-16-39-2-34C13-40 13-14 0 0" fill="url(#pink)" stroke="none" stroke-width="2" opacity="1"/>
-        <path d="M0-5L-2-22L2-10" fill="#fff" stroke="none" stroke-width="2" opacity="0.47"/>
-      </g>
-      <g transform="rotate(225)">
-        <path d="M0 0C-11-8-16-39-2-34C13-40 13-14 0 0" fill="url(#pink)" stroke="none" stroke-width="2" opacity="1"/>
-        <path d="M0-5L-2-22L2-10" fill="#fff" stroke="none" stroke-width="2" opacity="0.47"/>
-      </g>
-      <g transform="rotate(270)">
-        <path d="M0 0C-11-8-16-39-2-34C13-40 13-14 0 0" fill="url(#pink)" stroke="none" stroke-width="2" opacity="1"/>
-        <path d="M0-5L-2-22L2-10" fill="#fff" stroke="none" stroke-width="2" opacity="0.47"/>
-      </g>
-      <g transform="rotate(315)">
-        <path d="M0 0C-11-8-16-39-2-34C13-40 13-14 0 0" fill="url(#pink)" stroke="none" stroke-width="2" opacity="1"/>
-        <path d="M0-5L-2-22L2-10" fill="#fff" stroke="none" stroke-width="2" opacity="0.47"/>
-      </g>
-      <circle cx="0" cy="0" r="10" fill="#ffd382" opacity="1"/>
-      <circle cx="-2" cy="-3" r="5" fill="#fff4cc" opacity="1"/>
-    </g>
-    <linearGradient id="blue" x2="0" y2="1">
-      <stop offset="0" stop-color="#bce4ff" stop-opacity="1"/>
-      <stop offset="1" stop-color="#547cca" stop-opacity="1"/>
+    <linearGradient id="foliage" x2=".73" y2="1">
+      <stop offset="0" stop-color="#b8b678"/>
+      <stop offset="0.5" stop-color="#689497"/>
+      <stop offset="1" stop-color="#2b6079"/>
     </linearGradient>
-    <g id="blueFlower">
-      <g transform="rotate(0)">
-        <path d="M0 0C-11-8-16-39-2-34C13-40 13-14 0 0" fill="url(#blue)" stroke="none" stroke-width="2" opacity="1"/>
-        <path d="M0-5L-2-22L2-10" fill="#fff" stroke="none" stroke-width="2" opacity="0.47"/>
-      </g>
-      <g transform="rotate(45)">
-        <path d="M0 0C-11-8-16-39-2-34C13-40 13-14 0 0" fill="url(#blue)" stroke="none" stroke-width="2" opacity="1"/>
-        <path d="M0-5L-2-22L2-10" fill="#fff" stroke="none" stroke-width="2" opacity="0.47"/>
-      </g>
-      <g transform="rotate(90)">
-        <path d="M0 0C-11-8-16-39-2-34C13-40 13-14 0 0" fill="url(#blue)" stroke="none" stroke-width="2" opacity="1"/>
-        <path d="M0-5L-2-22L2-10" fill="#fff" stroke="none" stroke-width="2" opacity="0.47"/>
-      </g>
-      <g transform="rotate(135)">
-        <path d="M0 0C-11-8-16-39-2-34C13-40 13-14 0 0" fill="url(#blue)" stroke="none" stroke-width="2" opacity="1"/>
-        <path d="M0-5L-2-22L2-10" fill="#fff" stroke="none" stroke-width="2" opacity="0.47"/>
-      </g>
-      <g transform="rotate(180)">
-        <path d="M0 0C-11-8-16-39-2-34C13-40 13-14 0 0" fill="url(#blue)" stroke="none" stroke-width="2" opacity="1"/>
-        <path d="M0-5L-2-22L2-10" fill="#fff" stroke="none" stroke-width="2" opacity="0.47"/>
-      </g>
-      <g transform="rotate(225)">
-        <path d="M0 0C-11-8-16-39-2-34C13-40 13-14 0 0" fill="url(#blue)" stroke="none" stroke-width="2" opacity="1"/>
-        <path d="M0-5L-2-22L2-10" fill="#fff" stroke="none" stroke-width="2" opacity="0.47"/>
-      </g>
-      <g transform="rotate(270)">
-        <path d="M0 0C-11-8-16-39-2-34C13-40 13-14 0 0" fill="url(#blue)" stroke="none" stroke-width="2" opacity="1"/>
-        <path d="M0-5L-2-22L2-10" fill="#fff" stroke="none" stroke-width="2" opacity="0.47"/>
-      </g>
-      <g transform="rotate(315)">
-        <path d="M0 0C-11-8-16-39-2-34C13-40 13-14 0 0" fill="url(#blue)" stroke="none" stroke-width="2" opacity="1"/>
-        <path d="M0-5L-2-22L2-10" fill="#fff" stroke="none" stroke-width="2" opacity="0.47"/>
-      </g>
-      <circle cx="0" cy="0" r="10" fill="#ffd382" opacity="1"/>
-      <circle cx="-2" cy="-3" r="5" fill="#fff4cc" opacity="1"/>
-    </g>
-    <linearGradient id="white" x2="0" y2="1">
-      <stop offset="0" stop-color="#fff4e1" stop-opacity="1"/>
-      <stop offset="1" stop-color="#aaa1cc" stop-opacity="1"/>
+    <linearGradient id="ivory" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff3ce"/>
+      <stop offset="0.5" stop-color="#ffe3d1"/>
+      <stop offset="1" stop-color="#e19bad"/>
     </linearGradient>
-    <g id="whiteFlower">
-      <g transform="rotate(0)">
-        <path d="M0 0C-11-8-16-39-2-34C13-40 13-14 0 0" fill="url(#white)" stroke="none" stroke-width="2" opacity="1"/>
-        <path d="M0-5L-2-22L2-10" fill="#fff" stroke="none" stroke-width="2" opacity="0.47"/>
-      </g>
-      <g transform="rotate(45)">
-        <path d="M0 0C-11-8-16-39-2-34C13-40 13-14 0 0" fill="url(#white)" stroke="none" stroke-width="2" opacity="1"/>
-        <path d="M0-5L-2-22L2-10" fill="#fff" stroke="none" stroke-width="2" opacity="0.47"/>
-      </g>
-      <g transform="rotate(90)">
-        <path d="M0 0C-11-8-16-39-2-34C13-40 13-14 0 0" fill="url(#white)" stroke="none" stroke-width="2" opacity="1"/>
-        <path d="M0-5L-2-22L2-10" fill="#fff" stroke="none" stroke-width="2" opacity="0.47"/>
-      </g>
-      <g transform="rotate(135)">
-        <path d="M0 0C-11-8-16-39-2-34C13-40 13-14 0 0" fill="url(#white)" stroke="none" stroke-width="2" opacity="1"/>
-        <path d="M0-5L-2-22L2-10" fill="#fff" stroke="none" stroke-width="2" opacity="0.47"/>
-      </g>
-      <g transform="rotate(180)">
-        <path d="M0 0C-11-8-16-39-2-34C13-40 13-14 0 0" fill="url(#white)" stroke="none" stroke-width="2" opacity="1"/>
-        <path d="M0-5L-2-22L2-10" fill="#fff" stroke="none" stroke-width="2" opacity="0.47"/>
-      </g>
-      <g transform="rotate(225)">
-        <path d="M0 0C-11-8-16-39-2-34C13-40 13-14 0 0" fill="url(#white)" stroke="none" stroke-width="2" opacity="1"/>
-        <path d="M0-5L-2-22L2-10" fill="#fff" stroke="none" stroke-width="2" opacity="0.47"/>
-      </g>
-      <g transform="rotate(270)">
-        <path d="M0 0C-11-8-16-39-2-34C13-40 13-14 0 0" fill="url(#white)" stroke="none" stroke-width="2" opacity="1"/>
-        <path d="M0-5L-2-22L2-10" fill="#fff" stroke="none" stroke-width="2" opacity="0.47"/>
-      </g>
-      <g transform="rotate(315)">
-        <path d="M0 0C-11-8-16-39-2-34C13-40 13-14 0 0" fill="url(#white)" stroke="none" stroke-width="2" opacity="1"/>
-        <path d="M0-5L-2-22L2-10" fill="#fff" stroke="none" stroke-width="2" opacity="0.47"/>
-      </g>
-      <circle cx="0" cy="0" r="10" fill="#ffd382" opacity="1"/>
-      <circle cx="-2" cy="-3" r="5" fill="#fff4cc" opacity="1"/>
+    <linearGradient id="rose" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd6c1"/>
+      <stop offset="0.5" stop-color="#fa7f9f"/>
+      <stop offset="1" stop-color="#b1276c"/>
+    </linearGradient>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop offset="0" stop-color="#e3ffff"/>
+      <stop offset="0.5" stop-color="#75bfff"/>
+      <stop offset="1" stop-color="#5347bb"/>
+    </linearGradient>
+    <radialGradient id="pollen" cx=".4" cy=".29" r=".71">
+      <stop offset="0" stop-color="#fff3ad"/>
+      <stop offset="0.5" stop-color="#ffb761"/>
+      <stop offset="1" stop-color="#ec8454"/>
+    </radialGradient>
+    <filter id="shade" x="-35%" y="-35%" width="170%" height="180%"><feGaussianBlur stdDeviation="11"/></filter>
+    <filter id="soft" x="-35%" y="-35%" width="170%" height="180%"><feGaussianBlur stdDeviation="4"/></filter>
+    <g id="love">
+      <path d="M0 28C-6 22-35 4-35-12C-35-33-10-39 0-21C12-41 35-31 35-12C35 5 7 22 0 28Z" fill="inherit"/>
     </g>
     <g id="leaf">
-      <path d="M0 0Q-29-47 12-85Q32-35 0 0" fill="url(#foliage)" stroke="none" stroke-width="2" opacity="1"/>
-      <path d="M0 0L9-64" fill="none" stroke="#fff4ca" stroke-width="1.5" opacity="0.56"/>
+      <path d="M0 0Q-33-23-5-74Q27-23 0 0" fill="url(#foliage)"/>
+      <path d="M0 0L-5-74Q27-23 0 0" fill="#255b84" opacity="0.17"/>
     </g>
-    <g id="heart">
-      <path d="M0 33C-10 21-45 0-35-23Q-21-44 0-20Q19-44 35-23C45 0 10 21 0 33" fill="#ffb5ce" stroke="#ffd990" stroke-width="3" opacity="1"/>
+    <g id="twig">
+      <path d="M0 0Q11-96-9-173" fill="none" stroke="#659799" stroke-width="3.4"/>
+      <use href="#leaf" transform="translate(3 -25) rotate(-51)"/>
+      <use href="#leaf" transform="translate(4 -50) rotate(58) scale(1.1)"/>
+      <use href="#leaf" transform="translate(4 -82) rotate(-48) scale(0.88)"/>
+      <use href="#leaf" transform="translate(2 -95) rotate(50) scale(0.86)"/>
+      <use href="#leaf" transform="translate(0 -113) rotate(-48) scale(0.81)"/>
+      <use href="#leaf" transform="translate(-4 -143) rotate(39) scale(0.64)"/>
+      <use href="#leaf" transform="translate(-6 -151) rotate(-9) scale(0.85)"/>
+    </g>
+    <g id="flower">
+      <path d="M0-33C12-68 50-49 31-20C69-25 69 18 34 15C60 45 20 65 6 34C0 69-41 58-27 24C-59 40-75-6-38-9C-68-33-24-64 0-33Z" fill="inherit"/>
+      <circle cx="0" cy="0" r="16" fill="#ffe3ca"/>
+      <circle cx="0" cy="0" r="11" fill="url(#pollen)"/>
+    </g>
+    <g id="sprig">
+      <path d="M0 0Q5-116-18-203M-4-95Q-7-137-55-156M-4-99Q-4-148 43-182M-1-61Q9-99 51-107M-12-159L-53-210" fill="none" stroke="#659799" stroke-width="3"/>
+      <use href="#leaf" transform="translate(1 -40) rotate(-54) scale(0.88)"/>
+      <use href="#leaf" transform="translate(-1 -86) rotate(46) scale(0.7)"/>
+      <use href="#flower" transform="translate(-18 -203) rotate(-18) scale(0.34)" fill="url(#ivory)"/>
+      <use href="#flower" transform="translate(-55 -156) rotate(-55) scale(0.27)" fill="url(#ivory)"/>
+      <use href="#flower" transform="translate(43 -182) rotate(43) scale(0.31)" fill="url(#ivory)"/>
+      <use href="#flower" transform="translate(51 -107) rotate(51) scale(0.22)" fill="url(#ivory)"/>
+      <use href="#flower" transform="translate(-53 -210) rotate(-53) scale(0.2)" fill="url(#ivory)"/>
+      <use href="#flower" transform="translate(-9 -129) rotate(-9) scale(0.23)" fill="url(#ivory)"/>
+    </g>
+    <g id="bouquet">
+      <path d="M0 161V-277" fill="none" stroke="#659799" stroke-width="5" transform="rotate(-26)"/>
+      <path d="M0 161V-277" fill="none" stroke="#659799" stroke-width="5" transform="rotate(-14)"/>
+      <path d="M0 161V-277" fill="none" stroke="#659799" stroke-width="5" transform="rotate(-5)"/>
+      <path d="M0 161V-277" fill="none" stroke="#659799" stroke-width="5" transform="rotate(8)"/>
+      <path d="M0 161V-277" fill="none" stroke="#659799" stroke-width="5" transform="rotate(14)"/>
+      <path d="M0 161V-277" fill="none" stroke="#659799" stroke-width="5" transform="rotate(23)"/>
+      <use href="#twig" transform="translate(0 0) rotate(-56) scale(1.27)"/>
+      <use href="#twig" transform="translate(0 -20) rotate(57) scale(1.26)"/>
+      <use href="#twig" transform="translate(-24 -83) rotate(-43) scale(1.32)"/>
+      <use href="#twig" transform="translate(20 -64) rotate(37) scale(1.35)"/>
+      <use href="#twig" transform="translate(-35 -117) rotate(-20) scale(1.25)"/>
+      <use href="#twig" transform="translate(8 -132) rotate(16) scale(1.4)"/>
+      <use href="#sprig" transform="translate(-58 -164) rotate(-38) scale(0.93)"/>
+      <use href="#sprig" transform="translate(-12 -233) rotate(-5) scale(0.97)"/>
+      <use href="#sprig" transform="translate(61 -190) rotate(38) scale(0.95)"/>
+      <use href="#sprig" transform="translate(0 -58) rotate(-39) scale(0.78)"/>
+      <use href="#flower" transform="translate(-102 -293) rotate(35) scale(1.12)" fill="url(#rose)"/>
+      <use href="#flower" transform="translate(29 -362) rotate(-7) scale(0.94)" fill="url(#sky)"/>
+      <use href="#flower" transform="translate(108 -271) rotate(13) scale(1.05)" fill="url(#ivory)"/>
+      <use href="#flower" transform="translate(-180 -210) rotate(34) scale(0.74)" fill="url(#ivory)"/>
+      <use href="#flower" transform="translate(-58 -216) scale(0.97)" fill="url(#sky)"/>
+      <use href="#flower" transform="translate(29 -262) rotate(22) scale(0.86)" fill="url(#rose)"/>
+      <use href="#flower" transform="translate(153 -183) rotate(19) scale(0.65)" fill="url(#rose)"/>
+      <use href="#flower" transform="translate(91 -160) rotate(45) scale(0.8)" fill="url(#sky)"/>
+      <use href="#flower" transform="translate(-115 -128) rotate(21) scale(0.73)" fill="url(#rose)"/>
+      <use href="#flower" transform="translate(-7 -151) rotate(15) scale(0.77)" fill="url(#ivory)"/>
+    </g>
+    <g id="loop">
+      <path d="M-14 7Q-57 56-107 166L-63 149L-44 181C-36 128-36 90 8 5Z" fill="url(#pink)" stroke="#f3a8c5" stroke-width="3"/>
+      <path d="M0-10C-26-32-116-83-116-34C-116-10-136 44-95 42Q-59 40 0 10Z" fill="url(#flap)" stroke="#f9b4cd" stroke-width="3.5"/>
+      <path d="M-7 5C-68-14-102-17-103 6C-104 43-50 15-7 5" fill="#873964"/>
+    </g>
+    <g id="bow">
+      <use href="#loop"/>
+      <use href="#loop" transform="translate(0 0) scale(-1 1)"/>
+      <rect x="-22" y="-23" width="44" height="47" rx="12" fill="url(#flap)" stroke="#ffe3ca" stroke-width="3"/>
+    </g>
+    <g id="pen">
+      <path d="M-21 187L-27 229Q-14 247 0 290Q14 247 27 229L21 187Z" fill="url(#metal)"/>
+      <path d="M0 232V287" fill="none" stroke="#130b2f" stroke-width="3"/>
+      <circle cx="0" cy="230" r="5.5" fill="#130b2f"/>
+      <rect x="-27" y="112" width="54" height="86" rx="12" fill="url(#barrel)"/>
+      <rect x="-30" y="182" width="60" height="11" rx="3" fill="url(#metal)"/>
+      <rect x="-34" y="-269" width="68" height="422" rx="23" fill="url(#barrel)"/>
+      <rect x="-37" y="-274" width="74" height="196" rx="31" fill="url(#barrel)"/>
+      <rect x="-35" y="-109" width="70" height="25" rx="2" fill="url(#metal)"/>
+      <rect x="-34" y="126" width="68" height="15" rx="4" fill="url(#metal)"/>
+      <rect x="-28" y="-232" width="12" height="93" rx="6" fill="url(#gold)"/>
+      <path d="M-29-224Q-30-242-5-242H8V-226H-21L-24-217Z" fill="url(#metal)"/>
+      <path d="M-15-57V89" fill="none" stroke="#f4fdff" stroke-width="5" opacity="0.65"/>
+      <use href="#love" transform="translate(1 81) scale(0.46)" fill="url(#gold)"/>
+    </g>
+    <g id="waxSeal">
+      <path d="M-14-69Q23-76 40-57Q72-51 69-16C83 8 67 37 56 40Q40 75 10 69Q-17 78-40 59Q-72 54-69 18Q-85-5-65-29Q-55-64-14-69Z" fill="url(#wax)" stroke="#f297a8" stroke-width="2"/>
+      <circle cx="0" cy="1" r="56" fill="#9c2455"/>
+      <circle cx="0" cy="4" r="54" fill="url(#seal)"/>
+      <circle r="47" cy="3" fill="none" stroke="#ffbfcb" stroke-width="2.5" opacity=".76"/>
+      <use href="#love" transform="translate(0 7)" fill="#9c1b4a"/>
+      <use href="#love" transform="translate(0 3)" fill="url(#heart)"/>
+    </g>
+    <g id="envelope">
+      <g transform="translate(11 16)" opacity="0.31" filter="url(#shade)">
+        <rect x="-300" y="-174" width="600" height="348" rx="11" fill="#130b2f"/>
+      </g>
+      <rect x="-300" y="-169" width="600" height="348" rx="11" fill="#743161"/>
+      <rect x="-300" y="-174" width="600" height="348" rx="11" fill="url(#side)"/>
+      <path d="M-298 166L-28-31Q0-49 28-31L298 166Q296 174 287 174H-287Q-296 174-298 166Z" fill="url(#pocket)" stroke="#da8dab" stroke-width="2"/>
+      <path d="M-298-148L-31 63Q0 88 31 63L298-148V-166H-298Z" fill="#782556" opacity="0.42"/>
+      <path d="M-299-164Q-299-174-287-174H287Q299-174 299-164L30 46Q0 70-30 46Z" fill="url(#flap)" stroke="#ffbece" stroke-width="3"/>
+      <path d="M-258-154L-18 30Q0 44 18 30L258-154" fill="none" stroke="#ffe3ca" stroke-width="2.6" opacity="0.82"/>
+      <g id="pressedFlowers" transform="translate(0 35) rotate(-59)">
+        <path d="M0 0Q-45-71 0-216M-22-81Q-29-123-85-154M-14-139L40-178" fill="none" stroke="#659799" stroke-width="4"/>
+        <use href="#leaf" transform="translate(-19 -84) rotate(38) scale(0.86)"/>
+        <use href="#leaf" transform="translate(-17 -110) rotate(-39) scale(0.75)"/>
+        <use href="#leaf" transform="translate(-12 -151) rotate(-31) scale(0.65)"/>
+        <use href="#flower" transform="translate(0 -208) rotate(32) scale(0.62)" fill="url(#sky)"/>
+        <use href="#flower" transform="translate(-76 -150) rotate(18) scale(0.5)" fill="url(#ivory)"/>
+        <use href="#flower" transform="translate(41 -169) rotate(-7) scale(0.46)" fill="url(#rose)"/>
+      </g>
+      <circle cx="3" cy="50" r="70" fill="#822451" opacity="0.28"/>
+      <use href="#waxSeal" transform="translate(0 39) rotate(10)"/>
+    </g>
+    <g id="stationery">
+      <g transform="translate(-7 -19) rotate(-7)">
+        <g transform="translate(9 14)" opacity="0.22" filter="url(#shade)">
+          <rect x="-295" y="-370" width="590" height="740" rx="12" fill="#130b2f"/>
+        </g>
+        <rect x="-295" y="-370" width="590" height="740" rx="12" fill="url(#blue)"/>
+        <rect x="-294" y="-366" width="588" height="732" rx="12" fill="url(#pink)" transform="rotate(4)"/>
+      </g>
+      <g transform="translate(1 -39) rotate(6)">
+        <g transform="translate(7 9)" opacity="0.24" filter="url(#soft)">
+          <rect x="-289" y="-376" width="578" height="752" rx="9" fill="#130b2f"/>
+        </g>
+        <rect x="-289" y="-376" width="578" height="752" rx="9" fill="url(#paper)"/>
+        <path d="M-69-347H-235Q-235-322-260-322V322Q-235 322-235 347H235Q235 322 260 322V-322Q235-322 235-347H69" fill="none" stroke="#b984a4" stroke-width="3"/>
+        <use href="#love" transform="translate(0 -346) scale(0.58)" fill="#c383a5"/>
+        <g transform="translate(0 -348) scale(-1 1)">
+          <path d="M28 0Q34-16 56-10Q46 3 28 0" fill="#8fa6dd"/>
+          <path d="M28 5Q39 2 48 15Q35 18 28 5" fill="#c383a5"/>
+        </g>
+        <g transform="translate(0 -348) scale(1 1)">
+          <path d="M28 0Q34-16 56-10Q46 3 28 0" fill="#8fa6dd"/>
+          <path d="M28 5Q39 2 48 15Q35 18 28 5" fill="#c383a5"/>
+        </g>
+      </g>
     </g>
     <g id="bulb">
-      <circle cx="0" cy="0" r="152" fill="url(#light)" opacity="0.83"/>
-      <circle cx="0" cy="3" r="14" fill="#36203c" opacity="0.3"/>
-      <circle cx="0" cy="0" r="13" fill="#fff6ca" opacity="1"/>
-      <circle cx="-3" cy="-4" r="6" fill="#fff" opacity="1"/>
+      <circle cx="0" cy="0" r="74" fill="url(#glow)" opacity="0.77"/>
+      <circle cx="0" cy="0" r="21" fill="url(#glow)"/>
+      <circle cx="0" cy="0" r="9" fill="#fff8d4"/>
     </g>
   </defs>
-  <g clip-path="url(#frame)">
-    <rect x="0" y="0" width="1600" height="1000" rx="0" fill="url(#desk)"/>
-    <path d="M0 0V1000" fill="none" stroke="#fff" stroke-width="2" opacity="0.035"/>
-    <path d="M145 0V1000" fill="none" stroke="#fff" stroke-width="2" opacity="0.035"/>
-    <path d="M290 0V1000" fill="none" stroke="#fff" stroke-width="2" opacity="0.035"/>
-    <path d="M435 0V1000" fill="none" stroke="#fff" stroke-width="2" opacity="0.035"/>
-    <path d="M580 0V1000" fill="none" stroke="#fff" stroke-width="2" opacity="0.035"/>
-    <path d="M725 0V1000" fill="none" stroke="#fff" stroke-width="2" opacity="0.035"/>
-    <path d="M870 0V1000" fill="none" stroke="#fff" stroke-width="2" opacity="0.035"/>
-    <path d="M1015 0V1000" fill="none" stroke="#fff" stroke-width="2" opacity="0.035"/>
-    <path d="M1160 0V1000" fill="none" stroke="#fff" stroke-width="2" opacity="0.035"/>
-    <path d="M1305 0V1000" fill="none" stroke="#fff" stroke-width="2" opacity="0.035"/>
-    <path d="M1450 0V1000" fill="none" stroke="#fff" stroke-width="2" opacity="0.035"/>
-    <path d="M1595 0V1000" fill="none" stroke="#fff" stroke-width="2" opacity="0.035"/>
-    <path d="M0 0H1600" fill="none" stroke="#fff" stroke-width="2" opacity="0.035"/>
-    <path d="M0 145H1600" fill="none" stroke="#fff" stroke-width="2" opacity="0.035"/>
-    <path d="M0 290H1600" fill="none" stroke="#fff" stroke-width="2" opacity="0.035"/>
-    <path d="M0 435H1600" fill="none" stroke="#fff" stroke-width="2" opacity="0.035"/>
-    <path d="M0 580H1600" fill="none" stroke="#fff" stroke-width="2" opacity="0.035"/>
-    <path d="M0 725H1600" fill="none" stroke="#fff" stroke-width="2" opacity="0.035"/>
-    <path d="M0 870H1600" fill="none" stroke="#fff" stroke-width="2" opacity="0.035"/>
-    <g transform="translate(800 478) rotate(-8)">
-      <rect x="-328" y="-336" width="705" height="738" rx="18" fill="#221930"/>
-      <rect x="-336" y="-349" width="705" height="738" rx="18" fill="url(#blue)"/>
-      <rect x="-340" y="-349" width="705" height="722" rx="18" fill="#915582"/>
+  <rect width="100%" height="100%" fill="url(#desk)"/>
+  <svg viewBox="0 0 1600 1000" preserveAspectRatio="none">
+    <ellipse cx="315" cy="316" rx="854" ry="709" fill="url(#sun)" opacity="0.47"/>
+    <ellipse cx="1442" cy="778" rx="590" ry="661" fill="url(#haze)" opacity="0.81"/>
+  </svg>
+  <svg viewBox="-440 -500 880 1000" preserveAspectRatio="xMidYMid meet">
+    <use href="#stationery"/>
+  </svg>
+  <!-- Keep the bouquet and pen near opposite edges as the paper scales. -->
+  <svg viewBox="285 0 1500 1000" preserveAspectRatio="xMinYMin meet" x="19%" overflow="visible">
+    <use href="#bouquet" transform="translate(308 658) rotate(-14) scale(0.94)"/>
+    <use href="#bow" transform="translate(308 658) rotate(-14) scale(0.94)"/>
+  </svg>
+  <svg viewBox="0 0 1500 1000" preserveAspectRatio="xMinYMax meet">
+    <use href="#flower" transform="translate(88 855) rotate(29) scale(0.61)" fill="url(#rose)"/>
+    <use href="#flower" transform="translate(166 893) rotate(11) scale(0.4)" fill="url(#sky)"/>
+  </svg>
+  <svg viewBox="1230 270 1500 1000" preserveAspectRatio="xMinYMin meet" x="82%" y="27%" overflow="visible">
+    <g transform="translate(1240 471) rotate(21)">
+      <g transform="translate(13 11)" opacity="0.25" filter="url(#shade)">
+        <rect x="-33" y="-268" width="66" height="485" rx="26" fill="#130b2f"/>
+        <path d="M-24 204L0 288L24 204Z" fill="#130b2f"/>
+      </g>
+      <use href="#pen"/>
     </g>
-    <g transform="translate(792 468) rotate(6)">
-      <rect x="-340" y="-364" width="704" height="760" rx="14" fill="#2d2339"/>
-      <rect x="-352" y="-380" width="704" height="760" rx="14" fill="url(#paper)"/>
-      <path d="M-304-355H304Q308-332 327-330V335H-327V-330Q-306-332-304-355Z" fill="none" stroke="#aa829e" stroke-width="3" opacity="1"/>
-      <g transform="translate(-293 -318) scale(-1 1)">
-        <use href="#heart" transform="translate(0 0) rotate(-25) scale(0.4)"/>
-        <path d="M-23 3Q-48 17-65 1Q-36-11-23 3M-2 22Q11 35-2 51Q-12 31-2 22" fill="#87a1ce" stroke="none" stroke-width="2" opacity="1"/>
-      </g>
-      <g transform="translate(293 -318) scale(1 1)">
-        <use href="#heart" transform="translate(0 0) rotate(-25) scale(0.4)"/>
-        <path d="M-23 3Q-48 17-65 1Q-36-11-23 3M-2 22Q11 35-2 51Q-12 31-2 22" fill="#87a1ce" stroke="none" stroke-width="2" opacity="1"/>
-      </g>
+  </svg>
+  <svg viewBox="1230 0 1500 1000" preserveAspectRatio="xMinYMax meet" x="82%" overflow="visible">
+    <use href="#twig" transform="translate(1360 917) rotate(32) scale(0.81)"/>
+    <use href="#flower" transform="translate(1370 841) rotate(7) scale(0.72)" fill="url(#rose)"/>
+    <use href="#flower" transform="translate(1260 854) rotate(-14) scale(0.98)" fill="url(#sky)"/>
+    <use href="#flower" transform="translate(1329 901) rotate(27) scale(0.49)" fill="url(#ivory)"/>
+  </svg>
+  <svg viewBox="-440 -500 880 1000" preserveAspectRatio="xMidYMid meet">
+    <use href="#envelope" transform="translate(23 230) rotate(-10)"/>
+  </svg>
+  <svg viewBox="-500 0 2600 1000" preserveAspectRatio="xMidYMin slice">
+    <g id="fairyLights" transform="translate(0 13)">
+      <path d="M-515 17C-270-86-166 295 147 128S532 30 735 73S1021-56 1220 26S1501 249 1748 98S1958 67 2115 108" fill="none" stroke="#ca8c87" stroke-width="3.6"/>
+      <use href="#bulb" transform="translate(-462 2)"/>
+      <use href="#bulb" transform="translate(-357 13)"/>
+      <use href="#bulb" transform="translate(-262 63)"/>
+      <use href="#bulb" transform="translate(-166 123)"/>
+      <use href="#bulb" transform="translate(-60 166)"/>
+      <use href="#bulb" transform="translate(66 161)"/>
+      <use href="#bulb" transform="translate(226 88)"/>
+      <use href="#bulb" transform="translate(368 36)"/>
+      <use href="#bulb" transform="translate(477 22)"/>
+      <use href="#bulb" transform="translate(573 33)"/>
+      <use href="#bulb" transform="translate(672 58)"/>
+      <use href="#bulb" transform="translate(799 80)"/>
+      <use href="#bulb" transform="translate(920 57)"/>
+      <use href="#bulb" transform="translate(1027 18)"/>
+      <use href="#bulb" transform="translate(1144 5)"/>
+      <use href="#bulb" transform="translate(1271 49)"/>
+      <use href="#bulb" transform="translate(1370 104)"/>
+      <use href="#bulb" transform="translate(1461 148)"/>
+      <use href="#bulb" transform="translate(1557 165)"/>
+      <use href="#bulb" transform="translate(1672 138)"/>
+      <use href="#bulb" transform="translate(1842 47)"/>
+      <use href="#bulb" transform="translate(1961 29)"/>
+      <use href="#bulb" transform="translate(2045 80)"/>
     </g>
-    <path d="M950-10H1260L570 1000H250Z" fill="#badbff" stroke="none" stroke-width="2" opacity="0.055"/>
-    <circle cx="332" cy="126" r="526" fill="url(#light)" opacity="0.3"/>
-    <path d="M-30 250Q218-18 490 83T912 58Q1106-45 1286 100T1660 87" fill="none" stroke="#ae8282" stroke-width="4" opacity="1"/>
-    <use href="#bulb" transform="translate(62 164) rotate(0) scale(1)"/>
-    <use href="#bulb" transform="translate(157 102) rotate(0) scale(1)"/>
-    <use href="#bulb" transform="translate(272 62) rotate(0) scale(1)"/>
-    <use href="#bulb" transform="translate(383 57) rotate(0) scale(1)"/>
-    <use href="#bulb" transform="translate(490 83) rotate(0) scale(1)"/>
-    <use href="#bulb" transform="translate(599 115) rotate(0) scale(1)"/>
-    <use href="#bulb" transform="translate(716 128) rotate(0) scale(1)"/>
-    <use href="#bulb" transform="translate(823 109) rotate(0) scale(1)"/>
-    <use href="#bulb" transform="translate(912 58) rotate(0) scale(1)"/>
-    <use href="#bulb" transform="translate(1012 21) rotate(0) scale(1)"/>
-    <use href="#bulb" transform="translate(1120 20) rotate(0) scale(1)"/>
-    <use href="#bulb" transform="translate(1211 51) rotate(0) scale(1)"/>
-    <use href="#bulb" transform="translate(1286 100) rotate(0) scale(1)"/>
-    <use href="#bulb" transform="translate(1381 155) rotate(0) scale(1)"/>
-    <use href="#bulb" transform="translate(1480 169) rotate(0) scale(1)"/>
-    <use href="#bulb" transform="translate(1575 142) rotate(0) scale(1)"/>
-    <g transform="translate(1340 486) rotate(22)">
-      <rect x="-17" y="-239" width="56" height="466" rx="24" fill="#302039"/>
-      <rect x="-28" y="-255" width="56" height="467" rx="26" fill="url(#pen)"/>
-      <rect x="-31" y="-245" width="62" height="165" rx="17" fill="url(#pen)"/>
-      <rect x="-32" y="-104" width="64" height="15" rx="3" fill="url(#gold)"/>
-      <rect x="-21" y="-220" width="10" height="92" rx="5" fill="url(#gold)"/>
-      <rect x="-23" y="162" width="46" height="13" rx="3" fill="url(#gold)"/>
-      <path d="M-18 184H18L26 223L0 278L-26 223Z" fill="url(#gold)" stroke="none" stroke-width="2" opacity="1"/>
-      <path d="M0 217V270" fill="none" stroke="#51354a" stroke-width="3" opacity="1"/>
-      <circle cx="0" cy="216" r="5" fill="#51354a" opacity="1"/>
-    </g>
-    <g transform="translate(327 693) rotate(-21)">
-      <g transform="rotate(-32)">
-        <path d="M0 195Q-12-90 0-283" fill="none" stroke="#527080" stroke-width="5" opacity="1"/>
-        <use href="#leaf" transform="translate(-4 -54) rotate(43) scale(0.92)"/>
-        <use href="#leaf" transform="translate(-4 -95) rotate(-43) scale(0.92)"/>
-        <use href="#leaf" transform="translate(-4 -136) rotate(43) scale(0.92)"/>
-        <use href="#leaf" transform="translate(-4 -177) rotate(-43) scale(0.92)"/>
-        <path d="M-4 -213L0 -283" fill="none" stroke="#7492a8" stroke-width="3" opacity="1"/>
-        <use href="#blueFlower" transform="translate(0 -283) rotate(20) scale(1.13)"/>
-        <path d="M-4 -184L-35 -254" fill="none" stroke="#7492a8" stroke-width="3" opacity="1"/>
-        <use href="#pinkFlower" transform="translate(-35 -254) rotate(25) scale(0.73)"/>
-        <path d="M-4 -155L29 -225" fill="none" stroke="#7492a8" stroke-width="3" opacity="1"/>
-        <use href="#whiteFlower" transform="translate(29 -225) rotate(4) scale(0.53)"/>
-        <path d="M-4 -126L-32 -196" fill="none" stroke="#7492a8" stroke-width="3" opacity="1"/>
-        <use href="#blueFlower" transform="translate(-32 -196) rotate(23) scale(0.8)"/>
-        <path d="M-4 -97L29 -167" fill="none" stroke="#7492a8" stroke-width="3" opacity="1"/>
-        <use href="#pinkFlower" transform="translate(29 -167) rotate(32) scale(0.46)"/>
-      </g>
-      <g transform="rotate(29)">
-        <path d="M0 195Q-12-90 0-317" fill="none" stroke="#527080" stroke-width="5" opacity="1"/>
-        <use href="#leaf" transform="translate(-4 -54) rotate(43) scale(0.92)"/>
-        <use href="#leaf" transform="translate(-4 -95) rotate(-43) scale(0.92)"/>
-        <use href="#leaf" transform="translate(-4 -136) rotate(43) scale(0.92)"/>
-        <use href="#leaf" transform="translate(-4 -177) rotate(-43) scale(0.92)"/>
-        <path d="M-4 -247L0 -317" fill="none" stroke="#7492a8" stroke-width="3" opacity="1"/>
-        <use href="#pinkFlower" transform="translate(0 -317) rotate(13) scale(1.13)"/>
-        <path d="M-4 -218L-28 -288" fill="none" stroke="#7492a8" stroke-width="3" opacity="1"/>
-        <use href="#whiteFlower" transform="translate(-28 -288) rotate(5) scale(0.73)"/>
-        <path d="M-4 -189L53 -259" fill="none" stroke="#7492a8" stroke-width="3" opacity="1"/>
-        <use href="#blueFlower" transform="translate(53 -259) rotate(26) scale(0.53)"/>
-        <path d="M-4 -160L-30 -230" fill="none" stroke="#7492a8" stroke-width="3" opacity="1"/>
-        <use href="#pinkFlower" transform="translate(-30 -230) rotate(15) scale(0.8)"/>
-        <path d="M-4 -131L31 -201" fill="none" stroke="#7492a8" stroke-width="3" opacity="1"/>
-        <use href="#whiteFlower" transform="translate(31 -201) rotate(35) scale(0.46)"/>
-      </g>
-      <g transform="rotate(-15)">
-        <path d="M0 195Q-12-90 0-367" fill="none" stroke="#527080" stroke-width="5" opacity="1"/>
-        <use href="#leaf" transform="translate(-4 -54) rotate(43) scale(0.92)"/>
-        <use href="#leaf" transform="translate(-4 -95) rotate(-43) scale(0.92)"/>
-        <use href="#leaf" transform="translate(-4 -136) rotate(43) scale(0.92)"/>
-        <use href="#leaf" transform="translate(-4 -177) rotate(-43) scale(0.92)"/>
-        <path d="M-4 -297L0 -367" fill="none" stroke="#7492a8" stroke-width="3" opacity="1"/>
-        <use href="#whiteFlower" transform="translate(0 -367) rotate(27) scale(1.13)"/>
-        <path d="M-4 -268L-29 -338" fill="none" stroke="#7492a8" stroke-width="3" opacity="1"/>
-        <use href="#blueFlower" transform="translate(-29 -338) rotate(36) scale(0.73)"/>
-        <path d="M-4 -239L33 -309" fill="none" stroke="#7492a8" stroke-width="3" opacity="1"/>
-        <use href="#pinkFlower" transform="translate(33 -309) rotate(14) scale(0.53)"/>
-        <path d="M-4 -210L-29 -280" fill="none" stroke="#7492a8" stroke-width="3" opacity="1"/>
-        <use href="#whiteFlower" transform="translate(-29 -280) rotate(36) scale(0.8)"/>
-        <path d="M-4 -181L51 -251" fill="none" stroke="#7492a8" stroke-width="3" opacity="1"/>
-        <use href="#blueFlower" transform="translate(51 -251) rotate(3) scale(0.46)"/>
-      </g>
-      <g transform="rotate(14)">
-        <path d="M0 195Q-12-90 0-397" fill="none" stroke="#527080" stroke-width="5" opacity="1"/>
-        <use href="#leaf" transform="translate(-4 -54) rotate(43) scale(0.92)"/>
-        <use href="#leaf" transform="translate(-4 -95) rotate(-43) scale(0.92)"/>
-        <use href="#leaf" transform="translate(-4 -136) rotate(43) scale(0.92)"/>
-        <use href="#leaf" transform="translate(-4 -177) rotate(-43) scale(0.92)"/>
-        <path d="M-4 -327L0 -397" fill="none" stroke="#7492a8" stroke-width="3" opacity="1"/>
-        <use href="#blueFlower" transform="translate(0 -397) rotate(14) scale(1.13)"/>
-        <path d="M-4 -298L-28 -368" fill="none" stroke="#7492a8" stroke-width="3" opacity="1"/>
-        <use href="#pinkFlower" transform="translate(-28 -368) rotate(35) scale(0.73)"/>
-        <path d="M-4 -269L34 -339" fill="none" stroke="#7492a8" stroke-width="3" opacity="1"/>
-        <use href="#whiteFlower" transform="translate(34 -339) rotate(18) scale(0.53)"/>
-        <path d="M-4 -240L-52 -310" fill="none" stroke="#7492a8" stroke-width="3" opacity="1"/>
-        <use href="#blueFlower" transform="translate(-52 -310) rotate(9) scale(0.8)"/>
-        <path d="M-4 -211L33 -281" fill="none" stroke="#7492a8" stroke-width="3" opacity="1"/>
-        <use href="#pinkFlower" transform="translate(33 -281) rotate(36) scale(0.46)"/>
-      </g>
-      <g transform="rotate(0)">
-        <path d="M0 195Q-12-90 0-324" fill="none" stroke="#527080" stroke-width="5" opacity="1"/>
-        <use href="#leaf" transform="translate(-4 -54) rotate(43) scale(0.92)"/>
-        <use href="#leaf" transform="translate(-4 -95) rotate(-43) scale(0.92)"/>
-        <use href="#leaf" transform="translate(-4 -136) rotate(43) scale(0.92)"/>
-        <use href="#leaf" transform="translate(-4 -177) rotate(-43) scale(0.92)"/>
-        <path d="M-4 -254L0 -324" fill="none" stroke="#7492a8" stroke-width="3" opacity="1"/>
-        <use href="#pinkFlower" transform="translate(0 -324) rotate(19) scale(1.13)"/>
-        <path d="M-4 -225L-37 -295" fill="none" stroke="#7492a8" stroke-width="3" opacity="1"/>
-        <use href="#whiteFlower" transform="translate(-37 -295) rotate(6) scale(0.73)"/>
-        <path d="M-4 -196L38 -266" fill="none" stroke="#7492a8" stroke-width="3" opacity="1"/>
-        <use href="#blueFlower" transform="translate(38 -266) rotate(23) scale(0.53)"/>
-        <path d="M-4 -167L-32 -237" fill="none" stroke="#7492a8" stroke-width="3" opacity="1"/>
-        <use href="#pinkFlower" transform="translate(-32 -237) rotate(35) scale(0.8)"/>
-        <path d="M-4 -138L30 -208" fill="none" stroke="#7492a8" stroke-width="3" opacity="1"/>
-        <use href="#whiteFlower" transform="translate(30 -208) rotate(36) scale(0.46)"/>
-      </g>
-      <g transform="scale(-1 1)">
-        <path d="M-7 0Q-94 93-131 174L-91 154L-82 189Q-55 86 9 10" fill="url(#blue)" stroke="none" stroke-width="2" opacity="1"/>
-        <path d="M0 2Q-126-110-107-8Q-125 67 0 12" fill="url(#flap)" stroke="#c38ba6" stroke-width="4" opacity="1"/>
-        <path d="M-11 6Q-113-27-94 14Q-85 32-11 6" fill="#834167" stroke="none" stroke-width="2" opacity="1"/>
-      </g>
-      <g transform="scale(1 1)">
-        <path d="M-7 0Q-94 93-131 174L-91 154L-82 189Q-55 86 9 10" fill="url(#blue)" stroke="none" stroke-width="2" opacity="1"/>
-        <path d="M0 2Q-126-110-107-8Q-125 67 0 12" fill="url(#flap)" stroke="#c38ba6" stroke-width="4" opacity="1"/>
-        <path d="M-11 6Q-113-27-94 14Q-85 32-11 6" fill="#834167" stroke="none" stroke-width="2" opacity="1"/>
-      </g>
-      <rect x="-20" y="-20" width="40" height="48" rx="12" fill="url(#flap)"/>
-    </g>
-    <g transform="translate(853 741) rotate(-9)">
-      <rect x="-286" y="-137" width="606" height="344" rx="15" fill="#281c38"/>
-      <rect x="-300" y="-156" width="600" height="342" rx="13" fill="url(#pink)"/>
-      <path d="M-300-145L-30 45L-298 175ZM300-145L30 45L298 175Z" fill="#925482" stroke="none" stroke-width="2" opacity="1"/>
-      <path d="M-297 179L-20-18Q0-31 20-18L297 179Q296 186 284 186H-287Q-296 186-297 179" fill="url(#pocket)" stroke="#c77c9f" stroke-width="3" opacity="1"/>
-      <path d="M-298-137L-24 71Q0 87 24 71L298-137" fill="#733659" stroke="none" stroke-width="2" opacity="0.6"/>
-      <path d="M-299-146Q-298-156-286-156H286Q298-156 299-146L24 55Q0 72-24 55Z" fill="url(#flap)" stroke="#d391b2" stroke-width="3" opacity="1"/>
-      <path d="M-18 49Q-119 6-173-78M-86 9L-101-77M-126-23L-195-27" fill="none" stroke="#667889" stroke-width="4" opacity="1"/>
-      <use href="#leaf" transform="translate(-72 19) rotate(-87) scale(0.63)"/>
-      <use href="#leaf" transform="translate(-98 -10) rotate(-14) scale(0.57)"/>
-      <use href="#blueFlower" transform="translate(-172 -78) rotate(20) scale(0.76)"/>
-      <use href="#whiteFlower" transform="translate(-102 -68) rotate(11) scale(0.62)"/>
-      <use href="#pinkFlower" transform="translate(-194 -26) rotate(37) scale(0.59)"/>
-      <use href="#whiteFlower" transform="translate(-142 -36) rotate(0) scale(0.39)"/>
-      <circle cx="4" cy="51" r="62" fill="#591a46" opacity="0.48"/>
-      <path d="M0-22Q39-27 47 2Q76 24 59 56Q61 86 24 99Q-1 116-31 96Q-65 93-61 55Q-79 25-48 4Q-37-26 0-22Z" fill="url(#wax)" stroke="#f28db0" stroke-width="3" opacity="1"/>
-      <circle cx="0" cy="41" r="50" fill="#86204e" opacity="1"/>
-      <circle cx="0" cy="44" r="48" fill="url(#wax)" opacity="1"/>
-      <circle cx="0" cy="43" r="42" fill="#b33b69" opacity="1"/>
-      <use href="#heart" transform="translate(0 43) rotate(0) scale(0.87)"/>
-    </g>
-    <use href="#blueFlower" transform="translate(1390 772) rotate(12) scale(0.91)"/>
-    <use href="#pinkFlower" transform="translate(1457 752) rotate(34) scale(0.67)"/>
-    <use href="#whiteFlower" transform="translate(1441 814) rotate(22) scale(0.58)"/>
-    <use href="#blueFlower" transform="translate(494 811) rotate(32) scale(0.66)"/>
-    <use href="#pinkFlower" transform="translate(467 854) rotate(61) scale(0.5)"/>
-  </g>
+  </svg>
 </svg>
