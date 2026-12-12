@@ -603,6 +603,8 @@ export const ja: Record<MessageKey, string> = {
   'settings.pride.artworkStyle.window.help': '水色とピンクのカーテン、アーチ窓、鉢植え、温かい飲み物です。昼、または月の出る夜空です。',
   'settings.pride.artworkStyle.garden': '花園',
   'settings.pride.artworkStyle.garden.help': '静かな丘のふちに咲く水色、ピンク、白の花です。昼、または蛍の舞う月夜です。',
+  'settings.pride.artworkStyle.plane': '紙飛行機',
+  'settings.pride.artworkStyle.plane.help': '陽の光や星明かりの下、紙飛行機がトランスジェンダーフラッグの色の飛行機雲を描きます。',
   'settings.pride.font': '丸みのある書体',
   'settings.pride.font.help': '丸みのある書体でテキストを表示します。',
   'settings.pride.particles': '漂うハートとなると巻き',

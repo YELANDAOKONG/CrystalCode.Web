@@ -603,6 +603,8 @@ export const zhCn: Record<MessageKey, string> = {
   'settings.pride.artworkStyle.window.help': '蓝色与粉色的窗帘、拱形窗、一盆植物和一杯热饮。白天，或有月亮的夜空。',
   'settings.pride.artworkStyle.garden': '花园',
   'settings.pride.artworkStyle.garden.help': '安静山坡边缘的蓝、粉、白小花。白天，或有萤火虫的月夜。',
+  'settings.pride.artworkStyle.plane': '纸飞机',
+  'settings.pride.artworkStyle.plane.help': '纸飞机飞过云海，身后是跨性别旗配色的航迹。白天沐浴阳光，夜晚与星光相伴。',
   'settings.pride.font': '圆体字体',
   'settings.pride.font.help': '文字使用圆体显示。',
   'settings.pride.particles': '飘浮的爱心和鱼板',

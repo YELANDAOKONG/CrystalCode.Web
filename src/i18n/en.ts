@@ -602,6 +602,8 @@ export const en = {
   'settings.pride.artworkStyle.window.help': 'Curtains in blue and pink, an arched window, a plant, and a warm cup. Daylight, or a night sky with a moon.',
   'settings.pride.artworkStyle.garden': 'Garden',
   'settings.pride.artworkStyle.garden.help': 'Blue, pink, and white flowers along the edges of a quiet hill. Daytime, or a moonlit night with fireflies.',
+  'settings.pride.artworkStyle.plane': 'Paper Plane',
+  'settings.pride.artworkStyle.plane.help': 'A paper plane trails the colors of the trans flag above the clouds, in sunlight or under the stars.',
   'settings.pride.font': 'Rounded font',
   'settings.pride.font.help': 'Show text in a rounded typeface.',
   'settings.pride.particles': 'Floating hearts and narutomaki',

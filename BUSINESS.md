@@ -264,12 +264,14 @@ Interface:
   decorative: hidden from assistive technology and paused in a hidden tab.
 - Pride is a combination theme based on the transgender flag. Pearl and
   lilac surfaces by day become ink violet at night, with rose accents and
-  blue details. The operator picks one of five built-in pictures, each with a light and
+  blue details. The operator picks one of six built-in pictures, each with a light and
   a dark version, bundled and never fetched: Classic (satin folds with small
   bows and hearts), Ribbon (plain ribbons from the corners), Dawn (the
   default: a sunrise over five bands of land in blue, pink, white, pink, and
   blue), Room by the window (curtains, an arched window, a plant, and a cup),
-  and Garden (flowers along the edges of a hill, with fireflies at night).
+  Garden (flowers along the edges of a hill, with fireflies at night), and
+  Paper Plane (a flight above the clouds with a trail in the five bands of
+  the transgender flag).
   None contains a figure or a before-and-after story. Each keeps the middle
   open for the conversation. The artwork's panel opacity defaults to 62% and
   its panel blur to 2 px, each kept separately from the operator's own
