@@ -1,16 +1,7 @@
 <script setup lang="ts">
-// The site's mark, drawn with currentColor so it follows the theme. Sakura
-// swaps the diamond for a five-petal blossom unless the caller asks for the
-// diamond. Pride draws a narutomaki, Ink a brush ring, and Lavender a sprig.
-// Deep Sea Thought draws a line whale, Deep Exploration a line frame, and
-// Boundless Dark a ring with a moon, and Ember Current a pixel flame while
-// their mark switches are on.
-import { useBoundlessDark } from '@/theme/themes/boundlessDark'
-import { useEmberCurrent } from '@/theme/themes/emberCurrent'
-import { useDeepExploration } from '@/theme/themes/deepExploration'
+import { useId } from 'vue'
+import { LOOP, LOOP_ANGLES, STARS } from '@/theme/themes/product-marks'
 import { FRONTIER_ANGLES, FRONTIER_RAYS } from '@/theme/themes/frontier-mark'
-import { useFrontier } from '@/theme/themes/frontier'
-import { useDeepSea } from '@/theme/themes/deepSea'
 import { useTheme } from '@/theme/theme'
 import BoundlessDarkMark from './BoundlessDarkMark.vue'
 import EmberCurrentMark from './EmberCurrentMark.vue'
@@ -21,23 +12,31 @@ import LavenderMark from './LavenderMark.vue'
 import NarutomakiMark from './NarutomakiMark.vue'
 
 const props = defineProps<{ crystal?: boolean }>()
-const { theme } = useTheme()
-const frontier = useFrontier()
-const deepSea = useDeepSea()
-const deepExploration = useDeepExploration()
-const boundlessDark = useBoundlessDark()
-const emberCurrent = useEmberCurrent()
+const { theme, activeMark } = useTheme()
+const gradient = useId()
 const ANGLES = [0, 72, 144, 216, 288]
 </script>
 
 <template>
-  <svg v-if="theme === 'frontier-intelligence' && frontier.mark.current.value && !props.crystal" viewBox="0 0 32 32" class="size-6" aria-hidden="true" fill="var(--site-accent)">
+  <svg v-if="theme === 'frontier-intelligence' && activeMark && !props.crystal" viewBox="0 0 32 32" class="size-6" aria-hidden="true" fill="var(--site-accent)">
     <path v-for="angle in FRONTIER_ANGLES" :key="angle" :transform="`rotate(${angle} 16 16)`" :d="FRONTIER_RAYS" />
   </svg>
-  <DeepSeaMark v-else-if="theme === 'deep-sea-thought' && deepSea.mark.current.value && !props.crystal" class="size-6" />
-  <DeepExplorationMark v-else-if="theme === 'deep-exploration' && deepExploration.mark.current.value && !props.crystal" class="size-6" />
-  <BoundlessDarkMark v-else-if="theme === 'boundless-dark' && boundlessDark.mark.current.value && !props.crystal" class="size-6" />
-  <EmberCurrentMark v-else-if="theme === 'ember-current' && emberCurrent.mark.current.value && !props.crystal" class="size-6" />
+  <svg v-else-if="theme === 'open-intelligence' && activeMark && !props.crystal" viewBox="0 0 32 32" class="size-6" aria-hidden="true" fill="none" stroke="var(--site-accent)" stroke-width="3" stroke-linecap="round">
+    <path v-for="angle in LOOP_ANGLES" :key="angle" :transform="`rotate(${angle} 16 16)`" :d="LOOP" />
+  </svg>
+  <svg v-else-if="theme === 'twin-stars' && activeMark && !props.crystal" viewBox="0 0 32 32" class="size-6" aria-hidden="true">
+    <defs>
+      <linearGradient :id="gradient" x2="1" y2="1">
+        <stop stop-color="var(--star-blue)" />
+        <stop offset="1" stop-color="var(--star-violet)" />
+      </linearGradient>
+    </defs>
+    <path :d="STARS" :fill="`url(#${gradient})`" />
+  </svg>
+  <DeepSeaMark v-else-if="theme === 'deep-sea-thought' && activeMark && !props.crystal" class="size-6" />
+  <DeepExplorationMark v-else-if="theme === 'deep-exploration' && activeMark && !props.crystal" class="size-6" />
+  <BoundlessDarkMark v-else-if="theme === 'boundless-dark' && activeMark && !props.crystal" class="size-6" />
+  <EmberCurrentMark v-else-if="theme === 'ember-current' && activeMark && !props.crystal" class="size-6" />
   <NarutomakiMark v-else-if="theme === 'pride' && !props.crystal" class="size-6" />
   <InkMark v-else-if="theme === 'ink' && !props.crystal" class="size-6" />
   <LavenderMark v-else-if="theme === 'lavender' && !props.crystal" class="size-6" />

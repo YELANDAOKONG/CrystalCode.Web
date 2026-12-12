@@ -217,13 +217,16 @@ Interface:
   palettes: Crystal (default), Ocean, Forest, and Graphite.
 - The theme picker is grouped. Color holds Crystal (default), Ocean, Forest, and
   Graphite. Product holds Crystal Intelligence (the Crystal palette under the
-  product's name), Frontier Intelligence (warm ivory and clay), Deep Sea
+  product's name), Frontier Intelligence (warm ivory and clay),
+  Open Intelligence (neutral gray and jade), Twin Stars (blue-gray surfaces
+  and indigo accents), Deep Sea
   Thought (cool neutral gray surfaces with one electric blue accent), Deep
   Exploration (paper-white surfaces by day and ink-teal black by night, with a
   turquoise accent), Boundless Dark (true black and white with no hue, the
   accent being the ink itself), and Ember Current (cream by day and warm
   near-black by night, with an orange accent). Crystal Intelligence keeps the
-  Crystal Code diamond. The other five themes take visual cues from Claude,
+  Crystal Code diamond. The other seven themes take visual cues from Claude,
+  ChatGPT, Gemini,
   DeepSeek, Perplexity, Grok, and Mistral AI respectively. They use original
   drawings and keep commercial names and logos out of the interface. Color themes set colors
   only. A product theme sets colors by default and may carry a few light
@@ -232,6 +235,10 @@ Interface:
   Frontier Intelligence has one switch, on by default. A clay sunburst with
   alternating rays around an open centre replaces the diamond in the header
   and browser tab. The large connection page diamond stays the same.
+  Open Intelligence and Twin Stars follow Frontier Intelligence in the picker.
+  Each has only a mark switch, on by default, and keeps the default connection
+  heading. Their marks are three interlocking jade loops and a pair of
+  blue-to-violet stars respectively.
   Deep Sea Thought has two, both on by default: the connection page heading
   becomes the slogan ("Into the Unknown", "探索未至之境" in Chinese, and a
   hand-written Japanese line) instead of "Connect to a server", and the header and

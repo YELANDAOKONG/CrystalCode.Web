@@ -4,11 +4,11 @@ import type { MessageKey } from '@/i18n'
 import { useBoundlessDark } from './themes/boundlessDark'
 import { useEmberCurrent } from './themes/emberCurrent'
 import { useDeepExploration } from './themes/deepExploration'
-import { useFrontier } from './themes/frontier'
+import { productMarks } from './themes/product-marks'
 import { useDeepSea } from './themes/deepSea'
 import { applyFavicon } from './favicon'
 
-export type ThemeSetting = 'default' | 'ocean' | 'forest' | 'graphite' | 'crystal-intelligence' | 'frontier-intelligence' | 'deep-sea-thought' | 'deep-exploration' | 'boundless-dark' | 'ember-current' | 'sakura' | 'pride' | 'ink' | 'lavender'
+export type ThemeSetting = 'default' | 'ocean' | 'forest' | 'graphite' | 'crystal-intelligence' | 'frontier-intelligence' | 'open-intelligence' | 'twin-stars' | 'deep-sea-thought' | 'deep-exploration' | 'boundless-dark' | 'ember-current' | 'sakura' | 'pride' | 'ink' | 'lavender'
 export type ThemeGroup = 'color' | 'combination' | 'product'
 export type ColorMode = 'auto' | 'light' | 'dark'
 
@@ -31,6 +31,8 @@ export const THEMES: readonly ThemeInfo[] = [
   { id: 'ink', group: 'combination', label: 'settings.palette.ink', hasSettings: true },
   { id: 'crystal-intelligence', group: 'product', label: 'settings.palette.crystalIntelligence', hasSettings: false },
   { id: 'frontier-intelligence', group: 'product', label: 'settings.palette.frontierIntelligence', hasSettings: true },
+  { id: 'open-intelligence', group: 'product', label: 'settings.palette.openIntelligence', hasSettings: true },
+  { id: 'twin-stars', group: 'product', label: 'settings.palette.twinStars', hasSettings: true },
   { id: 'deep-sea-thought', group: 'product', label: 'settings.palette.deepSeaThought', hasSettings: true },
   { id: 'deep-exploration', group: 'product', label: 'settings.palette.deepExploration', hasSettings: true },
   { id: 'boundless-dark', group: 'product', label: 'settings.palette.boundlessDark', hasSettings: true },
@@ -45,13 +47,24 @@ const systemDark = ref(query.matches)
 export const isDark = computed(() => colorMode.value === 'dark' || (colorMode.value === 'auto' && systemDark.value))
 const themeHasSettings = computed(() => THEMES.find((theme) => theme.id === setting.value)?.hasSettings === true)
 
+const markPreferences = {
+  ...productMarks,
+  'deep-sea-thought': useDeepSea().mark,
+  'deep-exploration': useDeepExploration().mark,
+  'boundless-dark': useBoundlessDark().mark,
+  'ember-current': useEmberCurrent().mark,
+}
+const activeMark = computed(() => {
+  const id = setting.value
+  return id in markPreferences && markPreferences[id as keyof typeof markPreferences].current.value
+})
+
 function apply(): void {
   const root = document.documentElement
   root.dataset.palette = setting.value
   root.dataset.theme = isDark.value ? 'dark' : 'light'
   root.classList.toggle('dark', isDark.value)
-  const mark = { 'frontier-intelligence': useFrontier, 'deep-sea-thought': useDeepSea, 'deep-exploration': useDeepExploration, 'boundless-dark': useBoundlessDark, 'ember-current': useEmberCurrent }[setting.value as string]
-  applyFavicon(setting.value, mark?.().mark.current.value === true)
+  applyFavicon(setting.value, activeMark.value)
 }
 
 interface AppearanceChange {
@@ -102,13 +115,14 @@ export function initTheme(): void {
   query.addEventListener('change', (event) => {
     changeAppearance({ systemDark: event.matches })
   })
-  watch([useFrontier().mark.current, useDeepSea().mark.current, useDeepExploration().mark.current, useBoundlessDark().mark.current, useEmberCurrent().mark.current], apply)
+  watch(activeMark, apply)
   apply()
 }
 
 export function useTheme() {
   return {
     theme: setting,
+    activeMark,
     colorMode,
     isDark,
     themeHasSettings,

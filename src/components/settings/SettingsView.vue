@@ -13,7 +13,7 @@ import BoundlessDarkSettings from './BoundlessDarkSettings.vue'
 import EmberCurrentSettings from './EmberCurrentSettings.vue'
 import ConversationSettings from './ConversationSettings.vue'
 import DeepExplorationSettings from './DeepExplorationSettings.vue'
-import FrontierSettings from './FrontierSettings.vue'
+import ProductMarkSettings from './ProductMarkSettings.vue'
 import DeepSeaSettings from './DeepSeaSettings.vue'
 import InkSettings from './InkSettings.vue'
 import LavenderSettings from './LavenderSettings.vue'
@@ -94,7 +94,7 @@ watch(tab, (id) => {
           <TabsContent v-else-if="theme === 'pride'" value="theme" class="mt-0"><PrideSettings /></TabsContent>
           <TabsContent v-else-if="theme === 'ink'" value="theme" class="mt-0"><InkSettings /></TabsContent>
           <TabsContent v-else-if="theme === 'lavender'" value="theme" class="mt-0"><LavenderSettings /></TabsContent>
-          <TabsContent v-else-if="theme === 'frontier-intelligence'" value="theme" class="mt-0"><FrontierSettings /></TabsContent>
+          <TabsContent v-else-if="theme === 'frontier-intelligence' || theme === 'open-intelligence' || theme === 'twin-stars'" value="theme" class="mt-0"><ProductMarkSettings :theme="theme" /></TabsContent>
           <TabsContent v-else-if="theme === 'deep-sea-thought'" value="theme" class="mt-0"><DeepSeaSettings /></TabsContent>
           <TabsContent v-else-if="theme === 'deep-exploration'" value="theme" class="mt-0"><DeepExplorationSettings /></TabsContent>
           <TabsContent v-else-if="theme === 'boundless-dark'" value="theme" class="mt-0"><BoundlessDarkSettings /></TabsContent>

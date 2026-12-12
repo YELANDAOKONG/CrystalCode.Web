@@ -1,3 +1,4 @@
+import { LOOP, LOOP_ANGLES, STARS } from './themes/product-marks'
 import { FRONTIER_ANGLES, FRONTIER_RAYS } from './themes/frontier-mark'
 import type { ThemeSetting } from './theme'
 import { LAVENDER_FLOWERS, LAVENDER_LEAVES, LAVENDER_STEM } from './themes/lavenderMark'
@@ -44,6 +45,18 @@ const FRONTIER = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fi
 ${FRONTIER_ANGLES.map((angle) => `<path transform="rotate(${angle} 16 16)" d="${FRONTIER_RAYS}"/>`).join('\n')}
 </svg>`
 
+const OPEN_INTELLIGENCE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<rect width="32" height="32" rx="6" fill="#212121"/>
+<g fill="none" stroke="#70dfbb" stroke-width="3" stroke-linecap="round">
+${LOOP_ANGLES.map((angle) => `<path transform="rotate(${angle} 16 16)" d="${LOOP}"/>`).join('\n')}
+</g></svg>`
+
+const TWIN_STARS = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<rect width="32" height="32" rx="6" fill="#141725"/>
+<defs><linearGradient id="stars" x2="1" y2="1"><stop stop-color="#65caff"/><stop offset="1" stop-color="#cc91ff"/></linearGradient></defs>
+<path d="${STARS}" fill="url(#stars)" transform="translate(2 2) scale(.875)"/>
+</svg>`
+
 const DEEP_SEA = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
 <rect width="32" height="32" rx="6" fill="#17181c"/>
 <path d="${DEEP_SEA_WHALE}" fill="none" stroke="#8c9fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -79,6 +92,8 @@ export function applyFavicon(theme: ThemeSetting, ownMark: boolean): void {
   else if (theme === 'ink') link.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(INK)}`)
   else if (theme === 'lavender') link.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(LAVENDER)}`)
   else if (theme === 'frontier-intelligence' && ownMark) link.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(FRONTIER)}`)
+  else if (theme === 'open-intelligence' && ownMark) link.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(OPEN_INTELLIGENCE)}`)
+  else if (theme === 'twin-stars' && ownMark) link.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(TWIN_STARS)}`)
   else if (theme === 'deep-sea-thought' && ownMark) link.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(DEEP_SEA)}`)
   else if (theme === 'deep-exploration' && ownMark) link.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(DEEP_EXPLORATION)}`)
   else if (theme === 'boundless-dark' && ownMark) link.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(BOUNDLESS)}`)
