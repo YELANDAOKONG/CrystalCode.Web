@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // The open spiral gives the brush mark room to read at spinner size.
-import { PRIDE_BRUSH_HIGHLIGHT, PRIDE_SPIRAL } from '@/theme/prideMark'
+import { PRIDE_BRUSH_HIGHLIGHT, PRIDE_SPIRAL } from '@/theme/themes/prideMark'
 </script>
 
 <template>

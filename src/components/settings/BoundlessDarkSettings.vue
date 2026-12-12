@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Switch } from '@/components/ui/switch'
 import { t } from '@/i18n'
-import { useBoundlessDark } from '@/theme/boundlessDark'
+import { useBoundlessDark } from '@/theme/themes/boundlessDark'
 import SettingRow from './SettingRow.vue'
 import SettingsGroup from './SettingsGroup.vue'
 

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { t } from '@/i18n'
-import { DEFAULT_PETAL_COUNT, DEFAULT_PETAL_SPEED, DEFAULT_SHOWER_COUNT, DEFAULT_SHOWER_SPEED, isPetalPlacement, isSpinnerStyle, useSakura } from '@/theme/sakura'
+import { DEFAULT_PETAL_COUNT, DEFAULT_PETAL_SPEED, DEFAULT_SHOWER_COUNT, DEFAULT_SHOWER_SPEED, isPetalPlacement, isSpinnerStyle, useSakura } from '@/theme/themes/sakura'
 import { Switch } from '@/components/ui/switch'
 import ChoiceSelect from './ChoiceSelect.vue'
 import RangeSetting from './RangeSetting.vue'

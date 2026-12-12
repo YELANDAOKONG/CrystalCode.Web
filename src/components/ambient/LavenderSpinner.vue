@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { LavenderSpinnerStyle } from '@/theme/lavender'
-import { LAVENDER_BUD, LAVENDER_FLOWERS, LAVENDER_LEAVES, LAVENDER_STEM } from '@/theme/lavenderMark'
+import type { LavenderSpinnerStyle } from '@/theme/themes/lavender'
+import { LAVENDER_BUD, LAVENDER_FLOWERS, LAVENDER_LEAVES, LAVENDER_STEM } from '@/theme/themes/lavenderMark'
 
 defineProps<{ variant: LavenderSpinnerStyle }>()
 </script>

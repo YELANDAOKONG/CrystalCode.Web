@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { DEEP_SEA_WHALE } from '@/theme/deepSeaMark'
+import { DEEP_SEA_WHALE } from '@/theme/themes/deepSeaMark'
 </script>
 
 <template>

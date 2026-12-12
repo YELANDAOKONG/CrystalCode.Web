@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { t } from '@/i18n'
-import { DEFAULT_PRIDE_COUNT, DEFAULT_PRIDE_SHOWER_COUNT, DEFAULT_PRIDE_SHOWER_SPEED, DEFAULT_PRIDE_SPEED, isPrideArtworkStyle, isPrideShape, isPrideSpinnerStyle, usePride } from '@/theme/pride'
-import { isPetalPlacement } from '@/theme/sakura'
+import { DEFAULT_PRIDE_COUNT, DEFAULT_PRIDE_SHOWER_COUNT, DEFAULT_PRIDE_SHOWER_SPEED, DEFAULT_PRIDE_SPEED, isPrideArtworkStyle, isPrideShape, isPrideSpinnerStyle, usePride } from '@/theme/themes/pride'
+import { isPetalPlacement } from '@/theme/themes/sakura'
 import { Switch } from '@/components/ui/switch'
 import ChoiceSelect from './ChoiceSelect.vue'
 import RangeSetting from './RangeSetting.vue'

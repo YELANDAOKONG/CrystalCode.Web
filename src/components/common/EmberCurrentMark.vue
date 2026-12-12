@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { EMBER_CELL, EMBER_PIXELS } from '@/theme/emberCurrentMark'
+import { EMBER_CELL, EMBER_PIXELS } from '@/theme/themes/emberCurrentMark'
 </script>
 
 <template>

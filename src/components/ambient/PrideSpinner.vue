@@ -3,7 +3,7 @@
 // so it takes the accent color and scales with the progress line. Every motion
 // stops under reduced motion, leaving the still shape.
 import NarutomakiMark from '@/components/common/NarutomakiMark.vue'
-import type { PrideSpinnerStyle } from '@/theme/pride'
+import type { PrideSpinnerStyle } from '@/theme/themes/pride'
 
 defineProps<{ variant: PrideSpinnerStyle }>()
 

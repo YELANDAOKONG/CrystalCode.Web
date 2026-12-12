@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Switch } from '@/components/ui/switch'
 import { t } from '@/i18n'
-import { useDeepExploration } from '@/theme/deepExploration'
+import { useDeepExploration } from '@/theme/themes/deepExploration'
 import SettingRow from './SettingRow.vue'
 import SettingsGroup from './SettingsGroup.vue'
 

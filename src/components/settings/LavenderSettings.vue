@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Switch } from '@/components/ui/switch'
 import { t, useLocale } from '@/i18n'
-import { DEFAULT_LAVENDER_COUNT, DEFAULT_LAVENDER_SHOWER_COUNT, DEFAULT_LAVENDER_SHOWER_SPEED, DEFAULT_LAVENDER_SPEED, LAVENDER_SHAPES, LAVENDER_SPINNER_STYLES, useLavender } from '@/theme/lavender'
+import { DEFAULT_LAVENDER_COUNT, DEFAULT_LAVENDER_SHOWER_COUNT, DEFAULT_LAVENDER_SHOWER_SPEED, DEFAULT_LAVENDER_SPEED, LAVENDER_SHAPES, LAVENDER_SPINNER_STYLES, useLavender } from '@/theme/themes/lavender'
 import ChoiceSelect from './ChoiceSelect.vue'
 import RangeSetting from './RangeSetting.vue'
 import SettingRow from './SettingRow.vue'

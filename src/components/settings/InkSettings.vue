@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Switch } from '@/components/ui/switch'
 import { t, useLocale } from '@/i18n'
-import { DEFAULT_INK_COUNT, DEFAULT_INK_SHOWER_COUNT, DEFAULT_INK_SHOWER_SPEED, DEFAULT_INK_SPEED, INK_SHAPES, INK_SPINNER_STYLES, useInk } from '@/theme/ink'
+import { DEFAULT_INK_COUNT, DEFAULT_INK_SHOWER_COUNT, DEFAULT_INK_SHOWER_SPEED, DEFAULT_INK_SPEED, INK_SHAPES, INK_SPINNER_STYLES, useInk } from '@/theme/themes/ink'
 import ChoiceSelect from './ChoiceSelect.vue'
 import RangeSetting from './RangeSetting.vue'
 import SettingRow from './SettingRow.vue'

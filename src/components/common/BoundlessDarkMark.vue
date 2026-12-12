@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BOUNDLESS_MOON, BOUNDLESS_RING } from '@/theme/boundlessDarkMark'
+import { BOUNDLESS_MOON, BOUNDLESS_RING } from '@/theme/themes/boundlessDarkMark'
 </script>
 
 <template>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Switch } from '@/components/ui/switch'
 import { t } from '@/i18n'
-import { useDeepSea } from '@/theme/deepSea'
+import { useDeepSea } from '@/theme/themes/deepSea'
 import SettingRow from './SettingRow.vue'
 import SettingsGroup from './SettingsGroup.vue'
 

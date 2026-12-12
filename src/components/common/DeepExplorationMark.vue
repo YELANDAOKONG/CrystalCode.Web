@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { DEEP_EXPLORATION_STAR } from '@/theme/deepExplorationMark'
+import { DEEP_EXPLORATION_STAR } from '@/theme/themes/deepExplorationMark'
 </script>
 
 <template>

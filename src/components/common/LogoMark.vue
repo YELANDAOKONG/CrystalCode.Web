@@ -5,10 +5,10 @@
 // Deep Sea Thought draws a line whale, Deep Exploration a line frame, and
 // Boundless Dark a ring with a moon, and Ember Current a pixel flame while
 // their mark switches are on.
-import { useBoundlessDark } from '@/theme/boundlessDark'
-import { useEmberCurrent } from '@/theme/emberCurrent'
-import { useDeepExploration } from '@/theme/deepExploration'
-import { useDeepSea } from '@/theme/deepSea'
+import { useBoundlessDark } from '@/theme/themes/boundlessDark'
+import { useEmberCurrent } from '@/theme/themes/emberCurrent'
+import { useDeepExploration } from '@/theme/themes/deepExploration'
+import { useDeepSea } from '@/theme/themes/deepSea'
 import { useTheme } from '@/theme/theme'
 import BoundlessDarkMark from './BoundlessDarkMark.vue'
 import EmberCurrentMark from './EmberCurrentMark.vue'

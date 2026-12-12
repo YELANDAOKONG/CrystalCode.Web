@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { InkSpinnerStyle } from '@/theme/ink'
-import { INK_BRUSH_RING } from '@/theme/inkMark'
+import type { InkSpinnerStyle } from '@/theme/themes/ink'
+import { INK_BRUSH_RING } from '@/theme/themes/inkMark'
 
 defineProps<{ variant: InkSpinnerStyle }>()
 </script>

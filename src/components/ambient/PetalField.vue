@@ -4,10 +4,10 @@
 // the compositor and does not repaint what is under it.
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import NarutomakiMark from '@/components/common/NarutomakiMark.vue'
-import type { InkShape } from '@/theme/ink'
-import type { LavenderShape } from '@/theme/lavender'
-import { LAVENDER_BUD, LAVENDER_FLORET, LAVENDER_LEAF } from '@/theme/lavenderMark'
-import type { PrideShape } from '@/theme/pride'
+import type { InkShape } from '@/theme/themes/ink'
+import type { LavenderShape } from '@/theme/themes/lavender'
+import { LAVENDER_BUD, LAVENDER_FLORET, LAVENDER_LEAF } from '@/theme/themes/lavenderMark'
+import type { PrideShape } from '@/theme/themes/pride'
 
 type Shape = PrideShape | InkShape | LavenderShape
 type Glyph = Exclude<Shape, 'mix'>

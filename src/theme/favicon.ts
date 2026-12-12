@@ -1,11 +1,11 @@
 import type { ThemeSetting } from './theme'
-import { LAVENDER_FLOWERS, LAVENDER_LEAVES, LAVENDER_STEM } from './lavenderMark'
-import { BOUNDLESS_MOON, BOUNDLESS_RING } from './boundlessDarkMark'
-import { EMBER_CELL, EMBER_PIXELS } from './emberCurrentMark'
-import { DEEP_EXPLORATION_STAR } from './deepExplorationMark'
-import { DEEP_SEA_WHALE } from './deepSeaMark'
-import { INK_BRUSH_RING } from './inkMark'
-import { PRIDE_BRUSH_HIGHLIGHT, PRIDE_SPIRAL } from './prideMark'
+import { LAVENDER_FLOWERS, LAVENDER_LEAVES, LAVENDER_STEM } from './themes/lavenderMark'
+import { BOUNDLESS_MOON, BOUNDLESS_RING } from './themes/boundlessDarkMark'
+import { EMBER_CELL, EMBER_PIXELS } from './themes/emberCurrentMark'
+import { DEEP_EXPLORATION_STAR } from './themes/deepExplorationMark'
+import { DEEP_SEA_WHALE } from './themes/deepSeaMark'
+import { INK_BRUSH_RING } from './themes/inkMark'
+import { PRIDE_BRUSH_HIGHLIGHT, PRIDE_SPIRAL } from './themes/prideMark'
 
 // The tab icon follows the theme where the theme has its own mark. The data URL
 // is built here, so nothing is fetched.

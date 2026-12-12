@@ -2,7 +2,7 @@
 // The Sakura theme's working indicator, in the place of the spinner. Each style
 // is one SVG so it takes the accent color and scales with the progress line.
 // Every motion stops under reduced motion, leaving the still petal shape.
-import type { SpinnerStyle } from '@/theme/sakura'
+import type { SpinnerStyle } from '@/theme/themes/sakura'
 
 defineProps<{ variant: SpinnerStyle }>()
 

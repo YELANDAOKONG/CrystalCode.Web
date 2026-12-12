@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { INK_BRUSH_RING } from '@/theme/inkMark'
+import { INK_BRUSH_RING } from '@/theme/themes/inkMark'
 </script>
 
 <template>

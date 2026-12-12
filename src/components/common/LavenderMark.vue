@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { LAVENDER_FLOWERS, LAVENDER_LEAVES, LAVENDER_STEM } from '@/theme/lavenderMark'
+import { LAVENDER_FLOWERS, LAVENDER_LEAVES, LAVENDER_STEM } from '@/theme/themes/lavenderMark'
 </script>
 
 <template>
