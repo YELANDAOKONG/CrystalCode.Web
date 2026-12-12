@@ -298,7 +298,7 @@ Interface:
   background priority. Pride stores its own choices.
 - Ink is a combination theme with a Chinese ink-wash landscape of misty
   mountains, pines, and a river. The embedded SVG switches between warm paper
-  and deep blue-green ink as the color mode changes. The artwork has its own
+  and charcoal-gray ink as the color mode changes. The artwork has its own
   opacity and panel blur settings, with a default blur of 1 px. Ink offers an
   optional book-style serif face. Drifting drops, pine needles, and dry brush
   flecks use the same placement, count, speed,

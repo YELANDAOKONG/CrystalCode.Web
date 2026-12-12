@@ -8,9 +8,9 @@
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --paper: #1b2928; --light: #293b38; --water: #1c2b2c;
-        --wash: #718c84; --ridge: #536d64; --rock: #121e1c;
-        --brush: #9aafa5; --mist: #48615b; --seal: #d4866d;
+        --paper: #232627; --light: #333639; --water: #24282b;
+        --wash: #7d868a; --ridge: #5e676c; --rock: #1a1d20;
+        --brush: #a3aaae; --mist: #535d62; --seal: #d4866d;
         --moon: #c1b794;
       }
     }

@@ -503,18 +503,18 @@ body::before {
 
 /* Ink carries paper, pine soot, and a restrained vermilion seal into the UI. */
 :root[data-palette='ink'] {
-  --pal-bg: light-dark(#f3f0e5, #1b2827);
-  --pal-surface: light-dark(#eae7d9, #22312f);
-  --pal-raised: light-dark(#e3e0d1, #293a37);
-  --pal-field: light-dark(transparent, #1e2c2a);
-  --pal-field-hover: light-dark(color-mix(in srgb, var(--site-ink) 5%, transparent), #293a37);
+  --pal-bg: light-dark(#f3f0e5, #232526);
+  --pal-surface: light-dark(#eae7d9, #2b2d2f);
+  --pal-raised: light-dark(#e3e0d1, #333638);
+  --pal-field: light-dark(transparent, #27292b);
+  --pal-field-hover: light-dark(color-mix(in srgb, var(--site-ink) 5%, transparent), var(--pal-raised));
   --site-ink: light-dark(#202d28, #f2ede0);
-  --site-muted: light-dark(#485952, #c4cbc0);
-  --site-faint: light-dark(#4d5c54, #aebbb1);
+  --site-muted: light-dark(#485952, #cac7bf);
+  --site-faint: light-dark(#4d5c54, #b8b4ad);
   --site-accent: light-dark(#953e30, #f0a892);
-  --site-button-bg: light-dark(#2b4239, #dadfd0);
-  --site-button-ink: light-dark(#fbf8ee, #1b2827);
-  --ink-wash: light-dark(#556d60, #a9b9ad);
+  --site-button-bg: light-dark(#2b4239, #e0dbcf);
+  --site-button-ink: light-dark(#fbf8ee, #232526);
+  --ink-wash: light-dark(#556d60, #aeb2b4);
   --site-menu-shadow: 0 18px 40px light-dark(rgb(46 63 54 / 0.21), rgb(0 0 0 / 0.48));
 }
 
