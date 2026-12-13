@@ -32,7 +32,11 @@ const { fullWidth } = useConversationWidth()
 // It runs only while there is a step to show.
 const now = ref(Date.now())
 const progress = computed(() => describeProgress(model.step, model.interactions, now.value))
-const since = ref(Date.now())
+const since = computed(() => {
+  const pending = model.interactions.find((item) => item.kind === 'approval')
+    ?? model.interactions.find((item) => item.kind === 'question')
+  return pending?.openedAt ?? model.stepSince
+})
 
 let timer: ReturnType<typeof setInterval> | undefined
 function stop(): void {
@@ -40,13 +44,11 @@ function stop(): void {
   timer = undefined
 }
 
-// The elapsed time starts over whenever the wording changes, as in the terminal.
 watch(
   () => progress.value?.id ?? null,
   (id) => {
     if (id === null) return stop()
-    since.value = Date.now()
-    now.value = since.value
+    now.value = Date.now()
     if (timer === undefined) timer = setInterval(() => (now.value = Date.now()), 1000)
   },
   { immediate: true },

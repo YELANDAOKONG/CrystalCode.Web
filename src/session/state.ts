@@ -38,7 +38,7 @@ import type {
   Usage,
 } from '@/protocol/types'
 import { isChildActive, type ChildTrace } from './child-trace'
-import { isActivityStep, sameStep, stepForActivity, stepFromSnapshot, type Step } from './progress'
+import { isActivityStep, sameStep, stepForActivity, restoredStep, type Step } from './progress'
 import { RoundAssembler, toolResultItems, withIssuedCalls } from './round'
 
 /** A note, error, or report that answers one request. Reports are not session state. */
@@ -90,6 +90,7 @@ export class SessionModel {
   activity = 'idle'
   /** What the main session is doing now, for the progress row. Null when idle. */
   step: Step | null = null
+  stepSince = Date.now()
   queue: MessageContent[] = []
   attachmentRevision = 0
   todos: Todo[] = []
@@ -119,6 +120,7 @@ export class SessionModel {
 
   /** Replaces everything with a snapshot. Notices are kept: they are not in a snapshot. */
   loadSnapshot(snapshot: Snapshot): void {
+    const sameSession = this.loaded && this.sessionId === snapshot.sessionId
     this.snapshotRevision += 1
     this.sessionId = snapshot.sessionId
     this.loaded = true
@@ -141,7 +143,10 @@ export class SessionModel {
       }
     }
     this.activity = snapshot.activity
-    this.step = stepFromSnapshot(snapshot.activity, snapshot.turnActive, snapshot.live)
+    const since = Date.now() - (snapshot.progress?.elapsed ?? 0)
+    const restored = restoredStep(snapshot, since)
+    if (snapshot.progress || !sameSession || !sameStep(this.step, restored)) this.stepSince = since
+    this.step = restored
     this.queue = snapshot.queue
     this.todos = snapshot.todos
     this.statusFields = snapshot.statusFields
@@ -582,7 +587,9 @@ export class SessionModel {
 
   /** Streams touch this on every token, so an unchanged step must not re-render the page. */
   private setStep(next: Step | null): void {
-    if (!sameStep(this.step, next)) this.step = next
+    if (sameStep(this.step, next)) return
+    this.stepSince = Date.now()
+    this.step = next
   }
 
   private refreshLive(): void {

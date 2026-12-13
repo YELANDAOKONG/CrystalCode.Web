@@ -1,5 +1,5 @@
 import type { MessageKey } from '@/i18n'
-import type { Interaction, LiveRound } from '@/protocol/types'
+import type { Interaction, LiveRound, Snapshot } from '@/protocol/types'
 import { displayToken } from './display-case'
 
 // What the main session is doing right now, as the terminal's progress row
@@ -72,7 +72,40 @@ export function isActivityStep(step: Step | null): boolean {
   return step !== null && ACTIVITY_STEPS.has(step.kind)
 }
 
-/** The step to show after a snapshot, which carries the live round but no history of steps. */
+/** Older servers only provide the live round and activity. */
+export function restoredStep(snapshot: Snapshot, since: number): Step | null {
+  const progress = snapshot.progress
+  if (progress) {
+    const { phase, detail, attempt, delay } = progress
+    switch (phase) {
+      case 'waiting':
+      case 'thinking':
+      case 'writing':
+        return { kind: phase }
+      case 'activity':
+        return stepForActivity(detail)
+      case 'loading':
+        if (detail === 'tool_set' || detail === 'plugin' || detail === 'mcp_server') {
+          return { kind: 'loading-item', category: detail, name: progress.name }
+        }
+        break
+      case 'running':
+        return { kind: 'running', name: detail }
+      case 'reviewing':
+        return { kind: 'reviewing', extended: detail === 'extended' }
+      case 'retrying':
+        return { kind: 'retrying', attempt, until: since + delay, message: '' }
+      case 'calling': {
+        const call = snapshot.live?.toolCalls.at(-1)
+        if (call) return { kind: 'calling', name: call.name }
+        break
+      }
+    }
+  }
+  return stepFromSnapshot(snapshot.activity, snapshot.turnActive, snapshot.live)
+}
+
+
 export function stepFromSnapshot(activity: string, turnActive: boolean, live: LiveRound | null): Step | null {
   const fromActivity = stepForActivity(activity)
   if (fromActivity && fromActivity.kind !== 'waiting') return fromActivity

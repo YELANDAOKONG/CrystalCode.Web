@@ -415,7 +415,7 @@ export function parseSessionSummary(value: unknown): SessionSummary {
 export function parseInteraction(value: unknown): Interaction {
   const o = asObject(value)
   const p: JsonObject = asObject(o.payload)
-  const base = { id: str(o.id), target: optStr(o.target) }
+  const base = { openedAt: Date.now() - Math.max(0, num(o.elapsedMilliseconds)), id: str(o.id), target: optStr(o.target) }
   switch (o.kind) {
     case 'approval':
       return {
@@ -545,6 +545,14 @@ export function parseSnapshot(value: unknown): Snapshot {
     promptHistory: strings(o.promptHistory),
     conversation: parseItems(o.conversation),
     live: parseLive(o.live),
+    progress: isObject(o.progress) ? {
+      phase: str(o.progress.phase),
+      detail: str(o.progress.detail),
+      name: str(o.progress.name),
+      elapsed: Math.max(0, num(o.progress.elapsedMilliseconds)),
+      attempt: num(o.progress.attempt),
+      delay: num(o.progress.delayMilliseconds),
+    } : null,
     turnActive: bool(o.turnActive),
     activity: str(o.activity, 'idle'),
     queue: arr(o.queue).map(parseMessageContent),

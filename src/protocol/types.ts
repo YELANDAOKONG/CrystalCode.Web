@@ -290,7 +290,7 @@ export type InteractionPayload =
   | { kind: 'login'; provider: string; steps: string[]; linkLabel: string | null; link: string | null; prompt: string }
   | { kind: string }
 
-export type Interaction = { id: string; target: string | null } & InteractionPayload
+export type Interaction = { openedAt: number; id: string; target: string | null } & InteractionPayload
 
 export interface Snapshot {
   state: string
@@ -302,6 +302,7 @@ export interface Snapshot {
   promptHistory: string[]
   conversation: ConversationItem[]
   live: LiveRound | null
+  progress: { phase: string; detail: string; name: string; elapsed: number; attempt: number; delay: number } | null
   turnActive: boolean
   activity: string
   queue: MessageContent[]

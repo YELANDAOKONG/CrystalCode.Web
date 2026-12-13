@@ -358,8 +358,7 @@ The client reports the matching failure; it cannot fix any of them.
   offered as a change.
 - Progress. `activity.changed` reports loading, compaction, topic naming,
   provider uploads, model waiting, pursue, and idle activities. `loading.progressed` names the
-  tool set, plugin, or MCP server being loaded; a snapshot retains only the
-  activity, so the name is unavailable after refresh until another event. The
+  tool set, plugin, or MCP server being loaded; the snapshot can also restore the current item. The
   progress row reads everything else from events the way the terminal does
   (`SessionRenderer`, `ProgressText`): `stream.reasoning` is Thinking,
   `stream.text` is Writing, `stream.tool-call` is Calling, `tools.called` and
@@ -368,7 +367,12 @@ The client reports the matching failure; it cannot fix any of them.
   that event's `message` on the row and on the live round, and
   `approval.reviewing` is Reviewing. A pending approval or question wins. The
   row is one line and does not grow the column; a long reason stays in full
-  on the live round. The elapsed time restarts whenever the wording changes. `SessionModel.step`
+  on the live round. The session keeps the step start across remounts.
+  A fresh snapshot restores the phase and elapsed milliseconds from
+  `progress`, including retry deadlines. Pending approvals and questions
+  use their own age. Older servers only provide activity and live output,
+  so a same-session resync retains the start of an unchanged inferred step.
+  `SessionModel.step`
   holds the step; `session/progress.ts` turns it into text. `checking_objective`
   and `waiting_for_task` are activity steps too, and the next `idle` ends them.
   A snapshot's `live` has the retry count and no message, so a refresh during
