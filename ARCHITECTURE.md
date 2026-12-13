@@ -487,6 +487,14 @@ The client reports the matching failure; it cannot fix any of them.
   switch sends `/mcp enable|disable <name> <source>`. `GET /sessions` can take
   over a second on a large history and the server answers one such query at a
   time, so a tab that opens while it runs waits behind it.
+- `SessionBrowser` presents the catalog and `choose_session` rows. It filters
+  the received list locally by category and by title, preview, id or workspace.
+  `GET /info` supplies `sessionCategories` and advertises
+  `PUT /sessions/{id}/category`. Without those capabilities the list remains
+  usable. An admin can send an explicit category or null with a request id.
+  A successful move updates the dialog and triggers a catalog reload. The
+  server supplies the default category and checks locks again at write time.
+  Catalog resume uses `POST /input`. A picker answers the pending interaction.
 - Server start time. `GET /info` carries `startedUtc`, fixed for the life of
   the process and unchanged by `/clear` and `/resume`. After the stream drops,
   a different value means a new process, so the page loads the snapshot again

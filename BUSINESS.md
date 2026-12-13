@@ -127,6 +127,11 @@ Session:
   background tasks with their logs. A tab shows only when `GET /info` lists its
   route. Prompt set and the feature switches come from `GET /options` and
   change through `PUT /options/{id}`.
+- The session catalog and resume dialog offer search and category counts.
+  With category support they open on Interactive and can show Automation,
+  Archived, or All. Current and locked rows have distinct labels. When the
+  server is ready administrators can move saved sessions or restore their
+  configured default. Locked sessions remain visible without action buttons.
 - MCP in the catalog: the master switch, reconnect, and a switch for every
   configured server. A disabled server stays in `GET /mcp`, so it can be turned
   back on. A session server (supplied by a front end), an invalid definition,

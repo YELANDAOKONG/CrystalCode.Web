@@ -32,6 +32,7 @@ import type {
   PursueConfiguration,
   PursueLimitName,
   SavedSession,
+  SessionCategory,
   SkillsReport,
   TaskLog,
   IssuedToken,
@@ -470,6 +471,8 @@ function createServer() {
 
   // Structured queries. Each needs the observe scope and a ready session. A
   // failure is reported once and the panel shows its empty state.
+  const moveSession = (id: string, category: SessionCategory | null) =>
+    act((c) => c.moveSession(id, category, newRequestId()))
   const loadSessions = (all: boolean): Promise<SavedSession[] | undefined> => act((c) => c.sessions(all))
   const loadModels = (): Promise<ModelCatalog | undefined> => act((c) => c.models())
   const loadAgents = (): Promise<AgentsReport | undefined> => act((c) => c.agents())
@@ -551,6 +554,7 @@ function createServer() {
     shutdown,
     exportSession,
     loadSessions,
+    moveSession,
     loadModels,
     loadAgents,
     loadSkills,

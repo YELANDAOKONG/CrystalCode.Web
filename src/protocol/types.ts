@@ -34,6 +34,7 @@ export interface ServerInfo {
   scope: Scope
   authentication: boolean
   operations: string[]
+  sessionCategories: SessionCategory[]
   eventTypes: string[]
   interactionKinds: string[]
   slashCommands: string[]
@@ -254,7 +255,14 @@ export interface Question {
   options: QuestionOption[]
 }
 
+export type SessionCategory = 'interactive' | 'automation' | 'archived'
+
 export interface SessionSummary {
+  source: string | null
+  category: SessionCategory | null
+  defaultCategory: SessionCategory | null
+  current: boolean
+  open: boolean
   id: string
   workspace: string
   mode: string
@@ -530,12 +538,7 @@ export interface ReportDocument {
 // --- structured queries (GET /sessions, /models, /options, /agents, /skills,
 // /mcp, /plugins, /tasks) ---------------------------------------------------
 
-export interface SavedSession extends SessionSummary {
-  /** This process's current session. */
-  current: boolean
-  /** Another process, or this one, holds it open, so it cannot be resumed. */
-  open: boolean
-}
+export type SavedSession = SessionSummary
 
 export interface ModelEntry {
   provider: string

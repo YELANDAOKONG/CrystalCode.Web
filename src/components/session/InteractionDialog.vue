@@ -14,7 +14,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { t, type MessageKey } from '@/i18n'
 import { displayToken } from '@/session/display-case'
-import { modeLabel } from '@/session/mode'
+import SessionBrowser from './SessionBrowser.vue'
 import type { Interaction, Verdict } from '@/protocol/types'
 import { prettyArguments } from '@/session/blocks'
 import QuestionForm from './QuestionForm.vue'
@@ -160,24 +160,16 @@ const loginLink = computed(() => {
         </div>
       </div>
 
-      <ul v-else-if="sessions" class="min-h-0 min-w-0 space-y-1 overflow-y-auto overscroll-contain">
-        <li v-for="item in sessions.sessions" :key="item.id">
-          <button
-            type="button"
-            class="hover:bg-accent focus-visible:ring-ring w-full rounded-md border px-3 py-2 text-left text-sm outline-none focus-visible:ring-2 disabled:opacity-50"
-            :disabled="disabled"
-            @click="answer({ sessionId: item.id })"
-          >
-            <span class="flex items-center gap-2">
-              <span class="truncate font-medium">{{ item.preview || item.id }}</span>
-              <Badge v-if="item.id === sessions.currentId" variant="secondary">{{ t('interaction.session.current') }}</Badge>
-            </span>
-            <span class="text-muted-foreground block truncate font-mono text-xs">
-              {{ item.workspace }} · {{ modeLabel(item.mode) }} · {{ t('interaction.session.turns', { count: item.userTurns }) }}
-            </span>
-          </button>
-        </li>
-      </ul>
+      <SessionBrowser
+        v-else-if="sessions"
+        :key="interaction.id"
+        :sessions="sessions.sessions"
+        scroll-list
+        :current-id="sessions.currentId"
+        :show-workspace="sessions.listWorkspace"
+        :disabled="disabled"
+        @resume="answer({ sessionId: $event })"
+      />
 
       <div v-else-if="children" class="space-y-2">
         <ul class="max-h-80 space-y-1 overflow-y-auto">

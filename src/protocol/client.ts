@@ -45,6 +45,7 @@ import type {
   PursueConfiguration,
   PursueLimitName,
   SavedSession,
+  SessionCategory,
   SkillsReport,
   TaskLog,
   IssuedToken,
@@ -122,6 +123,11 @@ export class CrystalClient {
   async child(id: string, signal?: AbortSignal): Promise<ChildSummary> {
     const body = asObject(await this.json('GET', `/children/${encodeURIComponent(id)}`, undefined, signal))
     return parseChild(body.child)
+  }
+
+  async moveSession(id: string, category: SessionCategory | null, requestId: string): Promise<boolean> {
+    await this.json('PUT', `/sessions/${encodeURIComponent(id)}/category`, { category, clientRequestId: requestId })
+    return true
   }
 
   async sessions(all: boolean, signal?: AbortSignal): Promise<SavedSession[]> {

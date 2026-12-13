@@ -23,6 +23,7 @@ import type {
   ServerEvent,
   ServerInfo,
   Side,
+  SessionCategory,
   SessionSummary,
   SlashCommand,
   Snapshot,
@@ -93,6 +94,7 @@ export function parseInfo(value: unknown): ServerInfo {
     scope: parseScope(o.scope),
     authentication: bool(o.authentication, true),
     operations: strings(o.operations),
+    sessionCategories: strings(o.sessionCategories).map(sessionCategory).filter(value => value !== null),
     eventTypes: strings(o.eventTypes),
     interactionKinds: strings(o.interactionKinds),
     slashCommands: strings(o.slashCommands),
@@ -387,6 +389,10 @@ function parseQuestions(value: unknown): Question[] {
   })
 }
 
+function sessionCategory(value: unknown): SessionCategory | null {
+  return value === 'interactive' || value === 'automation' || value === 'archived' ? value : null
+}
+
 export function parseSessionSummary(value: unknown): SessionSummary {
   const o = asObject(value)
   return {
@@ -396,6 +402,11 @@ export function parseSessionSummary(value: unknown): SessionSummary {
     createdUtc: optStr(o.createdUtc),
     updatedUtc: optStr(o.updatedUtc),
     userTurns: num(o.userTurns),
+    source: optStr(o.source),
+    category: sessionCategory(o.category),
+    defaultCategory: sessionCategory(o.defaultCategory),
+    current: bool(o.current),
+    open: bool(o.open),
     preview: str(o.preview),
     topic: optStr(o.topic),
   }
@@ -763,11 +774,7 @@ export function parseDocument(data: unknown): ReportDocument {
 }
 
 export function parseSavedSessions(data: unknown): SavedSession[] {
-  return arr(asObject(data).sessions).map((item) => ({
-    ...parseSessionSummary(item),
-    current: bool(asObject(item).current),
-    open: bool(asObject(item).open),
-  }))
+  return arr(asObject(data).sessions).map(parseSessionSummary)
 }
 
 export function parseModelCatalog(data: unknown): ModelCatalog {
