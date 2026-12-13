@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { cn } from 'cn'
+import { computed, nextTick, ref, shallowRef, watch } from 'vue'
 import { Ellipsis, LockKeyhole, Search } from '@lucide/vue'
 import { server } from '@/app/server'
 import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { Button, buttonVariants } from '@/components/ui/button'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator } from '@/components/ui/dropdown-menu'
 import { Input } from '@/components/ui/input'
 import { Spinner } from '@/components/ui/spinner'
 import { t } from '@/i18n'
@@ -33,14 +34,38 @@ const locked = (item: SessionSummary) => item.open && !current(item)
 const classified = computed(() => categories.value.length > 0)
 const canMove = computed(() => server.isAdmin.value && server.model.server.state === 'ready'
   && server.can('PUT /sessions/{id}/category'))
+const resumeClass = cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'h-10 md:h-8')
+const moveClass = cn(buttonVariants({ variant: 'ghost', size: 'icon' }), 'size-10 md:size-8')
+const menu = shallowRef<{ item: SessionSummary; anchor: HTMLElement } | null>(null)
+
+function openMenu(event: Event, item: SessionSummary) {
+  menu.value = { item, anchor: event.currentTarget as HTMLElement }
+}
+
+async function closeMenu() {
+  const anchor = menu.value?.anchor
+  menu.value = null
+  await nextTick()
+  anchor?.focus({ preventScroll: true })
+}
+
 const matches = computed(() => {
   const query = search.value.trim().toLowerCase()
-  return props.sessions.filter(item => !query || [item.topic, item.preview, item.id, item.workspace]
+  if (!query) return props.sessions
+  return props.sessions.filter(item => [item.topic, item.preview, item.id, item.workspace]
     .some(value => value?.toLowerCase().includes(query)))
 })
-const filtered = (group: SessionCategory | 'any') => group === 'any' || !classified.value
-  ? matches.value : matches.value.filter(item => categoryOf(item) === group)
-const visible = computed(() => filtered(filter.value))
+const counts = computed(() => {
+  const result = new Map<SessionCategory | 'any', number>()
+  result.set('any', matches.value.length)
+  for (const item of matches.value) {
+    const category = categoryOf(item)
+    if (category) result.set(category, (result.get(category) ?? 0) + 1)
+  }
+  return result
+})
+const activeFilter = computed(() => classified.value ? filter.value : 'any')
+const hasMatches = computed(() => counts.value.has(activeFilter.value) && matches.value.length > 0)
 const label = (group: SessionCategory | 'any' | null) => group ? t(`catalog.sessions.${group}`) : ''
 const title = (item: SessionSummary) => item.topic || item.preview || t('catalog.sessions.untitled')
 
@@ -75,13 +100,14 @@ async function move(item: SessionSummary, category: SessionCategory | null) {
       <Button v-for="group in filters" :key="group" size="sm" :variant="filter === group ? 'secondary' : 'ghost'"
         :aria-pressed="filter === group" class="h-9 gap-1.5 px-2 text-xs sm:text-sm" @click="filter = group">
         {{ label(group) }}
-        <span class="text-muted-foreground font-mono text-xs">{{ filtered(group).length }}</span>
+        <span class="text-muted-foreground font-mono text-xs">{{ counts.get(group) ?? 0 }}</span>
       </Button>
     </div>
-    <p v-if="!visible.length" class="text-muted-foreground py-6 text-center text-sm" role="status">{{ t('catalog.sessions.noMatch') }}</p>
+    <p v-if="!hasMatches" class="text-muted-foreground py-6 text-center text-sm" role="status">{{ t('catalog.sessions.noMatch') }}</p>
     <!-- The catalog scrolls its tab panel. Only the bounded resume dialog needs a separate scroll area. -->
-    <ul v-else class="divide-y" :class="scrollList && 'min-h-0 overflow-y-auto overscroll-contain'">
-      <li v-for="item in visible" :key="item.id" class="flex items-start gap-2 py-3">
+    <ul v-show="hasMatches" class="divide-y" :class="scrollList && 'min-h-0 overflow-y-auto overscroll-contain'">
+      <li v-for="item in matches" :key="item.id"
+        v-show="activeFilter === 'any' || categoryOf(item) === activeFilter" class="flex items-start gap-2 py-3">
         <div class="min-w-0 flex-1 space-y-1">
           <p class="line-clamp-2 text-sm font-medium break-words">{{ title(item) }}</p>
           <p v-if="item.topic && item.preview" class="text-muted-foreground line-clamp-1 text-xs break-words">{{ item.preview }}</p>
@@ -95,34 +121,42 @@ async function move(item: SessionSummary, category: SessionCategory | null) {
           <p v-if="showWorkspace" class="text-muted-foreground font-mono text-xs break-all">{{ item.workspace }}</p>
         </div>
         <div v-if="!locked(item)" class="flex shrink-0 items-center gap-1">
-          <Button v-if="!current(item)" variant="outline" size="sm" class="h-10 md:h-8"
+          <button v-if="!current(item)" type="button" :class="resumeClass"
             :disabled="disabled || !!moving" :aria-busy="busyId === item.id || undefined"
             :title="!server.isAdmin.value && disabled ? t('settings.adminOnly') : undefined"
             :aria-label="t('catalog.sessions.resume') + ' ' + title(item)" @click="emit('resume', item.id)">
             <Spinner v-if="busyId === item.id" class="size-3.5 motion-reduce:animate-none" />
             {{ t('catalog.sessions.resume') }}
-          </Button>
-          <DropdownMenu v-if="canMove && item.defaultCategory">
-            <DropdownMenuTrigger as-child>
-              <Button variant="ghost" size="icon" class="size-10 md:size-8" :disabled="disabled || !!moving"
-                :title="t('catalog.sessions.move')" :aria-label="t('catalog.sessions.move') + ' ' + title(item)">
-                <Spinner v-if="moving === item.id" class="size-4 motion-reduce:animate-none" />
-                <Ellipsis v-else class="size-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuLabel>{{ t('catalog.sessions.move') }}</DropdownMenuLabel>
-              <DropdownMenuItem v-for="group in categories" :key="group" @select="move(item, group)">
-                {{ label(group) }}
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem @select="move(item, null)">
-                {{ t('catalog.sessions.default', { category: label(item.defaultCategory) }) }}
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+          </button>
+          <button v-if="canMove && item.defaultCategory" type="button" :class="moveClass" :disabled="disabled || !!moving"
+            aria-haspopup="menu" :aria-expanded="menu?.item.id === item.id"
+            :title="t('catalog.sessions.move')" :aria-label="t('catalog.sessions.move') + ' ' + title(item)"
+            @click="openMenu($event, item)" @keydown.down.prevent="openMenu($event, item)">
+            <Spinner v-if="moving === item.id" class="size-4 motion-reduce:animate-none" />
+            <Ellipsis v-else class="size-4" />
+          </button>
         </div>
       </li>
     </ul>
+    <!-- Share one menu across the list, anchored to the invoking button. -->
+    <DropdownMenu v-if="menu && canMove" default-open @update:open="!$event && closeMenu()">
+      <DropdownMenuContent :reference="menu.anchor" align="end" :aria-label="t('catalog.sessions.move')">
+        <DropdownMenuLabel>{{ t('catalog.sessions.move') }}</DropdownMenuLabel>
+        <DropdownMenuItem v-for="group in categories" :key="group" @select="menu && move(menu.item, group)">
+          {{ label(group) }}
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem @select="menu && move(menu.item, null)">
+          {{ t('catalog.sessions.default', { category: label(menu.item.defaultCategory) }) }}
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
   </div>
 </template>
+
+<style scoped>
+li {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 68px;
+}
+</style>

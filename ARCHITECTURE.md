@@ -489,6 +489,9 @@ The client reports the matching failure; it cannot fix any of them.
   time, so a tab that opens while it runs waits behind it.
 - `SessionBrowser` presents the catalog and `choose_session` rows. It filters
   the received list locally by category and by title, preview, id or workspace.
+  Category switches keep search results mounted and toggle row visibility.
+  The list creates one shared move menu on demand, anchored to the invoking
+  button, so large lists do not mount a menu for every session.
   `GET /info` supplies `sessionCategories` and advertises
   `PUT /sessions/{id}/category`. Without those capabilities the list remains
   usable. An admin can send an explicit category or null with a request id.
