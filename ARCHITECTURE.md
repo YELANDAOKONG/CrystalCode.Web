@@ -268,6 +268,15 @@ full version is cached. A completed update waits for the old clients to close
 before replacing the previous cache. Browser tabs on the same origin can
 share an existing registration.
 
+The build hashes the files to name the cache. The worker embeds the built
+entry HTML and retains the site's response security headers so edge-injected
+markup stays out of the offline page. It accepts CDN transformations without
+comparing response bytes to build hashes. It checks HTTP status, rejects HTML
+asset responses, checks script and stylesheet MIME types, and retries a failed
+download once with a version query. These checks cannot detect a stale or
+modified file with a valid type. The host and CDN are trusted to serve code
+and the worker. Disable third-party script injection at the host.
+
 The worker serves the cached entry page and exact same-origin asset URLs
 from the build list. API requests, `/config`, event streams, and external
 resources use the page's normal network path. The installed frontend can
