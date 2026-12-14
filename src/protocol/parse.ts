@@ -1,6 +1,8 @@
 import { arr, asObject, bool, isObject, num, optNum, optStr, str, strings, type JsonObject } from './json'
 import { REQUEST_USAGE_TOKEN_FIELDS } from './types'
 import type {
+  AccessReport,
+  DirectoryRule,
   BuildIdentity,
   Chrome,
   ChildSummary,
@@ -762,6 +764,27 @@ export function parseToolsReport(data: unknown): ToolsReport {
 export function parseHelpReport(data: unknown): HelpReport {
   const o = asObject(data)
   return { builtIn: parseCommands(o.builtIn), plugins: parseCommands(o.plugins) }
+}
+
+function parseDirectoryRule(data: unknown): DirectoryRule | null {
+  const { path, mode } = asObject(data)
+  if (typeof path !== 'string' || !path || (mode !== 'read' && mode !== 'write')) return null
+  return { path, mode }
+}
+
+export function parseAccessReport(data: unknown): AccessReport | null {
+  const o = asObject(data)
+  if (!Array.isArray(o.rules)) return null
+  const rules: DirectoryRule[] = []
+  for (const item of o.rules) {
+    const rule = parseDirectoryRule(item)
+    if (!rule) return null
+    rules.push(rule)
+  }
+  if (o.scope === 'default') return { scope: 'default', rules }
+  const workspace = parseDirectoryRule(o.workspace)
+  if (o.scope !== 'session' || !workspace || typeof o.description !== 'string') return null
+  return { scope: 'session', workspace, rules, description: o.description }
 }
 
 export function parseDocument(data: unknown): ReportDocument {

@@ -6,6 +6,7 @@ import { t } from '@/i18n'
 import { displayToken } from '@/session/display-case'
 import type { Notice } from '@/session/state'
 import { parseDocument, parseTodos } from '@/protocol/parse'
+import AccessReportView from './AccessReportView.vue'
 import DocumentReportView from './DocumentReportView.vue'
 import HelpReportView from './HelpReportView.vue'
 import StatusReportView from './StatusReportView.vue'
@@ -16,6 +17,8 @@ const props = defineProps<{ notice: Notice }>()
 const title = computed(() => {
   const data = props.notice.data
   switch (props.notice.type) {
+    case 'report.access':
+      return data.scope === 'default' ? t('report.access.defaults') : t('report.access')
     case 'report.help':
       return t('report.help')
     case 'report.status':
@@ -31,7 +34,7 @@ const title = computed(() => {
   }
 })
 
-const known = computed(() => ['report.help', 'report.status', 'report.tools', 'report.todos', 'report.document'].includes(props.notice.type))
+const known = computed(() => ['report.access', 'report.help', 'report.status', 'report.tools', 'report.todos', 'report.document'].includes(props.notice.type))
 const todos = computed(() => parseTodos(props.notice.data.items))
 </script>
 
@@ -43,6 +46,7 @@ const todos = computed(() => parseTodos(props.notice.data.items))
     </summary>
     <div class="max-h-[28rem] overflow-y-auto border-t px-3 py-3">
       <HelpReportView v-if="notice.type === 'report.help'" :data="notice.data" />
+      <AccessReportView v-else-if="notice.type === 'report.access'" :data="notice.data" />
       <StatusReportView v-else-if="notice.type === 'report.status'" :data="notice.data" />
       <ToolsReportView v-else-if="notice.type === 'report.tools'" :data="notice.data" />
       <DocumentReportView v-else-if="notice.type === 'report.document'" :data="notice.data" />

@@ -441,6 +441,10 @@ The client reports the matching failure; it cannot fix any of them.
   what waits. The settings page keeps showing the active value and adds the
   waiting one as a note. It no longer disables model, context, or thinking
   during a turn. The status bar lists the waiting values.
+- `report.access` carries ordered `rules` with literal paths and read or write
+  modes. Session scope adds the workspace rule and server description.
+  Default scope shows only the stored rules or an empty state. A malformed
+  report displays an error so missing rules cannot look like an empty list.
 - Full `report.status` displays the optional `status.requestUsage` groups
   from the server. It shows HTTP attempts, request and report counts, token
   totals, per-field coverage, and cache writes by lifetime. Explicit zero is

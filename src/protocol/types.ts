@@ -530,6 +530,15 @@ export interface DocumentBlock {
   omitted: number
 }
 
+export interface DirectoryRule {
+  path: string
+  mode: 'read' | 'write'
+}
+
+export type AccessReport =
+  | { scope: 'session'; workspace: DirectoryRule; rules: DirectoryRule[]; description: string }
+  | { scope: 'default'; rules: DirectoryRule[] }
+
 /** What `report.document` carries: a titled document a slash command or plugin wrote. */
 export interface ReportDocument {
   title: string
