@@ -128,6 +128,7 @@ const pendingSpeed = computed(() => waiting(slotLabel(pending.value.speed)))
 
 // The server names its switches in English. Known ones get a translated name.
 const SWITCH_LABELS: Record<string, MessageKey> = {
+  native_tools: 'settings.opt.native_tools',
   agents: 'settings.opt.agents',
   micro_compaction: 'settings.opt.micro_compaction',
   topic: 'settings.opt.topic',

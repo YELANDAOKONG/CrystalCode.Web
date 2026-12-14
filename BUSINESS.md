@@ -126,7 +126,9 @@ Session:
   (switch), Agents, skills (switch, rescan), MCP servers, plugins, and
   background tasks with their logs. A tab shows only when `GET /info` lists its
   route. Prompt set and the feature switches come from `GET /options` and
-  change through `PUT /options/{id}`.
+  change through `PUT /options/{id}`. When offered, the Native tools switch
+  controls the current provider for this session and explains that remote
+  tools can run without per-call approval.
 - The session catalog and resume dialog offer search and category counts.
   With category support they open on Interactive and can show Automation,
   Archived, or All. Current and locked rows have distinct labels. When the

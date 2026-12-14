@@ -922,6 +922,8 @@ export const ja: Record<MessageKey, string> = {
   'settings.promptSet.help': 'モデルが開始時に使うシステムプロンプト。',
   'settings.opt.agents': 'Agent',
   'settings.opt.agents.help': 'モデルが独立して動く Agent に作業を任せられるようにします。',
+  'settings.opt.native_tools': 'ネイティブツール',
+  'settings.opt.native_tools.help': '現在のプロバイダーが設定済みのツールを承認なしで実行できるようにします。このセッションにのみ適用されます。',
   'settings.opt.micro_compaction': 'マイクロ圧縮',
   'settings.opt.micro_compaction.help': '会話が長くなるにつれて、古いツールの出力を切り詰めます。',
   'settings.extended.help': '一次レビューが許可した呼び出しに対して行う、2 回目のレビュー。',

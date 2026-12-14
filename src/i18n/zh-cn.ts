@@ -922,6 +922,8 @@ export const zhCn: Record<MessageKey, string> = {
   'settings.promptSet.help': '模型起始使用的系统提示。',
   'settings.opt.agents': 'Agent',
   'settings.opt.agents.help': '允许模型把工作交给独立运行的 Agent。',
+  'settings.opt.native_tools': '原生工具',
+  'settings.opt.native_tools.help': '允许当前提供商执行已配置的工具，无需逐次审批。仅对本次会话生效。',
   'settings.opt.micro_compaction': '微压缩',
   'settings.opt.micro_compaction.help': '对话变长时，裁剪较早的工具输出。',
   'settings.extended.help': '对主审核允许的调用进行第二次审核。',

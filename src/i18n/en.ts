@@ -921,6 +921,8 @@ export const en = {
   'settings.promptSet.help': 'The system prompt the model starts from.',
   'settings.opt.agents': 'Agents',
   'settings.opt.agents.help': 'Let the model hand work to Agents that run on their own.',
+  'settings.opt.native_tools': 'Native tools',
+  'settings.opt.native_tools.help': 'Allow the current provider to run configured tools without asking for approval each time. Applies only to this session.',
   'settings.opt.micro_compaction': 'Microcompaction',
   'settings.opt.micro_compaction.help': 'Trim old tool output as the conversation grows.',
   'settings.extended.help': 'A second reviewer for calls allowed by the primary reviewer.',

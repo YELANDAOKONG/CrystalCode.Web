@@ -922,6 +922,8 @@ export const zhTw: Record<MessageKey, string> = {
   'settings.promptSet.help': '模型起始使用的系統提示。',
   'settings.opt.agents': 'Agent',
   'settings.opt.agents.help': '允許模型把工作交給獨立執行的 Agent。',
+  'settings.opt.native_tools': '原生工具',
+  'settings.opt.native_tools.help': '允許目前的供應商執行已設定的工具，無須逐次核准。僅對本次工作階段生效。',
   'settings.opt.micro_compaction': '微壓縮',
   'settings.opt.micro_compaction.help': '對話變長時，裁剪較早的工具輸出。',
   'settings.extended.help': '對主審核允許的呼叫進行第二次審核。',
