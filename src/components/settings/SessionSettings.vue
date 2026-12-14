@@ -95,7 +95,11 @@ const promptSets = computed<Option[]>(() =>
 )
 // Model switches are shown beside their corresponding picker.
 const GROUPED = new Set(['estimated_tokens', 'topic', 'approval_model_enabled', 'extended_approval', 'compaction_model_enabled', 'image_model_enabled', 'audio_model_enabled', 'video_model_enabled', 'document_model_enabled'])
-const switches = computed(() => model.options.filter((option) => option.switch && !GROUPED.has(option.id)))
+const switches = computed(() =>
+  model.options
+    .filter((option) => option.switch && !GROUPED.has(option.id))
+    .sort((a, b) => Number(a.id === 'native_tools') - Number(b.id === 'native_tools')),
+)
 const setPromptSet = (value: string) => void track('prompt_set', () => server.setOption('prompt_set', value))
 const setSwitch = (id: string, on: boolean | 'indeterminate') => void track(id, () => server.setOption(id, on === true))
 
