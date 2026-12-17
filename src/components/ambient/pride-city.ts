@@ -1,3 +1,5 @@
+import { paintBayPark } from './bay-park'
+
 // Compose in a 900-unit high viewport. Place landmarks relative to the
 // shore edges so portrait screens keep both the tower and the open channel.
 export function createCity(ctx: CanvasRenderingContext2D, night: boolean) {
@@ -109,8 +111,69 @@ export function createCity(ctx: CanvasRenderingContext2D, night: boolean) {
   }
   c.restore()
 
+  // The wheel sits behind the trees on the opposite bank.
+  const wheel = Math.min(w * .134, 122)
+  c.save()
+  c.translate(w * .846, 548 - wheel)
+  c.strokeStyle = night ? '#ffadcf' : '#ce608e'
+  c.lineWidth = 5
+  c.beginPath()
+  c.moveTo(-wheel * .5, wheel + 110)
+  c.lineTo(0, 0)
+  c.lineTo(wheel * .5, wheel + 110)
+  c.stroke()
+  for (const r of [1, .91, .19]) {
+    c.beginPath()
+    c.arc(0, 0, wheel * r, 0, Math.PI * 2)
+    c.stroke()
+  }
+  c.restore()
+
+  function spinWheel(time: number) {
+    ctx.save()
+    ctx.translate(w * .846, 548 - wheel)
+    ctx.lineWidth = 1.8
+    ctx.strokeStyle = white
+    const cabin = Math.max(10, wheel * .15)
+    for (let i = 0; i < 20; i++) {
+      const angle = i * Math.PI / 10 + time * Math.PI / 26
+      const x = wheel * Math.cos(angle)
+      const y = wheel * Math.sin(angle)
+      ctx.beginPath()
+      ctx.moveTo(0, 0)
+      ctx.lineTo(x, y)
+      ctx.stroke()
+      // Only the suspension point rotates. The cabin hangs vertically.
+      ctx.fillStyle = i % 2 ? pink : blue
+      ctx.beginPath()
+      ctx.roundRect(x - cabin / 2, y, cabin, cabin, 3)
+      ctx.fill()
+      ctx.stroke()
+      ctx.fillStyle = night ? '#fff3b7' : '#545694'
+      ctx.fillRect(x - cabin * .33, y + cabin * .22, cabin * .66, cabin * .36)
+      if (night) {
+        ctx.fillStyle = i % 2 ? blue : pink
+        ctx.beginPath()
+        ctx.arc(x * .78, y * .78, 3 + 2 * Math.sin(time * 2 - i), 0, Math.PI * 2)
+        ctx.fill()
+      }
+    }
+    ctx.fillStyle = pink
+    ctx.beginPath()
+    ctx.arc(0, 0, wheel * .12, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.restore()
+  }
+
+  const drawBanks = paintBayPark(c, w, night, random)
   const clouds = Array.from({ length: Math.ceil(w / 230) + 2 }, () => ({
     x: random() * (w + 420), y: 40 + random() * 256, speed: 2 + random() * 4,
+    size: .36 + random() * .85,
+    puffs: Array.from({ length: 15 }, () => {
+      const offset = random() * 240 - 120
+      const r = (12 + random() * 43) * (1 - Math.abs(offset) / 155)
+      return { offset, r }
+    }),
   }))
   const ripples = Array.from({ length: Math.ceil(w / 4) }, () => ({
     x: random() * w, y: random() * 190, phase: random() * 6.28,
@@ -125,20 +188,31 @@ export function createCity(ctx: CanvasRenderingContext2D, night: boolean) {
 
   return (time: number) => {
     ctx.drawImage(sky, 0, 0, w, 900)
-    ctx.fillStyle = night ? '#ffc2ee19' : '#ffffff7a'
     for (const cloud of clouds) {
       const x = (cloud.x + time * cloud.speed) % (w + 420) - 210
+      ctx.save()
+      ctx.translate(x, cloud.y)
+      ctx.scale(cloud.size, cloud.size)
+      const mist = ctx.createLinearGradient(0, -58, 0, 9)
+      mist.addColorStop(0, night ? '#f5c0ee42' : '#fffffff5')
+      mist.addColorStop(1, night ? '#e895df08' : '#ffedf477')
+      ctx.fillStyle = mist
       ctx.beginPath()
-      for (const [dx, dy, rx, ry] of [[0, 0, 172, 6], [-38, -7, 65, 14], [13, -14, 43, 21], [66, -6, 36, 10]] as const) {
-        ctx.moveTo(x + dx + rx, cloud.y + dy)
-        ctx.ellipse(x + dx, cloud.y + dy, rx, ry, 0, 0, 2 * Math.PI)
+      ctx.ellipse(0, 0, 174, 7, 0, 0, Math.PI * 2)
+      for (const { offset, r } of cloud.puffs) {
+        ctx.moveTo(offset + r, -r * .45)
+        ctx.ellipse(offset, -r * .45, r, r * .61, 0, 0, Math.PI * 2)
       }
       ctx.fill()
+      ctx.restore()
     }
     ctx.fillStyle = pink
     ctx.globalAlpha = .7 + .3 * Math.sin(time * 2)
     ctx.fillRect(w * .135 - 4, 135, 8, 8)
     ctx.globalAlpha = 1
+
+    spinWheel(time)
+    drawSkyLife(ctx, w, time, night)
 
     // Viaduct and articulated train.
     ctx.fillStyle = ink
@@ -186,5 +260,98 @@ export function createCity(ctx: CanvasRenderingContext2D, night: boolean) {
       ctx.fillRect(x + 7 * Math.sin(time + phase), shore + y, 8 + y / 8, 2)
     }
     ctx.globalAlpha = 1
+    drawFerry(ctx, w, time, night)
+    drawBanks(ctx)
+    if (night) {
+      for (let i = 0; i < 26; i++) {
+        const x = (i % 2 ? w : 0) + Math.sin(i * 14) * Math.min(w * .24, 245)
+        const y = 655 + 175 * Math.cos(i * 11)
+        ctx.fillStyle = '#fff59e'
+        ctx.globalAlpha = .5 + .5 * Math.sin(i * 5 + time * 1.7)
+        ctx.beginPath()
+        ctx.arc(x + 22 * Math.sin(time + i), y + 19 * Math.cos(time * .6 + i), 3, 0, Math.PI * 2)
+        ctx.fill()
+      }
+      ctx.globalAlpha = 1
+    }
   }
+}
+
+function drawSkyLife(ctx: CanvasRenderingContext2D, width: number, time: number, night: boolean) {
+  ctx.save()
+  ctx.lineCap = 'round'
+  if (night) {
+    const phase = (time + .55) % 9
+    if (phase < 1.7) {
+      const x = width * .68 - phase * Math.min(width * .32, 290)
+      const y = 55 + phase * 132
+      const trail = ctx.createLinearGradient(x, y, x + 128, y - 62)
+      trail.addColorStop(0, '#fffaff')
+      trail.addColorStop(1, '#ffbcdf00')
+      ctx.strokeStyle = trail
+      ctx.globalAlpha = Math.sin(phase * Math.PI / 1.7)
+      ctx.lineWidth = 3
+      ctx.beginPath()
+      ctx.moveTo(x, y)
+      ctx.lineTo(x + 128, y - 62)
+      ctx.stroke()
+    }
+  } else {
+    ctx.strokeStyle = '#536698'
+    ctx.lineWidth = 2.7
+    for (let i = 0; i < 7; i++) {
+      const x = (width * .45 + time * 43) % (width + 240) - i * 29
+      const y = 255 + Math.sin(time * .75 + i) * 9 + (i % 2 ? 1 : -1) * i * 12
+      const flap = 9 * Math.sin(time * 4.8 + i * 1.4)
+      ctx.beginPath()
+      ctx.moveTo(x - 14, y - flap)
+      ctx.quadraticCurveTo(x - 6, y - 8, x, y)
+      ctx.quadraticCurveTo(x + 6, y - 8, x + 14, y - flap)
+      ctx.stroke()
+    }
+  }
+  ctx.restore()
+}
+
+function drawFerry(ctx: CanvasRenderingContext2D, width: number, time: number, night: boolean) {
+  ctx.save()
+  const x = width + 100 - (width * .39 + 100 + time * 31) % (width + 200)
+  ctx.translate(x, 807 + 2 * Math.sin(time * 2))
+  const size = Math.min(1, width / 760)
+  ctx.scale(size, size)
+  ctx.fillStyle = '#fffaff99'
+  for (let i = 0; i < 15; i++) {
+    const d = (time * 42 + i * 11) % 165
+    ctx.globalAlpha = 1 - d / 165
+    ctx.fillRect(52 + d, (i % 2 ? 1 : -1) * d * .11, 23, 2.6)
+  }
+  ctx.globalAlpha = 1
+  ctx.rotate(.024 * Math.sin(time * 1.6))
+  ctx.fillStyle = '#41487b'
+  ctx.fillRect(-6, -61, 3, 28)
+  for (const [i, color] of ['#67cff4', '#ffa4c2', '#ffffff', '#ffa4c2', '#67cff4'].entries()) {
+    ctx.fillStyle = color
+    ctx.fillRect(-3, -61 + i * 3, 28 + Math.sin(time * 5 + i) * 3, 3)
+  }
+  ctx.fillStyle = '#fff8ee'
+  ctx.fillRect(-33, -39, 48, 14)
+  ctx.fillRect(-48, -27, 102, 18)
+  ctx.fillStyle = night ? '#ffbd61' : '#456590'
+  ctx.fillRect(-30, -36, 40, 8)
+  for (let i = 0; i < 8; i++) ctx.fillRect(i * 12 - 44, -24, 9, 9)
+  ctx.fillStyle = '#33447c'
+  ctx.beginPath()
+  ctx.moveTo(-73, -17)
+  ctx.lineTo(64, -12)
+  ctx.lineTo(57, 0)
+  ctx.lineTo(-52, 0)
+  ctx.fill()
+  ctx.fillStyle = '#ff90b6'
+  ctx.fillRect(-56, -8, 115, 4)
+  for (let i = 0; i < 8; i++) {
+    ctx.globalAlpha = .45 - i * .05
+    ctx.fillStyle = i % 2 ? '#ff90b6' : '#fff4db'
+    ctx.fillRect(-54 + Math.sin(time * 3 + i) * 9, i * 4 + 3, 110, 2)
+  }
+  ctx.restore()
 }

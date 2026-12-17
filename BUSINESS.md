@@ -303,7 +303,9 @@ Interface:
   five banks of clouds in the flag colors), Under Clear Skies (the
   transgender flag billowing above the clouds in sunlight or moonlight),
   and Bay Line (a blue, pink, and white train crossing a waterfront city
-  with drifting clouds and rippling reflections). Bay Line pauses when
+  with a turning Ferris wheel, tree-lined paths, drifting clouds,
+  a ferry and rippling reflections. Gulls fly by day, while fireflies
+  and shooting stars appear at night). Bay Line pauses when
   hidden and shows a still frame under reduced motion.
   None contains a figure or a before-and-after story. Each keeps the middle
   open for the conversation. The artwork's panel opacity defaults to 62% and
