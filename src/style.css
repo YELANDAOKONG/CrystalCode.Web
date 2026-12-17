@@ -553,6 +553,21 @@ body::before {
 }
 
 /* Frosted lilac paper by day and blue violet at dusk. */
+:root[data-palette='sky-mirror'] {
+  --pal-bg: light-dark(#eef6ff, #101a35);
+  --pal-surface: light-dark(#e4f0ff, #152442);
+  --pal-raised: light-dark(#dceaff, #1d3154);
+  --pal-field: light-dark(transparent, #13243f);
+  --pal-field-hover: light-dark(#d8e9ff, #24395e);
+  --site-ink: light-dark(#0c2345, #f0f7ff);
+  --site-muted: light-dark(#243e65, #cee0f7);
+  --site-faint: light-dark(#365278, #acc6e5);
+  --site-accent: light-dark(#164897, #9edaff);
+  --site-button-bg: var(--site-accent);
+  --site-button-ink: light-dark(#fff, #102242);
+  --site-menu-shadow: 0 18px 40px light-dark(rgb(24 64 122 / 0.18), rgb(0 0 0 / 0.46));
+}
+
 :root[data-palette='lavender'] {
   --pal-bg: light-dark(#f8f4fa, #20192c);
   --pal-surface: light-dark(#f3edf7, #282036);

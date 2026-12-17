@@ -1,5 +1,6 @@
 import { LOOP, LOOP_ANGLES, STARS } from './themes/product-marks'
 import { FRONTIER_ANGLES, FRONTIER_RAYS } from './themes/frontier-mark'
+import { SKY_MARK } from './themes/sky-mirror'
 import type { ThemeSetting } from './theme'
 import { LAVENDER_FLOWERS, LAVENDER_LEAVES, LAVENDER_STEM } from './themes/lavenderMark'
 import { BOUNDLESS_MOON, BOUNDLESS_RING } from './themes/boundlessDarkMark'
@@ -31,6 +32,11 @@ const INK = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
 <rect width="32" height="32" rx="5" fill="#f3f0e5"/>
 <path d="${INK_BRUSH_RING}" fill="#202d28"/>
 <path d="m23.5 13 4.8.2-.2 4.8-4.9-.2Z" fill="#953e30"/>
+</svg>`
+
+const SKY_MIRROR = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<rect width="32" height="32" rx="7" fill="#142951"/>
+<path d="${SKY_MARK}" fill="none" stroke="#b5e5ff" stroke-width="2.4" stroke-linecap="round"/>
 </svg>`
 
 const LAVENDER = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
@@ -90,6 +96,7 @@ export function applyFavicon(theme: ThemeSetting, ownMark: boolean): void {
   if (theme === 'sakura') link.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(SAKURA)}`)
   else if (theme === 'pride') link.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(PRIDE)}`)
   else if (theme === 'ink') link.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(INK)}`)
+  else if (theme === 'sky-mirror') link.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(SKY_MIRROR)}`)
   else if (theme === 'lavender') link.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(LAVENDER)}`)
   else if (theme === 'frontier-intelligence' && ownMark) link.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(FRONTIER)}`)
   else if (theme === 'open-intelligence' && ownMark) link.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(OPEN_INTELLIGENCE)}`)

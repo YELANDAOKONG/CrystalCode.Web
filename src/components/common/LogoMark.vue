@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { SKY_MARK } from '@/theme/themes/sky-mirror'
 import { useId } from 'vue'
 import { LOOP, LOOP_ANGLES, STARS } from '@/theme/themes/product-marks'
 import { FRONTIER_ANGLES, FRONTIER_RAYS } from '@/theme/themes/frontier-mark'
@@ -37,6 +38,9 @@ const ANGLES = [0, 72, 144, 216, 288]
   <DeepExplorationMark v-else-if="theme === 'deep-exploration' && activeMark && !props.crystal" class="size-6" />
   <BoundlessDarkMark v-else-if="theme === 'boundless-dark' && activeMark && !props.crystal" class="size-6" />
   <EmberCurrentMark v-else-if="theme === 'ember-current' && activeMark && !props.crystal" class="size-6" />
+  <svg v-else-if="theme === 'sky-mirror' && !props.crystal" viewBox="0 0 32 32" class="size-6" aria-hidden="true">
+    <path :d="SKY_MARK" fill="none" stroke="var(--site-accent)" stroke-width="2.4" stroke-linecap="round" />
+  </svg>
   <NarutomakiMark v-else-if="theme === 'pride' && !props.crystal" class="size-6" />
   <InkMark v-else-if="theme === 'ink' && !props.crystal" class="size-6" />
   <LavenderMark v-else-if="theme === 'lavender' && !props.crystal" class="size-6" />

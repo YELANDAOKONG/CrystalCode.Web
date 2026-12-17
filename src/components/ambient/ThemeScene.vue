@@ -1,0 +1,128 @@
+<script setup lang="ts">
+import { useDocumentVisibility, useMediaQuery } from '@vueuse/core'
+import { onMounted, onUnmounted, ref, shallowRef, watchEffect } from 'vue'
+import { mirrorOptions } from '@/theme/themes/sky-mirror'
+import { isDark } from '@/theme/theme'
+import { mirrorPreview } from './mirror-preview'
+import { createBayTraffic } from './bay-traffic'
+import { createMirror } from './mirror-canvas'
+import { createCoast } from './pride-coast'
+import { createCity } from './pride-city'
+
+const props = defineProps<{ scene: 'city' | 'coast' | 'mirror' }>()
+const canvas = ref<HTMLCanvasElement>()
+type Renderer = NonNullable<ReturnType<typeof import('./mirror-renderer').createMirrorRenderer>>
+const gpu = shallowRef<Renderer>()
+const fallback = ref(false)
+const reduced = useMediaQuery('(prefers-reduced-motion: reduce)')
+const visibility = useDocumentVisibility()
+const size = ref({ width: 0, height: 0 })
+let observer: ResizeObserver | undefined
+const traffic = createBayTraffic()
+let seconds = 0
+let currentSeed: number | undefined
+
+function useFallback() {
+  gpu.value?.dispose()
+  gpu.value = undefined
+  fallback.value = true
+}
+
+onMounted(() => {
+  if (props.scene === 'mirror') {
+    void import('./mirror-renderer').then(({ createMirrorRenderer }) => {
+      if (!canvas.value) return
+      const renderer = createMirrorRenderer(canvas.value, useFallback)
+      if (renderer) gpu.value = renderer
+      else useFallback()
+    }).catch(useFallback)
+  }
+  observer = new ResizeObserver(([entry]) => {
+    if (!entry) return
+    const { width, height } = entry.contentRect
+    // Limit the cost of the full-screen blur on large and high-density screens.
+    const scale = Math.min(window.devicePixelRatio, 2, Math.sqrt(2100000 / (width * height)))
+    size.value = { width: Math.round(width * scale), height: Math.round(height * scale) }
+  })
+  watchEffect((cleanup) => {
+    const element = canvas.value
+    if (!element) return
+    observer?.observe(element)
+    cleanup(() => observer?.unobserve(element))
+  })
+})
+onUnmounted(() => {
+  observer?.disconnect()
+  gpu.value?.dispose()
+})
+
+watchEffect((cleanup) => {
+  const { width, height } = size.value
+  if (!width || !height || visibility.value !== 'visible' || !canvas.value) return
+  let draw: (time: number) => void
+  const source = canvas.value
+  const options = props.scene === 'mirror' ? mirrorOptions() : null
+  if (options && options.seed !== currentSeed) {
+    seconds = 0
+    currentSeed = options.seed
+  }
+  if (options && !fallback.value) {
+    if (!gpu.value) return
+    gpu.value.configure(width, height, isDark.value, options)
+    draw = gpu.value.draw
+  } else {
+    const context = canvas.value.getContext('2d')
+    if (!context) return
+    context.canvas.width = width
+    context.canvas.height = height
+    draw = options
+      ? createMirror(context, isDark.value, options)
+      : props.scene === 'coast'
+        ? createCoast(context, isDark.value)
+        : createCity(context, isDark.value, traffic)
+  }
+  const preview = options && mirrorPreview.value
+  if (preview) {
+    preview.width = Math.min(880, width)
+    preview.height = Math.round(preview.width * height / width)
+  }
+  let lastPreview = -1
+  function paint() {
+    draw(seconds)
+    if (preview && seconds - lastPreview >= .16) {
+      preview.getContext('2d')?.drawImage(source, 0, 0, preview.width, preview.height)
+      lastPreview = seconds
+    }
+  }
+  paint()
+  if (reduced.value) return
+
+  let last = performance.now()
+  function tick(now: number) {
+    if (now - last >= 1000 / 24) {
+      seconds += Math.min(now - last, 100) / 1000
+      last = now
+      paint()
+    }
+    frame = requestAnimationFrame(tick)
+  }
+  let frame = requestAnimationFrame(tick)
+  cleanup(() => cancelAnimationFrame(frame))
+})
+</script>
+
+<template>
+  <canvas :key="String(fallback)" ref="canvas" aria-hidden="true" @webglcontextlost="useFallback" />
+</template>
+
+<style scoped>
+canvas {
+  position: fixed;
+  z-index: 0;
+  inset: calc(-1 * var(--background-blur));
+  width: calc(100% + 2 * var(--background-blur));
+  height: calc(100% + 2 * var(--background-blur));
+  filter: blur(var(--background-blur));
+  pointer-events: none;
+}
+</style>

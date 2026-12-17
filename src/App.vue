@@ -3,7 +3,7 @@ import { computed, watchEffect } from 'vue'
 import { server } from '@/app/server'
 import ProblemToaster from '@/components/common/ProblemToaster.vue'
 import ConnectView from '@/components/connect/ConnectView.vue'
-import PrideScene from '@/components/ambient/PrideScene.vue'
+import ThemeScene from '@/components/ambient/ThemeScene.vue'
 import { useAppearance } from '@/theme/appearance'
 import ThemeEffects from '@/components/ambient/ThemeEffects.vue'
 import SessionView from '@/components/session/SessionView.vue'
@@ -68,7 +68,7 @@ watchEffect(() => {
   <ConnectView v-else-if="!server.starting.value" />
   <ProblemToaster />
   <Teleport to="body">
-    <PrideScene v-if="scene" :key="scene" :scene="scene" />
+    <ThemeScene v-if="scene" :key="scene" :scene="scene" />
   </Teleport>
   <ThemeEffects :idle="idle" />
 </template>

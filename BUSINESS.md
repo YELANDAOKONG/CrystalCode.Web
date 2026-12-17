@@ -288,7 +288,7 @@ Interface:
   decorative: hidden from assistive technology and paused in a hidden tab.
 - Pride is a combination theme based on the transgender flag. Pearl and
   lilac surfaces by day become ink violet at night, with rose accents and
-  blue details. The operator picks one of thirteen built-in pictures, each with a light and
+  blue details. The operator picks one of twelve built-in pictures, each with a light and
   a dark version, bundled and never fetched: Classic (satin folds with small
   bows and hearts), Ribbon (the default, plain ribbons from the corners),
   Dawn (a sunrise over five bands of land in blue, pink, white, pink, and
@@ -307,10 +307,9 @@ Interface:
   a ferry and rippling reflections. Daytime swallows and the train cross
   at independent speeds and intervals. Fireflies
   and shooting stars appear at night. The wheel hub and ferry carry
-  the narutomaki mark), Coast (a Japanese seaside village, an offshore
-  torii, a swaying glass wind chime and waves washing up the beach),
-  and Sky Mirror (summer clouds over low islands reflected in a rippling sea).
-  All three animated scenes pause when hidden and show a still frame under
+  the narutomaki mark), and Coast (a Japanese seaside village, an offshore
+  torii, a swaying glass wind chime and waves washing up the beach).
+  Both animated scenes pause when hidden and show a still frame under
   reduced motion.
   None contains a figure or a before-and-after story. Each keeps the middle
   open for the conversation. The artwork's panel opacity defaults to 62% and
@@ -355,6 +354,17 @@ Interface:
   same custom-background priority as the other combination themes. Localized
   theme names follow the combination-theme format, with the English name
   followed by the translation in parentheses.
+- Sky Mirror is a separate combination theme with ice-blue surfaces by day,
+  indigo at night and a cloud over water in the header and browser tab.
+  Its summer clouds and low islands reflect in a rippling sea. Animation
+  pauses when hidden and respects reduced motion. Each page load picks a new six-digit scene
+  number by default. Shuffle draws a new scene immediately. Disabling
+  randomization saves the current number and allows entry of a number from
+  100000 to 999999. The number determines the composition, not the animation
+  time. Changing mode, resizing or switching themes preserves that number.
+  Variation, cloud cover, wind speed, ripple strength and distant islands
+  have independent browser settings. The theme tab previews the active
+  scene. Its own panel opacity and blur default to 58% and 1 px.
 - For combination themes, the built-in artwork takes priority over an operator
   background by default. Turning off the priority switch gives the operator's
   image priority. Particles never intercept clicks. Placement choices are in

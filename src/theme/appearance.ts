@@ -2,6 +2,7 @@ import { computed, reactive, ref, watch, type Ref } from 'vue'
 import { deleteBlob, loadBlob, loadPreference, saveBlob, savePreference } from '@/connection/storage'
 import { isDark, useTheme } from './theme'
 import { useInk } from './themes/ink'
+import { useSkyMirror } from './themes/sky-mirror'
 import { useLavender } from './themes/lavender'
 import { usePride, type PrideArtworkStyle } from './themes/pride'
 import { useSakura } from './themes/sakura'
@@ -57,7 +58,7 @@ const LAVENDER_ARTWORK_PANEL_BLUR = 5
 const CITY = Symbol('city')
 const COAST = Symbol('coast')
 const MIRROR = Symbol('mirror')
-const PRIDE_ARTWORK: Record<Exclude<PrideArtworkStyle, 'city' | 'coast' | 'mirror'>, { day: string; night: string }> = {
+const PRIDE_ARTWORK: Record<Exclude<PrideArtworkStyle, 'city' | 'coast'>, { day: string; night: string }> = {
   classic: { day: prideClassicDay, night: prideClassicNight },
   ribbon: { day: prideRibbonDay, night: prideRibbonNight },
   dawn: { day: prideDawnDay, night: prideDawnNight },
@@ -129,13 +130,16 @@ const { theme } = useTheme()
 const sakura = useSakura()
 const pride = usePride()
 const ink = useInk()
+const skyMirror = useSkyMirror()
+const skyOpacity = ref(readNumber('sky-mirror-opacity', 58, 50, 95))
+const skyBlur = ref(readNumber('sky-mirror-blur', 1, 0, 32))
 const lavender = useLavender()
 const themeArtwork = computed(() => {
+  if (theme.value === 'sky-mirror' && skyMirror.artwork.value) return MIRROR
   if (theme.value === 'sakura' && sakura.artwork.value) return isDark.value ? sakuraNight : sakuraDay
   if (theme.value === 'pride' && pride.artwork.value) {
     if (pride.artworkStyle.value === 'city') return CITY
     if (pride.artworkStyle.value === 'coast') return COAST
-    if (pride.artworkStyle.value === 'mirror') return MIRROR
     const picture = PRIDE_ARTWORK[pride.artworkStyle.value]
     return isDark.value ? picture.night : picture.day
   }
@@ -144,6 +148,7 @@ const themeArtwork = computed(() => {
   return ''
 })
 const artworkFirst = computed(() => {
+  if (theme.value === 'sky-mirror') return skyMirror.artworkFirst.value
   if (theme.value === 'ink') return ink.artworkFirst.current.value
   if (theme.value === 'lavender') return lavender.artworkFirst.current.value
   if (theme.value === 'pride') return pride.artworkFirst.value
@@ -164,6 +169,7 @@ const currentImage = computed(() => {
 // The built-in artworks use a lower blur to keep their details visible.
 const artworkBlur = computed(() => {
   if (!currentImage.value || shownOperator.value) return null
+  if (theme.value === 'sky-mirror') return { setting: skyBlur, fallback: 1, key: 'sky-mirror-blur' }
   if (theme.value === 'sakura') return { setting: sakuraArtworkBlur, fallback: SAKURA_ARTWORK_PANEL_BLUR, key: 'sakura-artwork-blur' }
   if (theme.value === 'pride') return { setting: prideArtworkBlur, fallback: PRIDE_ARTWORK_PANEL_BLUR, key: 'pride-artwork-blur' }
   if (theme.value === 'ink') return { setting: inkArtworkBlur, fallback: INK_ARTWORK_PANEL_BLUR, key: 'ink-artwork-blur' }
@@ -176,6 +182,7 @@ const showingPrideArtwork = computed(() => enabled.value && !shownOperator.value
 const showingInkArtwork = computed(() => enabled.value && !shownOperator.value && theme.value === 'ink' && themeArtwork.value !== '')
 const showingLavenderArtwork = computed(() => enabled.value && !shownOperator.value && theme.value === 'lavender' && themeArtwork.value !== '')
 const opacityPreference = computed(() => {
+  if (theme.value === 'sky-mirror' && currentImage.value === MIRROR) return { setting: skyOpacity, fallback: 58, key: 'sky-mirror-opacity' }
   if (showingPrideArtwork.value) return { setting: prideArtworkOpacity, key: 'pride-artwork-opacity', fallback: PRIDE_ARTWORK_PANEL_OPACITY }
   if (showingInkArtwork.value) return { setting: inkArtworkOpacity, key: 'ink-artwork-opacity', fallback: INK_ARTWORK_PANEL_OPACITY }
   if (showingLavenderArtwork.value) return { setting: lavenderArtworkOpacity, key: 'lavender-artwork-opacity', fallback: LAVENDER_ARTWORK_PANEL_OPACITY }

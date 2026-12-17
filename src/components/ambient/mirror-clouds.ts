@@ -1,6 +1,8 @@
+import type { MirrorOptions } from '@/theme/themes/sky-mirror'
+
 // An evolving density field, sampled more slowly than the ripples.
 // The upper bound keeps work independent of the display's pixel density.
-export function createClouds(width: number, horizon: number, night: boolean) {
+export function createClouds(width: number, horizon: number, night: boolean, options: MirrorOptions) {
   const scale = Math.min(1, Math.sqrt(210000 / (width * horizon)))
   const canvas = document.createElement('canvas')
   const w = canvas.width = Math.max(1, Math.round(width * scale))
@@ -9,7 +11,9 @@ export function createClouds(width: number, horizon: number, night: boolean) {
   const image = c.createImageData(w, h)
   const pixels = image.data
   const density = new Float32Array(w * h)
-  let seed = 79
+  const { variation, coverage } = options
+  let seed = 79 + Math.round(options.seed * variation)
+  const anchor = .4 + .34 * variation * ((options.seed * 48271 % 2147483647) / 1073741824 - 1)
   const noise = Float32Array.from({ length: 256 * 256 }, () => {
     seed = seed * 16807 % 2147483647
     return seed / 1073741824 - 1
@@ -55,16 +59,17 @@ export function createClouds(width: number, horizon: number, night: boolean) {
   const near = Math.max(1, Math.round(h * .012))
   let last = -1
   return (time: number) => {
-    if (time - last < .16) return canvas
+    if (!coverage || time - last < .16) return canvas
     last = time
     for (let x = 0; x < w; x++) {
-      const u = (x - w * .34) / span - Math.sin(time * .04) * .035
+      const u = (x - w * anchor) / span - Math.sin(time * .04) * .035
       const peak = .49 * Math.exp(-((u * 5) ** 2)) + .21 * Math.exp(-(((u - .46) * 7) ** 2))
       for (let y = 0; y < h; y++) {
         const v = y / h
         let value = Math.min(v - .68 + peak, (.86 - v) * 4, .13)
+        value += (coverage - .5) * .26
         if (value > -.25) {
-          let px = (x - w * .34) / h * 5.5 - .44 * Math.sin(time * .04) + 43
+          let px = (x - w * anchor) / h * 5.5 - .44 * Math.sin(time * .04) + 43
           let py = v * 5.5 + 25
           let strength = .145
           for (let octave = 0; octave < 7; octave++) {

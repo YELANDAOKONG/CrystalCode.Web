@@ -16,6 +16,7 @@ import DeepExplorationSettings from './DeepExplorationSettings.vue'
 import ProductMarkSettings from './ProductMarkSettings.vue'
 import DeepSeaSettings from './DeepSeaSettings.vue'
 import InkSettings from './InkSettings.vue'
+import SkyMirrorSettings from './SkyMirrorSettings.vue'
 import LavenderSettings from './LavenderSettings.vue'
 import PrideSettings from './PrideSettings.vue'
 import SakuraSettings from './SakuraSettings.vue'
@@ -93,6 +94,7 @@ watch(tab, (id) => {
           <TabsContent v-if="theme === 'sakura'" value="theme" class="mt-0"><SakuraSettings /></TabsContent>
           <TabsContent v-else-if="theme === 'pride'" value="theme" class="mt-0"><PrideSettings /></TabsContent>
           <TabsContent v-else-if="theme === 'ink'" value="theme" class="mt-0"><InkSettings /></TabsContent>
+          <TabsContent v-else-if="theme === 'sky-mirror'" value="theme" class="mt-0"><SkyMirrorSettings /></TabsContent>
           <TabsContent v-else-if="theme === 'lavender'" value="theme" class="mt-0"><LavenderSettings /></TabsContent>
           <TabsContent v-else-if="theme === 'frontier-intelligence' || theme === 'open-intelligence' || theme === 'twin-stars'" value="theme" class="mt-0"><ProductMarkSettings :theme="theme" /></TabsContent>
           <TabsContent v-else-if="theme === 'deep-sea-thought'" value="theme" class="mt-0"><DeepSeaSettings /></TabsContent>

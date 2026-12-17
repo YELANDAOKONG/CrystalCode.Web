@@ -107,11 +107,16 @@ connection page scrolls inside that view, so entering the session keeps the
 viewport width and the fixed theme background steady. Idle theme particles
 stay mounted while the first session snapshot loads.
 Appearance selects Bay Line, Coast and Sky Mirror through the same priority rules as still artwork.
-Only while selected and visible as the background, App mounts PrideScene
+Only while selected and visible as the background, App mounts ThemeScene
 behind the interface. Its canvas caches static scenery and respects the shared
 background blur, page visibility and reduced motion preferences.
-Sky Mirror computes cloud density and lighting at runtime and reflects
-the current sky into moving strips of water. The transcript and side
+Sky Mirror lazily loads the bundled Three.js renderer for WebGL 2. The
+sky pass samples a generated 3D noise field for cloud density and shadows.
+The water pass samples the same sky target through local wave distortions.
+The settings preview copies the active frame before compositing. When
+WebGL 2 is unavailable or lost, a fresh Canvas 2D surface uses procedural
+clouds and reflected strips. The theme module owns the page seed and saved
+controls, so resizing the renderer does not select a new sky. The transcript and side
 panel scroll independently. Each todo row contains its absolutely positioned
 screen-reader label so it cannot extend the document's scroll range.
 The desktop side panel's open state is a browser preference. The mobile sheet

@@ -8,7 +8,7 @@ import { productMarks } from './themes/product-marks'
 import { useDeepSea } from './themes/deepSea'
 import { applyFavicon } from './favicon'
 
-export type ThemeSetting = 'default' | 'ocean' | 'forest' | 'graphite' | 'crystal-intelligence' | 'frontier-intelligence' | 'open-intelligence' | 'twin-stars' | 'deep-sea-thought' | 'deep-exploration' | 'boundless-dark' | 'ember-current' | 'sakura' | 'pride' | 'ink' | 'lavender'
+export type ThemeSetting = 'default' | 'ocean' | 'forest' | 'graphite' | 'crystal-intelligence' | 'frontier-intelligence' | 'open-intelligence' | 'twin-stars' | 'deep-sea-thought' | 'deep-exploration' | 'boundless-dark' | 'ember-current' | 'sakura' | 'pride' | 'ink' | 'lavender' | 'sky-mirror'
 export type ThemeGroup = 'color' | 'combination' | 'product'
 export type ColorMode = 'auto' | 'light' | 'dark'
 
@@ -27,6 +27,7 @@ export const THEMES: readonly ThemeInfo[] = [
   { id: 'graphite', group: 'color', label: 'settings.palette.graphite', hasSettings: false },
   { id: 'sakura', group: 'combination', label: 'settings.palette.sakura', hasSettings: true },
   { id: 'pride', group: 'combination', label: 'settings.palette.pride', hasSettings: true },
+  { id: 'sky-mirror', group: 'combination', label: 'settings.palette.skyMirror', hasSettings: true },
   { id: 'lavender', group: 'combination', label: 'settings.palette.lavender', hasSettings: true },
   { id: 'ink', group: 'combination', label: 'settings.palette.ink', hasSettings: true },
   { id: 'crystal-intelligence', group: 'product', label: 'settings.palette.crystalIntelligence', hasSettings: false },

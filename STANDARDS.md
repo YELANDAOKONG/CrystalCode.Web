@@ -109,6 +109,8 @@ Authorized today (from `package.json` and owner decisions):
   versions: `markdown-it` 15.0.3 (ships its own types) and `shiki` 4.5.0, for
   rendering model output. Render untrusted model output with `html: false` and
   never insert it with `v-html` without that setting.
+- Sky Mirror uses the owner-approved `three` 0.187.0 at runtime and
+  `@types/three` 0.187.0 for development. Load the renderer only for this scene.
 - Runtime, pulled in by the shadcn-vue components the owner approved:
   `reka-ui`, `@vueuse/core`, `vue-sonner`.
 - Development: `vite`, `@vitejs/plugin-vue`, `typescript`, `vue-tsc`,

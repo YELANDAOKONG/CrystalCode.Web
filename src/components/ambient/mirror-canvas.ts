@@ -1,3 +1,4 @@
+import type { MirrorOptions } from '@/theme/themes/sky-mirror'
 import { createClouds } from './mirror-clouds'
 
 function layer(width: number, height: number) {
@@ -28,12 +29,12 @@ function islands(width: number, horizon: number, night: boolean) {
   return ridge.canvas
 }
 
-export function createMirror(ctx: CanvasRenderingContext2D, night: boolean) {
+export function createMirror(ctx: CanvasRenderingContext2D, night: boolean, options: MirrorOptions) {
   const { width, height } = ctx.canvas
   const horizon = Math.ceil(height * .545)
   const depth = height - horizon
   const sky = layer(width, horizon)
-  const clouds = createClouds(width, horizon, night)
+  const clouds = createClouds(width, horizon, night, options)
   const ridge = islands(width, horizon, night)
   const blue = sky.createLinearGradient(0, 0, 0, horizon)
   blue.addColorStop(0, night ? '#090f33' : '#2449bc')
@@ -62,12 +63,12 @@ export function createMirror(ctx: CanvasRenderingContext2D, night: boolean) {
       }
       sky.globalAlpha = 1
     }
-    const cloud = clouds(time)
+    const cloud = clouds(time * options.wind)
     sky.globalAlpha = .25
     sky.drawImage(cloud, -width * .23, horizon * .77, width * 1.55, horizon * .2)
     sky.globalAlpha = 1
     sky.drawImage(cloud, 0, 0, width, horizon)
-    sky.drawImage(ridge, 0, horizon - ridge.height)
+    if (options.islands) sky.drawImage(ridge, 0, horizon - ridge.height)
     ctx.drawImage(sky.canvas, 0, 0)
 
     // Sample the same frame upside down. Reflected features break into
@@ -80,7 +81,7 @@ export function createMirror(ctx: CanvasRenderingContext2D, night: boolean) {
       const d = y / depth
       const wave = Math.sin(d * 183 + time * 1.6) + .6 * Math.sin(d * 443 - time * 2.4)
         + .45 * Math.cos(d * 729 + time)
-      const offset = wave * depth * (.001 + d * .009)
+      const offset = options.waves * wave * depth * (.001 + d * .009)
       const source = Math.min(horizon - band, horizon - y - band + offset)
       ctx.drawImage(sky.canvas, 0, source, width, band, 0, -y - band, width, band)
     }
@@ -90,7 +91,7 @@ export function createMirror(ctx: CanvasRenderingContext2D, night: boolean) {
     for (const { x, y, size, phase } of lights) {
       const d = y * y
       ctx.fillStyle = size < .55 ? '#d7f8ff' : '#253877'
-      ctx.globalAlpha = (.095 + .085 * Math.sin(time * 1.33 + phase)) * (night ? .58 : 1)
+      ctx.globalAlpha = options.waves * (.095 + .085 * Math.sin(time * 1.33 + phase)) * (night ? .58 : 1)
       ctx.fillRect(x + Math.cos(time * .64 + phase) * depth * .02, horizon + d * depth,
         (.012 + size * .17) * depth, 1 + d * depth * .004)
     }
