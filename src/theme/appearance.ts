@@ -56,7 +56,8 @@ const INK_ARTWORK_PANEL_BLUR = 1
 const LAVENDER_ARTWORK_PANEL_BLUR = 5
 const CITY = Symbol('city')
 const COAST = Symbol('coast')
-const PRIDE_ARTWORK: Record<Exclude<PrideArtworkStyle, 'city' | 'coast'>, { day: string; night: string }> = {
+const MIRROR = Symbol('mirror')
+const PRIDE_ARTWORK: Record<Exclude<PrideArtworkStyle, 'city' | 'coast' | 'mirror'>, { day: string; night: string }> = {
   classic: { day: prideClassicDay, night: prideClassicNight },
   ribbon: { day: prideRibbonDay, night: prideRibbonNight },
   dawn: { day: prideDawnDay, night: prideDawnNight },
@@ -134,6 +135,7 @@ const themeArtwork = computed(() => {
   if (theme.value === 'pride' && pride.artwork.value) {
     if (pride.artworkStyle.value === 'city') return CITY
     if (pride.artworkStyle.value === 'coast') return COAST
+    if (pride.artworkStyle.value === 'mirror') return MIRROR
     const picture = PRIDE_ARTWORK[pride.artworkStyle.value]
     return isDark.value ? picture.night : picture.day
   }
@@ -261,6 +263,7 @@ export function useAppearance() {
     scene: computed(() => {
       if (currentImage.value === CITY) return 'city' as const
       if (currentImage.value === COAST) return 'coast' as const
+      if (currentImage.value === MIRROR) return 'mirror' as const
       return null
     }),
     hasBackground,

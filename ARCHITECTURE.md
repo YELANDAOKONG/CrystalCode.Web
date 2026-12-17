@@ -106,10 +106,12 @@ The connection and session layouts fit the viewport. Overflow on the
 connection page scrolls inside that view, so entering the session keeps the
 viewport width and the fixed theme background steady. Idle theme particles
 stay mounted while the first session snapshot loads.
-Appearance selects Bay Line and Coast through the same priority rules as still artwork.
+Appearance selects Bay Line, Coast and Sky Mirror through the same priority rules as still artwork.
 Only while selected and visible as the background, App mounts PrideScene
 behind the interface. Its canvas caches static scenery and respects the shared
-background blur, page visibility and reduced motion preferences. The transcript and side
+background blur, page visibility and reduced motion preferences.
+Sky Mirror computes cloud density and lighting at runtime and reflects
+the current sky into moving strips of water. The transcript and side
 panel scroll independently. Each todo row contains its absolutely positioned
 screen-reader label so it cannot extend the document's scroll range.
 The desktop side panel's open state is a browser preference. The mobile sheet

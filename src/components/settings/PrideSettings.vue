@@ -49,6 +49,7 @@ const artworkStyleOptions = () => [
   { value: 'sky', label: t('settings.pride.artworkStyle.sky'), help: t('settings.pride.artworkStyle.sky.help') },
   { value: 'city', label: t('settings.pride.artworkStyle.city'), help: t('settings.pride.artworkStyle.city.help') },
   { value: 'coast', label: t('settings.pride.artworkStyle.coast'), help: t('settings.pride.artworkStyle.coast.help') },
+  { value: 'mirror', label: t('settings.pride.artworkStyle.mirror'), help: t('settings.pride.artworkStyle.mirror.help') },
 ]
 
 function setArtworkStyle(value: string): void {

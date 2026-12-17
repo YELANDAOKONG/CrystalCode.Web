@@ -627,6 +627,8 @@ export const en = {
   'settings.pride.artworkStyle.city.help': 'A blue, pink and white train crosses the bay. Clouds drift by day and city lights shimmer on the water at night.',
   'settings.pride.artworkStyle.coast': 'Coast (animated)',
   'settings.pride.artworkStyle.coast.help': 'Waves roll past a vermilion torii as a glass wind chime sways above a Japanese fishing village.',
+  'settings.pride.artworkStyle.mirror': 'Sky Mirror (animated)',
+  'settings.pride.artworkStyle.mirror.help': 'Summer clouds drift above distant islands. Gentle ripples break their reflection in the sea.',
   'settings.pride.font': 'Rounded font',
   'settings.pride.font.help': 'Show text in a rounded typeface.',
   'settings.pride.particles': 'Floating hearts and narutomaki',

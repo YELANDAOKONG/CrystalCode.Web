@@ -628,6 +628,8 @@ export const ja: Record<MessageKey, string> = {
   'settings.pride.artworkStyle.city.help': '水色、ピンク、白の列車が湾を渡ります。昼は雲がゆっくり流れ、夜は街の明かりが水面に揺れます。',
   'settings.pride.artworkStyle.coast': '海岸（アニメーション）',
   'settings.pride.artworkStyle.coast.help': '朱色の鳥居の足元に波が寄せ、海辺の町の軒先でガラスの風鈴が揺れます。',
+  'settings.pride.artworkStyle.mirror': '空を映す海（アニメーション）',
+  'settings.pride.artworkStyle.mirror.help': '遠くの島々の上を夏雲がゆっくりと流れ、海に映る雲がさざ波に揺れます。',
   'settings.pride.font': '丸みのある書体',
   'settings.pride.font.help': '丸みのある書体でテキストを表示します。',
   'settings.pride.particles': '漂うハートとなると巻き',

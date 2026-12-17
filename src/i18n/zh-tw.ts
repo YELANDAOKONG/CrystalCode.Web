@@ -628,6 +628,8 @@ export const zhTw: Record<MessageKey, string> = {
   'settings.pride.artworkStyle.city.help': '藍粉白列車駛過海灣。白天雲朵緩緩飄過，夜晚萬家燈火在水面閃爍。',
   'settings.pride.artworkStyle.coast': '海岸（動態）',
   'settings.pride.artworkStyle.coast.help': '潮水漫過朱紅鳥居的柱腳，玻璃風鈴在海邊小鎮的屋簷下輕輕搖曳。',
+  'settings.pride.artworkStyle.mirror': '雲海之鏡（動態）',
+  'settings.pride.artworkStyle.mirror.help': '夏日積雲緩緩飄過遠島，海面上的倒影隨細浪輕輕搖曳。',
   'settings.pride.font': '圓體字型',
   'settings.pride.font.help': '文字使用圓體顯示。',
   'settings.pride.particles': '飄浮的愛心和魚板',
