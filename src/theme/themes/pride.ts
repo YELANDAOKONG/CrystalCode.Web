@@ -15,8 +15,8 @@ export type PrideShape = 'mix' | 'heart' | 'sparkle' | 'naruto'
 const SHAPES: readonly PrideShape[] = ['mix', 'heart', 'sparkle', 'naruto']
 
 // Which built-in picture is drawn behind the interface.
-export type PrideArtworkStyle = 'classic' | 'ribbon' | 'dawn' | 'window' | 'garden' | 'plane' | 'letter' | 'wish' | 'dream' | 'sky' | 'city'
-const ARTWORK_STYLES: readonly PrideArtworkStyle[] = ['classic', 'ribbon', 'dawn', 'window', 'garden', 'plane', 'letter', 'wish', 'dream', 'sky', 'city']
+export type PrideArtworkStyle = 'classic' | 'ribbon' | 'dawn' | 'window' | 'garden' | 'plane' | 'letter' | 'wish' | 'dream' | 'sky' | 'city' | 'coast'
+const ARTWORK_STYLES: readonly PrideArtworkStyle[] = ['classic', 'ribbon', 'dawn', 'window', 'garden', 'plane', 'letter', 'wish', 'dream', 'sky', 'city', 'coast']
 
 // The working indicator. `spin` is the turning narutomaki and the default.
 export type PrideSpinnerStyle = 'spin' | 'beat' | 'orbit' | 'breathe'
@@ -45,7 +45,7 @@ const spinnerStyle = ref<PrideSpinnerStyle>(SPINNER_STYLES.find((item) => item =
 const shower = ref(flag('pride-shower', true))
 const spinner = ref(flag('pride-spinner', true))
 const artwork = ref(flag('pride-artwork', true))
-const artworkStyle = ref<PrideArtworkStyle>(ARTWORK_STYLES.find((item) => item === loadPreference('pride-artwork-style')) ?? 'dawn')
+const artworkStyle = ref<PrideArtworkStyle>(ARTWORK_STYLES.find((item) => item === loadPreference('pride-artwork-style')) ?? 'ribbon')
 const artworkFirst = ref(flag('pride-artwork-first', true))
 const roundedFont = ref(flag('pride-font', true))
 

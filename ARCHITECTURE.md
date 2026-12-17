@@ -106,9 +106,9 @@ The connection and session layouts fit the viewport. Overflow on the
 connection page scrolls inside that view, so entering the session keeps the
 viewport width and the fixed theme background steady. Idle theme particles
 stay mounted while the first session snapshot loads.
-Appearance selects Bay Line through the same priority rules as still artwork.
-Only while selected and visible as the background, App mounts PrideCity
-behind the interface. Its canvas caches the skyline and respects the shared
+Appearance selects Bay Line and Coast through the same priority rules as still artwork.
+Only while selected and visible as the background, App mounts PrideScene
+behind the interface. Its canvas caches static scenery and respects the shared
 background blur, page visibility and reduced motion preferences. The transcript and side
 panel scroll independently. Each todo row contains its absolutely positioned
 screen-reader label so it cannot extend the document's scroll range.

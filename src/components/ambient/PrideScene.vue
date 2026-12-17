@@ -3,8 +3,10 @@ import { useDocumentVisibility, useMediaQuery } from '@vueuse/core'
 import { onMounted, onUnmounted, ref, watchEffect } from 'vue'
 import { isDark } from '@/theme/theme'
 import { createBayTraffic } from './bay-traffic'
+import { createCoast } from './pride-coast'
 import { createCity } from './pride-city'
 
+const props = defineProps<{ scene: 'city' | 'coast' }>()
 const canvas = ref<HTMLCanvasElement>()
 const reduced = useMediaQuery('(prefers-reduced-motion: reduce)')
 const visibility = useDocumentVisibility()
@@ -31,7 +33,9 @@ watchEffect((cleanup) => {
   if (!context || !width || !height || visibility.value !== 'visible') return
   context.canvas.width = width
   context.canvas.height = height
-  const draw = createCity(context, isDark.value, traffic)
+  const draw = props.scene === 'coast'
+    ? createCoast(context, isDark.value)
+    : createCity(context, isDark.value, traffic)
   if (reduced.value) return draw(seconds)
   draw(seconds)
 
