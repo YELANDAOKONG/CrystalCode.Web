@@ -258,7 +258,6 @@ export function createCoast(c: Brush, night: boolean) {
   g.translate(shrine.width / 2, shrine.height)
   g.scale(size * scale, size * scale)
   torii(g, night)
-  const flowers = hydrangeas(w, scale, night, random)
   const clouds = Array.from({ length: Math.ceil(w / 250) + 2 }, () => ({
     x: random() * (w + 400), y: random() * 207 + 25, speed: 2 + random() * 6,
     size: .5 + random() * .6,
@@ -294,59 +293,5 @@ export function createCoast(c: Brush, night: boolean) {
     c.drawImage(shrine, gate - size * 200, 593 - 330 * size, 400 * size, 330 * size)
     windChime(c, w, time, night)
     surf(c, w, time, night)
-    c.drawImage(flowers, 0, 655, w, 245)
   }
-}
-
-// A narrow foreground strip keeps the hydrangeas crisp without rebuilding
-// hundreds of petals on every frame.
-function hydrangeas(w: number, scale: number, night: boolean, random: () => number) {
-  const strip = document.createElement('canvas')
-  strip.width = Math.ceil(w * scale)
-  strip.height = Math.ceil(245 * scale)
-  const g = strip.getContext('2d')!
-  g.scale(scale, scale)
-  const span = Math.min(380, w * .34)
-  for (const side of [-1, 1]) {
-    g.save()
-    g.translate(side < 0 ? 0 : w, 245)
-    const s = span / 380
-    g.scale(-side * s, s)
-    for (let i = 0; i < 82; i++) {
-      const x = random() * 365
-      const h = (1 - x / 400) * (100 + random() * 156)
-      g.save()
-      g.translate(x, 22)
-      g.rotate(random() - .4)
-      g.scale(.3 + random(), h / 170)
-      shape(g, night ? '#142842' : '#1e6764', 'M0 0Q-55 -78 0 -170Q55 -78 0 0')
-      shape(g, night ? '#26495c' : '#439883', 'M0 0Q-55 -78 0 -170Z')
-      g.restore()
-    }
-    for (let i = 0; i < 9; i++) {
-      const x = (i % 5) * 64 + random() * 34
-      const y = (i < 5 ? -152 : -70) + x * .41
-      const r = 39 + random() * 26
-      const hue = [207, 226, 323, 247, 202][i % 5]
-      oval(g, `hsl(${hue} 55% ${night ? 27 : 57}%)`, x, y, r, r * .93)
-      for (let j = 0; j < 52; j++) {
-        const a = j * 2.4
-        const d = Math.sqrt(j / 52) * r
-        const dx = Math.cos(a) * d
-        const dy = Math.sin(a) * d * .92
-        const light = (night ? 43 : 74) - dy / 4 + random() * 14
-        g.save()
-        g.translate(x + dx, y + dy)
-        g.rotate(a)
-        for (let k = 0; k < 4; k++) {
-          g.rotate(Math.PI / 2)
-          oval(g, `hsl(${hue} 71% ${light - k * 2}%)`, r * .096, 0, r * .115, r * .077)
-        }
-        oval(g, '#fff2cf', 0, 0, 1.8, 1.8)
-        g.restore()
-      }
-    }
-    g.restore()
-  }
-  return strip
 }
