@@ -123,6 +123,12 @@ and samples the lit sky through local wave distortions. Canvas 2D approximates
 the clock, disc, halo, cloud shading, rain illumination and reflected glints.
 Shafts, projected shadows, rim light, lens flare and highlight compression
 require WebGL 2.
+The optional 3D view replaces the classic water pass and disables the sky
+shader's island silhouettes. A perspective camera views displaced sea and
+terrain grids. A mirrored camera renders the sky and terrain into a cached
+reflection target when lighting changes. The scene owns these resources
+only while the 3D setting is active. Both views share the sky, rain overlay,
+scene clock and preview. Canvas fallback always uses the classic view.
 Rain extends the seeded cloud cells without reseeding the underlying sky.
 Both renderers share a transparent rain canvas driven by the scene clock.
 Each streak and its impact ring use the same position and time. The settings

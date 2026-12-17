@@ -1,0 +1,42 @@
+uniform mat4 projectionMatrix;
+uniform sampler2D reflection;
+uniform sampler2D sky;
+uniform highp sampler3D field;
+uniform vec3 sunDir;
+uniform float seconds;
+uniform float waves;
+uniform float rain;
+uniform float turquoise;
+varying vec3 point;
+varying vec3 surface;
+
+void main() {
+  vec3 v = normalize(cameraPosition - point);
+  vec2 p = point.xz * vec2(.56,1.7);
+  float t = seconds * .57;
+  float a = texture(field,vec3(p + vec2(t,-t),t)/64.).r - .5;
+  float b = texture(field,vec3(p * 2.63 - vec2(t,t),t+8.)/64.).r - .5;
+  float c = texture(field,vec3(p * 6.1 + t,t*2.)/64.).r - .5;
+  float fade = 1. / (1. + pow(-point.z / 27., 1.65));
+  float rough = (waves + rain * .72) * fade;
+  vec3 n = normalize(mix(vec3(0.,1.,0.),surface,fade) + rough * vec3(.038*(b-a),0.,.043*(a+.57*b+.32*c)));
+  vec3 ray = reflect(-v,n);
+  vec2 lens = vec2(projectionMatrix[0][0],projectionMatrix[1][1]);
+  vec2 uv = vec2(.5,.45) + .5 * lens * ray.xy / max(.15,-ray.z);
+  uv.y = .45 + abs(uv.y - .45);
+  float blur = .006 * rough;
+  vec3 mirror = .5 * texture(reflection,uv).rgb;
+  mirror += .25 * texture(reflection,uv + vec2(0.,blur)).rgb;
+  mirror += .25 * texture(reflection,uv - vec2(0.,blur)).rgb;
+  float fresnel = pow(1.-clamp(dot(n,v),0.,1.),5.);
+  vec3 deep = mix(vec3(.026,.19,.58),vec3(.014,.62,.64),turquoise);
+  deep = mix(vec3(.009,.02,.096),deep,day);
+  vec3 color = mix(deep,mirror,.56 + .44*fresnel);
+  float mask = texture(sky,vec2(mix(uv.x,source.x,.22),.24 + v.y)).a;
+  color *= 1. - shadow * (1.-mask) * .31 * fade;
+  float spec = pow(max(0.,dot(ray,sunDir)),860.);
+  color += radiance * glint * visibilityAtSource(sky) * spec * (.48 + .42 * rough);
+  color += rough * (.072*a + .043*b + .029*c) * (.29 + day);
+  color = mix(color,vec3(.15,.28,.42) * (.4 + day),rain * .38 * fade);
+  gl_FragColor = vec4(displayColor(color),1.);
+}

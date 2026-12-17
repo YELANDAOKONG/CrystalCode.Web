@@ -4,6 +4,7 @@ import {
   Camera, Vector2, Vector3, Data3DTexture, LinearFilter, Mesh, PlaneGeometry, RedFormat,
   RepeatWrapping, ShaderMaterial, WebGLRenderer, WebGLRenderTarget,
 } from 'three'
+import { createWorld } from './mirror-world'
 import { lightingAt } from './mirror-light'
 import common from './mirror-light.glsl?raw'
 import atmosphere from './mirror-air.glsl?raw'
@@ -84,6 +85,7 @@ export function createMirrorRenderer(canvas: HTMLCanvasElement, onFailure: () =>
   })
   const quad = new Mesh(plane, air)
   quad.frustumCulled = false
+  let world: ReturnType<typeof createWorld> | undefined
   let lastSky = -1
   return {
     configure(width: number, height: number, night: boolean, settings: MirrorOptions) {
@@ -107,13 +109,20 @@ export function createMirrorRenderer(canvas: HTMLCanvasElement, onFailure: () =>
       uniforms.rain.value = options.rain
       uniforms.stormX.value = bank.stormX
       uniforms.coverage.value = coverage
-      uniforms.islands.value = islands
+      uniforms.islands.value = islands && !options.spatial
       uniforms.wind.value = wind
       uniforms.waves.value = waves
       // The volumetric pass changes slowly and is softened by the panel blur.
       const scale = Math.min(1, Math.sqrt(240000 / (width * height * .55)))
       sky.setSize(Math.ceil(width * scale), Math.ceil(height * .55 * scale))
       rawSky.setSize(sky.width, sky.height)
+      if (options.spatial) {
+        world ??= createWorld(renderer, sky.texture, uniforms)
+        world.configure(width, height, options)
+      } else {
+        world?.dispose()
+        world = undefined
+      }
       lastSky = -1
     },
     draw(seconds: number, cycleSeconds = seconds) {
@@ -142,10 +151,16 @@ export function createMirrorRenderer(canvas: HTMLCanvasElement, onFailure: () =>
         renderer.render(quad, camera)
         renderer.setRenderTarget(null)
       }
+      if (world) {
+        const { x, y } = uniforms.source.value
+        world.draw(updateLight, x, y)
+        return
+      }
       quad.material = sea
       renderer.render(quad, camera)
     },
     dispose() {
+      world?.dispose()
       rawSky.dispose()
       composite.dispose()
       sky.dispose()

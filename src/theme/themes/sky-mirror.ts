@@ -74,6 +74,14 @@ const sliders = {
   waves: range('sky-mirror-waves', 70, 0, 150),
 }
 
+const spatial = toggle('sky-mirror-spatial', false)
+const perspective = {
+  eyeHeight: range('sky-mirror-eye-height', 3, 1, 12),
+  fieldOfView: range('sky-mirror-fov', 52, 35, 75),
+  swell: range('sky-mirror-swell', 50, 0, 150),
+  turquoise: range('sky-mirror-turquoise', 35, 0, 100),
+  relief: range('sky-mirror-relief', 100, 25, 180),
+}
 const clock = choice('sky-mirror-clock', ['theme', 'fixed', 'random', 'local', 'cycle'] as const, 'theme')
 const minutes = range('sky-mirror-minutes', 840, 0, 1439)
 const period = range('sky-mirror-period', 20, 1, 120)
@@ -123,7 +131,7 @@ function reroll() {
 
 export function useSkyMirror() {
   return {
-    clock, minutes, period, lighting,
+    spatial, perspective, clock, minutes, period, lighting,
     artwork, artworkFirst, islands, rain, intensity, sliders, seed, shuffle, setShuffle, setSeed, reroll,
     font, spinner, spinnerStyle, particles, shower, shape, placement, driftSettings, showerSettings,
   }
@@ -132,6 +140,12 @@ export function useSkyMirror() {
 export function mirrorOptions() {
   const coverage = sliders.coverage.current.value / 100
   return {
+    spatial: spatial.value,
+    eyeHeight: perspective.eyeHeight.current.value,
+    fieldOfView: perspective.fieldOfView.current.value,
+    swell: perspective.swell.current.value / 100,
+    turquoise: perspective.turquoise.current.value / 100,
+    relief: perspective.relief.current.value / 100,
     clock: clock.current.value,
     minutes: clock.current.value === 'random' ? randomMinute : minutes.current.value,
     period: period.current.value,

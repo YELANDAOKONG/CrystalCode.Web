@@ -365,6 +365,10 @@ Interface:
   Variation, cloud cover, wind speed, ripple strength and distant islands
   have independent browser settings. The theme tab previews the active
   scene. Its own panel opacity and blur default to 58% and 1 px.
+  The classic mirror view is the default. An optional 3D ocean and island
+  view shares its scene number, weather, clock and lighting. Switching back
+  retains camera height, vertical field of view, swell height, turquoise tint
+  and island relief. Browsers without WebGL 2 use the classic Canvas view.
   Scene time follows the interface by default (14:00 or 02:00). Alternatives
   are fixed time, random time per reload, local time or a 1–120 minute cycle
   with a chosen start time. Sunrise and sunset are stylized at 06:00 and

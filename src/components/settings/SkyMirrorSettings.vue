@@ -17,7 +17,7 @@ import SettingRow from './SettingRow.vue'
 import SettingsGroup from './SettingsGroup.vue'
 
 const {
-  clock, minutes, period, lighting,
+  spatial, perspective, clock, minutes, period, lighting,
   artwork, artworkFirst, islands, rain, intensity, sliders, seed, shuffle, setShuffle, setSeed, reroll,
   font, spinner, spinnerStyle, particles, shower, shape, placement, driftSettings, showerSettings,
 } = useSkyMirror()
@@ -81,6 +81,15 @@ function commit() {
             <Button type="button" variant="outline" @click="reroll">{{ t('settings.sky.reroll') }}</Button>
           </div>
         </div>
+      </div>
+      <SettingRow :label="t('settings.sky.spatial')" :help="t('settings.sky.spatial.help')" label-for="sky-spatial">
+        <div class="flex sm:justify-end"><Switch id="sky-spatial" v-model="spatial" /></div>
+      </SettingRow>
+      <div v-if="spatial" class="ml-3 divide-y border-l pl-3">
+        <RangeSetting v-for="(slider, name) in perspective" :key="name" :label="t(`settings.sky.${name}`)"
+          :min="slider.min" :max="slider.max" :default-value="slider.initial"
+          :unit="name === 'eyeHeight' ? ' m' : name === 'fieldOfView' ? '°' : '%'"
+          :model-value="slider.current.value" @update:model-value="slider.set" />
       </div>
       <RangeSetting v-for="(slider, name) in sliders" :key="name" :label="t(`settings.sky.${name}`)"
         :help="name === 'variation' ? t('settings.sky.variation.help') : undefined"
