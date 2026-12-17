@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
+import { ChevronDown } from '@lucide/vue'
 import { mirrorPreview } from '@/components/ambient/mirror-preview'
 import { useAppearance } from '@/theme/appearance'
 import { Button } from '@/components/ui/button'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Switch } from '@/components/ui/switch'
@@ -119,15 +121,20 @@ function commit() {
       <RangeSetting v-if="clock.current.value === 'cycle'" :label="t('settings.sky.period')"
         :min="period.min" :max="period.max" :default-value="period.initial" :unit="t('settings.sky.minute')"
         :model-value="period.current.value" @update:model-value="period.set" />
-      <details class="py-3">
-        <summary class="cursor-pointer text-sm font-medium">{{ t('settings.sky.lighting') }}</summary>
-        <RangeSetting v-for="(slider, name) in lighting" :key="name" :label="t(`settings.sky.${name}`)"
-          :min="slider.min" :max="slider.max" :default-value="slider.initial" unit="%"
-          :model-value="slider.current.value" @update:model-value="slider.set" />
-      </details>
+      <Collapsible class="pt-3">
+        <CollapsibleTrigger class="group bg-primary/5 hover:bg-primary/10 focus-visible:ring-ring/50 flex w-full cursor-pointer items-center justify-between rounded-md px-3 py-2.5 text-sm font-medium outline-none focus-visible:ring-3">
+          {{ t('settings.sky.lighting') }}
+          <ChevronDown aria-hidden="true" class="text-muted-foreground size-4 transition-transform group-data-[state=open]:rotate-180 motion-reduce:transition-none" />
+        </CollapsibleTrigger>
+        <CollapsibleContent class="ml-3 divide-y border-l pl-3">
+          <RangeSetting v-for="(slider, name) in lighting" :key="name" :label="t(`settings.sky.${name}`)"
+            :min="slider.min" :max="slider.max" :default-value="slider.initial" unit="%"
+            :model-value="slider.current.value" @update:model-value="slider.set" />
+        </CollapsibleContent>
+      </Collapsible>
     </template>
   </SettingsGroup>
-  <SettingsGroup :title="t('settings.sky.effects')" scope="browser">
+  <SettingsGroup class="mt-7" :title="t('settings.sky.effects')" scope="browser">
     <SettingRow :label="t('settings.sky.particles')" label-for="sky-particles">
       <div class="flex sm:justify-end"><Switch id="sky-particles" v-model="particles" /></div>
     </SettingRow>
