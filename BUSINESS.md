@@ -372,9 +372,9 @@ Interface:
   Scene time follows the interface by default (14:00 or 02:00). Alternatives
   are fixed time, random time per reload, local time or a 1–120 minute cycle
   with a chosen start time. Sunrise and sunset are stylized at 06:00 and
-  18:00. The clock does not change interface colors. During a cycle, cloud
-  lighting defaults to smooth interpolation. Power saver holds each sample
-  for about 160 ms and Every frame recalculates lighting on every draw. Browser controls cover
+  18:00. The clock does not change interface colors. Cloud rendering is always configurable
+  and defaults to smooth interpolation. Power saver holds each sample
+  for about 160 ms and Every frame recalculates clouds on every draw. Browser controls cover
   the shared solar and lunar arc, sun, moon and star brightness, halo, haze,
   cloud scattering, rim light, shafts, cloud shadows on water, glitter,
   rain illumination, lens flare and highlight compression. Lens flare defaults off.
@@ -383,8 +383,7 @@ Interface:
   are replaced. Seeded fair-weather intervals can have only scattered puffs,
   thin ribbons or small patches. Rain keeps the main storm bank. Variable
   wind eases around the selected speed and also affects rain and swell.
-  Zero wind pauses cloud motion. Evolving clouds also expose the
-  cloud lighting choices independently of the time mode. Turning it off
+  Zero wind pauses cloud motion. Disabling evolving clouds
   restores the original layout without changing the scene number.
   Optional rain develops the main bank into an anvil-topped cumulonimbus
   even at low cloud cover. Wind steers the drops. Rain intensity controls

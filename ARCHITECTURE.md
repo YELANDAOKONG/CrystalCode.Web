@@ -119,6 +119,9 @@ halo, reflections and preview update on each scene frame (up to 60 fps),
 while cloud lighting has its own cadence. Smooth mode predicts one volume
 sample 160 ms ahead and blends color and visibility at scene frame rate.
 Power saver holds one sample and Every frame bypasses the interval.
+Classic WebGL cloud motion also uses up to 60 scene frames per second
+outside cycles, with a 30 fps preview cap. Smooth mode aligns moving
+cloud samples by wind displacement above the island silhouettes.
 Canvas 2D blends successive cloud layers in smooth mode.
 A second pass at sky resolution
 samples that mask toward the light for shafts and flare, then compresses
@@ -139,7 +142,7 @@ analytic integral of seeded gusts. Both renderers sample the same stream
 of cloud banks. Adjacent generations coexist beyond the viewport so a
 bank is replaced only after its trailing edge exits. The distant rain shaft
 follows the main bank. The sky noise moves with the banks while the terrain
-seed stays fixed. The lighting cadence also applies outside a day cycle.
+seed stays fixed. Cloud rendering cadence is independent of both the day cycle and cloud evolution.
 Rain extends the seeded cloud cells without reseeding the underlying sky.
 Both renderers share a transparent rain canvas driven by the scene clock.
 Each streak and its impact ring use the same position and time. The settings

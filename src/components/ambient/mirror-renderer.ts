@@ -87,6 +87,7 @@ export function createMirrorRenderer(canvas: HTMLCanvasElement, onFailure: () =>
     rawSky: { value: rawSky.texture },
     nextSky: { value: rawSky.texture },
     blend: { value: 0 },
+    drift: { value: new Vector2() },
   }
   const composite = new ShaderMaterial({
     uniforms: { ...uniforms, ...samples },
@@ -101,6 +102,7 @@ export function createMirrorRenderer(canvas: HTMLCanvasElement, onFailure: () =>
   let world: ReturnType<typeof createWorld> | undefined
   let lastSky = -1
   let predicted = false
+  let smooth = false
 
   function setLight(cycleSeconds: number) {
     const { x, y, day, dusk, moon, power } = lightingAt(options, dark, cycleSeconds)
@@ -170,7 +172,8 @@ export function createMirrorRenderer(canvas: HTMLCanvasElement, onFailure: () =>
       const scale = Math.min(1, Math.sqrt(240000 / (width * height * .55)))
       sky.setSize(Math.ceil(width * scale), Math.ceil(height * .55 * scale))
       rawSky.setSize(sky.width, sky.height)
-      if ((options.evolve || options.clock === 'cycle') && options.cloudLight === 'smooth') {
+      smooth = options.cloudLight === 'smooth'
+      if (smooth) {
         ahead?.setSize(sky.width, sky.height)
       } else {
         ahead?.dispose()
@@ -187,8 +190,7 @@ export function createMirrorRenderer(canvas: HTMLCanvasElement, onFailure: () =>
     },
     draw(seconds: number, cycleSeconds = seconds) {
       const cycling = options.clock === 'cycle'
-      const smooth = (cycling || options.evolve) && options.cloudLight === 'smooth'
-      const realtime = (cycling || options.evolve) && options.cloudLight === 'realtime'
+      const realtime = options.cloudLight === 'realtime'
       // Predict the next sample on the same timeline as the sun. Reuse
       // it at the interval boundary without delaying the live light.
       const elapsed = seconds - lastSky
@@ -220,6 +222,15 @@ export function createMirrorRenderer(canvas: HTMLCanvasElement, onFailure: () =>
         samples.rawSky.value = rawSky.texture
         samples.nextSky.value = ahead?.texture ?? rawSky.texture
         samples.blend.value = predicted ? (seconds - lastSky) / interval : 0
+        if (predicted && options.evolve) {
+          const start = windAt(options, lastSky).time
+          const end = windAt(options, lastSky + interval).time
+          const scale = stream.velocity / stream.layout.span
+          const now = uniforms.waveTime.value
+          samples.drift.value.set((start - now) * scale, (end - now) * scale)
+        } else {
+          samples.drift.value.set(0, 0)
+        }
         renderer.setRenderTarget(sky)
         quad.material = composite
         renderer.render(quad, camera)

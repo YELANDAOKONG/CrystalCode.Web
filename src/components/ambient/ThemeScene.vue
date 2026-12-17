@@ -106,12 +106,15 @@ watchEffect((cleanup) => {
     preview.height = Math.round(preview.width * height / width)
   }
   const cycling = options?.clock === 'cycle'
-  const frameInterval = 1000 / (cycling ? 60 : 24)
+  const classicMotion = options && !options.spatial && !fallback.value && options.wind > 0
+    && options.cloudLight !== 'economy'
+  const frameInterval = 1000 / (cycling || classicMotion ? 60 : 24)
+  const previewInterval = classicMotion ? 1 / 30 - .0005 : .16
   let lastPreview = -1
   function paint() {
     draw(seconds, seconds - cycleStart)
     rainfall?.(seconds)
-    if (preview && (cycling || seconds - lastPreview >= .16)) {
+    if (preview && (cycling || seconds - lastPreview >= previewInterval)) {
       const thumbnail = preview.getContext('2d')
       thumbnail?.drawImage(source, 0, 0, preview.width, preview.height)
       if (overlay) thumbnail?.drawImage(overlay, 0, 0, preview.width, preview.height)

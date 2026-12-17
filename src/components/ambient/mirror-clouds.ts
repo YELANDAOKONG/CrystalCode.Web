@@ -83,12 +83,12 @@ export function createClouds(width: number, horizon: number, options: MirrorOpti
   }
   if (!options.evolve) project(cells)
   const near = Math.max(1, Math.round(h * .012))
-  const smooth = (options.evolve || options.clock === 'cycle') && options.cloudLight === 'smooth'
+  const smooth = options.cloudLight === 'smooth'
   const previous = smooth ? canvas.cloneNode() as HTMLCanvasElement : undefined
   const blended = smooth ? canvas.cloneNode() as HTMLCanvasElement : undefined
   let last = -1
   function update(seconds: number, lightX: number) {
-    const realtime = (options.evolve || options.clock === 'cycle') && options.cloudLight === 'realtime'
+    const realtime = options.cloudLight === 'realtime'
     if (!coverage || (!realtime && seconds - last < .16)) return
     if (previous && last >= 0) {
       const prior = previous.getContext('2d')!

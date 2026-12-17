@@ -3,11 +3,15 @@ uniform sampler2D rawSky;
 uniform float rain;
 uniform sampler2D nextSky;
 uniform float blend;
+uniform vec2 drift;
 
 vec4 cloudSample(vec2 uv) {
-  vec4 current = texture(rawSky,uv);
-  if (blend == 0.) return current;
-  return mix(current,texture(nextSky,uv),blend);
+  if (blend == 0.) return texture(rawSky,uv);
+  // Align both samples with the current wind displacement. Keep the
+  // horizon and island silhouettes anchored in screen space.
+  vec2 shift = drift * smoothstep(.15,.24,uv.y);
+  return mix(texture(rawSky,uv + vec2(shift.x,0.)),
+             texture(nextSky,uv + vec2(shift.y,0.)),blend);
 }
 
 void main() {
