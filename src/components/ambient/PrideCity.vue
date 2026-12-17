@@ -2,6 +2,7 @@
 import { useDocumentVisibility, useMediaQuery } from '@vueuse/core'
 import { onMounted, onUnmounted, ref, watchEffect } from 'vue'
 import { isDark } from '@/theme/theme'
+import { createBayTraffic } from './bay-traffic'
 import { createCity } from './pride-city'
 
 const canvas = ref<HTMLCanvasElement>()
@@ -9,6 +10,7 @@ const reduced = useMediaQuery('(prefers-reduced-motion: reduce)')
 const visibility = useDocumentVisibility()
 const size = ref({ width: 0, height: 0 })
 let observer: ResizeObserver | undefined
+const traffic = createBayTraffic()
 let seconds = 0
 
 onMounted(() => {
@@ -29,8 +31,8 @@ watchEffect((cleanup) => {
   if (!context || !width || !height || visibility.value !== 'visible') return
   context.canvas.width = width
   context.canvas.height = height
-  const draw = createCity(context, isDark.value)
-  if (reduced.value) return draw(0)
+  const draw = createCity(context, isDark.value, traffic)
+  if (reduced.value) return draw(seconds)
   draw(seconds)
 
   let last = performance.now()

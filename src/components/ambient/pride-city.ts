@@ -1,8 +1,12 @@
+import type { createBayTraffic } from './bay-traffic'
+import { PRIDE_SPIRAL } from '@/theme/themes/prideMark'
 import { paintBayPark } from './bay-park'
 
 // Compose in a 900-unit high viewport. Place landmarks relative to the
 // shore edges so portrait screens keep both the tower and the open channel.
-export function createCity(ctx: CanvasRenderingContext2D, night: boolean) {
+type Traffic = ReturnType<typeof createBayTraffic>
+
+export function createCity(ctx: CanvasRenderingContext2D, night: boolean, traffic: Traffic) {
   const { width, height } = ctx.canvas
   const scale = height / 900
   const w = width / scale
@@ -86,27 +90,51 @@ export function createCity(ctx: CanvasRenderingContext2D, night: boolean) {
   c.save()
   c.translate(w * .135, shore)
   c.scale(Math.min(1, w / 680), 1)
-  c.strokeStyle = ink
-  c.lineWidth = 5
+  const steel = night ? '#292437' : '#505767'
+  const rim = night ? '#ffd78a' : '#e1d4bd'
+  c.strokeStyle = steel
+  c.lineWidth = 4
   c.beginPath()
   c.moveTo(0, -570)
   c.lineTo(0, -390)
   c.stroke()
+  for (let i = 0; i < 7; i++) {
+    c.fillStyle = i % 2 ? steel : rim
+    c.fillRect(-3 - i, -525 + i * 11, 6 + i * 2, 11)
+  }
+
+  // Keep the cross braces on the same curved profile as the legs.
+  const halfWidth = (t: number) => 7 + 8 * t + 79 * t * t
+  const level = (t: number) => -465 + t * 465
   for (const side of [-1, 1]) {
     c.beginPath()
-    c.moveTo(side * 8, -465)
-    c.quadraticCurveTo(side * 12, -185, side * 94, 0)
-    c.lineWidth = 15
-    c.strokeStyle = ink
+    for (let i = 0; i < 12; i++) {
+      const t = i / 12
+      c.moveTo(side * halfWidth(t), level(t))
+      c.lineTo(-side * halfWidth(t + 1 / 12), level(t + 1 / 12))
+    }
+    c.lineWidth = 3
+    c.strokeStyle = steel
     c.stroke()
-    c.lineWidth = 7
-    c.strokeStyle = side === 1 ? pink : blue
+    c.beginPath()
+    c.moveTo(side * 7, -465)
+    c.quadraticCurveTo(side * 11, -232.5, side * 94, 0)
+    c.lineWidth = 10
+    c.stroke()
+    c.lineWidth = 3
+    c.strokeStyle = rim
     c.stroke()
   }
-  for (const [y, r] of [[-440, 49], [-321, 37]] as const) {
-    for (const [i, color] of [ink, blue, pink, white, pink, blue, ink].entries()) {
-      c.fillStyle = color
-      c.fillRect(-r + i * 2, y + i * 5, 2 * r - i * 4, 5)
+  for (const [y, r] of [[-447, 36], [-316, 53]] as const) {
+    c.fillStyle = steel
+    c.fillRect(-r, y, r * 2, 6)
+    c.fillRect(6 - r, y + 6, r * 2 - 12, 22)
+    c.fillRect(12 - r, y + 28, r * 2 - 24, 6)
+    c.fillStyle = rim
+    c.fillRect(-r, y + 4, r * 2, 2)
+    for (let x = 9 - r; x < r - 11; x += 8) {
+      c.fillStyle = night ? '#fff1bf' : '#b1bec4'
+      c.fillRect(x, y + 9, 6, 12)
     }
   }
   c.restore()
@@ -128,6 +156,30 @@ export function createCity(ctx: CanvasRenderingContext2D, night: boolean) {
     c.stroke()
   }
   c.restore()
+
+  // Both the wheel hub and the ferry carry the Pride brush mark
+  // on a fluted slice of narutomaki.
+  const spiral = new Path2D(PRIDE_SPIRAL)
+  const slice = new Path2D()
+  for (let i = 0; i <= 160; i++) {
+    const angle = i * Math.PI / 80
+    const r = 18 + Math.cos(angle * 16)
+    slice.lineTo(16 + r * Math.cos(angle), 16 + r * Math.sin(angle))
+  }
+  slice.closePath()
+  function narutomaki(g: CanvasRenderingContext2D, radius: number) {
+    g.save()
+    g.scale(radius / 19, radius / 19)
+    g.translate(-16, -16)
+    g.lineWidth = 1.2
+    g.strokeStyle = '#e9548b'
+    g.fillStyle = '#fffaf2'
+    g.fill(slice)
+    g.stroke(slice)
+    g.fillStyle = '#e42674'
+    g.fill(spiral)
+    g.restore()
+  }
 
   function spinWheel(time: number) {
     ctx.save()
@@ -158,10 +210,7 @@ export function createCity(ctx: CanvasRenderingContext2D, night: boolean) {
         ctx.fill()
       }
     }
-    ctx.fillStyle = pink
-    ctx.beginPath()
-    ctx.arc(0, 0, wheel * .12, 0, Math.PI * 2)
-    ctx.fill()
+    narutomaki(ctx, wheel * .37)
     ctx.restore()
   }
 
@@ -206,13 +255,15 @@ export function createCity(ctx: CanvasRenderingContext2D, night: boolean) {
       ctx.fill()
       ctx.restore()
     }
-    ctx.fillStyle = pink
+    ctx.fillStyle = night ? '#ff6849' : '#bd4d37'
     ctx.globalAlpha = .7 + .3 * Math.sin(time * 2)
     ctx.fillRect(w * .135 - 4, 135, 8, 8)
     ctx.globalAlpha = 1
 
     spinWheel(time)
-    drawSkyLife(ctx, w, time, night)
+    const length = Math.min(90, w / 7)
+    const crossing = traffic(time, w, length * 4)
+    drawSkyLife(ctx, w, time, night, crossing)
 
     // Viaduct and articulated train.
     ctx.fillStyle = ink
@@ -223,8 +274,7 @@ export function createCity(ctx: CanvasRenderingContext2D, night: boolean) {
     }
     ctx.fillStyle = pink
     ctx.fillRect(0, 644, w, 3)
-    const length = Math.min(90, w / 7)
-    const head = (Math.min(w * .34 + length * 4, w * .87) + time * 53) % (w + length * 4)
+    const head = crossing.head
     for (let i = 0; i < 4; i++) {
       const x = head - (i + 1) * length
       ctx.save()
@@ -260,7 +310,7 @@ export function createCity(ctx: CanvasRenderingContext2D, night: boolean) {
       ctx.fillRect(x + 7 * Math.sin(time + phase), shore + y, 8 + y / 8, 2)
     }
     ctx.globalAlpha = 1
-    drawFerry(ctx, w, time, night)
+    drawFerry(ctx, w, time, night, narutomaki)
     drawBanks(ctx)
     if (night) {
       for (let i = 0; i < 26; i++) {
@@ -277,7 +327,7 @@ export function createCity(ctx: CanvasRenderingContext2D, night: boolean) {
   }
 }
 
-function drawSkyLife(ctx: CanvasRenderingContext2D, width: number, time: number, night: boolean) {
+function drawSkyLife(ctx: CanvasRenderingContext2D, width: number, time: number, night: boolean, crossing: ReturnType<Traffic>) {
   ctx.save()
   ctx.lineCap = 'round'
   if (night) {
@@ -299,10 +349,16 @@ function drawSkyLife(ctx: CanvasRenderingContext2D, width: number, time: number,
   } else {
     ctx.strokeStyle = '#536698'
     ctx.lineWidth = 2.7
-    for (let i = 0; i < 7; i++) {
-      const x = (width * .45 + time * 43) % (width + 240) - i * 29
-      const y = 255 + Math.sin(time * .75 + i) * 9 + (i % 2 ? 1 : -1) * i * 12
-      const flap = 9 * Math.sin(time * 4.8 + i * 1.4)
+    const { lead, direction, altitude, birds } = crossing
+    if (direction < 0) {
+      ctx.translate(width, 0)
+      ctx.scale(-1, 1)
+    }
+    for (const [i, bird] of birds.entries()) {
+      const sway = time * bird.drift + bird.phase
+      const x = lead - 26 - i * 29 + 9 * Math.cos(sway)
+      const y = altitude + 21 * Math.sin(time * .46) + 11 * Math.sin(sway) + (i % 2 ? 1 : -1) * i * 10
+      const flap = 9 * Math.sin(time * bird.rhythm + bird.phase)
       ctx.beginPath()
       ctx.moveTo(x - 14, y - flap)
       ctx.quadraticCurveTo(x - 6, y - 8, x, y)
@@ -313,7 +369,10 @@ function drawSkyLife(ctx: CanvasRenderingContext2D, width: number, time: number,
   ctx.restore()
 }
 
-function drawFerry(ctx: CanvasRenderingContext2D, width: number, time: number, night: boolean) {
+function drawFerry(
+  ctx: CanvasRenderingContext2D, width: number, time: number, night: boolean,
+  badge: (g: CanvasRenderingContext2D, radius: number) => void,
+) {
   ctx.save()
   const x = width + 100 - (width * .39 + 100 + time * 31) % (width + 200)
   ctx.translate(x, 807 + 2 * Math.sin(time * 2))
@@ -348,6 +407,10 @@ function drawFerry(ctx: CanvasRenderingContext2D, width: number, time: number, n
   ctx.fill()
   ctx.fillStyle = '#ff90b6'
   ctx.fillRect(-56, -8, 115, 4)
+  ctx.save()
+  ctx.translate(32, -24)
+  badge(ctx, 17)
+  ctx.restore()
   for (let i = 0; i < 8; i++) {
     ctx.globalAlpha = .45 - i * .05
     ctx.fillStyle = i % 2 ? '#ff90b6' : '#fff4db'
