@@ -1,4 +1,5 @@
 import type { MirrorOptions } from '@/theme/themes/sky-mirror'
+import { cloudLayout } from './mirror-layout'
 import { createClouds } from './mirror-clouds'
 
 function layer(width: number, height: number) {
@@ -35,6 +36,8 @@ export function createMirror(ctx: CanvasRenderingContext2D, night: boolean, opti
   const depth = height - horizon
   const sky = layer(width, horizon)
   const clouds = createClouds(width, horizon, night, options)
+  const { rain } = options
+  const storm = cloudLayout(options, width / horizon)
   const ridge = islands(width, horizon, night)
   const blue = sky.createLinearGradient(0, 0, 0, horizon)
   blue.addColorStop(0, night ? '#090f33' : '#2449bc')
@@ -69,6 +72,21 @@ export function createMirror(ctx: CanvasRenderingContext2D, night: boolean, opti
     sky.globalAlpha = 1
     sky.drawImage(cloud, 0, 0, width, horizon)
     if (options.islands) sky.drawImage(ridge, 0, horizon - ridge.height)
+    if (rain) {
+      sky.fillStyle = night ? '#152341' : '#263c5e'
+      sky.globalAlpha = .23 + rain * .32
+      sky.fillRect(0, 0, width, horizon)
+      sky.save()
+      sky.translate(width * (.5 + storm.stormX / storm.span), horizon)
+      sky.scale(width / storm.span, horizon * .56)
+      const mist = sky.createRadialGradient(0, 0, 0, 0, 0, .55)
+      mist.addColorStop(0, night ? '#939dc1' : '#c4d5e1')
+      mist.addColorStop(1, 'transparent')
+      sky.fillStyle = mist
+      sky.fillRect(-.55, -.55, 1.1, .55)
+      sky.restore()
+      sky.globalAlpha = 1
+    }
     ctx.drawImage(sky.canvas, 0, 0)
 
     // Sample the same frame upside down. Reflected features break into
@@ -81,7 +99,7 @@ export function createMirror(ctx: CanvasRenderingContext2D, night: boolean, opti
       const d = y / depth
       const wave = Math.sin(d * 183 + time * 1.6) + .6 * Math.sin(d * 443 - time * 2.4)
         + .45 * Math.cos(d * 729 + time)
-      const offset = options.waves * wave * depth * (.001 + d * .009)
+      const offset = (options.waves + rain * .8) * wave * depth * (.001 + d * .009)
       const source = Math.min(horizon - band, horizon - y - band + offset)
       ctx.drawImage(sky.canvas, 0, source, width, band, 0, -y - band, width, band)
     }

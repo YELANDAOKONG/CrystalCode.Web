@@ -63,6 +63,8 @@ watchEffect(() => {
 
 const artwork = toggle('sky-mirror-artwork')
 const artworkFirst = toggle('sky-mirror-first')
+const rain = toggle('sky-mirror-rain', false)
+const intensity = range('sky-mirror-intensity', 55, 1, 100)
 const islands = toggle('sky-mirror-islands')
 const shuffle = toggle('sky-mirror-shuffle')
 const sliders = {
@@ -99,17 +101,19 @@ function reroll() {
 
 export function useSkyMirror() {
   return {
-    artwork, artworkFirst, islands, sliders, seed, shuffle, setShuffle, setSeed, reroll,
+    artwork, artworkFirst, islands, rain, intensity, sliders, seed, shuffle, setShuffle, setSeed, reroll,
     font, spinner, spinnerStyle, particles, shower, shape, placement, driftSettings, showerSettings,
   }
 }
 
 export function mirrorOptions() {
+  const coverage = sliders.coverage.current.value / 100
   return {
     seed: seed.value,
+    rain: rain.value ? intensity.current.value / 100 : 0,
     islands: islands.value,
     variation: sliders.variation.current.value / 100,
-    coverage: sliders.coverage.current.value / 100,
+    coverage: rain.value ? .32 + .68 * coverage : coverage,
     wind: sliders.wind.current.value / 100,
     waves: sliders.waves.current.value / 100,
   }

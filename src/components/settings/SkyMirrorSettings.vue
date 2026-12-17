@@ -14,7 +14,7 @@ import SettingRow from './SettingRow.vue'
 import SettingsGroup from './SettingsGroup.vue'
 
 const {
-  artwork, artworkFirst, islands, sliders, seed, shuffle, setShuffle, setSeed, reroll,
+  artwork, artworkFirst, islands, rain, intensity, sliders, seed, shuffle, setShuffle, setSeed, reroll,
   font, spinner, spinnerStyle, particles, shower, shape, placement, driftSettings, showerSettings,
 } = useSkyMirror()
 
@@ -72,6 +72,11 @@ function commit() {
         :help="name === 'variation' ? t('settings.sky.variation.help') : undefined"
         :min="slider.min" :max="slider.max" :default-value="slider.initial" unit="%"
         :model-value="slider.current.value" @update:model-value="slider.set" />
+      <SettingRow :label="t('settings.sky.rain')" :help="t('settings.sky.rain.help')" label-for="sky-rain">
+        <div class="flex sm:justify-end"><Switch id="sky-rain" v-model="rain" /></div>
+      </SettingRow>
+      <RangeSetting v-if="rain" :label="t('settings.sky.intensity')" :model-value="intensity.current.value"
+        :min="intensity.min" :max="intensity.max" :default-value="intensity.initial" unit="%" @update:model-value="intensity.set" />
       <SettingRow :label="t('settings.sky.islands')" label-for="sky-islands">
         <div class="flex sm:justify-end"><Switch id="sky-islands" v-model="islands" /></div>
       </SettingRow>

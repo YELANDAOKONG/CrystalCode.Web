@@ -9,6 +9,8 @@ uniform int cellCount;
 uniform float islandShift;
 uniform vec3 offset;
 uniform float coverage;
+uniform float rain;
+uniform float stormX;
 uniform float wind;
 uniform bool islands;
 uniform bool night;
@@ -68,6 +70,11 @@ vec4 cloudBank(vec2 xy) {
                          : mix(vec3(.103,.22,.64), vec3(.676,.78,1.),fill);
       vec3 rim = night ? vec3(.867,.816,1.) : vec3(1.1,1.035,1.04);
       vec3 color = mix(shade, rim, light * (.68 + .39 * p.y));
+      if (rain > 0.) {
+        float base = 1. - smoothstep(.15,.85,p.y);
+        vec3 slate = night ? vec3(.044,.052,.114) : vec3(.099,.154,.263);
+        color = mix(color, slate, (.39 + .5 * rain) * (.16 + .84 * base));
+      }
       float a = (1. - sum.a) * smoothstep(0.,.048,d);
       sum += vec4(color,1.) * a;
     }
@@ -107,6 +114,10 @@ void main() {
   }
   vec4 bank = coverage > 0. ? cloudBank(p) : vec4(0.);
   bank *= smoothstep(0.,.14,coverage) * (1. - smoothstep(.914,1.02,p.y));
+  if (rain > 0.) {
+    vec3 overcast = night ? vec3(.09,.122,.237) : vec3(.27,.394,.565);
+    sky = mix(sky,overcast,.27 + rain * .54);
+  }
   sky = sky * (1.-bank.a) + bank.rgb;
 
   // Lower ridges recede into the fine scattering layer over the sea.
@@ -121,6 +132,16 @@ void main() {
     float slope = hill(x*24. + p.y*13.,17.);
     sky = mix(sky,nearColor + slope,1.-smoothstep(nearHill-.002,nearHill+.002,p.y));
     sky = mix(sky,farColor,.42*exp(-p.y*36.));
+  }
+  if (rain > 0. && p.y < .36) {
+    // Streaks merge into a continuous rain shaft in the distance.
+    float x = p.x - stormX - .075 * sin(seconds * wind * .041) - wind * (.2 - p.y) * .28;
+    float streaks = noise3(vec3(22.*x, 3.*p.y + seconds*.73, offset.x))
+                  + .43 * noise3(vec3(83.*x, 6.*p.y + seconds, offset.z));
+    float shaft = (1. - smoothstep(.11,.38+.24*rain,abs(x))) * (1. - smoothstep(.11,.34,p.y));
+    vec3 mist = night ? vec3(.263,.302,.454) : vec3(.56,.655,.748);
+    float veil = .32 * exp(-p.y*11.) + shaft * (.57 + .21 * streaks);
+    sky = mix(sky,mist,veil * (.22 + .78 * rain));
   }
   gl_FragColor = vec4(sky,1.);
 }

@@ -366,6 +366,10 @@ Interface:
   Variation, cloud cover, wind speed, ripple strength and distant islands
   have independent browser settings. The theme tab previews the active
   scene. Its own panel opacity and blur default to 58% and 1 px.
+  Optional rain develops the main bank into an anvil-topped cumulonimbus
+  even at low cloud cover. Wind steers the drops. Rain intensity controls
+  streak density, distant mist and water disturbance. Rain defaults off,
+  stores its intensity independently and leaves the scene number unchanged.
   Larger corners are fixed as in Sakura and Pride. The local rounded font
   defaults on and can be switched off.
   The progress row defaults to a drifting cloud. Alternatives are expanding

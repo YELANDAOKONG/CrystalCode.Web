@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { useDocumentVisibility, useMediaQuery } from '@vueuse/core'
 import { onMounted, onUnmounted, ref, shallowRef, watchEffect } from 'vue'
-import { mirrorOptions } from '@/theme/themes/sky-mirror'
+import { mirrorOptions, useSkyMirror } from '@/theme/themes/sky-mirror'
 import { isDark } from '@/theme/theme'
+import { createRain } from './mirror-rain'
 import { mirrorPreview } from './mirror-preview'
 import { createBayTraffic } from './bay-traffic'
 import { createMirror } from './mirror-canvas'
@@ -11,6 +12,8 @@ import { createCity } from './pride-city'
 
 const props = defineProps<{ scene: 'city' | 'coast' | 'mirror' }>()
 const canvas = ref<HTMLCanvasElement>()
+const { rain } = useSkyMirror()
+const weather = ref<HTMLCanvasElement>()
 type Renderer = NonNullable<ReturnType<typeof import('./mirror-renderer').createMirrorRenderer>>
 const gpu = shallowRef<Renderer>()
 const fallback = ref(false)
@@ -81,6 +84,8 @@ watchEffect((cleanup) => {
         ? createCoast(context, isDark.value)
         : createCity(context, isDark.value, traffic)
   }
+  const overlay = options?.rain ? weather.value : undefined
+  const rainfall = overlay && options && createRain(overlay, width, height, options)
   const preview = options && mirrorPreview.value
   if (preview) {
     preview.width = Math.min(880, width)
@@ -89,8 +94,11 @@ watchEffect((cleanup) => {
   let lastPreview = -1
   function paint() {
     draw(seconds)
+    rainfall?.(seconds)
     if (preview && seconds - lastPreview >= .16) {
-      preview.getContext('2d')?.drawImage(source, 0, 0, preview.width, preview.height)
+      const thumbnail = preview.getContext('2d')
+      thumbnail?.drawImage(source, 0, 0, preview.width, preview.height)
+      if (overlay) thumbnail?.drawImage(overlay, 0, 0, preview.width, preview.height)
       lastPreview = seconds
     }
   }
@@ -113,6 +121,7 @@ watchEffect((cleanup) => {
 
 <template>
   <canvas :key="String(fallback)" ref="canvas" aria-hidden="true" @webglcontextlost="useFallback" />
+  <canvas v-if="scene === 'mirror' && rain" ref="weather" aria-hidden="true" />
 </template>
 
 <style scoped>

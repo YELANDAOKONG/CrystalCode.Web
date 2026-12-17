@@ -5,6 +5,7 @@ uniform float seconds;
 uniform bool night;
 uniform float span;
 uniform float waves;
+uniform float rain;
 
 float ripple(vec2 uv, float t) {
   return texture(field,vec3(uv,t)/64.).r - .5;
@@ -26,7 +27,8 @@ void main() {
   float b = ripple(uv * vec2(2.44,2.75) + vec2(-t,t),5.+t*1.34);
   float c = ripple(uv * vec2(6.,5.2) - vec2(t,t*2.),11.+t);
   float slope = a + b*.54 + c*.23;
-  float bend = (.006 + d*.057) * waves;
+  if (rain > 0.) slope += rain * .56 * ripple(uv * vec2(9.,6.), t*5.);
+  float bend = (.006 + d*.057) * (waves + rain * .83);
   vec2 samplePoint = vec2(p.x + bend * (b-a) / span, abs(d*1.06 + slope*bend));
   vec3 color = texture(sky,samplePoint).rgb;
   color += texture(sky,samplePoint + vec2(.0,bend*.14)).rgb;
@@ -35,5 +37,9 @@ void main() {
   color = mix(color/3.,deep,.17+.31*d);
   color += waves * (.062*a + .044*b + .028*c) * vec3(.62,.83,1.);
   color += waves * smoothstep(.41,.67,slope) * vec3(.27,.25,.22) * (.4+d);
+  if (rain > 0.) {
+    vec3 slate = night ? vec3(.054,.089,.186) : vec3(.123,.232,.353);
+    color = mix(color,slate,(.18+.43*rain)*smoothstep(0.,.5,d));
+  }
   gl_FragColor = vec4(color,1.);
 }

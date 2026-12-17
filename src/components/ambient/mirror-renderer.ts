@@ -50,6 +50,8 @@ export function createMirrorRenderer(canvas: HTMLCanvasElement, onFailure: () =>
     coverage: { value: .5 },
     islands: { value: true },
     waves: { value: 1 },
+    rain: { value: 0 },
+    stormX: { value: 0 },
     wind: { value: 1 },
     field: { value: field },
     night: { value: false },
@@ -75,6 +77,8 @@ export function createMirrorRenderer(canvas: HTMLCanvasElement, onFailure: () =>
         uniforms.cells.value.set([x, y, z, radius], i * 4)
         uniforms.squash.value[i] = squash
       })
+      uniforms.rain.value = options.rain
+      uniforms.stormX.value = bank.stormX
       uniforms.coverage.value = coverage
       uniforms.islands.value = islands
       uniforms.wind.value = wind

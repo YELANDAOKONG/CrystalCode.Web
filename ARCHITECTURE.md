@@ -113,7 +113,10 @@ background blur, page visibility and reduced motion preferences.
 Sky Mirror lazily loads the bundled Three.js renderer for WebGL 2. Both rendering paths use the same seeded cloud cells.
 The sky pass samples a generated 3D noise field for cloud density and shadows.
 The water pass samples the same sky target through local wave distortions.
-The settings preview copies the active frame before compositing. When
+Rain extends the seeded cloud cells without reseeding the underlying sky.
+Both renderers share a transparent rain canvas driven by the scene clock.
+Each streak and its impact ring use the same position and time. The settings
+preview composites both layers before the page blur. When
 WebGL 2 is unavailable or lost, a fresh Canvas 2D surface uses procedural
 clouds and reflected strips. The theme module owns the page seed and saved
 controls, so resizing the renderer does not select a new sky. The transcript and side

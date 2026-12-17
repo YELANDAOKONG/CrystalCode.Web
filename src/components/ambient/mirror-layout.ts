@@ -15,9 +15,9 @@ function generator(seed: number) {
 
 // Up to five banks with three base cells each, six main turrets and
 // up to three smaller turrets on each remaining bank.
-export const MAX_CELLS = 5 * 3 + 6 + 4 * 3
+export const MAX_CELLS = 5 * 3 + 6 + 4 * 3 + 6
 
-export function cloudLayout({ seed, variation }: MirrorOptions, aspect: number) {
+export function cloudLayout({ seed, variation, rain }: MirrorOptions, aspect: number) {
   const random = generator(seed)
   const vary = (middle: number, spread: number) => middle + (2 * random() - 1) * variation * spread
   const span = Math.min(3.8, Math.max(1.32, aspect))
@@ -28,6 +28,7 @@ export function cloudLayout({ seed, variation }: MirrorOptions, aspect: number) 
   // Choose a dominant bank and distribute smaller banks across the remaining
   // horizon. Each gets its own base, updraft, lean and overlapping turrets.
   const banks = Math.round(vary(3.3, 1.8))
+  let stormX = 0
   const main = Math.floor(vary(.5, .46) * banks)
   for (let i = 0; i < banks; i++) {
     const tall = i === main
@@ -50,6 +51,24 @@ export function cloudLayout({ seed, variation }: MirrorOptions, aspect: number) 
         squash: Math.max(.83, r / (height + lift * .55)),
       })
     }
+    if (tall && rain) {
+      // Build the updraft over the existing bank without consuming random
+      // numbers. The top fans out downwind as it reaches stable air.
+      stormX = x
+      const top = x + lean * .55
+      const direction = x > 0 ? -1 : 1
+      const cap = .31 + .17 * rain + offset[0] * .003
+      const ceiling = .764 + offset[1] * .002
+      const curl = .055 + offset[2] * .002
+      cells.push(
+        { x, y: .235, z: .02, radius: .4 + .18 * rain, squash: 3.4 },
+        { x: (x + top) / 2, y: .455, z: .04, radius: .22 + rain * .085, squash: .81 },
+        { x: top, y: .675, z: -.06, radius: .23 + rain * .078, squash: 1.15 },
+        { x: top + direction * cap * .35, y: ceiling, z: -.17, radius: cap, squash: cap / .108 },
+        { x: top + direction * cap * 1.14, y: ceiling + curl, z: -.18, radius: cap * .6, squash: 4.4 },
+        { x: top - direction * .08, y: ceiling + .021, z: .018, radius: .143, squash: 1.03 },
+      )
+    }
     const count = tall ? Math.round(vary(5, 1.4)) : Math.round(vary(1.5, 1.25))
     for (let j = 0; j < count; j++) {
       const level = (j + 1) / count
@@ -63,5 +82,5 @@ export function cloudLayout({ seed, variation }: MirrorOptions, aspect: number) 
       })
     }
   }
-  return { cells, offset, span, islandShift }
+  return { cells, offset, span, islandShift, stormX }
 }
