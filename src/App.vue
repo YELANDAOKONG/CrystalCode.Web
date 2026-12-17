@@ -3,11 +3,14 @@ import { computed, watchEffect } from 'vue'
 import { server } from '@/app/server'
 import ProblemToaster from '@/components/common/ProblemToaster.vue'
 import ConnectView from '@/components/connect/ConnectView.vue'
+import PrideCity from '@/components/ambient/PrideCity.vue'
+import { useAppearance } from '@/theme/appearance'
 import ThemeEffects from '@/components/ambient/ThemeEffects.vue'
 import SessionView from '@/components/session/SessionView.vue'
 import { useTitleSetting } from '@/composables/page-title'
 import { t } from '@/i18n'
 
+const { showingCity } = useAppearance()
 const showSession = computed(() => ['live', 'reconnecting', 'closed'].includes(server.phase.value))
 // Keep the idle particles mounted while the first snapshot is loading.
 const idle = computed(() => !showSession.value || !server.model.loaded || server.model.conversation.length === 0)
@@ -64,5 +67,8 @@ watchEffect(() => {
   <SessionView v-if="showSession" />
   <ConnectView v-else-if="!server.starting.value" />
   <ProblemToaster />
+  <Teleport to="body">
+    <PrideCity v-if="showingCity" />
+  </Teleport>
   <ThemeEffects :idle="idle" />
 </template>

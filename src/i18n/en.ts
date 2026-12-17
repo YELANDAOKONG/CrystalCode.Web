@@ -623,6 +623,8 @@ export const en = {
   'settings.pride.artworkStyle.dream.help': 'A crescent moon and tiny hanging stars above a sea of blue, pink, and white clouds in daylight or under a violet night sky.',
   'settings.pride.artworkStyle.sky': 'Under Clear Skies',
   'settings.pride.artworkStyle.sky.help': 'The trans flag billows above the clouds in bright sunshine or soft moonlight.',
+  'settings.pride.artworkStyle.city': 'Bay Line',
+  'settings.pride.artworkStyle.city.help': 'A blue, pink and white train crosses the bay. Clouds drift by day and city lights shimmer on the water at night.',
   'settings.pride.font': 'Rounded font',
   'settings.pride.font.help': 'Show text in a rounded typeface.',
   'settings.pride.particles': 'Floating hearts and narutomaki',

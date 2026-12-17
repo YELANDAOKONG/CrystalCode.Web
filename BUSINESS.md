@@ -288,7 +288,7 @@ Interface:
   decorative: hidden from assistive technology and paused in a hidden tab.
 - Pride is a combination theme based on the transgender flag. Pearl and
   lilac surfaces by day become ink violet at night, with rose accents and
-  blue details. The operator picks one of ten built-in pictures, each with a light and
+  blue details. The operator picks one of eleven built-in pictures, each with a light and
   a dark version, bundled and never fetched: Classic (satin folds with small
   bows and hearts), Ribbon (plain ribbons from the corners), Dawn (the
   default: a sunrise over five bands of land in blue, pink, white, pink, and
@@ -300,8 +300,11 @@ Interface:
   pen, and warm lights at night), Star Wish (a shooting star and a blue,
   pink, and white aurora reflected in a still lake at first light or at night),
   Dream in the Clouds (a crescent moon between four hanging stars above
-  five banks of clouds in the flag colors), and Under Clear Skies (the
-  transgender flag billowing above the clouds in sunlight or moonlight).
+  five banks of clouds in the flag colors), Under Clear Skies (the
+  transgender flag billowing above the clouds in sunlight or moonlight),
+  and Bay Line (a blue, pink, and white train crossing a waterfront city
+  with drifting clouds and rippling reflections). Bay Line pauses when
+  hidden and shows a still frame under reduced motion.
   None contains a figure or a before-and-after story. Each keeps the middle
   open for the conversation. The artwork's panel opacity defaults to 62% and
   its panel blur to 2 px, each kept separately from the operator's own

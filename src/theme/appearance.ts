@@ -54,7 +54,8 @@ const SAKURA_ARTWORK_PANEL_BLUR = 3
 const PRIDE_ARTWORK_PANEL_BLUR = 2
 const INK_ARTWORK_PANEL_BLUR = 1
 const LAVENDER_ARTWORK_PANEL_BLUR = 5
-const PRIDE_ARTWORK: Record<PrideArtworkStyle, { day: string; night: string }> = {
+const CITY = Symbol('city')
+const PRIDE_ARTWORK: Record<Exclude<PrideArtworkStyle, 'city'>, { day: string; night: string }> = {
   classic: { day: prideClassicDay, night: prideClassicNight },
   ribbon: { day: prideRibbonDay, night: prideRibbonNight },
   dawn: { day: prideDawnDay, night: prideDawnNight },
@@ -130,6 +131,7 @@ const lavender = useLavender()
 const themeArtwork = computed(() => {
   if (theme.value === 'sakura' && sakura.artwork.value) return isDark.value ? sakuraNight : sakuraDay
   if (theme.value === 'pride' && pride.artwork.value) {
+    if (pride.artworkStyle.value === 'city') return CITY
     const picture = PRIDE_ARTWORK[pride.artworkStyle.value]
     return isDark.value ? picture.night : picture.day
   }
@@ -187,7 +189,7 @@ const hasBackground = computed(() => enabled.value && (themeArtwork.value !== ''
 function applyBackground(): void {
   const root = document.documentElement
   const image = currentImage.value
-  root.style.setProperty('--custom-background-image', image ? `url("${image.replace(/["\\\n\r]/g, '\\$&')}")` : 'none')
+  root.style.setProperty('--custom-background-image', image && image !== CITY ? `url("${image.replace(/["\\\n\r]/g, '\\$&')}")` : 'none')
   // The panels cover the whole window, so the only thing seen through them is
   // this one layer. Blurring it by both amounts looks like a blur on each panel
   // without a backdrop filter, which repaints on every streamed token. The
@@ -254,6 +256,7 @@ export function useAppearance() {
     defaultOpacity,
     panelBlur,
     defaultPanelBlur,
+    showingCity: computed(() => currentImage.value === CITY),
     hasBackground,
     hasSavedImage,
     enabled,
