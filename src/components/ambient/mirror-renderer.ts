@@ -1,3 +1,4 @@
+import { windAt } from './mirror-wind'
 import { createCloudStream, MAX_CELLS } from './mirror-layout'
 import type { MirrorOptions } from '@/theme/themes/sky-mirror'
 import {
@@ -76,6 +77,7 @@ export function createMirrorRenderer(canvas: HTMLCanvasElement, onFailure: () =>
     stormX: { value: 0 },
     stormStrength: { value: 1 },
     cloudTime: { value: 0 },
+    waveTime: { value: 0 },
     advection: { value: 0 },
     wind: { value: 1 },
     field: { value: field },
@@ -124,7 +126,8 @@ export function createMirrorRenderer(canvas: HTMLCanvasElement, onFailure: () =>
   }
 
   function renderClouds(target: WebGLRenderTarget, time: number, cycleSeconds: number) {
-    const cloudTime = time * options.wind + options.cloudTimeOffset
+    const { time: cloudTime, speed } = windAt(options, time)
+    uniforms.wind.value = speed
     uniforms.cloudTime.value = cloudTime
     if (options.evolve) {
       const frame = stream.sample(cloudTime)
@@ -210,6 +213,7 @@ export function createMirrorRenderer(canvas: HTMLCanvasElement, onFailure: () =>
         predicted = true
       }
       uniforms.seconds.value = seconds
+      uniforms.waveTime.value = windAt(options, seconds).time
       const updateLight = cycling || smooth || updateClouds
       if (updateLight) {
         setLight(cycleSeconds)

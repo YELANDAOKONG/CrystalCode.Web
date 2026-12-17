@@ -123,7 +123,7 @@ void main() {
     sky += smoothstep(.86,1.,star) * exp(-radius * 10.) * 2. * stars * (1. - day) * (1. - dusk);
   }
   if (p.y < .28) {
-    float vapor = noise3(vec3(p.x*3. - seconds*wind*.016, p.y*67., 3.));
+    float vapor = noise3(vec3(p.x*3. - cloudTime*.016, p.y*67., 3.));
     sky += .085 * vapor * (1.-smoothstep(.09,.28,p.y));
   }
   vec4 bank = coverage > 0. ? cloudBank(p) : vec4(0.);

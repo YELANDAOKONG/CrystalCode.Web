@@ -63,6 +63,7 @@ watchEffect(() => {
 
 const artwork = toggle('sky-mirror-artwork')
 const artworkFirst = toggle('sky-mirror-first')
+const randomWind = toggle('sky-mirror-random-wind', false)
 const evolve = toggle('sky-mirror-evolve', false)
 const rain = toggle('sky-mirror-rain', false)
 const intensity = range('sky-mirror-intensity', 55, 1, 100)
@@ -134,7 +135,7 @@ function reroll() {
 export function useSkyMirror() {
   return {
     spatial, perspective, clock, minutes, period, cloudLight, lighting,
-    artwork, artworkFirst, islands, evolve, rain, intensity, sliders, seed, shuffle, setShuffle, setSeed, reroll,
+    artwork, artworkFirst, islands, evolve, randomWind, rain, intensity, sliders, seed, shuffle, setShuffle, setSeed, reroll,
     font, spinner, spinnerStyle, particles, shower, shape, placement, driftSettings, showerSettings,
   }
 }
@@ -160,6 +161,7 @@ export function mirrorOptions() {
     variation: sliders.variation.current.value / 100,
     coverage: rain.value ? .32 + .68 * coverage : coverage,
     evolve: evolve.value,
+    randomWind: randomWind.value,
     cloudTimeOffset: 0,
     wind: sliders.wind.current.value / 100,
     waves: sliders.waves.current.value / 100,

@@ -1,3 +1,4 @@
+import { windAt } from './mirror-wind'
 import type { MirrorOptions } from '@/theme/themes/sky-mirror'
 
 // Each streak and its expanding ring share an impact point and a clock.
@@ -6,7 +7,7 @@ export function createRain(canvas: HTMLCanvasElement, width: number, height: num
   canvas.width = width
   canvas.height = height
   const c = canvas.getContext('2d')!
-  const { rain, wind } = options
+  const { rain } = options
   const scale = height / 900
   const w = width / scale
   c.scale(scale, scale)
@@ -28,6 +29,7 @@ export function createRain(canvas: HTMLCanvasElement, width: number, height: num
     c.clearRect(0, 0, w, 900)
     c.strokeStyle = '#d9efff'
     c.lineCap = 'round'
+    const { speed: wind } = windAt(options, time)
     const gust = .032 * Math.sin(time * .94) + .017 * Math.sin(time * 2.2)
     for (const drop of drops) {
       const { impact, distance, cycle, brightness } = drop

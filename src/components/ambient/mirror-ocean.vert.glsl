@@ -2,13 +2,13 @@ uniform float seconds;
 uniform float extent;
 uniform float eye;
 uniform float swell;
-uniform float wind;
+uniform float waveTime;
 uniform float rain;
 varying vec3 point;
 varying vec3 surface;
 
 void wave(vec2 dir, float k, float amplitude, vec2 p, inout vec3 slope) {
-  float phase = k * dot(dir,p) - sqrt(9.81*k) * seconds * (.4 + .6*wind);
+  float phase = k * dot(dir,p) - sqrt(9.81*k) * (.4 * seconds + .6 * waveTime);
   float a = amplitude * (swell + .14*rain);
   point.xz += .48 * dir * a * cos(phase);
   point.y += a * sin(phase);

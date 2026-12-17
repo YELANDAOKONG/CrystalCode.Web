@@ -378,9 +378,12 @@ Interface:
   the shared solar and lunar arc, sun, moon and star brightness, halo, haze,
   cloud scattering, rim light, shafts, cloud shadows on water, glitter,
   rain illumination, lens flare and highlight compression. Lens flare defaults off.
-  Evolving clouds are off by default. When enabled, individual banks drift,
-  grow, dissolve and reform from the scene number. Wind speed controls their
-  progress, with zero pausing the cloud motion. This mode also exposes the
+  Evolving clouds and variable wind are independent and off by default.
+  Evolving banks enter from upwind, cross the view and leave before they
+  are replaced. Seeded fair-weather intervals can have only scattered puffs,
+  thin ribbons or small patches. Rain keeps the main storm bank. Variable
+  wind eases around the selected speed and also affects rain and swell.
+  Zero wind pauses cloud motion. Evolving clouds also expose the
   cloud lighting choices independently of the time mode. Turning it off
   restores the original layout without changing the scene number.
   Optional rain develops the main bank into an anvil-topped cumulonimbus

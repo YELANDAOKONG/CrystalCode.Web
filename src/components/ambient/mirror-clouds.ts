@@ -1,3 +1,4 @@
+import { windAt } from './mirror-wind'
 import { createCloudStream } from './mirror-layout'
 import type { MirrorOptions } from '@/theme/themes/sky-mirror'
 
@@ -96,7 +97,7 @@ export function createClouds(width: number, horizon: number, options: MirrorOpti
     }
     const initial = last < 0
     last = seconds
-    const time = seconds * options.wind + options.cloudTimeOffset
+    const { time } = windAt(options, seconds)
     if (options.evolve) {
       const bank = stream.sample(time)
       project(bank.cells)

@@ -18,7 +18,7 @@ import SettingsGroup from './SettingsGroup.vue'
 
 const {
   spatial, perspective, clock, minutes, period, cloudLight, lighting,
-  artwork, artworkFirst, islands, evolve, rain, intensity, sliders, seed, shuffle, setShuffle, setSeed, reroll,
+  artwork, artworkFirst, islands, evolve, randomWind, rain, intensity, sliders, seed, shuffle, setShuffle, setSeed, reroll,
   font, spinner, spinnerStyle, particles, shower, shape, placement, driftSettings, showerSettings,
 } = useSkyMirror()
 
@@ -95,6 +95,9 @@ function commit() {
         :help="name === 'variation' ? t('settings.sky.variation.help') : undefined"
         :min="slider.min" :max="slider.max" :default-value="slider.initial" unit="%"
         :model-value="slider.current.value" @update:model-value="slider.set" />
+      <SettingRow :label="t('settings.sky.randomWind')" :help="t('settings.sky.randomWind.help')" label-for="sky-random-wind">
+        <div class="flex sm:justify-end"><Switch id="sky-random-wind" v-model="randomWind" /></div>
+      </SettingRow>
       <SettingRow :label="t('settings.sky.evolve')" :help="t('settings.sky.evolve.help')" label-for="sky-evolve">
         <div class="flex sm:justify-end"><Switch id="sky-evolve" v-model="evolve" /></div>
       </SettingRow>

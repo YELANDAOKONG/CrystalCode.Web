@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { windAt } from './mirror-wind'
 import { useDocumentVisibility, useMediaQuery } from '@vueuse/core'
 import { onMounted, onUnmounted, ref, shallowRef, watchEffect } from 'vue'
 import { mirrorOptions, useSkyMirror } from '@/theme/themes/sky-mirror'
@@ -75,7 +76,7 @@ watchEffect((cleanup) => {
     currentSeed = options.seed
   }
   if (options) {
-    if (options.evolve) options.cloudTimeOffset = cloudTime - seconds * options.wind
+    options.cloudTimeOffset = cloudTime - windAt(options, seconds).time
     const key = [options.clock, options.minutes, options.period].join('/')
     if (key !== cycleKey) {
       cycleKey = key
@@ -124,8 +125,8 @@ watchEffect((cleanup) => {
   function tick(now: number) {
     if (now - last >= frameInterval - .5) {
       const delta = (cycling ? now - last : Math.min(now - last, 100)) / 1000
-      if (options?.evolve) cloudTime += delta * options.wind
       seconds += delta
+      if (options) cloudTime = windAt(options, seconds).time
       last = now
       paint()
     }

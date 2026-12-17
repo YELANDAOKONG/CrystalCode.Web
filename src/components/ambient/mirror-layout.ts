@@ -15,7 +15,8 @@ function generator(seed: number) {
 
 // Up to five banks with three base cells each, six main turrets and
 // up to three smaller turrets on each remaining bank.
-export const MAX_CELLS = 5 * 3 + 6 + 4 * 3 + 6
+// Incoming and outgoing generations may overlap at the edges.
+export const MAX_CELLS = 2 * (5 * 3 + 6 + 4 * 3 + 6)
 
 export function cloudLayout({ seed, variation, rain }: MirrorOptions, aspect: number) {
   const random = generator(seed)
@@ -89,59 +90,88 @@ export function cloudLayout({ seed, variation, rain }: MirrorOptions, aspect: nu
   return { groups, cells, offset, span, islandShift, stormX }
 }
 
-// Keep each bank's role and cell budget when it crosses the frame. Only
-// replace its shape while fully dissolved, leaving islands and weather seeded.
+type Group = ReturnType<typeof cloudLayout>['groups'][number]
+
+// Small puffs, wind-stretched ribbons and loose shelves share the same
+// density field as the towers. Their gaps stay open even at mid cloud cover.
+function wisps(group: Group, random: () => number): Group {
+  const kind = Math.floor(random() * 3)
+  const count = 1 + Math.floor(random() * (kind === 1 ? 2 : 3))
+  const base = .23 + random() * .49
+  const cells = Array.from({ length: count }, (_, i) => {
+    const radius = [.075, .21, .13][kind]! * (.72 + .57 * random())
+    return {
+      x: (i - (count - 1) / 2) * (.28 + random() * .17),
+      y: base + (random() - .5) * (kind === 1 ? .055 : .22),
+      z: random() * .22 - .11,
+      radius,
+      squash: [1.35, 7, 3.2][kind]! * (.8 + random() * .45),
+    }
+  })
+  return { x: 0, tall: group.tall, cells }
+}
+
 export function createCloudStream(options: MirrorOptions, aspect: number) {
   const layout = cloudLayout(options, aspect)
   const { span, groups } = layout
-  const crossingSeconds = 96
-  const travel = span + .66
-  const tracks = groups.map((group, index) => ({
-    group, index, generation: 0, shape: group,
-    phase: (group.x + travel / 2) / travel,
-  }))
+  const velocity = (span + .66) / 96
+  // Leave room for the widest anvil, turbulence and the shadow sampling
+  // rays beyond both edges. Never resize a cloud to make it wrap.
+  const spacing = span + 2.1
+  const tracks = groups.map(group => ({ group, shapes: new Map<number, Group>() }))
   const cells: typeof layout.cells = []
+
+  function shapeFor(index: number, generation: number, group: Group) {
+    const seed = (options.variation ? options.seed : 0) + generation * 104729
+    const random = generator(seed + index * 8191 + 317)
+    const clearSpell = !options.rain && generator(seed + 6571)() < .24
+    if (!(group.tall && options.rain) && (clearSpell || random() < (group.tall ? .08 : .28))) {
+      return wisps(group, random)
+    }
+    if (generation === 0) return group
+    const next = cloudLayout({ ...options, seed: seed + index * 8191 }, aspect)
+    return next.groups.find(g => g.tall === group.tall)!
+  }
+
   function sample(time: number) {
     cells.length = 0
-    let stormX = layout.stormX
-    let stormStrength = 1
-    for (const track of tracks) {
-      const { index, phase, group } = track
+    let stormX = 0
+    let stormStrength = 0
+    for (const [index, { group, shapes }] of tracks.entries()) {
       const clock = time * .11 + index * 2.4
-      const drift = .015 * (Math.sin(clock) - Math.sin(index * 2.4))
-      const position = phase + time / crossingSeconds + drift
-      const generation = Math.floor(position)
-      const age = position - generation
-      if (track.generation !== generation) {
-        const seed = options.seed + generation * 104729 + index * 8191
-        const next = generation === 0 ? layout : cloudLayout({ ...options, seed }, aspect)
-        track.shape = generation === 0 ? group : next.groups.find(g => g.tall === group.tall)!
-        track.generation = generation
+      const drift = .08 * (Math.sin(clock) - Math.sin(index * 2.4))
+      const position = group.x + velocity * time + drift
+      const first = Math.floor(position / spacing)
+      for (const key of shapes.keys()) {
+        if (key !== first && key !== first + 1) shapes.delete(key)
       }
-      const x = (age - .5) * travel
-      const life = Math.min(1, Math.min(age, 1 - age) / .145)
-      const growth = life * life * (3 - 2 * life)
-      if (group.tall) {
-        stormX = x
-        stormStrength = growth
-      }
-      const { shape } = track
-      for (const [j, cell] of shape.cells.entries()) {
-        const pulse = Math.sin(clock * 1.39 + j * 1.67 + generation)
-        const lift = Math.max(0, cell.y - .24)
-        const radius = cell.radius * growth * (1 + .13 * pulse) - .42 * (1 - growth) ** 3
-        const squash = cell.squash * (1 - .085 * pulse)
-        const height = cell.y - lift * (1 - growth) + (.025 + .095 * lift) * pulse
-        cells.push({
-          x: x + (cell.x - shape.x) * (.65 + .35 * growth) + lift * .13 * Math.sin(clock),
-          y: Math.min(height, .935 - radius / squash),
-          z: cell.z + .045 * Math.sin(clock + j),
-          // Negative radii clear the density noise before a track wraps.
-          radius, squash,
-        })
+      for (const generation of [first, first + 1]) {
+        const x = position - generation * spacing
+        let shape = shapes.get(generation)
+        if (!shape) {
+          shape = shapeFor(index, generation, group)
+          shapes.set(generation, shape)
+        }
+        if (group.tall && Math.abs(x) <= spacing / 2) {
+          stormX = x
+          stormStrength = Math.min(1, (spacing / 2 - Math.abs(x)) * 4)
+        }
+        for (const [j, cell] of shape.cells.entries()) {
+          const pulse = Math.sin(clock * 1.39 + j * 1.67 + generation)
+          const lift = Math.max(0, cell.y - .24)
+          const radius = cell.radius * (1 + .13 * pulse)
+          const center = x + (cell.x - shape.x) + lift * .13 * Math.sin(clock)
+          if (Math.abs(center) > span / 2 + radius + .82) continue
+          const squash = cell.squash * (1 - .085 * pulse)
+          const height = cell.y + (.025 + .095 * lift) * pulse
+          cells.push({
+            x: center, y: Math.min(height, .935 - radius / squash),
+            z: cell.z + .045 * Math.sin(clock + j), radius, squash,
+          })
+        }
       }
     }
     return { cells, stormX, stormStrength }
   }
-  return { layout, sample, velocity: travel / crossingSeconds }
+  return { layout, sample, velocity }
 }
