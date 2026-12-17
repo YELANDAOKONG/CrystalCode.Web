@@ -5,6 +5,8 @@ import { server } from '@/app/server'
 import { t } from '@/i18n'
 import { describeProgress, formatElapsed } from '@/session/progress'
 import { useConversationWidth } from '@/composables/conversation-width'
+import SkySpinner from '@/components/ambient/SkySpinner.vue'
+import { useSkyMirror } from '@/theme/themes/sky-mirror'
 import InkSpinner from '@/components/ambient/InkSpinner.vue'
 import LavenderSpinner from '@/components/ambient/LavenderSpinner.vue'
 import PetalSpinner from '@/components/ambient/PetalSpinner.vue'
@@ -16,6 +18,7 @@ import { useSakura } from '@/theme/themes/sakura'
 import { useTheme } from '@/theme/theme'
 
 const { theme } = useTheme()
+const sky = useSkyMirror()
 const sakura = useSakura()
 const pride = usePride()
 const ink = useInk()
@@ -76,6 +79,7 @@ const elapsed = computed(() => formatElapsed(now.value - since.value))
   <div v-if="progress" class="conv-column text-muted-foreground flex w-full shrink-0 items-center gap-2 overflow-hidden py-1 text-sm" :data-full="fullWidth ? '' : undefined">
     <PetalSpinner v-if="petalSpinner" :variant="sakura.spinnerStyle.value" class="size-4 shrink-0" />
     <PrideSpinner v-else-if="prideSpinner" :variant="pride.spinnerStyle.value" class="size-4 shrink-0" />
+    <SkySpinner v-else-if="theme === 'sky-mirror' && sky.spinner.value" :variant="sky.spinnerStyle.current.value" class="size-4 shrink-0" />
     <InkSpinner v-else-if="inkSpinner" :variant="ink.spinnerStyle.current.value" class="size-4 shrink-0" />
     <LavenderSpinner v-else-if="lavenderSpinner" :variant="lavender.spinnerStyle.current.value" class="size-4 shrink-0" />
     <Loader2 v-else class="size-3.5 shrink-0 animate-spin" aria-hidden="true" />

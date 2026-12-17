@@ -473,6 +473,7 @@ body::before {
    selection and scrollbar. */
 :root[data-palette='sakura'],
 :root[data-palette='pride'],
+:root[data-palette='sky-mirror'],
 :root[data-palette='lavender'][data-lavender-font='rounded'] {
   --radius: 0.875rem;
 }
@@ -554,6 +555,7 @@ body::before {
 
 /* Frosted lilac paper by day and blue violet at dusk. */
 :root[data-palette='sky-mirror'] {
+  --sky-glint: light-dark(#3879bb, #e1f5ff);
   --pal-bg: light-dark(#eef6ff, #101a35);
   --pal-surface: light-dark(#e4f0ff, #152442);
   --pal-raised: light-dark(#dceaff, #1d3154);
@@ -632,20 +634,20 @@ html:lang(ja) {
    fallbacks. English starts with the smallest face that has Latin, KR, so a
    first English page does not download the largest file. A later face is
    fetched only for a character the earlier ones lack. */
-:root:is([data-palette='sakura'][data-sakura-font='on'], [data-palette='pride'][data-pride-font='on'], [data-palette='lavender'][data-lavender-font='rounded']) {
+:root:is([data-palette='sakura'][data-sakura-font='on'], [data-palette='pride'][data-pride-font='on'], [data-palette='sky-mirror'][data-sky-font='on'], [data-palette='lavender'][data-lavender-font='rounded']) {
   --sans: 'Resource Han Rounded KR', 'Resource Han Rounded JP', 'Resource Han Rounded CN', 'Resource Han Rounded TW', 'Resource Han Rounded HK', 'Noto Sans', 'Noto Sans SC', 'Noto Sans TC', 'Noto Sans HK', 'Noto Sans JP', system-ui, sans-serif;
   font-variation-settings: 'ROND' 100;
 }
 
-:root:is([data-palette='sakura'][data-sakura-font='on'], [data-palette='pride'][data-pride-font='on'], [data-palette='lavender'][data-lavender-font='rounded']):lang(zh-CN) {
+:root:is([data-palette='sakura'][data-sakura-font='on'], [data-palette='pride'][data-pride-font='on'], [data-palette='sky-mirror'][data-sky-font='on'], [data-palette='lavender'][data-lavender-font='rounded']):lang(zh-CN) {
   --sans: 'Resource Han Rounded CN', 'Resource Han Rounded TW', 'Resource Han Rounded HK', 'Resource Han Rounded JP', 'Resource Han Rounded KR', 'Noto Sans', 'Noto Sans SC', 'Noto Sans TC', 'Noto Sans HK', 'Noto Sans JP', system-ui, sans-serif;
 }
 
-:root:is([data-palette='sakura'][data-sakura-font='on'], [data-palette='pride'][data-pride-font='on'], [data-palette='lavender'][data-lavender-font='rounded']):lang(ja) {
+:root:is([data-palette='sakura'][data-sakura-font='on'], [data-palette='pride'][data-pride-font='on'], [data-palette='sky-mirror'][data-sky-font='on'], [data-palette='lavender'][data-lavender-font='rounded']):lang(ja) {
   --sans: 'Resource Han Rounded JP', 'Resource Han Rounded KR', 'Resource Han Rounded CN', 'Resource Han Rounded TW', 'Resource Han Rounded HK', 'Noto Sans', 'Noto Sans JP', 'Noto Sans SC', 'Noto Sans TC', 'Noto Sans HK', system-ui, sans-serif;
 }
 
-:root:is([data-palette='sakura'][data-sakura-font='on'], [data-palette='pride'][data-pride-font='on'], [data-palette='lavender'][data-lavender-font='rounded']):lang(zh-TW) {
+:root:is([data-palette='sakura'][data-sakura-font='on'], [data-palette='pride'][data-pride-font='on'], [data-palette='sky-mirror'][data-sky-font='on'], [data-palette='lavender'][data-lavender-font='rounded']):lang(zh-TW) {
   --sans: 'Resource Han Rounded TW', 'Resource Han Rounded HK', 'Resource Han Rounded CN', 'Resource Han Rounded JP', 'Resource Han Rounded KR', 'Noto Sans', 'Noto Sans TC', 'Noto Sans SC', 'Noto Sans HK', 'Noto Sans JP', system-ui, sans-serif;
 }
 

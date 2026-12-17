@@ -1,10 +1,11 @@
-import { computed, ref } from 'vue'
+import { computed, ref, watchEffect } from 'vue'
 import { loadPreference, savePreference } from '@/connection/storage'
 
 export const SKY_MARK = 'M3 18h25M6 15a5 5 0 0 1 5-6 7 7 0 0 1 13 3 4 4 0 0 1 3 3M7 22h16m-12 4h7'
 
-function toggle(key: string) {
-  const enabled = ref(loadPreference(key) !== 'off')
+function toggle(key: string, initial = true) {
+  const saved = loadPreference(key)
+  const enabled = ref(saved === 'on' || (saved !== 'off' && initial))
   return computed({
     get: () => enabled.value,
     set(next: boolean) {
@@ -26,6 +27,39 @@ function range(key: string, initial: number, min: number, max: number) {
     },
   }
 }
+
+function choice<T extends string>(key: string, options: readonly T[], initial: T) {
+  const current = ref<T>(options.find(item => item === loadPreference(key)) ?? initial)
+  function set(next: string) {
+    const match = options.find(item => item === next)
+    if (!match) return
+    current.value = match
+    savePreference(key, match)
+  }
+  return { current, options, set }
+}
+
+export const SKY_SPINNERS = ['drift', 'ripple', 'orbit', 'breathe'] as const
+export type SkySpinnerStyle = typeof SKY_SPINNERS[number]
+const font = toggle('sky-mirror-font')
+const spinner = toggle('sky-mirror-spinner')
+const spinnerStyle = choice('sky-mirror-spinner-style', SKY_SPINNERS, 'drift')
+const particles = toggle('sky-mirror-particles', false)
+const shower = toggle('sky-mirror-shower', false)
+const shape = choice('sky-mirror-shape', ['mix', 'sparkle', 'drop'] as const, 'mix')
+const placement = choice('sky-mirror-placement', ['over', 'behind', 'idle', 'both'] as const, 'over')
+const driftSettings = {
+  count: range('sky-mirror-count', 10, 4, 100),
+  speed: range('sky-mirror-speed', 75, 50, 250),
+}
+const showerSettings = {
+  showerCount: range('sky-mirror-shower-count', 18, 4, 100),
+  showerSpeed: range('sky-mirror-shower-speed', 100, 50, 250),
+}
+
+watchEffect(() => {
+  document.documentElement.dataset.skyFont = font.value ? 'on' : 'off'
+})
 
 const artwork = toggle('sky-mirror-artwork')
 const artworkFirst = toggle('sky-mirror-first')
@@ -63,7 +97,10 @@ function reroll() {
 }
 
 export function useSkyMirror() {
-  return { artwork, artworkFirst, islands, sliders, seed, shuffle, setShuffle, setSeed, reroll }
+  return {
+    artwork, artworkFirst, islands, sliders, seed, shuffle, setShuffle, setSeed, reroll,
+    font, spinner, spinnerStyle, particles, shower, shape, placement, driftSettings, showerSettings,
+  }
 }
 
 export function mirrorOptions() {

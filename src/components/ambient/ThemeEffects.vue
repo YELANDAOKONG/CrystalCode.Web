@@ -3,6 +3,7 @@
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useMediaQuery } from '@vueuse/core'
 import { server } from '@/app/server'
+import { useSkyMirror } from '@/theme/themes/sky-mirror'
 import { useInk } from '@/theme/themes/ink'
 import { useLavender } from '@/theme/themes/lavender'
 import { usePride } from '@/theme/themes/pride'
@@ -14,6 +15,7 @@ import PetalField from './PetalField.vue'
 const props = defineProps<{ idle: boolean }>()
 
 const { theme } = useTheme()
+const sky = useSkyMirror()
 const sakura = useSakura()
 const pride = usePride()
 const ink = useInk()
@@ -46,6 +48,19 @@ const fx = computed(() => {
       shower: pride.shower.value,
       showerCount: pride.showerCount.value,
       showerSpeed: pride.showerSpeed.value,
+    }
+  }
+  if (theme.value === 'sky-mirror') {
+    return {
+      kind: 'sky' as const,
+      shape: sky.shape.current.value,
+      on: sky.particles.value,
+      placement: sky.placement.current.value,
+      count: sky.driftSettings.count.current.value,
+      speed: sky.driftSettings.speed.current.value,
+      shower: sky.shower.value,
+      showerCount: sky.showerSettings.showerCount.current.value,
+      showerSpeed: sky.showerSettings.showerSpeed.current.value,
     }
   }
   if (theme.value === 'ink') {

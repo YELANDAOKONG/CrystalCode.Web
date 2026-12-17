@@ -268,7 +268,7 @@ Interface:
   hand-written Japanese line), and the mark becomes a flame built from square
   pixels in the accent orange that cool toward the tip. It is original pixel
   art, not a copy of the product's mark.
-  Sakura, Pride, and Lavender can also set a
+  Sakura, Pride, Sky Mirror, and Lavender can also set a
   font: Resource Han Rounded (SIL OFL 1.1), all five regions (CN, TW, HK, JP,
   KR), each a variable font of weights 200 to 900 with the rounded axis on.
   The browser fetches a region's file only when the rounded face is
@@ -365,6 +365,13 @@ Interface:
   Variation, cloud cover, wind speed, ripple strength and distant islands
   have independent browser settings. The theme tab previews the active
   scene. Its own panel opacity and blur default to 58% and 1 px.
+  Larger corners are fixed as in Sakura and Pride. The local rounded font
+  defaults on and can be switched off.
+  The progress row defaults to a drifting cloud. Alternatives are expanding
+  ripples, orbiting stars, a breathing cloud and the standard spinner.
+  Drifting stars and droplets and the turn-completion shower are opt-in.
+  They share a shape choice and have separate counts and speeds. Placement
+  and reduced motion follow the other combination themes.
 - For combination themes, the built-in artwork takes priority over an operator
   background by default. Turning off the priority switch gives the operator's
   image priority. Particles never intercept clicks. Placement choices are in

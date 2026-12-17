@@ -7,11 +7,17 @@ import { Input } from '@/components/ui/input'
 import { Switch } from '@/components/ui/switch'
 import { t } from '@/i18n'
 import { useSkyMirror } from '@/theme/themes/sky-mirror'
+import SkySpinner from '@/components/ambient/SkySpinner.vue'
+import ChoiceSelect from './ChoiceSelect.vue'
 import RangeSetting from './RangeSetting.vue'
 import SettingRow from './SettingRow.vue'
 import SettingsGroup from './SettingsGroup.vue'
 
-const { artwork, artworkFirst, islands, sliders, seed, shuffle, setShuffle, setSeed, reroll } = useSkyMirror()
+const {
+  artwork, artworkFirst, islands, sliders, seed, shuffle, setShuffle, setSeed, reroll,
+  font, spinner, spinnerStyle, particles, shower, shape, placement, driftSettings, showerSettings,
+} = useSkyMirror()
+
 function preview(element: unknown) {
   mirrorPreview.value = element instanceof HTMLCanvasElement ? element : undefined
 }
@@ -27,6 +33,19 @@ function commit() {
 
 <template>
   <SettingsGroup :title="t('settings.palette.skyMirror')" scope="browser">
+    <SettingRow :label="t('settings.sakura.font')" :help="t('settings.sakura.font.help')" label-for="sky-font">
+      <div class="flex sm:justify-end"><Switch id="sky-font" v-model="font" /></div>
+    </SettingRow>
+    <SettingRow :label="t('settings.sky.spinner')" :help="t('settings.sky.spinner.help')" label-for="sky-spinner">
+      <div class="flex items-center gap-3 sm:justify-end">
+        <SkySpinner v-if="spinner" :variant="spinnerStyle.current.value" class="size-5" />
+        <Switch id="sky-spinner" v-model="spinner" />
+      </div>
+    </SettingRow>
+    <SettingRow v-if="spinner" :label="t('settings.pride.spinnerStyle')" label-for="sky-spinner-style">
+      <ChoiceSelect id="sky-spinner-style" :model-value="spinnerStyle.current.value" @change="spinnerStyle.set"
+        :options="spinnerStyle.options.map(value => ({ value, label: t(`settings.sky.spinner.${value}`), help: '' }))" />
+    </SettingRow>
     <SettingRow :label="t('settings.artwork')" :help="t('settings.sky.artwork.help')" label-for="sky-art">
       <div class="flex sm:justify-end"><Switch id="sky-art" v-model="artwork" /></div>
     </SettingRow>
@@ -56,6 +75,32 @@ function commit() {
       <SettingRow :label="t('settings.sky.islands')" label-for="sky-islands">
         <div class="flex sm:justify-end"><Switch id="sky-islands" v-model="islands" /></div>
       </SettingRow>
+    </template>
+  </SettingsGroup>
+  <SettingsGroup :title="t('settings.sky.effects')" scope="browser">
+    <SettingRow :label="t('settings.sky.particles')" label-for="sky-particles">
+      <div class="flex sm:justify-end"><Switch id="sky-particles" v-model="particles" /></div>
+    </SettingRow>
+    <SettingRow :label="t('settings.pride.shower')" label-for="sky-shower">
+      <div class="flex sm:justify-end"><Switch id="sky-shower" v-model="shower" /></div>
+    </SettingRow>
+    <SettingRow v-if="particles || shower" :label="t('settings.pride.shape')" label-for="sky-shape">
+      <ChoiceSelect id="sky-shape" :model-value="shape.current.value" @change="shape.set"
+        :options="shape.options.map(value => ({ value, label: t(`settings.sky.shape.${value}`), help: '' }))" />
+    </SettingRow>
+    <template v-if="particles">
+      <SettingRow :label="t('settings.pride.placement')" label-for="sky-placement">
+        <ChoiceSelect id="sky-placement" :model-value="placement.current.value" @change="placement.set"
+          :options="placement.options.map(value => ({ value, label: t(`settings.sakura.placement.${value}`), help: t(`settings.sakura.placement.${value}.help`) }))" />
+      </SettingRow>
+      <RangeSetting v-for="(slider, name) in driftSettings" :key="name" :label="t(`settings.pride.${name}`)"
+        :min="slider.min" :max="slider.max" :default-value="slider.initial" :unit="name === 'count' ? '' : '%'"
+        :model-value="slider.current.value" @update:model-value="slider.set" />
+    </template>
+    <template v-if="shower">
+      <RangeSetting v-for="(slider, name) in showerSettings" :key="name" :label="t(`settings.pride.${name}`)"
+        :min="slider.min" :max="slider.max" :default-value="slider.initial" :unit="name === 'showerCount' ? '' : '%'"
+        :model-value="slider.current.value" @update:model-value="slider.set" />
     </template>
   </SettingsGroup>
 </template>

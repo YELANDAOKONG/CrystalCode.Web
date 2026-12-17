@@ -11,7 +11,7 @@ import type { PrideShape } from '@/theme/themes/pride'
 
 type Shape = PrideShape | InkShape | LavenderShape
 type Glyph = Exclude<Shape, 'mix'>
-type Kind = 'petal' | 'pride' | 'ink' | 'lavender'
+type Kind = 'petal' | 'pride' | 'ink' | 'lavender' | 'sky'
 
 const props = withDefaults(defineProps<{
   /** `back` sits under the panels and shows through them; `front` sits over the page. */
@@ -60,6 +60,12 @@ const LOOKS: Record<Kind, Look> = {
     color: () => pick(PRIDE_COLORS),
     size: (front, glyph) => random(7, front ? 14 : 19) + (glyph === 'naruto' ? 2 : 0),
     opacity: () => random(0.44, 0.78),
+  },
+  sky: {
+    mix: ['sparkle', 'drop', 'sparkle'],
+    color: (glyph) => glyph === 'drop' ? 'var(--site-accent)' : 'var(--sky-glint)',
+    size: (front) => random(7, front ? 14 : 19),
+    opacity: (shower) => random(.38, shower ? .82 : .62),
   },
   ink: {
     mix: ['fleck', 'needle', 'fleck', 'drop'],
