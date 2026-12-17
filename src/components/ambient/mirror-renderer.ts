@@ -116,11 +116,12 @@ export function createMirrorRenderer(canvas: HTMLCanvasElement, onFailure: () =>
       rawSky.setSize(sky.width, sky.height)
       lastSky = -1
     },
-    draw(seconds: number) {
+    draw(seconds: number, cycleSeconds = seconds) {
       uniforms.seconds.value = seconds
-      if (seconds - lastSky >= .16) {
-        lastSky = seconds
-        const { x, y, day, dusk, moon, power } = lightingAt(options, dark, seconds)
+      const updateClouds = seconds - lastSky >= .16
+      const updateLight = updateClouds || options.clock === 'cycle'
+      if (updateLight) {
+        const { x, y, day, dusk, moon, power } = lightingAt(options, dark, cycleSeconds)
         uniforms.source.value.set(x, y)
         uniforms.day.value = day
         uniforms.dusk.value = dusk
@@ -128,9 +129,14 @@ export function createMirrorRenderer(canvas: HTMLCanvasElement, onFailure: () =>
         if (moon) tint.set(.69, .81, 1)
         else tint.set(1, .97 - dusk * .4, .91 - dusk * .64)
         tint.multiplyScalar(power)
+      }
+      if (updateClouds) {
+        lastSky = seconds
         renderer.setRenderTarget(rawSky)
         quad.material = air
         renderer.render(quad, camera)
+      }
+      if (updateLight) {
         renderer.setRenderTarget(sky)
         quad.material = composite
         renderer.render(quad, camera)

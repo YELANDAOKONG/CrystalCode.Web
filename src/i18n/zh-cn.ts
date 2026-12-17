@@ -697,6 +697,8 @@ export const zhCn: Record<MessageKey, string> = {
   'settings.sky.clock.random': '刷新时随机',
   'settings.sky.clock.local': '本地时间',
   'settings.sky.clock.cycle': '昼夜循环',
+  'settings.sky.hour': '小时',
+  'settings.sky.minuteOfHour': '分钟',
   'settings.sky.time': '起始时间',
   'settings.sky.period': '昼夜循环时长',
   'settings.sky.minute': ' 分钟',

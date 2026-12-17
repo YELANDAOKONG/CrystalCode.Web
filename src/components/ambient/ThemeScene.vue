@@ -64,7 +64,7 @@ onUnmounted(() => {
 watchEffect((cleanup) => {
   const { width, height } = size.value
   if (!width || !height || visibility.value !== 'visible' || !canvas.value) return
-  let draw: (time: number) => void
+  let draw: (time: number, cycleSeconds: number) => void
   const source = canvas.value
   const options = props.scene === 'mirror' ? mirrorOptions() : null
   if (options && options.seed !== currentSeed) {
@@ -78,7 +78,6 @@ watchEffect((cleanup) => {
       cycleKey = key
       cycleStart = seconds
     }
-    if (options.clock === 'cycle') options.minutes -= cycleStart * 24 / (60 * options.period)
   }
   if (options && !fallback.value) {
     if (!gpu.value) return
@@ -102,11 +101,13 @@ watchEffect((cleanup) => {
     preview.width = Math.min(880, width)
     preview.height = Math.round(preview.width * height / width)
   }
+  const cycling = options?.clock === 'cycle'
+  const frameInterval = 1000 / (cycling ? 60 : 24)
   let lastPreview = -1
   function paint() {
-    draw(seconds)
+    draw(seconds, seconds - cycleStart)
     rainfall?.(seconds)
-    if (preview && seconds - lastPreview >= .16) {
+    if (preview && (cycling || seconds - lastPreview >= .16)) {
       const thumbnail = preview.getContext('2d')
       thumbnail?.drawImage(source, 0, 0, preview.width, preview.height)
       if (overlay) thumbnail?.drawImage(overlay, 0, 0, preview.width, preview.height)
@@ -118,8 +119,8 @@ watchEffect((cleanup) => {
 
   let last = performance.now()
   function tick(now: number) {
-    if (now - last >= 1000 / 24) {
-      seconds += Math.min(now - last, 100) / 1000
+    if (now - last >= frameInterval - .5) {
+      seconds += (cycling ? now - last : Math.min(now - last, 100)) / 1000
       last = now
       paint()
     }

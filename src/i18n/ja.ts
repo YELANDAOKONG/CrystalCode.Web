@@ -697,6 +697,8 @@ export const ja: Record<MessageKey, string> = {
   'settings.sky.clock.random': '再読み込み時にランダム',
   'settings.sky.clock.local': '端末の時刻',
   'settings.sky.clock.cycle': '昼夜の繰り返し',
+  'settings.sky.hour': '時',
+  'settings.sky.minuteOfHour': '分',
   'settings.sky.time': '開始時刻',
   'settings.sky.period': '一日の長さ',
   'settings.sky.minute': ' 分',

@@ -113,7 +113,10 @@ background blur, page visibility and reduced motion preferences.
 Sky Mirror lazily loads the bundled Three.js renderer for WebGL 2. Both rendering paths use the same seeded cloud cells.
 The sky pass samples a generated 3D noise field for cloud density and shadows.
 Both paths derive the sun or moon position and twilight from the scene clock.
-The WebGL sky target stores open sky in alpha. A second pass at sky resolution
+Cycle elapsed seconds are measured separately from the wind and ripple clock.
+The WebGL sky target stores open sky in alpha. During a cycle the sun or moon,
+halo, reflections and preview update on each scene frame (up to 60 fps),
+while the volume is cached for 160 ms. A second pass at sky resolution
 samples that mask toward the light for shafts and flare, then compresses
 highlights. Water uses the same mask for cloud shadows and light visibility
 and samples the lit sky through local wave distortions. Canvas 2D approximates

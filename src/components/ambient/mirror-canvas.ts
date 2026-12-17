@@ -59,8 +59,8 @@ export function createMirror(ctx: CanvasRenderingContext2D, night: boolean, opti
   const sunset = sky.createLinearGradient(0, 0, 0, horizon)
   sunset.addColorStop(0, '#683e8100')
   sunset.addColorStop(1, '#ff9557')
-  return (time: number) => {
-    const sun = lightingAt(options, night, time)
+  return (time: number, cycleSeconds = time) => {
+    const sun = lightingAt(options, night, cycleSeconds)
     const sx = sun.x * width
     const sy = (1 - sun.y) * horizon
     sky.fillStyle = blue

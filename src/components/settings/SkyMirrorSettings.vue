@@ -4,6 +4,7 @@ import { mirrorPreview } from '@/components/ambient/mirror-preview'
 import { useAppearance } from '@/theme/appearance'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Switch } from '@/components/ui/switch'
 import { t } from '@/i18n'
 import { useSkyMirror } from '@/theme/themes/sky-mirror'
@@ -19,9 +20,14 @@ const {
   font, spinner, spinnerStyle, particles, shower, shape, placement, driftSettings, showerSettings,
 } = useSkyMirror()
 
-function setTime(value: string) {
-  if (!/^\d{2}:\d{2}$/.test(value)) return
-  minutes.set(Number(value.slice(0, 2)) * 60 + Number(value.slice(3)))
+const timeParts = [
+  { key: 'hour', id: 'sky-time', count: 24 },
+  { key: 'minuteOfHour', id: 'sky-minute', count: 60 },
+] as const
+
+function setTimePart(part: 'hour' | 'minuteOfHour', value: number) {
+  const current = minutes.current.value
+  minutes.set(part === 'hour' ? value * 60 + current % 60 : Math.floor(current / 60) * 60 + value)
 }
 
 function preview(element: unknown) {
@@ -92,9 +98,23 @@ function commit() {
       </SettingRow>
       <SettingRow v-if="clock.current.value === 'fixed' || clock.current.value === 'cycle'"
         :label="t('settings.sky.time')" label-for="sky-time">
-        <Input id="sky-time" type="time" required
-          :model-value="new Date(minutes.current.value * 60000).toISOString().slice(11, 16)"
-          @update:model-value="value => setTime(String(value))" />
+        <div class="flex items-center gap-2 tabular-nums">
+          <template v-for="part in timeParts" :key="part.key">
+            <span v-if="part.key === 'minuteOfHour'" aria-hidden="true">:</span>
+            <Select :model-value="String(part.key === 'hour' ? Math.floor(minutes.current.value / 60) : minutes.current.value % 60)"
+              @update:model-value="value => setTimePart(part.key, Number(value))">
+              <SelectTrigger :id="part.id" class="flex-1"
+                :aria-label="t(`settings.sky.${part.key}`)">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent class="max-h-[min(16rem,var(--reka-select-content-available-height))] min-w-24 tabular-nums">
+                <SelectItem v-for="n in part.count" :key="n" :value="String(n - 1)">
+                  {{ String(n - 1).padStart(2, '0') }}
+                </SelectItem>
+              </SelectContent>
+            </Select>
+          </template>
+        </div>
       </SettingRow>
       <RangeSetting v-if="clock.current.value === 'cycle'" :label="t('settings.sky.period')"
         :min="period.min" :max="period.max" :default-value="period.initial" :unit="t('settings.sky.minute')"

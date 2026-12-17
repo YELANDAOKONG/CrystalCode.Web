@@ -696,6 +696,8 @@ export const en = {
   'settings.sky.clock.random': 'Random on reload',
   'settings.sky.clock.local': 'Local time',
   'settings.sky.clock.cycle': 'Day and night cycle',
+  'settings.sky.hour': 'Hour',
+  'settings.sky.minuteOfHour': 'Minute',
   'settings.sky.time': 'Start time',
   'settings.sky.period': 'Full day length',
   'settings.sky.minute': ' min',

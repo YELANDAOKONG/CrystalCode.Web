@@ -7,6 +7,12 @@ void main() {
   vec3 rgb = sampleSky.rgb * 2.;
   vec2 delta = screenDelta(coord);
   float r = length(delta);
+  // Move the disc independently of the cached cloud volume. The same
+  // masked light is reflected by the water pass on this frame.
+  float glow = exp(-r * 22.) + .31 * exp(-r * (6. - 4. * haze));
+  float transmission = rain > 0. ? .73 - rain * .54 : 1.;
+  float disc = 1. - smoothstep(.031,.036,r);
+  rgb += radiance * sampleSky.a * transmission * (halo * glow + 2. * disc);
   // The mask stores open sky. Integrate towards the source in screen
   // space, excluding the disc itself so gaps in the cloud cast rays.
   if (shafts > 0. && coord.y < source.y && r < 1.45) {

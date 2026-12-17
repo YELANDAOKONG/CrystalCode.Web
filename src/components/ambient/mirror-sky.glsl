@@ -112,8 +112,6 @@ void main() {
   sky = mix(sky, mix(vec3(1.,.55,.27),vec3(.52,.29,.62),smoothstep(0.,.65,p.y)),
     dusk * exp(-p.y * 1.35));
   float radiusToLight = length(screenDelta(coord));
-  float glow = exp(-radiusToLight * 22.) + .31 * exp(-radiusToLight * (6. - 4. * haze));
-  sky += radiance * (halo * glow + 2. * (1. - smoothstep(.031,.036,radiusToLight)));
   if(day < 1.) {
     vec2 grid = p * 92.;
     float star = noise3(vec3(floor(grid) + .5, 5.5));
