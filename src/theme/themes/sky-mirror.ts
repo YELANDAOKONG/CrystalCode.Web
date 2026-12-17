@@ -72,16 +72,17 @@ const sliders = {
   waves: range('sky-mirror-waves', 70, 0, 150),
 }
 
+const SEED_SPACE = 1_000_000_000_000
 function roll() {
-  return 100000 + Math.floor(Math.random() * 900000)
+  return Math.floor(Math.random() * SEED_SPACE)
 }
 
 // The random choice belongs to a page load, never to a renderer or resize.
-const saved = Number(loadPreference('sky-mirror-seed'))
-const seed = ref(!shuffle.value && Number.isInteger(saved) && saved >= 100000 && saved <= 999999 ? saved : roll())
+const saved = loadPreference('sky-mirror-seed')
+const seed = ref(!shuffle.value && saved && /^\d{1,12}$/.test(saved) ? Number(saved) : roll())
 
 function setSeed(next: number) {
-  if (!Number.isInteger(next) || next < 100000 || next > 999999) return
+  if (!Number.isInteger(next) || next < 0 || next >= SEED_SPACE) return
   seed.value = next
   if (!shuffle.value) savePreference('sky-mirror-seed', String(next))
 }
@@ -93,7 +94,7 @@ function setShuffle(next: boolean) {
 
 function reroll() {
   const next = roll()
-  setSeed(next === seed.value ? (next === 999999 ? 100000 : next + 1) : next)
+  setSeed(next === seed.value ? (next + 1) % SEED_SPACE : next)
 }
 
 export function useSkyMirror() {

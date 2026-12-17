@@ -680,7 +680,7 @@ export const en = {
   'settings.sky.shuffle': 'New scene on reload',
   'settings.sky.shuffle.help': 'Turn this off to keep the current scene.',
   'settings.sky.seed': 'Scene number',
-  'settings.sky.seed.help': 'Turn off shuffle to enter a number from 100000 to 999999.',
+  'settings.sky.seed.help': 'Turn off shuffle to enter a scene number of up to 12 digits.',
   'settings.sky.reroll': 'Shuffle',
   'settings.sky.variation': 'Variation',
   'settings.sky.variation.help': 'Higher values let clouds shift farther and change shape more between scenes.',

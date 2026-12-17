@@ -3,7 +3,10 @@ varying vec2 coord;
 uniform highp sampler3D field;
 uniform float seconds;
 uniform float span;
-uniform vec3 cloudShift;
+uniform vec4 cells[MAX_CELLS];
+uniform float squash[MAX_CELLS];
+uniform int cellCount;
+uniform float islandShift;
 uniform vec3 offset;
 uniform float coverage;
 uniform float wind;
@@ -25,16 +28,12 @@ float puff(vec3 p, vec3 center, float radius, float squash) {
 float density(vec3 p, bool detail) {
   float time = seconds * wind;
   p.x -= (.06 + .09 * p.y) * sin(time * .041);
-  float d = puff(p, vec3(-.58 + .109*cloudShift.z,.646 + .092*cloudShift.y,-.06), .185, .91);
-  d = max(d, puff(p, vec3(-.72,.46 + .064*cloudShift.y,.01), .255, 1.));
-  d = max(d, puff(p, vec3(-.395,.47 - .084*cloudShift.z,.04), .226, 1.22));
-  d = max(d, puff(p, vec3(-.39,.318,.22), .21, 1.43));
-  d = max(d, puff(p, vec3(-.9,.33,.045), .38, 2.46));
-  d = max(d, puff(p, vec3(-1.39,.28,-.09), .48, 3.68));
-  d = max(d, puff(p, vec3(-.045,.285,-.055), .305, 1.88));
-  d = max(d, puff(p, vec3(.34,.235,.04), .16, 1.94));
-  d = max(d, puff(p, vec3(1.18 + .18*cloudShift.y,.29,-.09), .43, 2.42));
-  d = max(d, puff(p, vec3(1.42 + .21*cloudShift.y,.456 + .13*cloudShift.z,-.15), .214, 1.));
+  float d = -1.;
+  for (int i = 0; i < cellCount; i++) {
+    vec4 cell = cells[i];
+    if (abs(cell.x - p.x) > cell.w + .38) continue;
+    d = max(d, puff(p, cell.xyz, cell.w, squash[i]));
+  }
   d += (coverage - .5) * .28;
   if (d < -.19) return d;
   vec3 q = p * 8. + vec3(16.1, 35., 2.8) + offset;
@@ -90,8 +89,7 @@ float hill(float x, float seed) {
 }
 
 void main() {
-  float anchor = .40 + .34 * cloudShift.x;
-  vec2 p = vec2((coord.x - anchor) * span - .58, coord.y);
+  vec2 p = vec2((coord.x - .5) * span, coord.y);
   vec3 high = night ? vec3(.014,.034,.164) : vec3(.044,.19,.665);
   vec3 low = night ? vec3(.34,.275,.61) : vec3(.31,.636,.994);
   vec3 sky = mix(low, high, pow(p.y,.74));
@@ -113,7 +111,7 @@ void main() {
 
   // Lower ridges recede into the fine scattering layer over the sea.
   if(islands && p.y < .16) {
-    float x = (coord.x - .35 + cloudShift.y * .12) * max(span,2.);
+    float x = (coord.x - .35 + islandShift) * max(span,2.);
     float farHill = .035 + hill(x*4.,12.+offset.z) + .049*exp(-8.*pow(abs(x-.87),2.));
     float nearHill = -.026 + hill(x*4.8,33.+offset.x) + .116 * exp(-5.*x*x)
       + .066 * exp(-17.*pow(abs(x-1.43),2.));

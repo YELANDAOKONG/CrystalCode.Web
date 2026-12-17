@@ -681,7 +681,7 @@ export const zhTw: Record<MessageKey, string> = {
   'settings.sky.shuffle': '每次重新整理時隨機產生',
   'settings.sky.shuffle.help': '關閉後會保留目前的場景。',
   'settings.sky.seed': '場景編號',
-  'settings.sky.seed.help': '關閉隨機產生後，可輸入 100000 至 999999 的編號。',
+  'settings.sky.seed.help': '關閉隨機產生後，可輸入最多 12 位數字。',
   'settings.sky.reroll': '換一幅',
   'settings.sky.variation': '隨機幅度',
   'settings.sky.variation.help': '數值越高，不同場景的雲團位置和形狀差異越大。',

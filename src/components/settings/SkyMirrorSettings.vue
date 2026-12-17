@@ -26,7 +26,7 @@ const draft = ref(String(seed.value))
 watch(seed, (value) => { draft.value = String(value) })
 
 function commit() {
-  if (/^[1-9]\d{5}$/.test(draft.value)) setSeed(Number(draft.value))
+  if (/^\d{1,12}$/.test(draft.value)) setSeed(Number(draft.value))
   draft.value = String(seed.value)
 }
 </script>
@@ -62,8 +62,8 @@ function commit() {
         <div class="min-w-0 flex-1">
           <label for="sky-seed" class="text-sm font-medium">{{ t('settings.sky.seed') }}</label>
           <p class="text-muted-foreground mt-0.5 text-xs leading-snug">{{ t('settings.sky.seed.help') }}</p>
-          <div class="mt-2 flex max-w-56 items-center gap-2">
-            <Input id="sky-seed" v-model="draft" class="min-w-0 font-mono" inputmode="numeric" maxlength="6" :readonly="shuffle" @blur="commit" @keydown.enter.prevent="commit" />
+          <div class="mt-2 flex max-w-72 flex-wrap items-center gap-2">
+            <Input id="sky-seed" v-model="draft" class="min-w-0 flex-1 basis-36 font-mono" inputmode="numeric" maxlength="12" :readonly="shuffle" @blur="commit" @keydown.enter.prevent="commit" />
             <Button type="button" variant="outline" @click="reroll">{{ t('settings.sky.reroll') }}</Button>
           </div>
         </div>

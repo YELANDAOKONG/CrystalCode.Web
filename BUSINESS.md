@@ -357,11 +357,12 @@ Interface:
 - Sky Mirror is a separate combination theme with ice-blue surfaces by day,
   indigo at night and a cloud over water in the header and browser tab.
   Its summer clouds and low islands reflect in a rippling sea. Animation
-  pauses when hidden and respects reduced motion. Each page load picks a new six-digit scene
+  pauses when hidden and respects reduced motion. Each page load picks a new scene
   number by default. Shuffle draws a new scene immediately. Disabling
   randomization saves the current number and allows entry of a number from
-  100000 to 999999. The number determines the composition, not the animation
-  time. Changing mode, resizing or switching themes preserves that number.
+  0 to 999999999999. The number controls cloud bank count, spacing, height,
+  width and tilt. Zero variation keeps the same layout for every number.
+  Changing mode, resizing or switching themes preserves that number.
   Variation, cloud cover, wind speed, ripple strength and distant islands
   have independent browser settings. The theme tab previews the active
   scene. Its own panel opacity and blur default to 58% and 1 px.

@@ -110,8 +110,8 @@ Appearance selects Bay Line, Coast and Sky Mirror through the same priority rule
 Only while selected and visible as the background, App mounts ThemeScene
 behind the interface. Its canvas caches static scenery and respects the shared
 background blur, page visibility and reduced motion preferences.
-Sky Mirror lazily loads the bundled Three.js renderer for WebGL 2. The
-sky pass samples a generated 3D noise field for cloud density and shadows.
+Sky Mirror lazily loads the bundled Three.js renderer for WebGL 2. Both rendering paths use the same seeded cloud cells.
+The sky pass samples a generated 3D noise field for cloud density and shadows.
 The water pass samples the same sky target through local wave distortions.
 The settings preview copies the active frame before compositing. When
 WebGL 2 is unavailable or lost, a fresh Canvas 2D surface uses procedural

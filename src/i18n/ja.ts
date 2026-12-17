@@ -681,7 +681,7 @@ export const ja: Record<MessageKey, string> = {
   'settings.sky.shuffle': '再読み込みのたびに景色を変える',
   'settings.sky.shuffle.help': 'オフにすると今の景色を保存します。',
   'settings.sky.seed': '風景番号',
-  'settings.sky.seed.help': '自動変更をオフにすると、100000 から 999999 までの番号を入力できます。',
+  'settings.sky.seed.help': '自動変更をオフにすると、最大12桁の番号を入力できます。',
   'settings.sky.reroll': '別の景色',
   'settings.sky.variation': '変化の幅',
   'settings.sky.variation.help': '値を上げると、景色ごとに雲の位置や形が大きく変わります。',

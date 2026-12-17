@@ -681,7 +681,7 @@ export const zhCn: Record<MessageKey, string> = {
   'settings.sky.shuffle': '每次刷新随机生成',
   'settings.sky.shuffle.help': '关闭后会保留当前场景。',
   'settings.sky.seed': '场景编号',
-  'settings.sky.seed.help': '关闭随机生成后，可输入 100000 至 999999 的编号。',
+  'settings.sky.seed.help': '关闭随机生成后，可输入最多 12 位数字。',
   'settings.sky.reroll': '换一幅',
   'settings.sky.variation': '随机幅度',
   'settings.sky.variation.help': '数值越高，不同场景的云团位置和形状差异越大。',

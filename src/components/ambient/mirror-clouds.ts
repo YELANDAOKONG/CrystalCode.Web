@@ -1,3 +1,4 @@
+import { cloudLayout } from './mirror-layout'
 import type { MirrorOptions } from '@/theme/themes/sky-mirror'
 
 // An evolving density field, sampled more slowly than the ripples.
@@ -11,9 +12,9 @@ export function createClouds(width: number, horizon: number, night: boolean, opt
   const image = c.createImageData(w, h)
   const pixels = image.data
   const density = new Float32Array(w * h)
-  const { variation, coverage } = options
-  let seed = 79 + Math.round(options.seed * variation)
-  const anchor = .4 + .34 * variation * ((options.seed * 48271 % 2147483647) / 1073741824 - 1)
+  const { coverage } = options
+  const { cells, span, offset } = cloudLayout(options, width / horizon)
+  let seed = 79
   const noise = Float32Array.from({ length: 256 * 256 }, () => {
     seed = seed * 16807 % 2147483647
     return seed / 1073741824 - 1
@@ -55,22 +56,43 @@ export function createClouds(width: number, horizon: number, night: boolean, opt
     return density[Math.max(0, y - step) * w + Math.min(w - 1, x + step)]!
   }
 
-  const span = Math.max(w, h * 2.1)
+  // Project the same cells as the GPU pass. Reuse the projection between
+  // frames, sampling it with the wind displacement before adding turbulence.
+  const margin = Math.ceil(.17 * w / span)
+  const stride = w + 2 * margin
+  const projected = new Float32Array(stride * h).fill(-1)
+  for (const cell of cells) {
+    const reach = cell.radius + .4
+    const left = Math.max(0, Math.floor((.5 + (cell.x - reach) / span) * w + margin))
+    const right = Math.min(stride, Math.ceil((.5 + (cell.x + reach) / span) * w + margin))
+    for (let y = 0; y < h; y++) {
+      const dy = (1 - y / h - cell.y) * cell.squash
+      if (Math.abs(dy) > reach) continue
+      for (let x = left; x < right; x++) {
+        const dx = ((x - margin) / w - .5) * span - cell.x
+        const i = y * stride + x
+        projected[i] = Math.max(projected[i]!, cell.radius - Math.sqrt(dx * dx + dy * dy))
+      }
+    }
+  }
   const near = Math.max(1, Math.round(h * .012))
   let last = -1
   return (time: number) => {
     if (!coverage || time - last < .16) return canvas
     last = time
-    for (let x = 0; x < w; x++) {
-      const u = (x - w * anchor) / span - Math.sin(time * .04) * .035
-      const peak = .49 * Math.exp(-((u * 5) ** 2)) + .21 * Math.exp(-(((u - .46) * 7) ** 2))
-      for (let y = 0; y < h; y++) {
-        const v = y / h
-        let value = Math.min(v - .68 + peak, (.86 - v) * 4, .13)
-        value += (coverage - .5) * .26
+    const wind = Math.sin(time * .041)
+    for (let y = 0; y < h; y++) {
+      const v = y / h
+      const shift = wind * (.15 - .09 * v) * w / span
+      const start = margin + y * stride - shift
+      const index = Math.floor(start)
+      const blend = start - index
+      for (let x = 0; x < w; x++) {
+        const d = projected[index + x]! * (1 - blend) + projected[index + x + 1]! * blend
+        let value = Math.min(d + (coverage - .5) * .28, (.88 - v) * 2, .13)
         if (value > -.25) {
-          let px = (x - w * anchor) / h * 5.5 - .44 * Math.sin(time * .04) + 43
-          let py = v * 5.5 + 25
+          let px = (x - shift) / h * 5.5 + 43 + offset[0]
+          let py = v * 5.5 + 25 + offset[1]
           let strength = .145
           for (let octave = 0; octave < 7; octave++) {
             const n = sample(px - time * .063, py + time * .029 * (octave + 1))

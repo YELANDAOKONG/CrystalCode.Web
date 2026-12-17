@@ -1,3 +1,4 @@
+import { cloudLayout, MAX_CELLS } from './mirror-layout'
 import type { MirrorOptions } from '@/theme/themes/sky-mirror'
 import {
   Camera, Vector3, Data3DTexture, LinearFilter, Mesh, PlaneGeometry, RedFormat,
@@ -41,7 +42,10 @@ export function createMirrorRenderer(canvas: HTMLCanvasElement, onFailure: () =>
   const uniforms = {
     seconds: { value: 0 },
     span: { value: 0 },
-    cloudShift: { value: new Vector3() },
+    cells: { value: new Float32Array(MAX_CELLS * 4) },
+    squash: { value: new Float32Array(MAX_CELLS) },
+    cellCount: { value: 0 },
+    islandShift: { value: 0 },
     offset: { value: new Vector3() },
     coverage: { value: .5 },
     islands: { value: true },
@@ -50,7 +54,7 @@ export function createMirrorRenderer(canvas: HTMLCanvasElement, onFailure: () =>
     field: { value: field },
     night: { value: false },
   }
-  const air = new ShaderMaterial({ uniforms, vertexShader, fragmentShader: skyShader })
+  const air = new ShaderMaterial({ defines: { MAX_CELLS }, uniforms, vertexShader, fragmentShader: skyShader })
   const sea = new ShaderMaterial({
     uniforms: { ...uniforms, sky: { value: sky.texture } },
     vertexShader, fragmentShader: waterShader,
@@ -61,15 +65,16 @@ export function createMirrorRenderer(canvas: HTMLCanvasElement, onFailure: () =>
   return {
     configure(width: number, height: number, night: boolean, options: MirrorOptions) {
       if (canvas.width !== width || canvas.height !== height) renderer.setSize(width, height, false)
-      const { seed, variation, coverage, islands, wind, waves } = options
-      let state = seed
-      const random = () => {
-        state = state * 48271 % 2147483647
-        return (state / 1073741824 - 1) * variation
-      }
-      // Independent shifts for the main tower, its height and the leeward bank.
-      uniforms.cloudShift.value.set(random(), random(), random())
-      uniforms.offset.value.set(random() * 24, random() * 24, random() * 24)
+      const { coverage, islands, wind, waves } = options
+      const bank = cloudLayout(options, width / (height * .55))
+      uniforms.span.value = bank.span
+      uniforms.offset.value.set(...bank.offset)
+      uniforms.islandShift.value = bank.islandShift
+      uniforms.cellCount.value = bank.cells.length
+      bank.cells.forEach(({ x, y, z, radius, squash }, i) => {
+        uniforms.cells.value.set([x, y, z, radius], i * 4)
+        uniforms.squash.value[i] = squash
+      })
       uniforms.coverage.value = coverage
       uniforms.islands.value = islands
       uniforms.wind.value = wind
@@ -77,7 +82,6 @@ export function createMirrorRenderer(canvas: HTMLCanvasElement, onFailure: () =>
       // The volumetric pass changes slowly and is softened by the panel blur.
       const scale = Math.min(1, Math.sqrt(240000 / (width * height * .55)))
       sky.setSize(Math.ceil(width * scale), Math.ceil(height * .55 * scale))
-      uniforms.span.value = Math.min(3.8, Math.max(1.32, width / (height * .55)))
       uniforms.night.value = night
       lastSky = -1
     },
