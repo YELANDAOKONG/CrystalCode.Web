@@ -74,6 +74,28 @@ const sliders = {
   waves: range('sky-mirror-waves', 70, 0, 150),
 }
 
+const clock = choice('sky-mirror-clock', ['theme', 'fixed', 'random', 'local', 'cycle'] as const, 'theme')
+const minutes = range('sky-mirror-minutes', 840, 0, 1439)
+const period = range('sky-mirror-period', 20, 1, 120)
+const randomMinute = Math.floor(Math.random() * 1440)
+const lighting = {
+  elevation: range('sky-mirror-elevation', 82, 0, 100),
+  position: range('sky-mirror-position', 50, 0, 100),
+  sunlight: range('sky-mirror-sunlight', 100, 0, 200),
+  moonlight: range('sky-mirror-moonlight', 80, 0, 200),
+  stars: range('sky-mirror-stars', 75, 0, 150),
+  halo: range('sky-mirror-halo', 65, 0, 150),
+  haze: range('sky-mirror-haze', 40, 0, 100),
+  scattering: range('sky-mirror-scattering', 65, 0, 100),
+  rim: range('sky-mirror-rim', 65, 0, 150),
+  shafts: range('sky-mirror-shafts', 55, 0, 150),
+  shadow: range('sky-mirror-shadow', 45, 0, 100),
+  glint: range('sky-mirror-glint', 80, 0, 150),
+  rainLight: range('sky-mirror-rain-light', 60, 0, 150),
+  flare: range('sky-mirror-flare', 0, 0, 100),
+  tone: range('sky-mirror-tone', 55, 0, 100),
+}
+
 const SEED_SPACE = 1_000_000_000_000
 function roll() {
   return Math.floor(Math.random() * SEED_SPACE)
@@ -101,6 +123,7 @@ function reroll() {
 
 export function useSkyMirror() {
   return {
+    clock, minutes, period, lighting,
     artwork, artworkFirst, islands, rain, intensity, sliders, seed, shuffle, setShuffle, setSeed, reroll,
     font, spinner, spinnerStyle, particles, shower, shape, placement, driftSettings, showerSettings,
   }
@@ -109,6 +132,11 @@ export function useSkyMirror() {
 export function mirrorOptions() {
   const coverage = sliders.coverage.current.value / 100
   return {
+    clock: clock.current.value,
+    minutes: clock.current.value === 'random' ? randomMinute : minutes.current.value,
+    period: period.current.value,
+    light: Object.fromEntries(Object.entries(lighting).map(([key, slider]) =>
+      [key, slider.current.value / 100])) as Record<keyof typeof lighting, number>,
     seed: seed.value,
     rain: rain.value ? intensity.current.value / 100 : 0,
     islands: islands.value,

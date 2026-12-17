@@ -23,6 +23,8 @@ const size = ref({ width: 0, height: 0 })
 let observer: ResizeObserver | undefined
 const traffic = createBayTraffic()
 let seconds = 0
+let cycleStart = 0
+let cycleKey = ''
 let currentSeed: number | undefined
 
 function useFallback() {
@@ -66,8 +68,17 @@ watchEffect((cleanup) => {
   const source = canvas.value
   const options = props.scene === 'mirror' ? mirrorOptions() : null
   if (options && options.seed !== currentSeed) {
+    cycleStart = 0
     seconds = 0
     currentSeed = options.seed
+  }
+  if (options) {
+    const key = [options.clock, options.minutes, options.period].join('/')
+    if (key !== cycleKey) {
+      cycleKey = key
+      cycleStart = seconds
+    }
+    if (options.clock === 'cycle') options.minutes -= cycleStart * 24 / (60 * options.period)
   }
   if (options && !fallback.value) {
     if (!gpu.value) return

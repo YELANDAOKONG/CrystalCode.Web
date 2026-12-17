@@ -108,10 +108,10 @@ const slots: Record<BackgroundSlot, Ref<BackgroundSettings>> = {
 }
 // Object URLs for the stored files. They exist only while the page is open.
 const fileUrls = reactive<Record<BackgroundSlot, string>>({ shared: '', light: '', dark: '' })
-const sharedOpacity = ref(readNumber('acrylic-opacity', DEFAULT_PANEL_OPACITY, 50, 95))
-const prideArtworkOpacity = ref(readNumber('pride-artwork-opacity', PRIDE_ARTWORK_PANEL_OPACITY, 50, 95))
-const inkArtworkOpacity = ref(readNumber('ink-artwork-opacity', INK_ARTWORK_PANEL_OPACITY, 50, 95))
-const lavenderArtworkOpacity = ref(readNumber('lavender-artwork-opacity', LAVENDER_ARTWORK_PANEL_OPACITY, 50, 95))
+const sharedOpacity = ref(readNumber('acrylic-opacity', DEFAULT_PANEL_OPACITY, 0, 95))
+const prideArtworkOpacity = ref(readNumber('pride-artwork-opacity', PRIDE_ARTWORK_PANEL_OPACITY, 0, 95))
+const inkArtworkOpacity = ref(readNumber('ink-artwork-opacity', INK_ARTWORK_PANEL_OPACITY, 0, 95))
+const lavenderArtworkOpacity = ref(readNumber('lavender-artwork-opacity', LAVENDER_ARTWORK_PANEL_OPACITY, 0, 95))
 const sharedPanelBlur = ref(readNumber('acrylic-blur', DEFAULT_PANEL_BLUR, 0, 32))
 const sakuraArtworkBlur = ref(readNumber('sakura-artwork-blur', SAKURA_ARTWORK_PANEL_BLUR, 0, 32))
 const prideArtworkBlur = ref(readNumber('pride-artwork-blur', PRIDE_ARTWORK_PANEL_BLUR, 0, 32))
@@ -131,7 +131,7 @@ const sakura = useSakura()
 const pride = usePride()
 const ink = useInk()
 const skyMirror = useSkyMirror()
-const skyOpacity = ref(readNumber('sky-mirror-opacity', 58, 50, 95))
+const skyOpacity = ref(readNumber('sky-mirror-opacity', 58, 0, 95))
 const skyBlur = ref(readNumber('sky-mirror-blur', 1, 0, 32))
 const lavender = useLavender()
 const themeArtwork = computed(() => {
@@ -287,7 +287,7 @@ export function useAppearance() {
       savePreference('background-separate', value ? 'on' : 'off')
     },
     setOpacity(value: number) {
-      const next = Math.min(95, Math.max(50, value))
+      const next = Math.min(95, Math.max(0, value))
       const { setting, key } = opacityPreference.value
       setting.value = next
       savePreference(key, String(next))

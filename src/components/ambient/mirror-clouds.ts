@@ -3,7 +3,7 @@ import type { MirrorOptions } from '@/theme/themes/sky-mirror'
 
 // An evolving density field, sampled more slowly than the ripples.
 // The upper bound keeps work independent of the display's pixel density.
-export function createClouds(width: number, horizon: number, night: boolean, options: MirrorOptions) {
+export function createClouds(width: number, horizon: number, options: MirrorOptions) {
   const scale = Math.min(1, Math.sqrt(210000 / (width * horizon)))
   const canvas = document.createElement('canvas')
   const w = canvas.width = Math.max(1, Math.round(width * scale))
@@ -41,19 +41,19 @@ export function createClouds(width: number, horizon: number, night: boolean, opt
   ramp.height = 1
   const brush = ramp.getContext('2d')!
   const colors = brush.createLinearGradient(0, 0, 256, 0)
-  colors.addColorStop(0, night ? '#192058' : '#425bc6')
-  colors.addColorStop(.25, night ? '#333777' : '#738ee0')
-  colors.addColorStop(.55, night ? '#665ea5' : '#bccff6')
-  colors.addColorStop(.84, night ? '#b6acdf' : '#fff0f3')
-  colors.addColorStop(1, night ? '#dfd6f7' : '#fffffa')
+  colors.addColorStop(0, '#425bc6')
+  colors.addColorStop(.25, '#738ee0')
+  colors.addColorStop(.55, '#bccff6')
+  colors.addColorStop(.84, '#fff0f3')
+  colors.addColorStop(1, '#fffffa')
   brush.fillStyle = colors
   brush.fillRect(0, 0, 256, 1)
   const palette = brush.getImageData(0, 0, 256, 1).data
 
   // Sample toward the light at several scales for broad shadows and
   // bright, scalloped edges. No frame or cloud silhouette is pre-rendered.
-  function shade(x: number, y: number, step: number) {
-    return density[Math.max(0, y - step) * w + Math.min(w - 1, x + step)]!
+  function shade(x: number, y: number, step: number, direction: number) {
+    return density[Math.max(0, y - step) * w + Math.max(0, Math.min(w - 1, x + direction * step))]!
   }
 
   // Project the same cells as the GPU pass. Reuse the projection between
@@ -77,9 +77,10 @@ export function createClouds(width: number, horizon: number, night: boolean, opt
   }
   const near = Math.max(1, Math.round(h * .012))
   let last = -1
-  return (time: number) => {
-    if (!coverage || time - last < .16) return canvas
-    last = time
+  function update(seconds: number, lightX: number) {
+    if (!coverage || seconds - last < .16) return
+    last = seconds
+    const time = seconds * options.wind
     const wind = Math.sin(time * .041)
     for (let y = 0; y < h; y++) {
       const v = y / h
@@ -112,8 +113,9 @@ export function createClouds(width: number, horizon: number, night: boolean, opt
         const d = density[i]!
         pixels[i * 4 + 3] = (d + .004) * 12500
         if (d < -.004) continue
-        const light = .61 + 4 * (d - Math.max(-.012, shade(x, y, near)))
-          + 2 * (d - Math.max(-.02, shade(x, y, near * 4))) - 1.1 * Math.max(0, shade(x, y, near * 12))
+        const direction = x < lightX * w ? 1 : -1
+        const light = .54 + options.light.scattering * .11 + 4 * (d - Math.max(-.012, shade(x, y, near, direction)))
+          + 2 * (d - Math.max(-.02, shade(x, y, near * 4, direction))) - 1.1 * Math.max(0, shade(x, y, near * 12, direction))
           + (.56 - y / h) * .39
         const key = 4 * Math.min(255, Math.max(0, Math.round(255 * light)))
         pixels[4 * i] = palette[key]!
@@ -122,6 +124,12 @@ export function createClouds(width: number, horizon: number, night: boolean, opt
       }
     }
     c.putImageData(image, 0, 0)
-    return canvas
+  }
+  return {
+    canvas, update,
+    visibility(x: number, y: number) {
+      if (x < 0 || x >= 1 || y < 0 || y >= 1) return 0
+      return 1 - pixels[(Math.floor(y * h) * w + Math.floor(x * w)) * 4 + 3]! / 255
+    },
   }
 }

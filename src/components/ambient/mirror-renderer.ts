@@ -1,9 +1,12 @@
 import { cloudLayout, MAX_CELLS } from './mirror-layout'
 import type { MirrorOptions } from '@/theme/themes/sky-mirror'
 import {
-  Camera, Vector3, Data3DTexture, LinearFilter, Mesh, PlaneGeometry, RedFormat,
+  Camera, Vector2, Vector3, Data3DTexture, LinearFilter, Mesh, PlaneGeometry, RedFormat,
   RepeatWrapping, ShaderMaterial, WebGLRenderer, WebGLRenderTarget,
 } from 'three'
+import { lightingAt } from './mirror-light'
+import common from './mirror-light.glsl?raw'
+import atmosphere from './mirror-air.glsl?raw'
 import skyShader from './mirror-sky.glsl?raw'
 import waterShader from './mirror-water.glsl?raw'
 
@@ -39,7 +42,22 @@ export function createMirrorRenderer(canvas: HTMLCanvasElement, onFailure: () =>
   const plane = new PlaneGeometry(2, 2)
   const field = turbulence()
   const sky = new WebGLRenderTarget(1, 1, { depthBuffer: false })
+  const rawSky = new WebGLRenderTarget(1, 1, { depthBuffer: false })
+  let options: MirrorOptions
+  let dark = false
+  const lighting = {
+    halo: { value: 0 }, haze: { value: 0 }, scattering: { value: 0 },
+    rim: { value: 0 }, shafts: { value: 0 }, shadow: { value: 0 },
+    glint: { value: 0 }, rainLight: { value: 0 }, flare: { value: 0 },
+    tone: { value: 0 }, stars: { value: 0 },
+  }
   const uniforms = {
+    source: { value: new Vector2() },
+    radiance: { value: new Vector3() },
+    aspect: { value: 1 },
+    day: { value: 1 },
+    dusk: { value: 0 },
+    ...lighting,
     seconds: { value: 0 },
     span: { value: 0 },
     cells: { value: new Float32Array(MAX_CELLS * 4) },
@@ -54,18 +72,27 @@ export function createMirrorRenderer(canvas: HTMLCanvasElement, onFailure: () =>
     stormX: { value: 0 },
     wind: { value: 1 },
     field: { value: field },
-    night: { value: false },
   }
-  const air = new ShaderMaterial({ defines: { MAX_CELLS }, uniforms, vertexShader, fragmentShader: skyShader })
+  const air = new ShaderMaterial({ defines: { MAX_CELLS }, uniforms, vertexShader, fragmentShader: common + skyShader })
+  const composite = new ShaderMaterial({
+    uniforms: { ...uniforms, rawSky: { value: rawSky.texture } },
+    vertexShader, fragmentShader: common + atmosphere,
+  })
   const sea = new ShaderMaterial({
     uniforms: { ...uniforms, sky: { value: sky.texture } },
-    vertexShader, fragmentShader: waterShader,
+    vertexShader, fragmentShader: common + waterShader,
   })
   const quad = new Mesh(plane, air)
   quad.frustumCulled = false
   let lastSky = -1
   return {
-    configure(width: number, height: number, night: boolean, options: MirrorOptions) {
+    configure(width: number, height: number, night: boolean, settings: MirrorOptions) {
+      options = settings
+      dark = night
+      uniforms.aspect.value = width / (height * .55)
+      for (const key of Object.keys(lighting) as (keyof typeof lighting)[]) {
+        lighting[key].value = options.light[key]
+      }
       if (canvas.width !== width || canvas.height !== height) renderer.setSize(width, height, false)
       const { coverage, islands, wind, waves } = options
       const bank = cloudLayout(options, width / (height * .55))
@@ -86,15 +113,26 @@ export function createMirrorRenderer(canvas: HTMLCanvasElement, onFailure: () =>
       // The volumetric pass changes slowly and is softened by the panel blur.
       const scale = Math.min(1, Math.sqrt(240000 / (width * height * .55)))
       sky.setSize(Math.ceil(width * scale), Math.ceil(height * .55 * scale))
-      uniforms.night.value = night
+      rawSky.setSize(sky.width, sky.height)
       lastSky = -1
     },
     draw(seconds: number) {
       uniforms.seconds.value = seconds
       if (seconds - lastSky >= .16) {
         lastSky = seconds
-        renderer.setRenderTarget(sky)
+        const { x, y, day, dusk, moon, power } = lightingAt(options, dark, seconds)
+        uniforms.source.value.set(x, y)
+        uniforms.day.value = day
+        uniforms.dusk.value = dusk
+        const tint = uniforms.radiance.value
+        if (moon) tint.set(.69, .81, 1)
+        else tint.set(1, .97 - dusk * .4, .91 - dusk * .64)
+        tint.multiplyScalar(power)
+        renderer.setRenderTarget(rawSky)
         quad.material = air
+        renderer.render(quad, camera)
+        renderer.setRenderTarget(sky)
+        quad.material = composite
         renderer.render(quad, camera)
         renderer.setRenderTarget(null)
       }
@@ -102,6 +140,8 @@ export function createMirrorRenderer(canvas: HTMLCanvasElement, onFailure: () =>
       renderer.render(quad, camera)
     },
     dispose() {
+      rawSky.dispose()
+      composite.dispose()
       sky.dispose()
       air.dispose()
       sea.dispose()

@@ -218,9 +218,8 @@ Interface:
   from a local file or an HTTP or HTTPS URL. The operator can use one shared
   image or one each for light and dark, with a blur amount per image. A show switch hides the background without deleting the
   saved images. There is no acrylic switch: while an image is set, the
-  panels are translucent over it and panel opacity and panel blur sliders
-  appear; with no
-  image they are opaque. An image beside opaque panels looks broken, so that
+  panel opacity can range from 0% to 95%, with a separate panel blur slider.
+  Without a background, panels are opaque. An image beside opaque panels looks broken, so that
   state does not exist. Popups stay opaque. A background URL is the one place
   the browser contacts a host the operator did not name as a server. Built-in
   palettes: Crystal (default), Ocean, Forest, and Graphite.
@@ -366,6 +365,13 @@ Interface:
   Variation, cloud cover, wind speed, ripple strength and distant islands
   have independent browser settings. The theme tab previews the active
   scene. Its own panel opacity and blur default to 58% and 1 px.
+  Scene time follows the interface by default (14:00 or 02:00). Alternatives
+  are fixed time, random time per reload, local time or a 1–120 minute cycle
+  with a chosen start time. Sunrise and sunset are stylized at 06:00 and
+  18:00. The clock does not change interface colors. Browser controls cover
+  the shared solar and lunar arc, sun, moon and star brightness, halo, haze,
+  cloud scattering, rim light, shafts, cloud shadows on water, glitter,
+  rain illumination, lens flare and highlight compression. Lens flare defaults off.
   Optional rain develops the main bank into an anvil-topped cumulonimbus
   even at low cloud cover. Wind steers the drops. Rain intensity controls
   streak density, distant mist and water disturbance. Rain defaults off,

@@ -14,9 +14,15 @@ import SettingRow from './SettingRow.vue'
 import SettingsGroup from './SettingsGroup.vue'
 
 const {
+  clock, minutes, period, lighting,
   artwork, artworkFirst, islands, rain, intensity, sliders, seed, shuffle, setShuffle, setSeed, reroll,
   font, spinner, spinnerStyle, particles, shower, shape, placement, driftSettings, showerSettings,
 } = useSkyMirror()
+
+function setTime(value: string) {
+  if (!/^\d{2}:\d{2}$/.test(value)) return
+  minutes.set(Number(value.slice(0, 2)) * 60 + Number(value.slice(3)))
+}
 
 function preview(element: unknown) {
   mirrorPreview.value = element instanceof HTMLCanvasElement ? element : undefined
@@ -80,6 +86,25 @@ function commit() {
       <SettingRow :label="t('settings.sky.islands')" label-for="sky-islands">
         <div class="flex sm:justify-end"><Switch id="sky-islands" v-model="islands" /></div>
       </SettingRow>
+      <SettingRow :label="t('settings.sky.clock')" :help="t('settings.sky.clock.help')" label-for="sky-clock">
+        <ChoiceSelect id="sky-clock" :model-value="clock.current.value" @change="clock.set"
+          :options="clock.options.map(value => ({ value, label: t(`settings.sky.clock.${value}`), help: '' }))" />
+      </SettingRow>
+      <SettingRow v-if="clock.current.value === 'fixed' || clock.current.value === 'cycle'"
+        :label="t('settings.sky.time')" label-for="sky-time">
+        <Input id="sky-time" type="time" required
+          :model-value="new Date(minutes.current.value * 60000).toISOString().slice(11, 16)"
+          @update:model-value="value => setTime(String(value))" />
+      </SettingRow>
+      <RangeSetting v-if="clock.current.value === 'cycle'" :label="t('settings.sky.period')"
+        :min="period.min" :max="period.max" :default-value="period.initial" :unit="t('settings.sky.minute')"
+        :model-value="period.current.value" @update:model-value="period.set" />
+      <details class="py-3">
+        <summary class="cursor-pointer text-sm font-medium">{{ t('settings.sky.lighting') }}</summary>
+        <RangeSetting v-for="(slider, name) in lighting" :key="name" :label="t(`settings.sky.${name}`)"
+          :min="slider.min" :max="slider.max" :default-value="slider.initial" unit="%"
+          :model-value="slider.current.value" @update:model-value="slider.set" />
+      </details>
     </template>
   </SettingsGroup>
   <SettingsGroup :title="t('settings.sky.effects')" scope="browser">
