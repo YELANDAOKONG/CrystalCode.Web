@@ -18,7 +18,7 @@ import SettingsGroup from './SettingsGroup.vue'
 
 const {
   spatial, perspective, clock, minutes, period, cloudLight, lighting,
-  artwork, artworkFirst, islands, rain, intensity, sliders, seed, shuffle, setShuffle, setSeed, reroll,
+  artwork, artworkFirst, islands, evolve, rain, intensity, sliders, seed, shuffle, setShuffle, setSeed, reroll,
   font, spinner, spinnerStyle, particles, shower, shape, placement, driftSettings, showerSettings,
 } = useSkyMirror()
 
@@ -95,6 +95,9 @@ function commit() {
         :help="name === 'variation' ? t('settings.sky.variation.help') : undefined"
         :min="slider.min" :max="slider.max" :default-value="slider.initial" unit="%"
         :model-value="slider.current.value" @update:model-value="slider.set" />
+      <SettingRow :label="t('settings.sky.evolve')" :help="t('settings.sky.evolve.help')" label-for="sky-evolve">
+        <div class="flex sm:justify-end"><Switch id="sky-evolve" v-model="evolve" /></div>
+      </SettingRow>
       <SettingRow :label="t('settings.sky.rain')" :help="t('settings.sky.rain.help')" label-for="sky-rain">
         <div class="flex sm:justify-end"><Switch id="sky-rain" v-model="rain" /></div>
       </SettingRow>
@@ -130,7 +133,7 @@ function commit() {
       <RangeSetting v-if="clock.current.value === 'cycle'" :label="t('settings.sky.period')"
         :min="period.min" :max="period.max" :default-value="period.initial" :unit="t('settings.sky.minute')"
         :model-value="period.current.value" @update:model-value="period.set" />
-      <SettingRow v-if="clock.current.value === 'cycle'" :label="t('settings.sky.cloudLight')"
+      <SettingRow v-if="evolve || clock.current.value === 'cycle'" :label="t('settings.sky.cloudLight')"
         :help="t(`settings.sky.cloudLight.${cloudLight.current.value}.help`)" label-for="sky-cloud-light">
         <ChoiceSelect id="sky-cloud-light" :model-value="cloudLight.current.value" @change="cloudLight.set"
           :options="cloudLight.options.map(value => ({ value, label: t(`settings.sky.cloudLight.${value}`), help: '' }))" />

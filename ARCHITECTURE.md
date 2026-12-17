@@ -133,6 +133,11 @@ terrain grids. A mirrored camera renders the sky and terrain into a cached
 reflection target when lighting changes. The scene owns these resources
 only while the 3D setting is active. Both views share the sky, rain overlay,
 scene clock and preview. Canvas fallback always uses the classic view.
+For evolving clouds, ThemeScene accumulates wind time independently of
+the day cycle. Both renderers sample the same seeded stream of cloud banks.
+A bank changes generation only when dissolved. The distant rain shaft
+follows the main bank. The sky noise moves with the banks while the terrain
+seed stays fixed. The lighting cadence also applies outside a day cycle.
 Rain extends the seeded cloud cells without reseeding the underlying sky.
 Both renderers share a transparent rain canvas driven by the scene clock.
 Each streak and its impact ring use the same position and time. The settings

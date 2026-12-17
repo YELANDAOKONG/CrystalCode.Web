@@ -1,4 +1,4 @@
-import { cloudLayout, MAX_CELLS } from './mirror-layout'
+import { createCloudStream, MAX_CELLS } from './mirror-layout'
 import type { MirrorOptions } from '@/theme/themes/sky-mirror'
 import {
   Camera, Vector2, Vector3, Data3DTexture, LinearFilter, Mesh, PlaneGeometry, RedFormat,
@@ -47,6 +47,7 @@ export function createMirrorRenderer(canvas: HTMLCanvasElement, onFailure: () =>
   let ahead: WebGLRenderTarget | undefined
   let rawSky = new WebGLRenderTarget(1, 1, { depthBuffer: false })
   let options: MirrorOptions
+  let stream: ReturnType<typeof createCloudStream>
   let dark = false
   const lighting = {
     halo: { value: 0 }, haze: { value: 0 }, scattering: { value: 0 },
@@ -73,6 +74,9 @@ export function createMirrorRenderer(canvas: HTMLCanvasElement, onFailure: () =>
     waves: { value: 1 },
     rain: { value: 0 },
     stormX: { value: 0 },
+    stormStrength: { value: 1 },
+    cloudTime: { value: 0 },
+    advection: { value: 0 },
     wind: { value: 1 },
     field: { value: field },
   }
@@ -107,7 +111,27 @@ export function createMirrorRenderer(canvas: HTMLCanvasElement, onFailure: () =>
     tint.multiplyScalar(power)
   }
 
+  function setCells(bank: Pick<typeof stream.layout, 'cells'>) {
+    uniforms.cellCount.value = bank.cells.length
+    bank.cells.forEach(({ x, y, z, radius, squash }, i) => {
+      const offset = i * 4
+      uniforms.cells.value[offset] = x
+      uniforms.cells.value[offset + 1] = y
+      uniforms.cells.value[offset + 2] = z
+      uniforms.cells.value[offset + 3] = radius
+      uniforms.squash.value[i] = squash
+    })
+  }
+
   function renderClouds(target: WebGLRenderTarget, time: number, cycleSeconds: number) {
+    const cloudTime = time * options.wind + options.cloudTimeOffset
+    uniforms.cloudTime.value = cloudTime
+    if (options.evolve) {
+      const frame = stream.sample(cloudTime)
+      setCells(frame)
+      uniforms.stormX.value = frame.stormX
+      uniforms.stormStrength.value = frame.stormStrength
+    }
     uniforms.seconds.value = time
     setLight(cycleSeconds)
     renderer.setRenderTarget(target)
@@ -125,15 +149,14 @@ export function createMirrorRenderer(canvas: HTMLCanvasElement, onFailure: () =>
       }
       if (canvas.width !== width || canvas.height !== height) renderer.setSize(width, height, false)
       const { coverage, islands, wind, waves } = options
-      const bank = cloudLayout(options, width / (height * .55))
+      stream = createCloudStream(options, uniforms.aspect.value)
+      const bank = stream.layout
       uniforms.span.value = bank.span
       uniforms.offset.value.set(...bank.offset)
       uniforms.islandShift.value = bank.islandShift
-      uniforms.cellCount.value = bank.cells.length
-      bank.cells.forEach(({ x, y, z, radius, squash }, i) => {
-        uniforms.cells.value.set([x, y, z, radius], i * 4)
-        uniforms.squash.value[i] = squash
-      })
+      setCells(bank)
+      uniforms.advection.value = options.evolve ? stream.velocity : 0
+      uniforms.stormStrength.value = 1
       uniforms.rain.value = options.rain
       uniforms.stormX.value = bank.stormX
       uniforms.coverage.value = coverage
@@ -144,7 +167,7 @@ export function createMirrorRenderer(canvas: HTMLCanvasElement, onFailure: () =>
       const scale = Math.min(1, Math.sqrt(240000 / (width * height * .55)))
       sky.setSize(Math.ceil(width * scale), Math.ceil(height * .55 * scale))
       rawSky.setSize(sky.width, sky.height)
-      if (options.clock === 'cycle' && options.cloudLight === 'smooth') {
+      if ((options.evolve || options.clock === 'cycle') && options.cloudLight === 'smooth') {
         ahead?.setSize(sky.width, sky.height)
       } else {
         ahead?.dispose()
@@ -161,8 +184,8 @@ export function createMirrorRenderer(canvas: HTMLCanvasElement, onFailure: () =>
     },
     draw(seconds: number, cycleSeconds = seconds) {
       const cycling = options.clock === 'cycle'
-      const smooth = cycling && options.cloudLight === 'smooth'
-      const realtime = cycling && options.cloudLight === 'realtime'
+      const smooth = (cycling || options.evolve) && options.cloudLight === 'smooth'
+      const realtime = (cycling || options.evolve) && options.cloudLight === 'realtime'
       // Predict the next sample on the same timeline as the sun. Reuse
       // it at the interval boundary without delaying the live light.
       const elapsed = seconds - lastSky
@@ -187,7 +210,7 @@ export function createMirrorRenderer(canvas: HTMLCanvasElement, onFailure: () =>
         predicted = true
       }
       uniforms.seconds.value = seconds
-      const updateLight = cycling || updateClouds
+      const updateLight = cycling || smooth || updateClouds
       if (updateLight) {
         setLight(cycleSeconds)
         samples.rawSky.value = rawSky.texture

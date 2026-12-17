@@ -1,4 +1,4 @@
-import { cloudLayout } from './mirror-layout'
+import { createCloudStream } from './mirror-layout'
 import type { MirrorOptions } from '@/theme/themes/sky-mirror'
 
 // An evolving density field, sampled more slowly than the ripples.
@@ -13,7 +13,9 @@ export function createClouds(width: number, horizon: number, options: MirrorOpti
   const pixels = image.data
   const density = new Float32Array(w * h)
   const { coverage } = options
-  const { cells, span, offset } = cloudLayout(options, width / horizon)
+  const stream = createCloudStream(options, width / horizon)
+  const { cells, span, offset } = stream.layout
+  const storm = { x: stream.layout.stormX, strength: 1, span }
   let seed = 79
   const noise = Float32Array.from({ length: 256 * 256 }, () => {
     seed = seed * 16807 % 2147483647
@@ -60,28 +62,32 @@ export function createClouds(width: number, horizon: number, options: MirrorOpti
   // frames, sampling it with the wind displacement before adding turbulence.
   const margin = Math.ceil(.17 * w / span)
   const stride = w + 2 * margin
-  const projected = new Float32Array(stride * h).fill(-1)
-  for (const cell of cells) {
-    const reach = cell.radius + .4
-    const left = Math.max(0, Math.floor((.5 + (cell.x - reach) / span) * w + margin))
-    const right = Math.min(stride, Math.ceil((.5 + (cell.x + reach) / span) * w + margin))
-    for (let y = 0; y < h; y++) {
-      const dy = (1 - y / h - cell.y) * cell.squash
-      if (Math.abs(dy) > reach) continue
-      for (let x = left; x < right; x++) {
-        const dx = ((x - margin) / w - .5) * span - cell.x
-        const i = y * stride + x
-        projected[i] = Math.max(projected[i]!, cell.radius - Math.sqrt(dx * dx + dy * dy))
+  const projected = new Float32Array(stride * h)
+  function project(source: typeof cells) {
+    projected.fill(-1)
+    for (const cell of source) {
+      const reach = cell.radius + .4
+      const left = Math.max(0, Math.floor((.5 + (cell.x - reach) / span) * w + margin))
+      const right = Math.min(stride, Math.ceil((.5 + (cell.x + reach) / span) * w + margin))
+      for (let y = 0; y < h; y++) {
+        const dy = (1 - y / h - cell.y) * cell.squash
+        if (Math.abs(dy) > reach) continue
+        for (let x = left; x < right; x++) {
+          const dx = ((x - margin) / w - .5) * span - cell.x
+          const i = y * stride + x
+          projected[i] = Math.max(projected[i]!, cell.radius - Math.sqrt(dx * dx + dy * dy))
+        }
       }
     }
   }
+  if (!options.evolve) project(cells)
   const near = Math.max(1, Math.round(h * .012))
-  const smooth = options.clock === 'cycle' && options.cloudLight === 'smooth'
+  const smooth = (options.evolve || options.clock === 'cycle') && options.cloudLight === 'smooth'
   const previous = smooth ? canvas.cloneNode() as HTMLCanvasElement : undefined
   const blended = smooth ? canvas.cloneNode() as HTMLCanvasElement : undefined
   let last = -1
   function update(seconds: number, lightX: number) {
-    const realtime = options.clock === 'cycle' && options.cloudLight === 'realtime'
+    const realtime = (options.evolve || options.clock === 'cycle') && options.cloudLight === 'realtime'
     if (!coverage || (!realtime && seconds - last < .16)) return
     if (previous && last >= 0) {
       const prior = previous.getContext('2d')!
@@ -90,7 +96,14 @@ export function createClouds(width: number, horizon: number, options: MirrorOpti
     }
     const initial = last < 0
     last = seconds
-    const time = seconds * options.wind
+    const time = seconds * options.wind + options.cloudTimeOffset
+    if (options.evolve) {
+      const bank = stream.sample(time)
+      project(bank.cells)
+      storm.x = bank.stormX
+      storm.strength = bank.stormStrength
+    }
+    const travel = options.evolve ? time * stream.velocity * w / span : 0
     const wind = Math.sin(time * .041)
     for (let y = 0; y < h; y++) {
       const v = y / h
@@ -102,7 +115,7 @@ export function createClouds(width: number, horizon: number, options: MirrorOpti
         const d = projected[index + x]! * (1 - blend) + projected[index + x + 1]! * blend
         let value = Math.min(d + (coverage - .5) * .28, (.88 - v) * 2, .13)
         if (value > -.25) {
-          let px = (x - shift) / h * 5.5 + 43 + offset[0]
+          let px = (x - shift - travel) / h * 5.5 + 43 + offset[0]
           let py = v * 5.5 + 25 + offset[1]
           let strength = .145
           for (let octave = 0; octave < 7; octave++) {
@@ -137,6 +150,7 @@ export function createClouds(width: number, horizon: number, options: MirrorOpti
     if (initial && previous) previous.getContext('2d')!.drawImage(canvas, 0, 0)
   }
   return {
+    storm,
     frame(seconds: number, lightX: number) {
       update(seconds, lightX)
       if (!previous || !blended || !coverage) return canvas

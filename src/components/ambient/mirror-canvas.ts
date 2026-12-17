@@ -1,6 +1,5 @@
 import type { MirrorOptions } from '@/theme/themes/sky-mirror'
 import { lightingAt } from './mirror-light'
-import { cloudLayout } from './mirror-layout'
 import { createClouds } from './mirror-clouds'
 
 function layer(width: number, height: number) {
@@ -38,7 +37,7 @@ export function createMirror(ctx: CanvasRenderingContext2D, night: boolean, opti
   const sky = layer(width, horizon)
   const clouds = createClouds(width, horizon, options)
   const { rain } = options
-  const storm = cloudLayout(options, width / horizon)
+  const { storm } = clouds
   const ridge = islands(width, horizon)
   const blue = sky.createLinearGradient(0, 0, 0, horizon)
   blue.addColorStop(0, '#2449bc')
@@ -113,12 +112,12 @@ export function createMirror(ctx: CanvasRenderingContext2D, night: boolean, opti
       sky.globalAlpha = .23 + rain * .32
       sky.fillRect(0, 0, width, horizon)
       sky.save()
-      sky.translate(width * (.5 + storm.stormX / storm.span), horizon)
+      sky.translate(width * (.5 + storm.x / storm.span), horizon)
       sky.scale(width / storm.span, horizon * .56)
       const mist = sky.createRadialGradient(0, 0, 0, 0, 0, .55)
       mist.addColorStop(0, sun.day < .5 ? '#939dc1' : '#c4d5e1')
       mist.addColorStop(1, 'transparent')
-      sky.globalAlpha = Math.min(1, sky.globalAlpha + light.rainLight * sun.power * .36)
+      sky.globalAlpha = storm.strength * Math.min(1, sky.globalAlpha + light.rainLight * sun.power * .36)
       sky.fillStyle = mist
       sky.fillRect(-.55, -.55, 1.1, .55)
       sky.restore()

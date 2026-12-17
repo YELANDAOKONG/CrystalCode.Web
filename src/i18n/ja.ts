@@ -688,6 +688,8 @@ export const ja: Record<MessageKey, string> = {
   'settings.sky.coverage': '雲の量',
   'settings.sky.wind': '風速',
   'settings.sky.waves': '波紋の強さ',
+  'settings.sky.evolve': '雲の生成と消滅',
+  'settings.sky.evolve.help': '雲が風に流されながら発達して消え、風上から新しい雲が現れます。風速を 0 にすると停止します。',
   'settings.sky.rain': '積乱雲と雨',
   'settings.sky.rain.help': '雲の量が少なくても積乱雲が発達します。風に流された雨粒が海面に波紋を広げます。',
   'settings.sky.spatial': '海と島の3D表示',

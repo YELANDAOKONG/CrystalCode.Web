@@ -687,6 +687,8 @@ export const en = {
   'settings.sky.coverage': 'Cloud cover',
   'settings.sky.wind': 'Wind speed',
   'settings.sky.waves': 'Ripple strength',
+  'settings.sky.evolve': 'Evolving clouds',
+  'settings.sky.evolve.help': 'Cloud banks drift, grow and dissolve as new ones form upwind. Set wind speed to zero to pause them.',
   'settings.sky.rain': 'Rain clouds',
   'settings.sky.rain.help': 'A towering storm cloud forms even at low cloud cover. Wind tilts the rain and drops ripple the sea.',
   'settings.sky.spatial': '3D ocean and islands',

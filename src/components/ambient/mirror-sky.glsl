@@ -11,6 +11,9 @@ uniform vec3 offset;
 uniform float coverage;
 uniform float rain;
 uniform float stormX;
+uniform float stormStrength;
+uniform float cloudTime;
+uniform float advection;
 uniform float wind;
 uniform bool islands;
 
@@ -28,7 +31,7 @@ float puff(vec3 p, vec3 center, float radius, float squash) {
 // Intersect the view ray with overlapping cells of ascending moist air.
 // Wind shears the upper cells faster than the relatively sheltered base.
 float density(vec3 p, bool detail) {
-  float time = seconds * wind;
+  float time = cloudTime;
   p.x -= (.06 + .09 * p.y) * sin(time * .041);
   float d = -1.;
   for (int i = 0; i < cellCount; i++) {
@@ -39,6 +42,7 @@ float density(vec3 p, bool detail) {
   d += (coverage - .5) * .28;
   if (d < -.19) return d;
   vec3 q = p * 8. + vec3(16.1, 35., 2.8) + offset;
+  q.x -= time * advection * 8.;
   q.y -= time * .034;
   q.z += time * .023;
   float n = noise3(q);
@@ -147,13 +151,13 @@ void main() {
   }
   if (rain > 0. && p.y < .36) {
     // Streaks merge into a continuous rain shaft in the distance.
-    float x = p.x - stormX - .075 * sin(seconds * wind * .041) - wind * (.2 - p.y) * .28;
+    float x = p.x - stormX - .075 * sin(cloudTime * .041) - wind * (.2 - p.y) * .28;
     float streaks = noise3(vec3(22.*x, 3.*p.y + seconds*.73, offset.x))
                   + .43 * noise3(vec3(83.*x, 6.*p.y + seconds, offset.z));
     float shaft = (1. - smoothstep(.11,.38+.24*rain,abs(x))) * (1. - smoothstep(.11,.34,p.y));
     vec3 mist = mix(vec3(.263,.302,.454),vec3(.56,.655,.748),day);
     mist += rainLight * radiance * exp(-radiusToLight * 1.9) * (.6 + streaks * .25);
-    float veil = .32 * exp(-p.y*11.) + shaft * (.57 + .21 * streaks);
+    float veil = .32 * exp(-p.y*11.) + stormStrength * shaft * (.57 + .21 * streaks);
     sky = mix(sky,mist,veil * (.22 + .78 * rain));
   }
   gl_FragColor = vec4(sky * .5,openSky);

@@ -688,6 +688,8 @@ export const zhCn: Record<MessageKey, string> = {
   'settings.sky.coverage': '云量',
   'settings.sky.wind': '风速',
   'settings.sky.waves': '波纹强度',
+  'settings.sky.evolve': '动态云层',
+  'settings.sky.evolve.help': '云团随风移动、发展和消散，新的云团从上风侧生成。风速调到 0 可暂停。',
   'settings.sky.rain': '积雨云与降雨',
   'settings.sky.rain.help': '云量较低时也会形成积雨云。雨丝随风倾斜，落在海面上泛起涟漪。',
   'settings.sky.spatial': '三维海面与山岛',
