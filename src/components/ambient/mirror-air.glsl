@@ -1,9 +1,17 @@
 varying vec2 coord;
 uniform sampler2D rawSky;
 uniform float rain;
+uniform sampler2D nextSky;
+uniform float blend;
+
+vec4 cloudSample(vec2 uv) {
+  vec4 current = texture(rawSky,uv);
+  if (blend == 0.) return current;
+  return mix(current,texture(nextSky,uv),blend);
+}
 
 void main() {
-  vec4 sampleSky = texture(rawSky, coord);
+  vec4 sampleSky = cloudSample(coord);
   vec3 rgb = sampleSky.rgb * 2.;
   vec2 delta = screenDelta(coord);
   float r = length(delta);
@@ -20,7 +28,7 @@ void main() {
     float jitter = fract(dot(gl_FragCoord.xy,vec2(.75487766,.56984029)));
     for (int i = 0; i < 16; i++) {
       float t = .15 + .049 * (float(i) + jitter);
-      opening += texture(rawSky,mix(coord,source,t)).a;
+      opening += cloudSample(mix(coord,source,t)).a;
     }
     opening /= 16.;
     float beam = opening * (1. - opening) * sampleSky.a * 1.8;
@@ -31,7 +39,7 @@ void main() {
     vec2 axis = (.5 - source) * vec2(aspect,1.);
     float ghost = exp(-32. * length(delta - axis * .72))
       + .55 * exp(-110. * abs(length(delta - axis * 1.33) - .059));
-    rgb += flare * radiance * visibilityAtSource(rawSky) * ghost * vec3(.24,.36,.42);
+    rgb += flare * radiance * mix(visibilityAtSource(rawSky),visibilityAtSource(nextSky),blend) * ghost * vec3(.24,.36,.42);
   }
   gl_FragColor = vec4(displayColor(rgb),sampleSky.a);
 }

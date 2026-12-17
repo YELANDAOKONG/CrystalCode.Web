@@ -46,7 +46,7 @@ void main() {
   float reach = clamp(.16 + .64 * d,0.,1.);
   vec2 projected = vec2(mix(p.x, source.x, reach * .46), reach);
   float shade = 1. - texture(sky, projected + vec2(.018 * slope,.0)).a;
-  color *= 1. - shadow * shade * .39 * smoothstep(0.,.14,d);
+  color *= 1. - shadow * smoothstep(0.,.25,length(radiance)) * shade * .39 * smoothstep(0.,.14,d);
   float visibility = visibilityAtSource(sky);
   float rough = waves + rain * .8;
   float dx = (p.x - source.x) * aspect + (b-a) * rough * (.04 + .15*d);

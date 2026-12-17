@@ -33,7 +33,7 @@ void main() {
   deep = mix(vec3(.009,.02,.096),deep,day);
   vec3 color = mix(deep,mirror,.56 + .44*fresnel);
   float mask = texture(sky,vec2(mix(uv.x,source.x,.22),.24 + v.y)).a;
-  color *= 1. - shadow * (1.-mask) * .31 * fade;
+  color *= 1. - shadow * smoothstep(0.,.25,length(radiance)) * (1.-mask) * .31 * fade;
   float spec = pow(max(0.,dot(ray,sunDir)),860.);
   color += radiance * glint * visibilityAtSource(sky) * spec * (.48 + .42 * rough);
   color += rough * (.072*a + .043*b + .029*c) * (.29 + day);

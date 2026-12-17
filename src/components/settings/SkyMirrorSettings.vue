@@ -17,7 +17,7 @@ import SettingRow from './SettingRow.vue'
 import SettingsGroup from './SettingsGroup.vue'
 
 const {
-  spatial, perspective, clock, minutes, period, lighting,
+  spatial, perspective, clock, minutes, period, cloudLight, lighting,
   artwork, artworkFirst, islands, rain, intensity, sliders, seed, shuffle, setShuffle, setSeed, reroll,
   font, spinner, spinnerStyle, particles, shower, shape, placement, driftSettings, showerSettings,
 } = useSkyMirror()
@@ -130,6 +130,11 @@ function commit() {
       <RangeSetting v-if="clock.current.value === 'cycle'" :label="t('settings.sky.period')"
         :min="period.min" :max="period.max" :default-value="period.initial" :unit="t('settings.sky.minute')"
         :model-value="period.current.value" @update:model-value="period.set" />
+      <SettingRow v-if="clock.current.value === 'cycle'" :label="t('settings.sky.cloudLight')"
+        :help="t(`settings.sky.cloudLight.${cloudLight.current.value}.help`)" label-for="sky-cloud-light">
+        <ChoiceSelect id="sky-cloud-light" :model-value="cloudLight.current.value" @change="cloudLight.set"
+          :options="cloudLight.options.map(value => ({ value, label: t(`settings.sky.cloudLight.${value}`), help: '' }))" />
+      </SettingRow>
       <Collapsible class="pt-3">
         <CollapsibleTrigger class="group bg-primary/5 hover:bg-primary/10 focus-visible:ring-ring/50 flex w-full cursor-pointer items-center justify-between rounded-md px-3 py-2.5 text-sm font-medium outline-none focus-visible:ring-3">
           {{ t('settings.sky.lighting') }}

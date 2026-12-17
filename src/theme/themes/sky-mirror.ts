@@ -84,6 +84,7 @@ const perspective = {
 }
 const clock = choice('sky-mirror-clock', ['theme', 'fixed', 'random', 'local', 'cycle'] as const, 'theme')
 const minutes = range('sky-mirror-minutes', 840, 0, 1439)
+const cloudLight = choice('sky-mirror-cloud-light', ['economy', 'smooth', 'realtime'] as const, 'smooth')
 const period = range('sky-mirror-period', 20, 1, 120)
 const randomMinute = Math.floor(Math.random() * 1440)
 const lighting = {
@@ -131,7 +132,7 @@ function reroll() {
 
 export function useSkyMirror() {
   return {
-    spatial, perspective, clock, minutes, period, lighting,
+    spatial, perspective, clock, minutes, period, cloudLight, lighting,
     artwork, artworkFirst, islands, rain, intensity, sliders, seed, shuffle, setShuffle, setSeed, reroll,
     font, spinner, spinnerStyle, particles, shower, shape, placement, driftSettings, showerSettings,
   }
@@ -147,6 +148,7 @@ export function mirrorOptions() {
     turquoise: perspective.turquoise.current.value / 100,
     relief: perspective.relief.current.value / 100,
     clock: clock.current.value,
+    cloudLight: cloudLight.current.value,
     minutes: clock.current.value === 'random' ? randomMinute : minutes.current.value,
     period: period.current.value,
     light: Object.fromEntries(Object.entries(lighting).map(([key, slider]) =>

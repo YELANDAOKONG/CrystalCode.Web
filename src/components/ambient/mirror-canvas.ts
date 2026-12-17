@@ -94,8 +94,7 @@ export function createMirror(ctx: CanvasRenderingContext2D, night: boolean, opti
     sky.beginPath()
     sky.arc(sx, sy, .033 * horizon, 0, 2 * Math.PI)
     sky.fill()
-    clouds.update(time, sun.x)
-    const cloud = clouds.canvas
+    const cloud = clouds.frame(time, sun.x)
     const visible = clouds.visibility(sun.x, 1 - sun.y)
     sky.globalAlpha = .25
     sky.drawImage(cloud, -width * .23, horizon * .77, width * 1.55, horizon * .2)

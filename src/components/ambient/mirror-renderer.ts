@@ -43,7 +43,9 @@ export function createMirrorRenderer(canvas: HTMLCanvasElement, onFailure: () =>
   const plane = new PlaneGeometry(2, 2)
   const field = turbulence()
   const sky = new WebGLRenderTarget(1, 1, { depthBuffer: false })
-  const rawSky = new WebGLRenderTarget(1, 1, { depthBuffer: false })
+  const interval = .16
+  let ahead: WebGLRenderTarget | undefined
+  let rawSky = new WebGLRenderTarget(1, 1, { depthBuffer: false })
   let options: MirrorOptions
   let dark = false
   const lighting = {
@@ -75,8 +77,13 @@ export function createMirrorRenderer(canvas: HTMLCanvasElement, onFailure: () =>
     field: { value: field },
   }
   const air = new ShaderMaterial({ defines: { MAX_CELLS }, uniforms, vertexShader, fragmentShader: common + skyShader })
+  const samples = {
+    rawSky: { value: rawSky.texture },
+    nextSky: { value: rawSky.texture },
+    blend: { value: 0 },
+  }
   const composite = new ShaderMaterial({
-    uniforms: { ...uniforms, rawSky: { value: rawSky.texture } },
+    uniforms: { ...uniforms, ...samples },
     vertexShader, fragmentShader: common + atmosphere,
   })
   const sea = new ShaderMaterial({
@@ -87,6 +94,27 @@ export function createMirrorRenderer(canvas: HTMLCanvasElement, onFailure: () =>
   quad.frustumCulled = false
   let world: ReturnType<typeof createWorld> | undefined
   let lastSky = -1
+  let predicted = false
+
+  function setLight(cycleSeconds: number) {
+    const { x, y, day, dusk, moon, power } = lightingAt(options, dark, cycleSeconds)
+    uniforms.source.value.set(x, y)
+    uniforms.day.value = day
+    uniforms.dusk.value = dusk
+    const tint = uniforms.radiance.value
+    if (moon) tint.set(.69, .81, 1)
+    else tint.set(1, .97 - dusk * .4, .91 - dusk * .64)
+    tint.multiplyScalar(power)
+  }
+
+  function renderClouds(target: WebGLRenderTarget, time: number, cycleSeconds: number) {
+    uniforms.seconds.value = time
+    setLight(cycleSeconds)
+    renderer.setRenderTarget(target)
+    quad.material = air
+    renderer.render(quad, camera)
+  }
+
   return {
     configure(width: number, height: number, night: boolean, settings: MirrorOptions) {
       options = settings
@@ -116,6 +144,12 @@ export function createMirrorRenderer(canvas: HTMLCanvasElement, onFailure: () =>
       const scale = Math.min(1, Math.sqrt(240000 / (width * height * .55)))
       sky.setSize(Math.ceil(width * scale), Math.ceil(height * .55 * scale))
       rawSky.setSize(sky.width, sky.height)
+      if (options.clock === 'cycle' && options.cloudLight === 'smooth') {
+        ahead?.setSize(sky.width, sky.height)
+      } else {
+        ahead?.dispose()
+        ahead = undefined
+      }
       if (options.spatial) {
         world ??= createWorld(renderer, sky.texture, uniforms)
         world.configure(width, height, options)
@@ -126,26 +160,39 @@ export function createMirrorRenderer(canvas: HTMLCanvasElement, onFailure: () =>
       lastSky = -1
     },
     draw(seconds: number, cycleSeconds = seconds) {
-      uniforms.seconds.value = seconds
-      const updateClouds = seconds - lastSky >= .16
-      const updateLight = updateClouds || options.clock === 'cycle'
-      if (updateLight) {
-        const { x, y, day, dusk, moon, power } = lightingAt(options, dark, cycleSeconds)
-        uniforms.source.value.set(x, y)
-        uniforms.day.value = day
-        uniforms.dusk.value = dusk
-        const tint = uniforms.radiance.value
-        if (moon) tint.set(.69, .81, 1)
-        else tint.set(1, .97 - dusk * .4, .91 - dusk * .64)
-        tint.multiplyScalar(power)
-      }
+      const cycling = options.clock === 'cycle'
+      const smooth = cycling && options.cloudLight === 'smooth'
+      const realtime = cycling && options.cloudLight === 'realtime'
+      // Predict the next sample on the same timeline as the sun. Reuse
+      // it at the interval boundary without delaying the live light.
+      const elapsed = seconds - lastSky
+      const reset = lastSky < 0 || elapsed < 0 || elapsed >= 2 * interval
+      const updateClouds = reset || realtime || elapsed >= interval
       if (updateClouds) {
-        lastSky = seconds
-        renderer.setRenderTarget(rawSky)
-        quad.material = air
-        renderer.render(quad, camera)
+        if (smooth && !reset && ahead && predicted) {
+          const previous = rawSky
+          rawSky = ahead
+          ahead = previous
+          lastSky += interval
+        } else {
+          lastSky = seconds
+          renderClouds(rawSky, seconds, cycleSeconds)
+        }
+        predicted = false
       }
+      if (smooth && !predicted && seconds > lastSky) {
+        ahead ??= rawSky.clone()
+        const lead = lastSky + interval - seconds
+        renderClouds(ahead, seconds + lead, cycleSeconds + lead)
+        predicted = true
+      }
+      uniforms.seconds.value = seconds
+      const updateLight = cycling || updateClouds
       if (updateLight) {
+        setLight(cycleSeconds)
+        samples.rawSky.value = rawSky.texture
+        samples.nextSky.value = ahead?.texture ?? rawSky.texture
+        samples.blend.value = predicted ? (seconds - lastSky) / interval : 0
         renderer.setRenderTarget(sky)
         quad.material = composite
         renderer.render(quad, camera)
@@ -161,6 +208,7 @@ export function createMirrorRenderer(canvas: HTMLCanvasElement, onFailure: () =>
     },
     dispose() {
       world?.dispose()
+      ahead?.dispose()
       rawSky.dispose()
       composite.dispose()
       sky.dispose()

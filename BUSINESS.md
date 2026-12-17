@@ -372,7 +372,9 @@ Interface:
   Scene time follows the interface by default (14:00 or 02:00). Alternatives
   are fixed time, random time per reload, local time or a 1–120 minute cycle
   with a chosen start time. Sunrise and sunset are stylized at 06:00 and
-  18:00. The clock does not change interface colors. Browser controls cover
+  18:00. The clock does not change interface colors. During a cycle, cloud
+  lighting defaults to smooth interpolation. Power saver holds each sample
+  for about 160 ms and Every frame recalculates lighting on every draw. Browser controls cover
   the shared solar and lunar arc, sun, moon and star brightness, halo, haze,
   cloud scattering, rim light, shafts, cloud shadows on water, glitter,
   rain illumination, lens flare and highlight compression. Lens flare defaults off.

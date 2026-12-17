@@ -116,7 +116,11 @@ Both paths derive the sun or moon position and twilight from the scene clock.
 Cycle elapsed seconds are measured separately from the wind and ripple clock.
 The WebGL sky target stores open sky in alpha. During a cycle the sun or moon,
 halo, reflections and preview update on each scene frame (up to 60 fps),
-while the volume is cached for 160 ms. A second pass at sky resolution
+while cloud lighting has its own cadence. Smooth mode predicts one volume
+sample 160 ms ahead and blends color and visibility at scene frame rate.
+Power saver holds one sample and Every frame bypasses the interval.
+Canvas 2D blends successive cloud layers in smooth mode.
+A second pass at sky resolution
 samples that mask toward the light for shafts and flare, then compresses
 highlights. Water uses the same mask for cloud shadows and light visibility
 and samples the lit sky through local wave distortions. Canvas 2D approximates

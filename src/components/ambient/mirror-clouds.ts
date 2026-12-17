@@ -76,9 +76,19 @@ export function createClouds(width: number, horizon: number, options: MirrorOpti
     }
   }
   const near = Math.max(1, Math.round(h * .012))
+  const smooth = options.clock === 'cycle' && options.cloudLight === 'smooth'
+  const previous = smooth ? canvas.cloneNode() as HTMLCanvasElement : undefined
+  const blended = smooth ? canvas.cloneNode() as HTMLCanvasElement : undefined
   let last = -1
   function update(seconds: number, lightX: number) {
-    if (!coverage || seconds - last < .16) return
+    const realtime = options.clock === 'cycle' && options.cloudLight === 'realtime'
+    if (!coverage || (!realtime && seconds - last < .16)) return
+    if (previous && last >= 0) {
+      const prior = previous.getContext('2d')!
+      prior.globalCompositeOperation = 'copy'
+      prior.drawImage(canvas, 0, 0)
+    }
+    const initial = last < 0
     last = seconds
     const time = seconds * options.wind
     const wind = Math.sin(time * .041)
@@ -124,9 +134,22 @@ export function createClouds(width: number, horizon: number, options: MirrorOpti
       }
     }
     c.putImageData(image, 0, 0)
+    if (initial && previous) previous.getContext('2d')!.drawImage(canvas, 0, 0)
   }
   return {
-    canvas, update,
+    frame(seconds: number, lightX: number) {
+      update(seconds, lightX)
+      if (!previous || !blended || !coverage) return canvas
+      const mix = blended.getContext('2d')!
+      const weight = Math.min(1, (seconds - last) / .16)
+      mix.globalCompositeOperation = 'copy'
+      mix.globalAlpha = 1 - weight
+      mix.drawImage(previous, 0, 0)
+      mix.globalCompositeOperation = 'lighter'
+      mix.globalAlpha = weight
+      mix.drawImage(canvas, 0, 0)
+      return blended
+    },
     visibility(x: number, y: number) {
       if (x < 0 || x >= 1 || y < 0 || y >= 1) return 0
       return 1 - pixels[(Math.floor(y * h) * w + Math.floor(x * w)) * 4 + 3]! / 255
