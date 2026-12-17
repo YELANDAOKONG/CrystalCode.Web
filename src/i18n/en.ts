@@ -327,6 +327,7 @@ export const en = {
   'report.access.read': 'Read',
   'report.access.write': 'Write',
   'report.access.empty': 'No default directories for this workspace.',
+  'report.models.invalid': 'Could not read the model list.',
   'report.access.invalid': 'Could not read the directory access report.',
   'report.status': 'Status',
   'report.status.full': 'Status (full)',

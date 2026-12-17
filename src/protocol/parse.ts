@@ -973,3 +973,17 @@ export function parseTaskLog(data: unknown): TaskLog {
   const o = asObject(data)
   return { text: str(o.text), nextOffset: num(o.nextOffset), hasMore: bool(o.hasMore) }
 }
+
+export function parseModelsReport(data: unknown) {
+  const { models } = asObject(data)
+  if (!Array.isArray(models)) return null
+  const groups = new Map<string, { model: string; current: boolean }[]>()
+  for (const item of models) {
+    const { provider, model, current } = asObject(item)
+    if (typeof provider !== 'string' || typeof model !== 'string' || typeof current !== 'boolean') return null
+    const entries = groups.get(provider) ?? []
+    entries.push({ model, current })
+    groups.set(provider, entries)
+  }
+  return Array.from(groups, ([provider, entries]) => ({ provider, entries }))
+}

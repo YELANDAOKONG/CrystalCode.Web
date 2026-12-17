@@ -328,6 +328,7 @@ export const zhCn: Record<MessageKey, string> = {
   'report.access.read': '只读',
   'report.access.write': '读写',
   'report.access.empty': '此工作区没有默认目录。',
+  'report.models.invalid': '无法读取模型列表。',
   'report.access.invalid': '无法解析目录权限报告。',
   'report.status': '状态',
   'report.status.full': '状态（完整）',

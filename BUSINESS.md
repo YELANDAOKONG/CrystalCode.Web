@@ -114,7 +114,7 @@ Session:
   followed by custom modes.
 - Toggle verbose targets and report draft changes, as the terminal does.
 - Run every slash command the server lists. Reports (`report.help`,
-  `report.access`, `report.status`, `report.stats`, `report.tools`, `report.todos`)
+  `report.models`, `report.access`, `report.status`, `report.stats`, `report.tools`, `report.todos`)
   are shown to the client that asked. Directory access cards show the workspace
   and session rules for `/access`, or stored defaults for `/access default`.
   The full status report shows per-group request

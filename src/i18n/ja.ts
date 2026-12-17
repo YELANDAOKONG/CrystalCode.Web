@@ -328,6 +328,7 @@ export const ja: Record<MessageKey, string> = {
   'report.access.read': '読み取り専用',
   'report.access.write': '読み書き',
   'report.access.empty': 'このワークスペースに既定のディレクトリはありません。',
+  'report.models.invalid': 'モデル一覧を読み取れませんでした。',
   'report.access.invalid': 'ディレクトリのアクセス権レポートを読み取れませんでした。',
   'report.status': 'ステータス',
   'report.status.full': 'ステータス（詳細）',

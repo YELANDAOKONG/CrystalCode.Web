@@ -441,6 +441,8 @@ The client reports the matching failure; it cannot fix any of them.
   what waits. The settings page keeps showing the active value and adds the
   waiting one as a note. It no longer disables model, context, or thinking
   during a turn. The status bar lists the waiting values.
+- `report.models` groups the ordered `models` array by provider, displays literal
+  model names and marks the server-reported current selection in the card.
 - `report.access` carries ordered `rules` with literal paths and read or write
   modes. Session scope adds the workspace rule and server description.
   Default scope shows only the stored rules or an empty state. A malformed

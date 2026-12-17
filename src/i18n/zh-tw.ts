@@ -328,6 +328,7 @@ export const zhTw: Record<MessageKey, string> = {
   'report.access.read': '唯讀',
   'report.access.write': '讀寫',
   'report.access.empty': '此工作區沒有預設目錄。',
+  'report.models.invalid': '無法讀取模型清單。',
   'report.access.invalid': '無法解析目錄權限報告。',
   'report.status': '狀態',
   'report.status.full': '狀態（完整）',
