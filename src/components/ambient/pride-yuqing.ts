@@ -5,11 +5,12 @@ export function createYuqing(canvas: CanvasRenderingContext2D, night: boolean) {
   const { width, height } = canvas.canvas
   const scale = height / 800
   const w = width / scale
+  const wide = w >= 800
   const sill = Math.min(1, w / 690)
   const foregroundOffset = (1 - sill) * 81
-  const ink = night ? '#171734' : '#534970'
-  const wall = night ? '#383961' : '#ac8da7'
-  const trim = night ? '#252847' : '#71688c'
+  const ink = night ? '#131e25' : '#474440'
+  const wall = night ? '#38484c' : '#a8987e'
+  const trim = night ? '#233036' : '#696760'
   const light = night ? '#ffcf87' : '#fff1b6'
   let c = canvas
   let seed = 20
@@ -67,8 +68,8 @@ export function createYuqing(canvas: CanvasRenderingContext2D, night: boolean) {
 
   const sky = layer(() => {
     box(night
-      ? wash(0, 540, '#151941', '#374990', '#986eac', '#ffa790')
-      : wash(0, 520, '#6ebced', '#cbeafe', '#fff4ef', '#ffaac3', '#ffcb97'), 0, 0, w, 800)
+      ? wash(0, 540, '#091822', '#183747', '#496066', '#b08a5e')
+      : wash(0, 520, '#849fa3', '#c1c8b8', '#ffe1a4', '#f5ab63', '#d88650'), 0, 0, w, 800)
     if (night) {
       for (let i = 0; i < w / 4; i++) oval('#fff6ef92', random() * w, random() * 310, random() + .2, .8)
     }
@@ -114,7 +115,7 @@ export function createYuqing(canvas: CanvasRenderingContext2D, night: boolean) {
   const street = layer(() => {
     for (let x = 0; x < w; x += 32) {
       const y = 408 + random() * 80
-      box(night ? '#5b5184' : '#cf9fb6', x, y, 35, 150)
+      box(night ? '#48585d' : '#b7a388', x, y, 35, 150)
       for (let k = 0; k < 9; k++) box('#fff3de96', x + random() * 31, y + random() * 74, 4, 6)
     }
     for (let x = -60; x < w;) {
@@ -143,24 +144,22 @@ export function createYuqing(canvas: CanvasRenderingContext2D, night: boolean) {
       oval(light, 51, 385, 13, 4)
       c.restore()
     }
-    for (let i = 0; i < 3; i++) {
-      line(ink, 1 + i * .3, `M${w * .16} ${180 + i * 14}q${w * .34} ${75 + i * 47} ${w * .68} 0`)
-    }
-    box(wash(580, 740, trim, night ? '#625181' : '#ffc3b6', ink), 0, 580, w, 220)
+
+    box(wash(580, 740, trim, night ? '#434c4b' : '#ad9476', ink), 0, 580, w, 220)
     for (let x = -20; x < w; x += 102) {
       c.save()
       c.translate(x, 581)
-      if ((x + 20) % 408 === 204) {
+      if (random() < .26) {
         box(trim, 0, -70, 102, 70)
         box(ink, 46, -94, 9, 95)
         line(ink, 5, 'M50 -42L19 -78M50 -63L78 -91')
         for (let i = 0; i < 46; i++) {
           const a = random() * turn
           const radius = random() * 53
-          oval(night ? '#202948' : '#416077', 50 + radius * Math.cos(a), -103 + .72 * radius * Math.sin(a), 17, 16)
+          oval(night ? '#162d29' : '#384e35', 50 + radius * Math.cos(a), -103 + .72 * radius * Math.sin(a), 17, 16)
         }
         for (let i = 0; i < 64; i++) {
-          oval(night ? '#35436a' : '#688b98', random() * 94, -137 + random() * 39, 5, 3)
+          oval(night ? '#2a4740' : '#647344', random() * 94, -137 + random() * 39, 5, 3)
         }
         c.restore()
         continue
@@ -170,22 +169,32 @@ export function createYuqing(canvas: CanvasRenderingContext2D, night: boolean) {
       box(wash(-45, 0, light, '#dc726a'), 7, -46, 88, 41)
       box(ink, 4, -18, 94, 13)
       for (let j = 0; j < 10; j++) box(trim, random() * 80 + 9, -19, 7, -random() * 12)
-      const cloth = random() < .5 ? '#cb5371' : '#40849e'
+      const cloth = random() < .5 ? '#9c4f32' : '#506453'
       shape(cloth, 'M0 -48L11 -71H90L102 -48Z')
       for (let j = 0; j < 10; j++) oval(j % 2 ? cloth : '#ffcfb0', j * 10 + 6, -48, 5.2, 6)
       glow('#ff9f49', 19, -35, 26)
       oval('#ff7248', 19, -35, 7, 9)
       oval(light, 19, -35, 4, 8)
-      for (let j = 0; j < 68; j++) box(j % 3 ? '#ffdc9275' : '#ff837c97', random() * 64, random() * 99, random() * 38, 1.6)
+      c.globalAlpha = .28
+      c.scale(1, .25)
+      glow('#ffc46b', 28, 45, 53)
       c.restore()
     }
+    box(trim, 0, 609, w, 6)
+    box('#ffe7bd66', 0, 609, w, 1)
+    for (let x = 0; x < w; x += 94) box(ink, x, 610, 2, 5)
+    for (let x = 45; x < w; x += 210 + random() * 240) {
+      oval('#ffe2a21a', x, 640, 71, 6)
+      box('#ffdb8b55', x - 24, 642, 63, 1)
+    }
+    bicycle(w * .68)
   })
 
   function cookie(t: number) {
-    const fur = wash(-143, 0, '#393656', '#151427', '#29263f')
-    line('#211e34', 17, `M40 -15C94 -4 115 8 147 -20Q173 -41 187 ${-38 + 19 * Math.sin(t * 1.7)}`)
+    const fur = wash(-143, 0, '#37332f', '#121518', '#272627')
+    line('#1e1c1b', 17, `M40 -15C94 -4 115 8 147 -20Q173 -41 187 ${-38 + 19 * Math.sin(t * 1.7)}`)
     shape(fur, 'M-43 -3Q-52 -42 -35 -112L22 -107C27 -88 85 -58 64 -8Q55 7 -43 -3')
-    for (const x of [-35, -5]) oval('#211f36', x, -3, 16, 7)
+    for (const x of [-35, -5]) oval('#1e1c1b', x, -3, 16, 7)
     c.save()
     c.translate(-12, -129 - Math.sin(t * 1.3))
     const look = Math.pow(Math.max(0, Math.sin(.59 * t)), 4)
@@ -210,17 +219,17 @@ export function createYuqing(canvas: CanvasRenderingContext2D, night: boolean) {
   }
 
   const desk = layer(() => {
-    box(wash(676, 800, ...(night ? ['#987084', '#62496a', '#382f52'] : ['#ffdbbf', '#e8a89f', '#976c87'])), 0, 676, w, 124)
+    box(wash(676, 800, ...(night ? ['#866242', '#523928', '#2c231e'] : ['#e9bc86', '#bb8151', '#805338'])), 0, 676, w, 124)
     box(light, 0, 676, w, 3)
     for (let i = 0; i < w / 3; i++) box('#55244b19', random() * w, 678 + random() * 122, random() * 130, 1)
-    c.translate(20, 717 + foregroundOffset)
-    c.scale(sill, sill)
+    c.translate(wide ? 28 : 20, wide ? 737 : 717 + foregroundOffset)
+    c.scale(wide ? .64 : sill, wide ? .64 : sill)
     c.rotate(-.12)
     // The rain outside and Xichen's sunny drawing share the same rooftops.
     box('#fff6e3', 96, -58, 189, 120)
-    box(wash(-50, 52, '#81c5ef', '#ffb8ce', '#ffda93'), 104, -50, 173, 104)
+    box(wash(-50, 52, '#879d9d', '#fbb460', '#ffda93'), 104, -50, 173, 104)
     oval('#fffbcd', 231, 5, 17, 17)
-    shape('#986c95', 'M104 54V20H170V8H192V34H211V28H252V14H277V54Z')
+    shape('#78553e', 'M104 54V20H170V8H192V34H211V28H252V14H277V54Z')
     line('#605480', 1.5, 'M105 -36Q165 -1 276 -18M184 -40V38M176 -35H192')
     for (let i = 0; i < 170; i++) box('#fffbf335', 105 + random() * 150, random() * 101 - 50, 21, .8)
     c.rotate(.23)
@@ -234,7 +243,7 @@ export function createYuqing(canvas: CanvasRenderingContext2D, night: boolean) {
       }
     }
     c.translate(193, 26)
-    for (const color of ['#ed799c', '#f8edd4', '#68bce7']) {
+    for (const color of ['#b54c26', '#dea231', '#386545']) {
       c.rotate(-.15)
       box(color, 0, 0, 109, 7)
       shape('#e8b981', 'M0 0L-13 3L0 7Z')
@@ -243,15 +252,16 @@ export function createYuqing(canvas: CanvasRenderingContext2D, night: boolean) {
     if (night) {
       c.setTransform(scale, 0, 0, scale, 0, 0)
       c.globalCompositeOperation = 'source-atop'
-      box('#25205155', 0, 0, w, 800)
+      box('#171b1e55', 0, 0, w, 800)
     }
   })
 
   function bicycle(x: number) {
     c.save()
-    c.translate(x, 601)
-    glow('#ffdc91', 46, -15, 35)
-    shape('#fff8b747', 'M47 -16L153 3L91 13Z')
+    c.translate(x, 590)
+    c.scale(.82, .82)
+    glow('#d69a52', 0, -15, 52)
+    oval('#181b2090', 0, 18, 50, 3)
     for (const dx of [-28, 28]) {
       c.strokeStyle = ink
       c.lineWidth = 3
@@ -259,7 +269,7 @@ export function createYuqing(canvas: CanvasRenderingContext2D, night: boolean) {
       c.arc(dx, 0, 18, 0, turn)
       c.stroke()
     }
-    line(ink, 3, 'M-28 0L-9 -22L1 0H-28M1 0L19 -25L-9 -22L-14 -32M-22 -32H-7M28 0L14 -38H24')
+    line('#171916', 3, 'M-28 0L-9 -22L1 0H-28M1 0L19 -25L-9 -22L-14 -32M-22 -32H-7M28 0L14 -38H24')
     oval(light, 44, -16, 4, 3)
     c.restore()
   }
@@ -274,7 +284,7 @@ export function createYuqing(canvas: CanvasRenderingContext2D, night: boolean) {
       c.save()
       c.translate(x, y)
       c.scale(.6 + i % 3 * .24, .6)
-      shape(night ? '#aba0dc38' : '#fff6f9aa', 'M-260 0Q-180 -6 -87 -13Q-64 -40 -22 -29Q42 -102 96 -32Q133 -42 154 -13L283 0Q31 21 -260 0')
+      shape(night ? '#9aaead33' : '#fff3d4aa', 'M-260 0Q-180 -6 -87 -13Q-64 -40 -22 -29Q42 -102 96 -32Q133 -42 154 -13L283 0Q31 21 -260 0')
       c.restore()
     }
     c.drawImage(street, 0, 0, w, 800)
@@ -286,21 +296,22 @@ export function createYuqing(canvas: CanvasRenderingContext2D, night: boolean) {
     c.globalAlpha = 1
     // Laundry on the upper balcony.
     c.save()
-    c.translate(0, 290)
+    c.translate(0, 323)
     c.scale(Math.min(1, w / 740), 1)
-    line(ink, 2, 'M0 0Q99 16 196 0')
+    line(ink, 2, 'M0 0Q99 16 190 0V35')
+    box(trim, 0, 60, 194, 6)
+    box(trim, 187, 0, 6, 60)
     for (let i = 0; i < 3; i++) {
       c.save()
       c.translate(36 + i * 50, 7)
       c.rotate(Math.sin(t * 1.4 + i * .4) * .09)
-      shape(['#81c9ec', '#fff2e6', '#f69eb7'][i]!, 'M-12 0Q0 11 12 0L27 8L22 22L16 20L18 47Q0 52 -17 47L-16 20L-22 22L-27 8Z')
+      shape(['#897049', '#d5bc89', '#636956'][i]!, 'M-12 0Q0 11 12 0L27 8L22 22L16 20L18 47Q0 52 -17 47L-16 20L-22 22L-27 8Z')
       c.restore()
     }
     c.restore()
-    const bike = (t * 94 % (w + 1800)) - 180
-    if (bike < w + 50) bicycle(bike)
+
     for (let i = 0; i < 4; i++) {
-      const x = w * (.085 + i * .28)
+      const x = i % 2 ? w - 45 : 45
       const phase = (t + i * 1.71) % 4
       if (phase < .8) oval('#fffaffbd', x, 1000 * phase ** 2, 1.6, 6)
       else if (phase < 2) {
@@ -319,15 +330,16 @@ export function createYuqing(canvas: CanvasRenderingContext2D, night: boolean) {
       if (side === -1) { c.translate(w, 0); c.scale(-1, 1) }
       c.scale(Math.min(1, w / 880), 1)
       box(ink, 0, 0, 22, 676)
-      shape(night ? '#706297db' : '#fff1f6df', `M0 0H111Q${84 + sway} 240 28 454Q${68 + sway} 582 82 675H0Z`)
-      line(night ? '#554977' : '#efbad1', 9, `M70 0Q${46 + sway} 252 16 454L46 675`)
-      box('#b67890', 0, 450, 33, 13)
+      shape(night ? '#484b42db' : '#ecd8afdf', `M0 0H111Q${84 + sway} 240 28 454Q${68 + sway} 582 82 675H0Z`)
+      line(night ? '#373d38' : '#c7aa7d', 9, `M70 0Q${46 + sway} 252 16 454L46 675`)
+      box('#836347', 0, 450, 33, 13)
       c.restore()
     }
     c.drawImage(desk, 0, 0, w, 800)
-    c.translate(w - 211 * sill, 688 + foregroundOffset * 2)
+    c.translate(wide ? 170 : w - 211 * sill, wide ? 689 : 688 + foregroundOffset * 2)
     c.scale(sill, sill)
     oval('#281c4266', 31, 2, 99, 12)
+    c.lineCap = 'round'
     cookie(t)
     c.restore()
   }
