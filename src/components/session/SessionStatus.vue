@@ -1,56 +1,27 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { Check, Copy } from '@lucide/vue'
+import { computed, ref, watch } from 'vue'
+import { Check, ChevronRight, Copy } from '@lucide/vue'
 import { useClipboard } from '@vueuse/core'
 import { server } from '@/app/server'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
+import { fields, fold, groups, layout, visible, type Group } from '@/composables/session-layout'
 import { t, type MessageKey } from '@/i18n'
 import { displayToken } from '@/session/display-case'
 import { modeLabel } from '@/session/mode'
 import { formatElapsed } from '@/session/progress'
 import { pendingText } from '@/session/pending-text'
-import { contextTenths, formatPercent } from '@/session/usage-text'
+import { contextTenths } from '@/session/usage-text'
 
 const model = server.model
 const { copy, copied, text, isSupported } = useClipboard()
-const used = computed(() => model.usage?.totalTokens ?? model.estimatedContextTokens)
-const percent = computed(() => used.value !== null && model.contextWindow > 0
-  ? contextTenths(used.value, model.contextWindow) : null)
-const waiting = computed(() => model.chrome && pendingText(model.chrome.pending))
-const tokenFields = ['inputTokens', 'outputTokens', 'reasoningTokens', 'totalTokens'] as const
-const tokens = computed(() => tokenFields.filter(key =>
-  model.cumulativeUsage?.[key] != null || model.usage?.[key] != null))
-
-type Row = [MessageKey, string | number | null | undefined]
-function available(rows: Row[]) {
-  return rows.filter(([, value]) => value != null && value !== '')
-}
-
-const settings = computed(() => {
-  const c = model.chrome
-  return c ? available([
-    ['catalog.sessions.topic', c.topic],
-    ['report.field.model', c.model],
-    ['report.field.provider', c.provider],
-    ['report.field.mode', modeLabel(c.mode)],
-    ['report.field.approval', displayToken(c.approval)],
-    ['report.field.thinking', c.thinking],
-    ['report.field.serviceTier', c.serviceTier],
-    ['report.field.speed', c.speed],
-    ['report.field.promptSet', c.promptSet],
-  ]) : []
-})
-
-const cache = computed(() => {
-  const c = model.cacheUsage
-  return c ? available([
-    ['stats.cache.rate', c.readRatePercent === null ? null : c.readRatePercent.toLocaleString(undefined, { maximumFractionDigits: 2 }) + '%'],
-    ['stats.cache.reads', c.readTokens],
-    ['stats.cache.writes', c.writeTokens],
-    ['report.field.uncachedInputTokens', c.missTokens],
-  ]) : []
-})
+const now = ref(performance.now())
+watch(() => model.turnStartedAt, (start, _, cleanup) => {
+  if (start === null) return
+  now.value = performance.now()
+  const timer = setInterval(() => { now.value = performance.now() }, 1000)
+  cleanup(() => clearInterval(timer))
+}, { immediate: true })
 
 const children = computed(() => {
   if (!model.chrome?.agentsEnabled) return null
@@ -59,81 +30,153 @@ const children = computed(() => {
   return t('panel.agentCounts', { running, queued })
 })
 
-const activity = computed(() => available([
-  ['report.status', displayToken(model.activity)],
-  ['report.field.queuedMessages', model.queue.length],
-  ['panel.children', children.value],
-  ['report.field.toolCalls', model.turnTools],
-]))
-const lastTurn = computed(() => available([
-  ['report.status', model.lastTurn && displayToken(model.lastTurn.reason)],
-  ['progress.elapsed', model.lastTurnElapsed === null ? null : formatElapsed(model.lastTurnElapsed)],
-  ['report.field.modelCalls', model.lastTurn?.modelCalls],
-  ['report.field.toolCalls', model.lastTurn?.toolCalls],
-]))
-const identity = computed(() => available([
-  ['report.section.workspace', model.chrome?.workspace],
-  ['session.id', model.sessionId],
-]))
+function date(value?: string | null) {
+  if (!value || !Number.isFinite(Date.parse(value))) return null
+  return new Date(value).toLocaleString()
+}
+function number(value?: number | null, suffix = '') {
+  return value == null ? null : value.toLocaleString(undefined, { maximumFractionDigits: 2 }) + suffix
+}
+type Cell = string | number | undefined | null
+type Values = { [G in Group]: { [K in keyof typeof fields[G]]: Cell } }
+const context = computed(() => {
+  const stats = model.sessionStats?.context
+  const used = stats ? stats.usedTokens : model.usage?.totalTokens ?? model.estimatedContextTokens
+  const capacity = stats ? stats.capacity : model.contextWindow
+  const percent = stats ? stats.usedPercent : used != null && capacity ? contextTenths(used, capacity) / 10 : null
+  const usage = used != null || capacity ? [number(used) ?? '—', capacity ? number(capacity) : null].filter(Boolean).join(' / ') : null
+  return {
+    percent: number(percent, '%'), progress: percent, usage: stats?.estimated && usage ? '≈ ' + usage : usage,
+    remaining: stats?.remainingTokens, remainingPercent: number(stats?.remainingPercent, '%'),
+  }
+})
+
+const tables = computed(() => {
+  const s = model.sessionStats
+  const cumulative = s ? s.cumulative : model.cumulativeUsage
+  const last = s ? s.lastRequest : model.usage
+  function tokens(value: typeof cumulative) {
+    return {
+      inputTokens: value?.inputTokens, outputTokens: value?.outputTokens,
+      reasoningTokens: value?.reasoningTokens, totalTokens: value?.totalTokens,
+    }
+  }
+  function cache(value: typeof model.cacheUsage) {
+    return {
+      requestCount: value?.requestCount, inputTokens: value?.inputTokens,
+      readRatePercent: number(value?.readRatePercent, '%'), missRatePercent: number(value?.missRatePercent, '%'),
+      readTokens: value?.readTokens, writeTokens: value?.writeTokens, missTokens: value?.missTokens,
+      comparableRequests: value?.comparableRequests,
+    }
+  }
+  return {
+    tokens: [tokens(cumulative), tokens(last)],
+    cache: [cache(s ? s.cumulative.cache : model.cacheUsage), cache(s?.lastRequest.cache ?? null)],
+  } as const
+})
+
+const sections = computed(() => {
+  const c = model.chrome
+  const s = model.sessionStats
+  const values: Values = {
+    settings: {
+      topic: c?.topic, model: c?.model, provider: c?.provider, mode: c && modeLabel(c.mode),
+      approval: c && displayToken(c.approval), thinking: c?.thinking, tier: c?.serviceTier,
+      speed: c?.speed, prompt: c?.promptSet, pending: c && pendingText(c.pending),
+    },
+    context: context.value,
+    tokens: tables.value.tokens[0],
+    cache: tables.value.cache[0],
+    activity: {
+      status: displayToken(model.activity),
+      elapsed: model.turnStartedAt === null ? null : formatElapsed(now.value - model.turnStartedAt),
+      queued: model.queue.length, children: children.value, calls: model.turnTools,
+    },
+    last: {
+      reason: model.lastTurn && displayToken(model.lastTurn.reason),
+      elapsed: model.lastTurn?.elapsedMilliseconds == null ? null : formatElapsed(model.lastTurn.elapsedMilliseconds),
+      models: model.lastTurn?.modelCalls, calls: model.lastTurn?.toolCalls,
+    },
+    totals: { started: date(s?.startedUtc), turns: s?.turns, models: s?.modelCalls, calls: s?.toolCalls },
+    performance: {
+      first: number(s?.performance.firstTokenMs, ' ms'), duration: number(s?.performance.durationMs, ' ms'),
+      rate: number(s?.performance.outputTokensPerSecond, ' tok/s'),
+      average: number(s?.performance.averageOutputTokensPerSecond, ' tok/s'), retries: s?.performance.retries,
+    },
+    tools: {
+      rate: number(s?.tools.successRatePercent, '%'), succeeded: s?.tools.succeeded,
+      failed: s?.tools.failed, rejected: s?.tools.rejected,
+    },
+    compaction: {
+      count: s?.compaction.count, completed: date(s?.compaction.lastCompletedUtc),
+      duration: number(s?.compaction.lastDurationMs, ' ms'),
+    },
+    identity: { workspace: c?.workspace, id: model.sessionId },
+  }
+  return layout.value.order.flatMap(group => {
+    const labels: Record<string, MessageKey> = fields[group]
+    const cells: Record<string, Cell> = values[group]
+    const request: Record<string, Cell> | null = group === 'tokens' || group === 'cache' ? tables.value[group][1] : null
+    const rows = Object.entries(labels).flatMap(([key, label]) => {
+      if (!visible(group, key)) return []
+      const value = cells[key]?.toLocaleString()
+      const last = request?.[key]?.toLocaleString()
+      return value || last ? [{ key, label, value, last }] : []
+    })
+    const collapsed = layout.value.folding && layout.value.collapsed.includes(group)
+    return rows.length ? [{ group, rows, collapsed, compare: group === 'tokens' || rows.some(row => row.last) }] : []
+  })
+})
 </script>
 
 <template>
-  <div class="flex min-w-0 flex-col gap-4 divide-y text-sm tabular-nums [overflow-wrap:anywhere]">
-    <section v-if="settings.length" class="pb-4">
-      <dl class="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-3 gap-y-1.5">
-        <template v-for="[key, value] in settings" :key="key">
-          <dt class="text-muted-foreground">{{ t(key) }}</dt>
-          <dd class="text-right">{{ value }}</dd>
-        </template>
-      </dl>
-      <p v-if="waiting" class="text-muted-foreground mt-2">{{ t('status.pending', { value: waiting }) }}</p>
-    </section>
-    <section v-if="model.contextWindow > 0 || used !== null" class="flex flex-col gap-2 pb-4">
-      <h2 class="flex justify-between gap-2 font-medium">
-        {{ t('report.section.context') }}
-        <span v-if="percent !== null">{{ formatPercent(percent) }}%</span>
+  <div class="flex min-w-0 flex-col gap-3 text-sm tabular-nums [overflow-wrap:anywhere]">
+    <p v-if="!sections.length" class="text-muted-foreground">{{ t('panel.empty') }}</p>
+    <section v-for="{ group, rows, collapsed, compare } in sections" :key="group" class="border-b pb-3 last:border-0">
+      <h2 class="font-medium">
+        <button v-if="layout.folding" type="button" :aria-expanded="!collapsed" class="hover:text-primary flex w-full items-center gap-1 rounded-sm py-1 focus-visible:ring-2" @click="fold(group)">
+          <ChevronRight class="size-4" :class="{ 'rotate-90': !collapsed }" />{{ t(groups[group]) }}
+        </button>
+        <span v-else>{{ t(groups[group]) }}</span>
       </h2>
-      <Progress v-if="percent !== null" :model-value="percent / 10" :aria-label="t('report.section.context')" />
-      <p class="text-muted-foreground text-xs">
-        {{ used?.toLocaleString() ?? '—' }}<template v-if="model.contextWindow > 0"> / {{ model.contextWindow.toLocaleString() }}</template>
-      </p>
-    </section>
-    <section v-if="tokens.length" class="pb-4">
-      <table class="w-full table-fixed text-right text-xs">
-        <caption class="mb-2 text-left text-sm font-medium">{{ t('report.section.tokens') }}</caption>
-        <thead class="text-muted-foreground">
-          <tr><th></th><th scope="col">{{ t('report.field.session') }}</th><th scope="col">{{ t('report.field.lastRequest') }}</th></tr>
-        </thead>
-        <tbody>
-          <tr v-for="key in tokens" :key="key">
-            <th scope="row" class="text-muted-foreground py-1 text-left font-normal">{{ t(`report.field.${key}`) }}</th>
-            <td>{{ model.cumulativeUsage?.[key]?.toLocaleString() ?? '—' }}</td>
-            <td>{{ model.usage?.[key]?.toLocaleString() ?? '—' }}</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-    <template v-for="group in [{ title: t('stats.cache'), rows: cache }, { title: t('report.section.activity'), rows: activity }, { title: t('panel.lastTurn'), rows: lastTurn }]" :key="group.title">
-      <section v-if="group.rows.length" class="pb-4">
-        <h2 class="mb-2 font-medium">{{ group.title }}</h2>
-        <dl class="grid grid-cols-2 gap-x-3 gap-y-1">
-          <template v-for="[key, value] in group.rows" :key="key">
-            <dt class="text-muted-foreground">{{ t(key) }}</dt>
-            <dd class="text-right">{{ value?.toLocaleString() }}</dd>
+      <template v-if="!collapsed">
+        <div v-if="group === 'context'" class="mt-2 flex flex-col gap-1.5">
+          <template v-for="row in rows" :key="row.key">
+            <Progress v-if="row.key === 'progress'" :model-value="Math.min(100, Math.max(0, context.progress ?? 0))" :aria-label="t(groups.context)" />
+            <div v-else class="flex justify-between gap-2">
+              <span class="text-muted-foreground">{{ t(row.label) }}</span><span class="text-right">{{ row.value }}</span>
+            </div>
+          </template>
+        </div>
+        <table v-else-if="compare" :aria-label="t(groups[group])" class="mt-2 w-full table-fixed text-right text-xs">
+          <thead class="text-muted-foreground">
+            <tr><th></th><th scope="col">{{ t('report.field.session') }}</th><th scope="col">{{ t('report.field.lastRequest') }}</th></tr>
+          </thead>
+          <tbody>
+            <tr v-for="row in rows" :key="row.key">
+              <th scope="row" class="text-muted-foreground py-1 text-left font-normal">{{ t(row.label) }}</th>
+              <td>{{ row.value ?? '—' }}</td><td>{{ row.last ?? '—' }}</td>
+            </tr>
+          </tbody>
+        </table>
+        <dl v-else-if="group === 'identity'" class="mt-2 flex flex-col gap-2">
+          <div v-for="row in rows" :key="row.key">
+            <dt class="flex items-center justify-between">
+              {{ t(row.label) }}
+              <Button v-if="isSupported && row.value" variant="ghost" size="icon-sm" :aria-label="t('common.copy') + ' ' + t(row.label)" @click="copy(row.value).catch(() => {})">
+                <Check v-if="copied && text === row.value" /><Copy v-else />
+              </Button>
+            </dt>
+            <dd class="text-muted-foreground font-mono text-xs select-text">{{ row.value }}</dd>
+          </div>
+        </dl>
+        <dl v-else class="mt-2 grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-3 gap-y-1.5">
+          <template v-for="row in rows" :key="row.key">
+            <dt class="text-muted-foreground">{{ t(row.label) }}</dt>
+            <dd class="text-right">{{ row.value }}</dd>
           </template>
         </dl>
-      </section>
-    </template>
-    <dl v-if="identity.length" class="flex flex-col gap-2">
-      <div v-for="[key, value] in identity" :key="key">
-        <dt class="flex items-center justify-between font-medium">
-          {{ t(key) }}
-          <Button v-if="isSupported" variant="ghost" size="icon-sm" :aria-label="t('common.copy') + ' ' + t(key)" @click="copy(String(value)).catch(() => {})">
-            <Check v-if="copied && text === value" /><Copy v-else />
-          </Button>
-        </dt>
-        <dd class="text-muted-foreground font-mono text-xs select-text">{{ value }}</dd>
-      </div>
-    </dl>
+      </template>
+    </section>
   </div>
 </template>

@@ -222,6 +222,7 @@ export interface ChildSummary {
 }
 
 export interface LastTurn {
+  elapsedMilliseconds: number | null
   reason: string
   modelCalls: number
   toolCalls: number
@@ -293,13 +294,53 @@ export type InteractionPayload =
 export type Interaction = { openedAt: number; id: string; target: string | null } & InteractionPayload
 
 export interface SessionCacheUsage {
+  requestCount: number | null
+  comparableRequests: number | null
+  inputTokens: number | null
+  missRatePercent: number | null
   readRatePercent: number | null
   readTokens: number | null
   writeTokens: number | null
   missTokens: number | null
 }
 
+interface SessionTokens {
+  inputTokens: number | null
+  outputTokens: number | null
+  reasoningTokens: number | null
+  totalTokens: number | null
+  cache: SessionCacheUsage | null
+}
+
+export interface SessionStats {
+  sessionId: string
+  startedUtc: string | null
+  turns: number | null
+  modelCalls: number | null
+  toolCalls: number | null
+  context: {
+    capacity: number | null
+    usedTokens: number | null
+    remainingTokens: number | null
+    usedPercent: number | null
+    remainingPercent: number | null
+    estimated: boolean
+  }
+  lastRequest: SessionTokens
+  cumulative: SessionTokens
+  performance: {
+    firstTokenMs: number | null
+    durationMs: number | null
+    outputTokensPerSecond: number | null
+    averageOutputTokensPerSecond: number | null
+    retries: number | null
+  }
+  compaction: { count: number | null; lastCompletedUtc: string | null; lastDurationMs: number | null }
+  tools: { succeeded: number | null; failed: number | null; rejected: number | null; successRatePercent: number | null }
+}
+
 export interface Snapshot {
+  sessionStats: SessionStats | null
   cacheUsage: SessionCacheUsage | null
   state: string
   sessionId: string | null
@@ -312,6 +353,8 @@ export interface Snapshot {
   live: LiveRound | null
   progress: { phase: string; detail: string; name: string; elapsed: number; attempt: number; delay: number } | null
   turnActive: boolean
+  turnElapsedMilliseconds: number | null
+  turnToolCalls: number | null
   activity: string
   queue: MessageContent[]
   todos: Todo[]

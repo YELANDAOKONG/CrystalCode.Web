@@ -5,6 +5,7 @@ import { t } from '@/i18n'
 import SessionStatus from './SessionStatus.vue'
 import SidePanel from './SidePanel.vue'
 
+defineProps<{ open: boolean }>()
 const tab = defineModel<string>({ required: true })
 const emit = defineEmits<{ openPursue: [] }>()
 </script>
@@ -19,7 +20,7 @@ const emit = defineEmits<{ openPursue: [] }>()
       <SidePanel @open-pursue="emit('openPursue')" />
     </TabsContent>
     <TabsContent value="session" class="min-h-0 overflow-y-auto overscroll-contain px-1 pb-1 focus-visible:ring-2">
-      <SessionStatus />
+      <SessionStatus v-if="open" />
     </TabsContent>
   </Tabs>
   <div v-else class="min-h-0 overflow-y-auto overscroll-contain">

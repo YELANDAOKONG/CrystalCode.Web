@@ -11,6 +11,7 @@ import { useAppearance } from '@/theme/appearance'
 import BackgroundEditor from './BackgroundEditor.vue'
 import RangeSetting from './RangeSetting.vue'
 import ChoiceSelect from './ChoiceSelect.vue'
+import SessionPanelSettings from './SessionPanelSettings.vue'
 import SettingRow from './SettingRow.vue'
 import SettingsGroup from './SettingsGroup.vue'
 
@@ -74,6 +75,7 @@ const colorModeOptions = () => [
           <Switch id="set-session-panel" :model-value="showSessionPanel" @update:model-value="setSessionPanel" />
         </div>
       </SettingRow>
+      <SessionPanelSettings />
       <SettingRow :label="t('settings.conversationWidth')" :help="t('settings.conversationWidth.help')" label-for="set-conversation-width">
         <div class="flex items-center sm:justify-end">
           <Switch id="set-conversation-width" :model-value="fullWidth" @update:model-value="(value) => setFullWidth(value === true)" />

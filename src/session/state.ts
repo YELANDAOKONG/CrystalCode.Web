@@ -5,6 +5,7 @@ import {
   parseCommands,
   parseInteraction,
   parseItems,
+  parseLastTurn,
   parseMessageContent,
   parseOptions,
   parsePreferences,
@@ -12,6 +13,7 @@ import {
   parsePursueCheck,
   parseSide,
   parseSessionCache,
+  parseSessionStats,
   parseStatusFields,
   parseTodos,
   parseTurnFailure,
@@ -86,10 +88,9 @@ export class SessionModel {
   conversation: ConversationItem[] = []
   live: LiveRound | null = null
   turnActive = false
-  // A snapshot alone cannot establish the start time or completed tool count.
-  private turnStartedAt: number | null = null
+  // A local monotonic anchor keeps server and browser wall clocks independent.
+  turnStartedAt: number | null = null
   turnTools: number | null = null
-  lastTurnElapsed: number | null = null
   /** Index of the first item produced by the latest turn. */
   turnStart = 0
   activity = 'idle'
@@ -101,6 +102,7 @@ export class SessionModel {
   todos: Todo[] = []
   statusFields: StatusField[] = []
   usage: Usage | null = null
+  sessionStats: Snapshot['sessionStats'] = null
   cacheUsage: Snapshot['cacheUsage'] = null
   cumulativeUsage: Usage | null = null
   contextWindow = 0
@@ -138,9 +140,9 @@ export class SessionModel {
     this.promptHistory = snapshot.promptHistory
     this.conversation = snapshot.conversation
     this.turnActive = snapshot.turnActive
-    this.turnStartedAt = null
-    this.turnTools = null
-    this.lastTurnElapsed = null
+    this.turnStartedAt = snapshot.turnElapsedMilliseconds === null
+      ? null : performance.now() - snapshot.turnElapsedMilliseconds
+    this.turnTools = snapshot.turnToolCalls
     // Snapshots lack a turn boundary. The latest prompt is the boundary
     // available when we did not see turn.started.
     this.turnStart = this.conversation.length
@@ -160,6 +162,7 @@ export class SessionModel {
     this.todos = snapshot.todos
     this.statusFields = snapshot.statusFields
     this.usage = snapshot.usage
+    this.sessionStats = snapshot.sessionStats
     this.cacheUsage = snapshot.cacheUsage
     this.cumulativeUsage = snapshot.cumulativeUsage
     this.contextWindow = snapshot.contextWindow
@@ -180,7 +183,6 @@ export class SessionModel {
   apply(event: ServerEvent): boolean {
     if (event.seq <= this.lastSeq) return false
     this.lastSeq = event.seq
-    if (event.sessionId !== null) this.sessionId = event.sessionId
 
     // Child events fold into the child list; they never touch the parent view.
     if (event.source !== null) {
@@ -188,6 +190,10 @@ export class SessionModel {
       return true
     }
 
+    if (event.sessionId !== null && this.sessionId !== event.sessionId) {
+      this.sessionId = event.sessionId
+      this.sessionStats = null
+    }
     const d = event.data
     switch (event.type) {
       case 'session.started':
@@ -253,6 +259,9 @@ export class SessionModel {
       case 'side.changed':
         this.side = parseSide(d.side)
         break
+      case 'session.stats.changed':
+        this.sessionStats = parseSessionStats(d.sessionStats, this.sessionId)
+        break
       case 'cache-usage.changed':
         this.cacheUsage = parseSessionCache(d.cacheUsage)
         break
@@ -283,14 +292,12 @@ export class SessionModel {
       case 'turn.started':
         this.turnStart = this.conversation.length
         this.turnActive = true
-        this.turnStartedAt = Date.parse(event.time)
+        this.turnStartedAt = performance.now()
         this.turnTools = 0
         this.resetRound(true)
         this.setStep({ kind: 'waiting' })
         break
       case 'turn.finished': {
-        const elapsed = this.turnStartedAt === null ? NaN : Date.parse(event.time) - this.turnStartedAt
-        this.lastTurnElapsed = elapsed >= 0 ? elapsed : null
         this.turnStartedAt = null
         this.turnTools = null
         this.turnActive = false
@@ -299,7 +306,7 @@ export class SessionModel {
         this.round.reset(false)
         this.live = null
         this.setStep(null)
-        this.lastTurn = { reason: str(d.reason), modelCalls: num(d.modelCalls), toolCalls: num(d.toolCalls) }
+        this.lastTurn = parseLastTurn(d)
         this.usage = parseUsage(d.usage)
         this.cumulativeUsage = parseUsage(d.cumulativeUsage)
         this.contextWindow = num(d.contextWindow, this.contextWindow)
@@ -340,20 +347,17 @@ export class SessionModel {
         break
       }
       case 'conversation.cleared':
-        this.conversation = []
-        this.turnStart = 0
-        this.notices = []
-        this.statsPage = null
-        this.clearChildren()
-        this.round.reset(false)
-        this.live = null
-        this.setStep(null)
-        this.lastTurn = null
-        break
       case 'conversation.replayed':
-        this.conversation = parseItems(d.items)
+        this.conversation = event.type === 'conversation.cleared' ? [] : parseItems(d.items)
         this.turnStart = this.conversation.length
+        this.turnActive = false
+        this.turnStartedAt = null
+        this.turnTools = null
+        this.sessionStats = null
+        this.cacheUsage = null
+        this.lastTurn = null
         this.notices = []
+        if (event.type === 'conversation.cleared') this.statsPage = null
         this.clearChildren()
         this.round.reset(false)
         this.live = null

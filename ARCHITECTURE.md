@@ -157,13 +157,25 @@ has separate transient state, so opening or dismissing it does not change the
 desktop preference. Both layouts share the selected tab and the Appearance
 preference for session status. PanelContent keeps tabs above the scrolling
 content. The session view reads the existing model without polling.
+SessionStatus uses the snapshot's optional `sessionStats` and replaces it
+from parent `session.stats.changed` events for that session. The existing
+snapshot supplies the same statistics and cursor as `GET /session/stats`,
+so the panel needs no additional fetch. A session change, clear or replay
+discards old statistics. The server supplies context estimates, cache rates,
+performance, tool outcomes and compaction metrics. Older servers fall back
+to usage, context and cache events. The footer keeps its existing inputs.
+`composables/session-layout` owns preset and field definitions. It stores
+only known layout keys, order and folding preferences in browser storage.
+AppearanceSettings places SessionPanelSettings directly below the session
+visibility switch. It expands inline and shares definitions on desktop and mobile,
+with arrow buttons alongside desktop drag handles for group ordering.
 The snapshot and parent `cache-usage.changed` events replace `cacheUsage`
-including null. The server supplies the read rate. Parent `tools.results`
-counts completed tools since `turn.started`, and the event timestamps give
-elapsed time at `turn.finished`. A fresh snapshot lacks the turn start time,
-completed tool count for an active turn and previous turn duration. Omit
-those metrics until observed again. Restoring them requires Server to
-include them in the snapshot.
+including null. The server supplies the read rate and miss count.
+The snapshot restores `turnElapsedMilliseconds` and `turnToolCalls`.
+A local monotonic clock advances the visible timer and parent `tools.results`
+batches advance the count. A new turn resets both. The server provides
+the final duration in `turn.finished` and `lastTurn.elapsedMilliseconds`.
+Clearing or replaying the conversation resets turn and cache details.
 `SessionView` owns transient interaction visibility. A new first pending
 interaction opens its dialog; hiding it preserves the server request and returns
 focus to the persistent request banner. Reopening never sends an answer.

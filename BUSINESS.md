@@ -430,7 +430,19 @@ Interface:
 - The side panel defaults to Session and remembers the selected tab. Activity
   keeps tasks, Pursue, child sessions and side questions together. Session
   shows settings, context, session and request tokens, reported cache totals,
-  activity, last turn, workspace and session ID. Hide unavailable details.
+  activity, last turn, workspace and session ID. Restore the active turn's
+  elapsed time and completed tool count on reconnect. Show the previous
+  turn's final duration separately. Hide unavailable details.
+  Settings > Appearance > Customize panel offers Default, Standard, Minimal, Full and
+  Custom. Default keeps the existing fields and context progress bar. Standard
+  adds remaining tokens, cache miss rate, output speed, tool success rate and
+  compaction count. Full includes performance, session totals, tool outcomes
+  and compaction history. Compare session and last request tokens and cache
+  when reported. Missing measurements stay distinct from reported zero.
+  Choose groups and fields, reorder groups and optionally fold them. Folding
+  starts off. The last Custom selection survives switching presets. Reset
+  restores the default panel, including group order and folding, without
+  changing panel visibility, the selected tab or the bottom status bar.
   The built-in context and token readout opens Session. Turning off session
   status in Appearance restores the original panel without tabs or shortcut.
 - Remember whether the desktop side panel is open as a browser preference.

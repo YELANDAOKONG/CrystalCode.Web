@@ -9,6 +9,7 @@ import type {
   Classification,
   ConversationItem,
   Interaction,
+  LastTurn,
   LiveRound,
   Preferences,
   Pursue,
@@ -30,6 +31,7 @@ import type {
   SlashCommand,
   Snapshot,
   SessionCacheUsage,
+  SessionStats,
   StatusField,
   Todo,
   ToolCall,
@@ -536,14 +538,81 @@ export function parsePursueConfiguration(value: unknown): PursueConfiguration {
   }
 }
 
+export function parseLastTurn(o: JsonObject): LastTurn {
+  return {
+    reason: str(o.reason),
+    modelCalls: num(o.modelCalls),
+    toolCalls: num(o.toolCalls),
+    elapsedMilliseconds: optNum(o.elapsedMilliseconds),
+  }
+}
+
 export function parseSessionCache(value: unknown): SessionCacheUsage | null {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null
   const cache = asObject(value)
   return {
-    readRatePercent: optNum(cache.readRatePercent),
+    requestCount: optNum(cache.requestCount),
+    comparableRequests: optNum(cache.comparableRequests),
+    inputTokens: optNum(cache.inputTokens),
+    missRatePercent: optNum(cache.missRatePercent),
+    readRatePercent: optNum(cache.hitRatePercent) ?? optNum(cache.readRatePercent),
     readTokens: optNum(cache.readTokens),
     writeTokens: optNum(cache.writeTokens),
     missTokens: optNum(cache.missTokens),
+  }
+}
+
+function sessionTokens(value: unknown): SessionStats['lastRequest'] {
+  const tokens = asObject(value)
+  return {
+    inputTokens: optNum(tokens.inputTokens),
+    outputTokens: optNum(tokens.outputTokens),
+    reasoningTokens: optNum(tokens.reasoningTokens),
+    totalTokens: optNum(tokens.totalTokens),
+    cache: parseSessionCache(tokens.cache),
+  }
+}
+
+export function parseSessionStats(value: unknown, sessionId: string | null): SessionStats | null {
+  if (!isObject(value) || !sessionId || value.sessionId !== sessionId) return null
+  const context = asObject(value.context)
+  const performance = asObject(value.performance)
+  const compaction = asObject(value.compaction)
+  const tools = asObject(value.tools)
+  return {
+    sessionId,
+    startedUtc: optStr(value.startedUtc),
+    turns: optNum(value.turns),
+    modelCalls: optNum(value.modelCalls),
+    toolCalls: optNum(value.toolCalls),
+    context: {
+      capacity: optNum(context.capacity),
+      usedTokens: optNum(context.usedTokens),
+      remainingTokens: optNum(context.remainingTokens),
+      usedPercent: optNum(context.usedPercent),
+      remainingPercent: optNum(context.remainingPercent),
+      estimated: bool(context.estimated),
+    },
+    lastRequest: sessionTokens(value.lastRequest),
+    cumulative: sessionTokens(value.cumulative),
+    performance: {
+      firstTokenMs: optNum(performance.firstTokenMs),
+      durationMs: optNum(performance.durationMs),
+      outputTokensPerSecond: optNum(performance.outputTokensPerSecond),
+      averageOutputTokensPerSecond: optNum(performance.averageOutputTokensPerSecond),
+      retries: optNum(performance.retries),
+    },
+    compaction: {
+      count: optNum(compaction.count),
+      lastCompletedUtc: optStr(compaction.lastCompletedUtc),
+      lastDurationMs: optNum(compaction.lastDurationMs),
+    },
+    tools: {
+      succeeded: optNum(tools.succeeded),
+      failed: optNum(tools.failed),
+      rejected: optNum(tools.rejected),
+      successRatePercent: optNum(tools.successRatePercent),
+    },
   }
 }
 
@@ -568,11 +637,14 @@ export function parseSnapshot(value: unknown): Snapshot {
       delay: num(o.progress.delayMilliseconds),
     } : null,
     turnActive: bool(o.turnActive),
+    turnElapsedMilliseconds: optNum(o.turnElapsedMilliseconds),
+    turnToolCalls: optNum(o.turnToolCalls),
     activity: str(o.activity, 'idle'),
     queue: arr(o.queue).map(parseMessageContent),
     todos: parseTodos(o.todos),
     statusFields: parseStatusFields(o.statusFields),
     usage: parseUsage(o.usage),
+    sessionStats: parseSessionStats(o.sessionStats, optStr(o.sessionId)),
     cacheUsage: parseSessionCache(o.cacheUsage),
     cumulativeUsage: parseUsage(o.cumulativeUsage),
     contextWindow: num(o.contextWindow),
@@ -580,9 +652,7 @@ export function parseSnapshot(value: unknown): Snapshot {
     side: parseSide(o.side),
     children: arr(o.children).map(parseChild),
     pursue: parsePursue(o.pursue),
-    lastTurn: isObject(o.lastTurn)
-      ? { reason: str(o.lastTurn.reason), modelCalls: num(o.lastTurn.modelCalls), toolCalls: num(o.lastTurn.toolCalls) }
-      : null,
+    lastTurn: isObject(o.lastTurn) ? parseLastTurn(o.lastTurn) : null,
     interactions: arr(o.interactions).map(parseInteraction),
   }
 }

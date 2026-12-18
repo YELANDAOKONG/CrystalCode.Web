@@ -106,7 +106,7 @@ const banner = computed(() => {
            tab order and the accessibility tree. -->
       <aside v-if="wide" class="bg-card box-content min-h-0 shrink-0 overflow-hidden transition-[width] duration-200 ease-out" :class="panelOpen ? 'w-80 border-l' : 'w-0'" :inert="!panelOpen">
         <div class="h-full w-80 overflow-y-auto p-4">
-          <PanelContent v-model="panelTab" @open-pursue="openPursue" />
+          <PanelContent v-model="panelTab" :open="panelOpen" @open-pursue="openPursue" />
         </div>
       </aside>
     </div>
@@ -118,7 +118,7 @@ const banner = computed(() => {
           <SheetTitle>{{ t('header.panel') }}</SheetTitle>
           <SheetDescription class="sr-only">{{ t('header.panel') }}</SheetDescription>
         </SheetHeader>
-        <PanelContent v-model="panelTab" @open-pursue="openPursue" />
+        <PanelContent v-model="panelTab" :open="panelOpen" @open-pursue="openPursue" />
       </SheetContent>
     </Sheet>
     <SettingsView v-model:open="settingsOpen" />
