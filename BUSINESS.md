@@ -427,6 +427,12 @@ Interface:
 - Both composer sizes explain near-limit and oversized messages. Command
   suggestions associate the selected option with the focused input and support
   keyboard, mouse, and touch selection.
+- The side panel defaults to Session and remembers the selected tab. Activity
+  keeps tasks, Pursue, child sessions and side questions together. Session
+  shows settings, context, session and request tokens, reported cache totals,
+  activity, last turn, workspace and session ID. Hide unavailable details.
+  The built-in context and token readout opens Session. Turning off session
+  status in Appearance restores the original panel without tabs or shortcut.
 - Remember whether the desktop side panel is open as a browser preference.
   The mobile side panel opens separately and is not restored on refresh.
 - Appearance settings can expand the conversation, progress row, and composer

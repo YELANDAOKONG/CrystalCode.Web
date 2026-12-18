@@ -154,7 +154,16 @@ panel scroll independently. Each todo row contains its absolutely positioned
 screen-reader label so it cannot extend the document's scroll range.
 The desktop side panel's open state is a browser preference. The mobile sheet
 has separate transient state, so opening or dismissing it does not change the
-desktop preference.
+desktop preference. Both layouts share the selected tab and the Appearance
+preference for session status. PanelContent keeps tabs above the scrolling
+content. The session view reads the existing model without polling.
+The snapshot and parent `cache-usage.changed` events replace `cacheUsage`
+including null. The server supplies the read rate. Parent `tools.results`
+counts completed tools since `turn.started`, and the event timestamps give
+elapsed time at `turn.finished`. A fresh snapshot lacks the turn start time,
+completed tool count for an active turn and previous turn duration. Omit
+those metrics until observed again. Restoring them requires Server to
+include them in the snapshot.
 `SessionView` owns transient interaction visibility. A new first pending
 interaction opens its dialog; hiding it preserves the server request and returns
 focus to the persistent request banner. Reopening never sends an answer.

@@ -29,6 +29,7 @@ import type {
   SessionSummary,
   SlashCommand,
   Snapshot,
+  SessionCacheUsage,
   StatusField,
   Todo,
   ToolCall,
@@ -535,6 +536,17 @@ export function parsePursueConfiguration(value: unknown): PursueConfiguration {
   }
 }
 
+export function parseSessionCache(value: unknown): SessionCacheUsage | null {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null
+  const cache = asObject(value)
+  return {
+    readRatePercent: optNum(cache.readRatePercent),
+    readTokens: optNum(cache.readTokens),
+    writeTokens: optNum(cache.writeTokens),
+    missTokens: optNum(cache.missTokens),
+  }
+}
+
 export function parseSnapshot(value: unknown): Snapshot {
   const o = asObject(value)
   return {
@@ -561,6 +573,7 @@ export function parseSnapshot(value: unknown): Snapshot {
     todos: parseTodos(o.todos),
     statusFields: parseStatusFields(o.statusFields),
     usage: parseUsage(o.usage),
+    cacheUsage: parseSessionCache(o.cacheUsage),
     cumulativeUsage: parseUsage(o.cumulativeUsage),
     contextWindow: num(o.contextWindow),
     estimatedContextTokens: optNum(o.estimatedContextTokens),

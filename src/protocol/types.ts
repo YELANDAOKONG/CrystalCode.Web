@@ -292,7 +292,15 @@ export type InteractionPayload =
 
 export type Interaction = { openedAt: number; id: string; target: string | null } & InteractionPayload
 
+export interface SessionCacheUsage {
+  readRatePercent: number | null
+  readTokens: number | null
+  writeTokens: number | null
+  missTokens: number | null
+}
+
 export interface Snapshot {
+  cacheUsage: SessionCacheUsage | null
   state: string
   sessionId: string | null
   lastSeq: number

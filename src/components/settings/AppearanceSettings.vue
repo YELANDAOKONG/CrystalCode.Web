@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { showSessionPanel, setSessionPanel } from '@/composables/session-panel'
 import { t, useLocale, type Locale, type MessageKey } from '@/i18n'
 import { THEMES, useTheme, type ThemeGroup, type ThemeSetting, type ColorMode } from '@/theme/theme'
 import { useTitleSetting, type TitleSetting } from '@/composables/page-title'
@@ -68,6 +69,11 @@ const colorModeOptions = () => [
         <RangeSetting :label="t('settings.panelOpacity')" :help="t('settings.panelOpacity.help')" :model-value="appearance.opacity.value" :default-value="appearance.defaultOpacity.value" :min="0" :max="95" unit="%" @update:model-value="appearance.setOpacity" />
         <RangeSetting :label="t('settings.panelBlur')" :help="t('settings.panelBlur.help')" :model-value="appearance.panelBlur.value" :default-value="appearance.defaultPanelBlur.value" :min="0" :max="32" unit="px" @update:model-value="appearance.setPanelBlur" />
       </template>
+      <SettingRow :label="t('settings.sessionPanel')" :help="t('settings.sessionPanel.help')" label-for="set-session-panel">
+        <div class="flex items-center sm:justify-end">
+          <Switch id="set-session-panel" :model-value="showSessionPanel" @update:model-value="setSessionPanel" />
+        </div>
+      </SettingRow>
       <SettingRow :label="t('settings.conversationWidth')" :help="t('settings.conversationWidth.help')" label-for="set-conversation-width">
         <div class="flex items-center sm:justify-end">
           <Switch id="set-conversation-width" :model-value="fullWidth" @update:model-value="(value) => setFullWidth(value === true)" />

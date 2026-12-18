@@ -11,6 +11,7 @@ import {
   parsePursue,
   parsePursueCheck,
   parseSide,
+  parseSessionCache,
   parseStatusFields,
   parseTodos,
   parseTurnFailure,
@@ -85,6 +86,10 @@ export class SessionModel {
   conversation: ConversationItem[] = []
   live: LiveRound | null = null
   turnActive = false
+  // A snapshot alone cannot establish the start time or completed tool count.
+  private turnStartedAt: number | null = null
+  turnTools: number | null = null
+  lastTurnElapsed: number | null = null
   /** Index of the first item produced by the latest turn. */
   turnStart = 0
   activity = 'idle'
@@ -96,6 +101,7 @@ export class SessionModel {
   todos: Todo[] = []
   statusFields: StatusField[] = []
   usage: Usage | null = null
+  cacheUsage: Snapshot['cacheUsage'] = null
   cumulativeUsage: Usage | null = null
   contextWindow = 0
   estimatedContextTokens: number | null = null
@@ -132,6 +138,9 @@ export class SessionModel {
     this.promptHistory = snapshot.promptHistory
     this.conversation = snapshot.conversation
     this.turnActive = snapshot.turnActive
+    this.turnStartedAt = null
+    this.turnTools = null
+    this.lastTurnElapsed = null
     // Snapshots lack a turn boundary. The latest prompt is the boundary
     // available when we did not see turn.started.
     this.turnStart = this.conversation.length
@@ -151,6 +160,7 @@ export class SessionModel {
     this.todos = snapshot.todos
     this.statusFields = snapshot.statusFields
     this.usage = snapshot.usage
+    this.cacheUsage = snapshot.cacheUsage
     this.cumulativeUsage = snapshot.cumulativeUsage
     this.contextWindow = snapshot.contextWindow
     this.estimatedContextTokens = snapshot.estimatedContextTokens
@@ -243,6 +253,9 @@ export class SessionModel {
       case 'side.changed':
         this.side = parseSide(d.side)
         break
+      case 'cache-usage.changed':
+        this.cacheUsage = parseSessionCache(d.cacheUsage)
+        break
       case 'usage.changed':
         this.usage = parseUsage(d.usage)
         this.cumulativeUsage = parseUsage(d.cumulativeUsage)
@@ -270,10 +283,16 @@ export class SessionModel {
       case 'turn.started':
         this.turnStart = this.conversation.length
         this.turnActive = true
+        this.turnStartedAt = Date.parse(event.time)
+        this.turnTools = 0
         this.resetRound(true)
         this.setStep({ kind: 'waiting' })
         break
       case 'turn.finished': {
+        const elapsed = this.turnStartedAt === null ? NaN : Date.parse(event.time) - this.turnStartedAt
+        this.lastTurnElapsed = elapsed >= 0 ? elapsed : null
+        this.turnStartedAt = null
+        this.turnTools = null
         this.turnActive = false
         if (this.activity === 'uploading' || this.activity === 'waiting_for_model') this.activity = 'idle'
         this.commitRound()
@@ -308,6 +327,7 @@ export class SessionModel {
         break
       }
       case 'tools.results':
+        if (this.turnTools !== null) this.turnTools += arr(d.results).length
         this.conversation = [...this.conversation, ...toolResultItems(d)]
         this.setStep({ kind: 'waiting' })
         break
@@ -349,6 +369,8 @@ export class SessionModel {
         break
       case 'error':
         if (d.turnFailure === true) {
+          this.turnStartedAt = null
+          this.turnTools = null
           this.turnActive = false
           if (this.activity === 'uploading' || this.activity === 'waiting_for_model') this.activity = 'idle'
           this.commitRound()

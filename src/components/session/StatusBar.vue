@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { showSessionPanel } from '@/composables/session-panel'
 import { computed } from 'vue'
 import { server } from '@/app/server'
 import { t } from '@/i18n'
@@ -6,6 +7,7 @@ import { displayToken } from '@/session/display-case'
 import { pendingText } from '@/session/pending-text'
 import { contextTenths, formatContextUsed, formatCount, formatWindow } from '@/session/usage-text'
 
+const emit = defineEmits<{ openSession: [] }>()
 const model = server.model
 
 // The built-in status line of the terminal. The server sends `statusFields`
@@ -44,9 +46,17 @@ const lastTurn = computed(() => (model.lastTurn ? displayToken(model.lastTurn.re
         <span v-if="model.chrome.serviceTier">{{ model.chrome.serviceTier }}</span>
         <span v-if="model.chrome.speed">{{ model.chrome.speed }}</span>
       </template>
-      <span v-if="model.contextWindow">{{ t('status.context.window', { window: formatWindow(model.contextWindow) }) }}</span>
-      <span :class="contextClass">{{ contextLabel }}</span>
-      <span v-if="tokens">{{ formatCount(tokens.inputTokens) }} IN / {{ formatCount(tokens.outputTokens) }} OUT</span>
+      <component
+        :is="showSessionPanel ? 'button' : 'span'"
+        :type="showSessionPanel ? 'button' : undefined"
+        :class="showSessionPanel ? 'flex flex-wrap gap-x-4 gap-y-1 hover:text-foreground focus-visible:ring-2 rounded-sm cursor-pointer' : 'contents'"
+        :title="showSessionPanel ? t('settings.sessionPanel') : undefined"
+        @click="showSessionPanel && emit('openSession')"
+      >
+        <span v-if="model.contextWindow">{{ t('status.context.window', { window: formatWindow(model.contextWindow) }) }}</span>
+        <span :class="contextClass">{{ contextLabel }}</span>
+        <span v-if="tokens">{{ formatCount(tokens.inputTokens) }} IN / {{ formatCount(tokens.outputTokens) }} OUT</span>
+      </component>
       <span v-if="model.queue.length">{{ t('status.queued', { count: model.queue.length }) }}</span>
     </template>
     <span v-if="waiting">{{ t('status.pending', { value: waiting }) }}</span>

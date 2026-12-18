@@ -3,6 +3,7 @@ import { computed, ref, watch } from 'vue'
 import { Button } from '@/components/ui/button'
 import { useMediaQuery } from '@vueuse/core'
 import { server } from '@/app/server'
+import { showSessionPanel } from '@/composables/session-panel'
 import { loadPreference, savePreference } from '@/connection/storage'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { t, type MessageKey } from '@/i18n'
@@ -15,7 +16,7 @@ import InteractionDialog from './InteractionDialog.vue'
 import ProgressRow from './ProgressRow.vue'
 import PursueSheet from './PursueSheet.vue'
 import SessionHeader from './SessionHeader.vue'
-import SidePanel from './SidePanel.vue'
+import PanelContent from './PanelContent.vue'
 import StatusBar from './StatusBar.vue'
 import Transcript from './Transcript.vue'
 
@@ -39,6 +40,15 @@ const panelOpen = computed({
     }
   },
 })
+const panelTab = ref(loadPreference('panel-tab') === 'activity' ? 'activity' : 'session')
+watch(panelTab, tab => savePreference('panel-tab', tab))
+watch(wide, () => { mobilePanelOpen.value = false })
+
+function openSession(): void {
+  panelTab.value = 'session'
+  panelOpen.value = true
+}
+
 const current = computed(() => model.interactions[0])
 const interactionOpen = ref(false)
 const interactionTrigger = ref<InstanceType<typeof Button> | null>(null)
@@ -96,19 +106,19 @@ const banner = computed(() => {
            tab order and the accessibility tree. -->
       <aside v-if="wide" class="bg-card box-content min-h-0 shrink-0 overflow-hidden transition-[width] duration-200 ease-out" :class="panelOpen ? 'w-80 border-l' : 'w-0'" :inert="!panelOpen">
         <div class="h-full w-80 overflow-y-auto p-4">
-          <SidePanel @open-pursue="openPursue" />
+          <PanelContent v-model="panelTab" @open-pursue="openPursue" />
         </div>
       </aside>
     </div>
-    <StatusBar />
+    <StatusBar @open-session="openSession" />
     <PursueSheet v-model:open="pursueOpen" />
-    <Sheet v-if="!wide" v-model:open="panelOpen">
-      <SheetContent side="bottom" class="max-h-[80dvh] overflow-y-auto rounded-t-xl px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-        <SheetHeader class="px-0">
+    <Sheet v-if="!wide" v-model:open="mobilePanelOpen">
+      <SheetContent side="bottom" :class="{ 'h-[80dvh]': showSessionPanel }" class="max-h-[80dvh] overflow-hidden rounded-t-xl px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+        <SheetHeader class="shrink-0 px-0">
           <SheetTitle>{{ t('header.panel') }}</SheetTitle>
           <SheetDescription class="sr-only">{{ t('header.panel') }}</SheetDescription>
         </SheetHeader>
-        <SidePanel @open-pursue="openPursue" />
+        <PanelContent v-model="panelTab" @open-pursue="openPursue" />
       </SheetContent>
     </Sheet>
     <SettingsView v-model:open="settingsOpen" />
