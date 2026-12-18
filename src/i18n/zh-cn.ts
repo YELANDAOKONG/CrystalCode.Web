@@ -669,6 +669,8 @@ export const zhCn: Record<MessageKey, string> = {
   'settings.pride.artworkStyle.city.help': '蓝粉白列车驶过海湾。白天云朵缓缓飘过，夜晚万家灯火在水面闪烁。',
   'settings.pride.artworkStyle.coast': '海岸（动态）',
   'settings.pride.artworkStyle.coast.help': '潮水漫过朱红鸟居的柱脚，玻璃风铃在海边小镇的屋檐下轻轻摇曳。',
+  'settings.pride.artworkStyle.yuqing': '想要变成鹰的鱼（动态）',
+  'settings.pride.artworkStyle.yuqing.help': '雨后的夜市亮起了灯。曲奇守在窗边，身旁是雨晴的日记和夕晨画的晚霞。',
   'settings.pride.font': '圆体字体',
   'settings.pride.font.help': '文字使用圆体显示。',
   'settings.pride.particles': '飘浮的爱心和鱼板',

@@ -106,7 +106,8 @@ The connection and session layouts fit the viewport. Overflow on the
 connection page scrolls inside that view, so entering the session keeps the
 viewport width and the fixed theme background steady. Idle theme particles
 stay mounted while the first session snapshot loads.
-Appearance selects Bay Line, Coast and Sky Mirror through the same priority rules as still artwork.
+Appearance selects Bay Line, Coast, The Fish Who Wanted to Be an Eagle
+and Sky Mirror through the same priority rules as still artwork.
 Only while selected and visible as the background, App mounts ThemeScene
 behind the interface. Its canvas caches static scenery and respects the shared
 background blur, page visibility and reduced motion preferences.

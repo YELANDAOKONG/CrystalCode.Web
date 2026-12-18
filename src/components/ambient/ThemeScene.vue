@@ -8,10 +8,11 @@ import { createRain } from './mirror-rain'
 import { mirrorPreview } from './mirror-preview'
 import { createBayTraffic } from './bay-traffic'
 import { createMirror } from './mirror-canvas'
+import { createYuqing } from './pride-yuqing'
 import { createCoast } from './pride-coast'
 import { createCity } from './pride-city'
 
-const props = defineProps<{ scene: 'city' | 'coast' | 'mirror' }>()
+const props = defineProps<{ scene: 'city' | 'coast' | 'yuqing' | 'mirror' }>()
 const canvas = ref<HTMLCanvasElement>()
 const { rain } = useSkyMirror()
 const weather = ref<HTMLCanvasElement>()
@@ -96,7 +97,9 @@ watchEffect((cleanup) => {
       ? createMirror(context, isDark.value, options)
       : props.scene === 'coast'
         ? createCoast(context, isDark.value)
-        : createCity(context, isDark.value, traffic)
+        : props.scene === 'yuqing'
+          ? createYuqing(context, isDark.value)
+          : createCity(context, isDark.value, traffic)
   }
   const overlay = options?.rain ? weather.value : undefined
   const rainfall = overlay && options && createRain(overlay, width, height, options)

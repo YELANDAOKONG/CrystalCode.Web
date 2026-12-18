@@ -57,8 +57,9 @@ const INK_ARTWORK_PANEL_BLUR = 1
 const LAVENDER_ARTWORK_PANEL_BLUR = 5
 const CITY = Symbol('city')
 const COAST = Symbol('coast')
+const YUQING = Symbol('yuqing')
 const MIRROR = Symbol('mirror')
-const PRIDE_ARTWORK: Record<Exclude<PrideArtworkStyle, 'city' | 'coast'>, { day: string; night: string }> = {
+const PRIDE_ARTWORK: Record<Exclude<PrideArtworkStyle, 'city' | 'coast' | 'yuqing'>, { day: string; night: string }> = {
   classic: { day: prideClassicDay, night: prideClassicNight },
   ribbon: { day: prideRibbonDay, night: prideRibbonNight },
   dawn: { day: prideDawnDay, night: prideDawnNight },
@@ -140,6 +141,7 @@ const themeArtwork = computed(() => {
   if (theme.value === 'pride' && pride.artwork.value) {
     if (pride.artworkStyle.value === 'city') return CITY
     if (pride.artworkStyle.value === 'coast') return COAST
+    if (pride.artworkStyle.value === 'yuqing') return YUQING
     const picture = PRIDE_ARTWORK[pride.artworkStyle.value]
     return isDark.value ? picture.night : picture.day
   }
@@ -270,6 +272,7 @@ export function useAppearance() {
     scene: computed(() => {
       if (currentImage.value === CITY) return 'city' as const
       if (currentImage.value === COAST) return 'coast' as const
+      if (currentImage.value === YUQING) return 'yuqing' as const
       if (currentImage.value === MIRROR) return 'mirror' as const
       return null
     }),

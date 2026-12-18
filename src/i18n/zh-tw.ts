@@ -669,6 +669,8 @@ export const zhTw: Record<MessageKey, string> = {
   'settings.pride.artworkStyle.city.help': '藍粉白列車駛過海灣。白天雲朵緩緩飄過，夜晚萬家燈火在水面閃爍。',
   'settings.pride.artworkStyle.coast': '海岸（動態）',
   'settings.pride.artworkStyle.coast.help': '潮水漫過朱紅鳥居的柱腳，玻璃風鈴在海邊小鎮的屋簷下輕輕搖曳。',
+  'settings.pride.artworkStyle.yuqing': '想要變成鷹的魚（動態）',
+  'settings.pride.artworkStyle.yuqing.help': '雨後的夜市亮起了燈。曲奇守在窗邊，身旁是雨晴的日記和夕晨畫的晚霞。',
   'settings.pride.font': '圓體字型',
   'settings.pride.font.help': '文字使用圓體顯示。',
   'settings.pride.particles': '飄浮的愛心和魚板',
