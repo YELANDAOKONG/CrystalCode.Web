@@ -184,7 +184,7 @@ export const ja: Record<MessageKey, string> = {
   'composer.restore': '復元',
   'composer.stop': '停止',
   'composer.queued': '{count} 件キュー中',
-  'composer.queue.release': '入力欄が空の状態で Enter を押すと、キューのメッセージをすぐ送信します。',
+  'composer.queue.release': '入力欄が空の状態で Enter を押すと、キューの先頭のメッセージをすぐに送信します。',
   'composer.queue.add': 'キューに追加',
   'composer.attach': 'ファイルを添付',
   'composer.attach.failed': '添付ファイルをアップロードできませんでした。',

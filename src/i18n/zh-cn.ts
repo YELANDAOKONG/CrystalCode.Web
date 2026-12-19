@@ -184,7 +184,7 @@ export const zhCn: Record<MessageKey, string> = {
   'composer.restore': '恢复',
   'composer.stop': '停止',
   'composer.queued': '{count} 条排队',
-  'composer.queue.release': '输入框为空时按 Enter，立即发送这些消息。',
+  'composer.queue.release': '输入框为空时按 Enter，立即发送队首消息。',
   'composer.queue.add': '加入队列',
   'composer.attach': '添加附件',
   'composer.attach.failed': '附件上传失败。',

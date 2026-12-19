@@ -186,7 +186,7 @@ function onLastLine(area: HTMLTextAreaElement): boolean {
 async function onCancel(): Promise<void> {
   if (blocked.value || acting('retract')) return
   if (text.value === '' && !placements.value.length && model.queue.length > 0) {
-    // Interrupt would send the queue. Without retract, leave it alone.
+    // Interrupt would send the oldest follow-up. Without retract, leave it alone.
     if (!server.can('POST /queue/retract')) return
     const sessionId = model.sessionId
     const revision = model.attachmentRevision

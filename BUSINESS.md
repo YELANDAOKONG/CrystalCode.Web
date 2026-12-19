@@ -100,7 +100,7 @@ Session:
   and `conversation.replayed`.
 - Send prompts, slash commands, and follow-ups through `POST /input`. Several
   follow-ups can wait, and the composer lists each one. Empty text releases
-  the queue. Up and Down at the edge of the box walk prompt history, including
+  the oldest follow-up. Up and Down at the edge of the box walk prompt history, including
   prompts sent on this page. Ctrl+C with no selection clears the box when
   idle, takes the newest queued follow-up back into the box when the server
   lists `POST /queue/retract`, recalls the turn's message before the model

@@ -465,7 +465,7 @@ The client reports the matching failure; it cannot fix any of them.
   `text`. Ordinary errors and notes use the live notice list.
 - Follow-up queue. `POST /input` returns when the prompt has been accepted, not
   when the turn ends. Another `POST /input` while a turn or compaction is
-  running is queued. Empty text releases the queue. The snapshot and
+  running is queued. Empty text releases the oldest follow-up. The snapshot and
   `queue.changed` list every waiting item, oldest first. Deferred `/clear`,
   `/resume`, and `/fork` stay at the front of that list. `prompt-history.loaded`
   is sent once, at session start, so prompts submitted later are remembered
@@ -475,7 +475,7 @@ The client reports the matching failure; it cannot fix any of them.
   every client. Ctrl+C in an empty composer calls it when `GET /info` lists
   the route, and restores that draft. When the route is absent, that
   key does nothing while the queue is non-empty, because an interrupt sends
-  the queue. A retract in flight ignores repeated Ctrl+C; with a non-empty
+  the oldest follow-up. A retract in flight ignores repeated Ctrl+C; with a non-empty
   draft and a remaining queue, Ctrl+C leaves both alone. A retract that returns
   after the operator starts typing is kept as a recoverable draft. Failed
   concurrent submissions are likewise retained individually until restored.

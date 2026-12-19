@@ -183,7 +183,7 @@ export const en = {
   'composer.restore': 'Restore',
   'composer.stop': 'Stop',
   'composer.queued': '{count} queued',
-  'composer.queue.release': 'Enter in an empty box sends these now.',
+  'composer.queue.release': 'Press Enter in an empty box to send the first queued message now.',
   'composer.queue.add': 'Add to queue',
   'composer.attach': 'Attach files',
   'composer.attach.failed': 'The attachment could not be uploaded.',

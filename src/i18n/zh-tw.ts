@@ -184,7 +184,7 @@ export const zhTw: Record<MessageKey, string> = {
   'composer.restore': '還原',
   'composer.stop': '停止',
   'composer.queued': '{count} 則排隊',
-  'composer.queue.release': '輸入框空白時按 Enter，立即傳送這些訊息。',
+  'composer.queue.release': '輸入框空白時按 Enter，立即傳送佇列中的第一則訊息。',
   'composer.queue.add': '加入佇列',
   'composer.attach': '加入附件',
   'composer.attach.failed': '附件上傳失敗。',
