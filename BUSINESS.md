@@ -498,6 +498,14 @@ Interface:
 Model output is untrusted. It is rendered as Markdown with code highlighting
 (markdown-it and shiki, approved by the owner) and never as raw HTML.
 
+## Token estimates
+
+Operators can explicitly send a text-only draft to the connected server for
+an estimate. Typing alone never requests an estimate. The progress display
+uses server estimates when enabled. Session settings distinguish the active
+estimator from the saved choice for the next server launch. Administrators
+can save a choice or confirm a reset of shared learning data while idle.
+
 ## Acceptance for the first release
 
 1. The public HTTPS site connects to an `https://` server with a trusted

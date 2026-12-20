@@ -1,3 +1,4 @@
+import { parseEstimator, parseEstimatorStatus, parseEstimatorStatistics, parseEstimate, type Estimator } from './estimator'
 import { ProtocolError, isAbort, kindForStatus } from './errors'
 import { arr, asObject, bool, optStr, str } from './json'
 import {
@@ -146,6 +147,27 @@ export class CrystalClient {
   async pursueCheck(id: string, signal?: AbortSignal): Promise<PursueCheck> {
     const body = asObject(await this.json('GET', `/pursue/checks/${encodeURIComponent(id)}`, undefined, signal))
     return parsePursueCheck(body.check)
+  }
+
+  async estimators(signal: AbortSignal) {
+    const data = asObject(await this.json('GET', '/estimators', undefined, signal))
+    return arr(data.estimators).map(parseEstimator)
+  }
+
+  async estimator(signal: AbortSignal) {
+    return parseEstimatorStatus(await this.json('GET', '/estimator', undefined, signal))
+  }
+
+  async saveEstimator(choice: Estimator, signal: AbortSignal) {
+    return parseEstimatorStatus(await this.json('PUT', '/estimator', choice, signal))
+  }
+
+  async estimatorStatistics(reset: boolean, signal: AbortSignal) {
+    return parseEstimatorStatistics(await this.json(reset ? 'DELETE' : 'GET', '/estimator/statistics', undefined, signal))
+  }
+
+  async estimate(text: string, signal: AbortSignal) {
+    return parseEstimate(await this.json('POST', '/estimator/estimate', { text }, signal))
   }
 
   async pursueConfiguration(signal?: AbortSignal): Promise<PursueConfiguration> {

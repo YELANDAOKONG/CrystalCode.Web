@@ -1,3 +1,4 @@
+import type { Estimator } from '@/protocol/estimator'
 import { computed, ref, shallowReactive, shallowRef } from 'vue'
 import { baseUrl } from '@/connection/address'
 import { advise, type Advisory } from '@/connection/advisory'
@@ -449,18 +450,18 @@ function createServer() {
     }
   }
   const loadChild = (id: string): Promise<ChildSummary | undefined> => act((c) => c.child(id))
-  const readPursue = <T>(task: (c: CrystalClient, signal: AbortSignal) => Promise<T>, signal: AbortSignal) =>
+  const sessionRequest = <T>(task: (c: CrystalClient, signal: AbortSignal) => Promise<T>, signal: AbortSignal) =>
     act((c) => task(c, run ? AbortSignal.any([run.signal, signal]) : signal))
   const loadPursue = (signal: AbortSignal): Promise<Pursue | null | undefined> =>
-    readPursue((c, s) => c.pursue(s), signal)
+    sessionRequest((c, s) => c.pursue(s), signal)
   const loadPursueChecks = (after: number, signal: AbortSignal): Promise<PursueCheckPage | undefined> =>
-    readPursue((c, s) => c.pursueChecks(after, s), signal)
+    sessionRequest((c, s) => c.pursueChecks(after, s), signal)
   const loadPursueCheck = (id: string, signal: AbortSignal): Promise<PursueCheck | undefined> =>
-    readPursue((c, s) => c.pursueCheck(id, s), signal)
+    sessionRequest((c, s) => c.pursueCheck(id, s), signal)
   const loadPursueConfiguration = (signal: AbortSignal): Promise<PursueConfiguration | undefined> =>
-    readPursue((c, s) => c.pursueConfiguration(s), signal)
+    sessionRequest((c, s) => c.pursueConfiguration(s), signal)
   const setPursueLimit = (name: PursueLimitName, value: number | null, signal: AbortSignal): Promise<PursueConfiguration | undefined> =>
-    readPursue((c, s) => c.setPursueLimit(name, value, newRequestId(), s), signal)
+    sessionRequest((c, s) => c.setPursueLimit(name, value, newRequestId(), s), signal)
   const loadQuickPrompts = (): Promise<QuickPromptCatalog | undefined> => act((c) => c.quickPrompts())
   const listTokens = (): Promise<IssuedToken[] | undefined> => act((c) => c.listTokens())
   const issueToken = (tokenScope: Scope, label: string | null) => act((c) => c.issueToken(tokenScope, label))
@@ -545,6 +546,11 @@ function createServer() {
     loadPursue,
     loadPursueChecks,
     loadPursueCheck,
+    loadEstimators: (signal: AbortSignal) => sessionRequest((c, s) => c.estimators(s), signal),
+    loadEstimator: (signal: AbortSignal) => sessionRequest((c, s) => c.estimator(s), signal),
+    saveEstimator: (choice: Estimator, signal: AbortSignal) => sessionRequest((c, s) => c.saveEstimator(choice, s), signal),
+    estimatorStatistics: (reset: boolean, signal: AbortSignal) => sessionRequest((c, s) => c.estimatorStatistics(reset, s), signal),
+    estimate: (text: string, signal: AbortSignal) => sessionRequest((c, s) => c.estimate(text, s), signal),
     loadPursueConfiguration,
     setPursueLimit,
     loadQuickPrompts,

@@ -95,6 +95,7 @@ export class SessionModel {
   turnStart = 0
   activity = 'idle'
   /** What the main session is doing now, for the progress row. Null when idle. */
+  streamedTokens: number | null = null
   step: Step | null = null
   stepSince = Date.now()
   queue: MessageContent[] = []
@@ -157,6 +158,7 @@ export class SessionModel {
     const since = Date.now() - (snapshot.progress?.elapsed ?? 0)
     const restored = restoredStep(snapshot, since)
     if (snapshot.progress || !sameSession || !sameStep(this.step, restored)) this.stepSince = since
+    this.streamedTokens = null
     this.step = restored
     this.queue = snapshot.queue
     this.todos = snapshot.todos
@@ -599,6 +601,7 @@ export class SessionModel {
 
   private applyStream(type: string, d: Record<string, unknown>): void {
     if (!this.round.apply(type, d)) return
+    if (type === 'stream.reasoning' || type === 'stream.text') this.streamedTokens = optNum(d.estimatedTokens)
     this.refreshLive()
     if (type === 'stream.reasoning') {
       this.setStep({ kind: 'thinking' })
@@ -613,6 +616,7 @@ export class SessionModel {
 
   /** Streams touch this on every token, so an unchanged step must not re-render the page. */
   private setStep(next: Step | null): void {
+    if (next?.kind !== 'thinking' && next?.kind !== 'writing') this.streamedTokens = null
     if (sameStep(this.step, next)) return
     this.stepSince = Date.now()
     this.step = next

@@ -15,6 +15,7 @@ import { approvalModes, currentByLabel, findArguments, modeChoices, toOptions } 
 import { ATTACHMENT_ACCEPT, editPlacements, type AttachmentDraft, type TextEdit } from '@/session/attachment'
 import { useComposerAttachments } from '@/composables/composer-attachments'
 import type { MessageContent } from '@/protocol/types'
+import DraftEstimate from './DraftEstimate.vue'
 import OrderedContent from './OrderedContent.vue'
 import { bodyBytes, formatBytes, MAX_BODY_BYTES, sizeState } from '@/session/draft-size'
 import { promptHistory, rememberPrompt } from '@/session/prompt-history'
@@ -601,6 +602,7 @@ const currentThinking = computed(() => currentByLabel(thinkingOptions.value, thi
             <Maximize2 class="size-4" />
           </Button>
 
+          <DraftEstimate v-if="canOperate && text.trim() && !placements.length && draftSize !== 'over' && server.can('POST /estimator/estimate')" :text="text" />
           <span class="flex-1" />
 
           <Button v-if="busy" variant="outline" size="icon" class="size-10 rounded-full md:size-8" :disabled="blocked || acting('stop')" :title="t('composer.stop')" :aria-label="t('composer.stop')" @click="stop">

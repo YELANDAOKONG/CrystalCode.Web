@@ -21,6 +21,7 @@ import SessionChoice from './SessionChoice.vue'
 import SettingsGroup from './SettingsGroup.vue'
 import SideModelSettings from './SideModelSettings.vue'
 import SettingRow from './SettingRow.vue'
+import EstimatorSettings from './EstimatorSettings.vue'
 import PursueSettings from './PursueSettings.vue'
 
 const model = server.model
@@ -272,6 +273,7 @@ const thinkingNote = computed(() => (chrome.value && chrome.value.thinking === '
       <SideModelSettings slot="document" />
     </SettingsGroup>
 
+    <EstimatorSettings v-if="server.can('GET /estimator')" />
     <PursueSettings />
   </div>
 </template>

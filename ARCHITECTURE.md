@@ -605,6 +605,17 @@ The client reports the matching failure; it cannot fix any of them.
   `ui/sonner/Sonner.vue` imports `vue-sonner/style.css`; without it the toasts
   render unpositioned at the bottom of the page.
 
+## Token estimator integration
+
+The protocol client validates structured estimator selections and reads
+status, available choices and learning statistics from advertised routes.
+The server resolves the active strategy and owns learning state. A PUT saves
+the next launch selection. DELETE resets statistics for the active learner,
+provider and model across sessions. The settings view refreshes after writes.
+The composer discards obsolete preview requests on edits and session or model
+changes. Stream progress uses counts from events without issuing preview
+requests. Servers without these capabilities need no client-side estimator.
+
 ## Invariants
 
 - The client holds no product logic. It does not decide, rank, or rewrite

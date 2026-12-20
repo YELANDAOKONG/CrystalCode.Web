@@ -84,6 +84,9 @@ const elapsed = computed(() => formatElapsed(now.value - since.value))
     <LavenderSpinner v-else-if="lavenderSpinner" :variant="lavender.spinnerStyle.current.value" class="size-4 shrink-0" />
     <Loader2 v-else class="size-3.5 shrink-0 animate-spin" aria-hidden="true" />
     <span role="status" aria-live="polite" class="min-w-0 flex-1 truncate" :title="text">{{ text }}</span>
+    <span v-if="model.preferences?.estimatedTokens && model.streamedTokens !== null && (progress.key === 'progress.thinking' || progress.key === 'progress.writing')" class="shrink-0 font-mono text-xs tabular-nums">
+      ~{{ t('est.count', { count: model.streamedTokens }) }}
+    </span>
     <span class="shrink-0 font-mono text-xs tabular-nums" :title="t('progress.elapsed')">{{ elapsed }}</span>
   </div>
 </template>
