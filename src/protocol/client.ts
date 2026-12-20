@@ -22,6 +22,7 @@ import {
   parsePursueConfiguration,
   parseSavedSessions,
   parseSkills,
+  parseBashPreviews,
   parseTaskLog,
   parseTasks,
 } from './parse'
@@ -34,6 +35,7 @@ import type {
   ResourceKind,
   ResourceMedia,
   BackgroundTask,
+  BashPreview,
   ChildSummary,
   Interaction,
   McpReport,
@@ -200,6 +202,10 @@ export class CrystalClient {
 
   async plugins(signal?: AbortSignal): Promise<PluginsReport> {
     return parsePlugins(await this.json('GET', '/plugins', undefined, signal))
+  }
+
+  async bashPreviews(signal: AbortSignal): Promise<BashPreview[]> {
+    return parseBashPreviews(await this.json('GET', '/bash/previews', undefined, signal))
   }
 
   async tasks(signal?: AbortSignal): Promise<BackgroundTask[]> {

@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { server } from '@/app/server'
 import { Switch } from '@/components/ui/switch'
-import { MESSAGE_PREVIEWS, useDisplayStyle, type MessagePreview, type StepFolding, type ToolFolding } from '@/composables/display-style'
+import { BASH_LINES, BASH_INTERVALS, BASH_MODES, type BashMode, MESSAGE_PREVIEWS, useDisplayStyle, type MessagePreview, type StepFolding, type ToolFolding } from '@/composables/display-style'
 import { t, type MessageKey } from '@/i18n'
 import type { Preferences } from '@/protocol/types'
 import ChoiceSelect from './ChoiceSelect.vue'
@@ -12,6 +12,7 @@ import SettingsGroup from './SettingsGroup.vue'
 const model = server.model
 const { canOperate, isAdmin } = server
 const {
+  bashMode, setBashMode, bashLines, setBashLines, bashInterval, setBashInterval,
   toolFolding, foldTools, foldThinking, runFolding, reopenPreviousSteps, messagePreview,
   setToolFolding, setFoldTools, setFoldThinking, setRunFolding, setReopenPreviousSteps, setMessagePreview,
 } = useDisplayStyle()
@@ -84,6 +85,23 @@ const setTokens = (on: boolean | 'indeterminate') => void server.send(`/tokens $
           <Switch id="set-tokens" :model-value="preferences.estimatedTokens" :disabled="!isAdmin" @update:model-value="setTokens" />
         </div>
       </SettingRow>
+    </SettingsGroup>
+
+    <SettingsGroup v-if="server.can('GET /bash/previews')" :title="t('bash.preview')" scope="browser">
+      <SettingRow :label="t('bash.mode')" :help="t('bash.help')" label-for="set-bash">
+        <ChoiceSelect id="set-bash" :options="BASH_MODES.map(value => ({ value, label: t(`bash.${value}`), help: '' }))"
+          :model-value="bashMode" @change="(v) => setBashMode(v as BashMode)" />
+      </SettingRow>
+      <template v-if="bashMode !== 'off'">
+        <SettingRow :label="t('bash.lines')" label-for="set-bash-lines">
+          <ChoiceSelect id="set-bash-lines" :model-value="bashLines" @change="setBashLines"
+            :options="BASH_LINES.map(value => ({ value, label: t('settings.messagePreview.lines', { count: value }), help: '' }))" />
+        </SettingRow>
+        <SettingRow :label="t('bash.interval')" label-for="set-bash-interval">
+          <ChoiceSelect id="set-bash-interval" :model-value="bashInterval" @change="setBashInterval"
+            :options="BASH_INTERVALS.map(value => ({ value, label: value + ' ms', help: '' }))" />
+        </SettingRow>
+      </template>
     </SettingsGroup>
 
     <SettingsGroup :title="t('settings.group.layout')" scope="browser">

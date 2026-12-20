@@ -22,7 +22,6 @@ import type {
   ContentPart,
   ResourceKind,
   AgentsReport,
-  BackgroundTask,
   ChildSummary,
   McpReport,
   ModelCatalog,
@@ -35,7 +34,6 @@ import type {
   SavedSession,
   SessionCategory,
   SkillsReport,
-  TaskLog,
   IssuedToken,
   QuickPromptCatalog,
   Scope,
@@ -480,8 +478,22 @@ function createServer() {
   const loadSkills = (): Promise<SkillsReport | undefined> => act((c) => c.skills())
   const loadMcp = (): Promise<McpReport | undefined> => act((c) => c.mcp())
   const loadPlugins = (): Promise<PluginsReport | undefined> => act((c) => c.plugins())
-  const loadTasks = (): Promise<BackgroundTask[] | undefined> => act((c) => c.tasks())
-  const loadTaskLog = (id: string, offset: number): Promise<TaskLog | undefined> => act((c) => c.taskLog(id, offset))
+  // Background reads must not disable operator actions or raise repeated global alerts.
+  async function observe<T>(signal: AbortSignal, read: (c: CrystalClient, signal: AbortSignal) => Promise<T>) {
+    if (!client || !run || phase.value !== 'live') return
+    const request = AbortSignal.any([signal, run.signal])
+    try {
+      const result = await read(client, request)
+      if (!request.aborted) return result
+    } catch {
+      // The view retains the last snapshot and can retry without disturbing the turn.
+    }
+  }
+
+  const loadBashPreviews = (signal: AbortSignal) => observe(signal, (c, s) => c.bashPreviews(s))
+  const loadTasks = (signal: AbortSignal) => observe(signal, (c, s) => c.tasks(s))
+  const loadTaskLog = (id: string, offset: number, signal: AbortSignal) =>
+    observe(signal, (c, s) => c.taskLog(id, offset, s))
 
   async function loadOptions(): Promise<void> {
     const catalog = await act((c) => c.optionCatalog())
@@ -566,6 +578,7 @@ function createServer() {
     loadSkills,
     loadMcp,
     loadPlugins,
+    loadBashPreviews,
     loadTasks,
     loadTaskLog,
     loadOptions,

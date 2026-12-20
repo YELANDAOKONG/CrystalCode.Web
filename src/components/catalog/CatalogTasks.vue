@@ -3,13 +3,13 @@ import { ref } from 'vue'
 import { ChevronRight } from '@lucide/vue'
 import { server } from '@/app/server'
 import { Badge } from '@/components/ui/badge'
-import { useQuery } from '@/composables/query'
+import { useLiveQuery } from '@/composables/live-query'
 import { t } from '@/i18n'
 import { displayToken } from '@/session/display-case'
 import CatalogPane from './CatalogPane.vue'
 import TaskLog from './TaskLog.vue'
 
-const { data, loading, failed, reload } = useQuery(() => server.loadTasks())
+const { data, loading, failed, reload } = useLiveQuery(() => true, server.loadTasks, 2000)
 const open = ref<string | null>(null)
 
 const RUNNING = new Set(['starting', 'running'])
@@ -47,7 +47,7 @@ function toggle(id: string): void {
         </button>
         <div v-if="open === task.id" class="space-y-2 pt-2 pl-7">
           <p class="text-muted-foreground font-mono text-xs break-all">{{ task.workingDirectory }}</p>
-          <TaskLog :task="task" />
+          <TaskLog v-if="server.can('GET /tasks/{id}/logs')" :task="task" />
         </div>
       </li>
     </ul>

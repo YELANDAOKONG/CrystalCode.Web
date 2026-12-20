@@ -741,6 +741,12 @@ export interface BackgroundTask {
   logEndOffset: number
 }
 
+export interface BashPreview {
+  id: string
+  background: boolean
+  text: string
+}
+
 export interface TaskLog {
   text: string
   nextOffset: number

@@ -13,6 +13,7 @@ import SettingsView from '@/components/settings/SettingsView.vue'
 import StatsWindow from '@/components/report/StatsWindow.vue'
 import Composer from './Composer.vue'
 import InteractionDialog from './InteractionDialog.vue'
+import BashPreview from './BashPreview.vue'
 import ProgressRow from './ProgressRow.vue'
 import PursueSheet from './PursueSheet.vue'
 import SessionHeader from './SessionHeader.vue'
@@ -99,6 +100,7 @@ const banner = computed(() => {
     <div class="flex min-h-0 flex-1">
       <main ref="main" tabindex="-1" class="acrylic-panel flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
         <Transcript />
+        <BashPreview v-if="model.turnActive && server.can('GET /bash/previews')" />
         <ProgressRow />
         <Composer />
       </main>

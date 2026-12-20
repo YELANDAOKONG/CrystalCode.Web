@@ -124,6 +124,14 @@ Session:
 - Settings that the server defers during a turn show the active value and what
   waits. Pursue configuration changes are refused while a turn or compaction runs.
 - Show the approval and extended approval reviewers.
+- Live Bash above the composer shows foreground output for pending calls when
+  the server advertises GET /bash/previews. The Live Bash group in Conversation settings
+  offers Off, Compact (last line, default) and Expanded (3, 6, 8, 12 or 16 lines, default 8).
+  Refresh intervals range from 250 to 2000 ms, default 500 ms.
+  Each preview toggles independently and disappears when the call finishes.
+  In the catalog, Tasks updates automatically. Expand a task to follow its
+  retained log, pause automatic scrolling, jump to the bottom or copy the log.
+  The server does not offer a background stop route.
 - A catalog dialog for the structured queries: saved sessions (resume), models
   (switch), Agents, skills (switch, rescan), MCP servers, plugins, and
   background tasks with their logs. A tab shows only when `GET /info` lists its

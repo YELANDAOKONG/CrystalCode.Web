@@ -50,6 +50,7 @@ import type {
   ExtendedReviewer,
   AgentsReport,
   BackgroundTask,
+  BashPreview,
   McpReport,
   ModelCatalog,
   OptionCatalog,
@@ -1033,6 +1034,14 @@ export function parsePlugins(data: unknown): PluginsReport {
     }),
     notes: strings(o.notes),
   }
+}
+
+export function parseBashPreviews(data: unknown): BashPreview[] {
+  return arr(asObject(data).previews).flatMap((item) => {
+    const preview = asObject(item)
+    if (typeof preview.background !== 'boolean' || !str(preview.id)) return []
+    return [{ id: str(preview.id), background: preview.background, text: str(preview.text).slice(-8192) }]
+  })
 }
 
 export function parseTasks(data: unknown): BackgroundTask[] {

@@ -157,7 +157,7 @@ The desktop side panel's open state is a browser preference. The mobile sheet
 has separate transient state, so opening or dismissing it does not change the
 desktop preference. Both layouts share the selected tab and the Appearance
 preference for session status. PanelContent keeps tabs above the scrolling
-content. The session view reads the existing model without polling.
+content. Session status reads the existing model without polling.
 SessionStatus uses the snapshot's optional `sessionStats` and replaces it
 from parent `session.stats.changed` events for that session. The existing
 snapshot supplies the same statistics and cursor as `GET /session/stats`,
@@ -559,9 +559,18 @@ The client reports the matching failure; it cannot fix any of them.
   a read too. Reads and writes are cancelled on unmount or source changes.
   Route availability controls visibility; admin scope, connection, and busy
   state control edits. Server validation remains authoritative.
+- BashPreview matches pending foreground Bash call IDs to GET /bash/previews
+  every 250, 500 (default), 1000 or 2000 ms while enabled. Browser preferences
+  persist mode, expanded line count and interval. The selected call has a fixed
+  header and a separate scrolling output area capped at 22dvh. Only output
+  scrolls to the tail when it changes. CatalogTasks refreshes GET /tasks every two seconds
+  while open. TaskLog reads changed ranges by offset, drops expired prefixes
+  and caps its plain text at 1,048,576 UTF-16 units. Scrolling does not toggle
+  automatic following. Live queries suspend on hidden pages and abort when
+  leaving the view or disconnecting. They do not count as pending actions.
 - Structured queries. `components/catalog` holds one tab per route
   (`/sessions`, `/models`, `/agents`, `/skills`, `/mcp`, `/plugins`, `/tasks`
-  with `/tasks/{id}/logs`). Each loads on open and on the refresh button; the
+  with `/tasks/{id}/logs`). Each loads on open and on the refresh button, with automatic task updates as above; the
   page keeps no copy and gets no event for them. An action is the same slash
   command the terminal uses, sent through `POST /input`, so the server keeps
   the scope rules (`/resume`, `/model`, `/skills` need admin). `GET /options`
