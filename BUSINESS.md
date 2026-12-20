@@ -644,3 +644,10 @@ received and is not translated. Interface text contains no emoji.
   and appears nowhere in the build.
 - Whether to ship a documented self-host recipe for the HTTP local network
   case (a static folder served by any web server) or only mention it.
+
+## Side model thinking
+
+Show the server's follow-session thinking choice separately from Default.
+When thinking is the only adjustment, expose it directly. For topic naming
+and the pursue checker using the session model, explain that service tier,
+speed and context already follow the session.

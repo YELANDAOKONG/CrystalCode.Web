@@ -1118,6 +1118,8 @@ export const zhTw: Record<MessageKey, string> = {
   'settings.server.uptime.minutes': '已執行 {minutes} 分鐘',
   'settings.server.uptime.hours': '已執行 {hours} 小時 {minutes} 分鐘',
   'settings.server.uptime.days': '已執行 {days} 天 {hours} 小時',
+  'settings.thinking.session': 'Session',
+  'settings.model.inherited': '服務層級、速度和上下文視窗會跟隨工作階段。',
   'settings.off.session': '工作階段模型',
   'settings.off.approval': '無審核模型',
   'settings.off.extended': '關閉',

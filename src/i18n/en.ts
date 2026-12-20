@@ -1117,6 +1117,8 @@ export const en = {
   'settings.server.uptime.minutes': 'up {minutes} min',
   'settings.server.uptime.hours': 'up {hours} h {minutes} min',
   'settings.server.uptime.days': 'up {days} d {hours} h',
+  'settings.thinking.session': 'Session',
+  'settings.model.inherited': 'Service tier, speed and context follow the session.',
   'settings.off.session': 'Session model',
   'settings.off.approval': 'No reviewer',
   'settings.off.extended': 'Off',

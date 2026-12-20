@@ -1118,6 +1118,8 @@ export const zhCn: Record<MessageKey, string> = {
   'settings.server.uptime.minutes': '已运行 {minutes} 分钟',
   'settings.server.uptime.hours': '已运行 {hours} 小时 {minutes} 分钟',
   'settings.server.uptime.days': '已运行 {days} 天 {hours} 小时',
+  'settings.thinking.session': 'Session',
+  'settings.model.inherited': '服务层级、速度和上下文窗口随会话变化。',
   'settings.off.session': '会话模型',
   'settings.off.approval': '无审核模型',
   'settings.off.extended': '关闭',

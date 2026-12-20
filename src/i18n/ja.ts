@@ -1118,6 +1118,8 @@ export const ja: Record<MessageKey, string> = {
   'settings.server.uptime.minutes': '稼働 {minutes} 分',
   'settings.server.uptime.hours': '稼働 {hours} 時間 {minutes} 分',
   'settings.server.uptime.days': '稼働 {days} 日 {hours} 時間',
+  'settings.thinking.session': 'Session',
+  'settings.model.inherited': 'サービス階層、速度、コンテキストはセッションに従います。',
   'settings.off.session': 'セッションのモデル',
   'settings.off.approval': 'レビューなし',
   'settings.off.extended': 'オフ',

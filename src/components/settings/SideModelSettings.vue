@@ -65,6 +65,7 @@ const OFF_LABEL: Record<string, MessageKey> = {
 function choices(option: SessionOption | undefined, models = false): Option[] {
   return (option?.values ?? []).filter((value) => value.command !== '' || value.value === option?.current).map((value) => {
     const special = models && (value.value === 'off' || value.value === 'session')
+    const followsThinking = option?.id === ids.value.thinking && value.value === 'session'
     return {
       value: value.value,
       // Off and unset are the page's own words; every other name is the server's.
@@ -74,7 +75,7 @@ function choices(option: SessionOption | undefined, models = false): Option[] {
           : (OFF_LABEL[props.slot] ?? 'settings.reviewer.off'))
         : value.value === 'unset'
           ? t('settings.option.none')
-          : value.name,
+          : followsThinking ? t('settings.thinking.session') : value.name,
       help: '',
       ...(value.group ? { group: value.group } : {}),
     }
@@ -131,7 +132,7 @@ const note = computed(() =>
   !isAdmin.value && canOperate.value ? t('settings.adminOnly') : turnBusy.value && busyLocked.value ? t('settings.reviewer.busy') : undefined,
 )
 const id = (name: string) => `${ids.value.model}-${name}`
-// Thinking, tier, speed, and context stay folded until asked for.
+const onlyThinking = computed(() => thinking.value && !tier.value && !speed.value && !context.value && !extended.value)
 const tuningOpen = ref(false)
 
 // The extended reviewer also has a trigger level and a switch for showing it
@@ -161,8 +162,11 @@ const run = (key: string, command: string) => void track(key, () => server.send(
       <ChoiceSelect :id="id('model')" :options="choices(modelOption, true)" searchable :model-value="modelOption.current" :disabled="modelLocked" :loading="busy(modelOption.id)" @change="(v) => set(modelOption, v)" />
     </SettingRow>
 
+    <p v-if="modelOption.current === 'session' && (slot === 'pursue' || slot === 'topic')" class="text-muted-foreground mb-2 text-xs">
+      {{ t('settings.model.inherited') }}
+    </p>
     <button
-      v-if="thinking || tier || speed || context || extended"
+      v-if="tier || speed || context || extended"
       type="button"
       class="text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 mb-2 flex min-h-9 items-center gap-1 rounded-md text-xs outline-none focus-visible:ring-3"
       :aria-expanded="tuningOpen"
@@ -172,7 +176,7 @@ const run = (key: string, command: string) => void track(key, () => server.send(
       <ChevronDown class="size-4 transition-transform motion-reduce:transition-none" :class="tuningOpen ? 'rotate-180' : ''" aria-hidden="true" />
       {{ tuningOpen ? t('settings.tuning.hide') : t('settings.tuning.show') }}
     </button>
-    <div v-if="thinking || tier || speed || context || extended" v-show="tuningOpen" :id="id('tuning')" class="border-l-2 pl-4">
+    <div v-if="thinking || tier || speed || context || extended" v-show="onlyThinking || tuningOpen" :id="id('tuning')" class="border-l-2 pl-4">
       <SettingRow v-if="thinking" :label="t('settings.thinking')" :label-for="id('thinking')">
         <ChoiceSelect :id="id('thinking')" :options="choices(thinking)" :model-value="thinking.current" :disabled="busyLocked ? slotLocked : locked" :loading="busy(thinking.id)" @change="(v) => set(thinking, v)" />
       </SettingRow>
