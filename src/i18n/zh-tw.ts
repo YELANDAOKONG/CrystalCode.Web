@@ -1057,7 +1057,6 @@ export const zhTw: Record<MessageKey, string> = {
   'bash.mode': '預覽模式',
   'bash.help': '在輸入框上方預覽執行中的前景 Bash 輸出。',
   'bash.lines': '展開行數',
-  'bash.interval': '重新整理間隔',
   'bash.next': '下一個命令',
   'bash.off': '關閉',
   'bash.compact': '精簡',

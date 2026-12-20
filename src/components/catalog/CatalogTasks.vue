@@ -3,13 +3,14 @@ import { ref } from 'vue'
 import { ChevronRight } from '@lucide/vue'
 import { server } from '@/app/server'
 import { Badge } from '@/components/ui/badge'
-import { useLiveQuery } from '@/composables/live-query'
+import { useBashFeed } from '@/composables/bash-feed'
+import { parseTaskChange } from '@/protocol/parse'
 import { t } from '@/i18n'
 import { displayToken } from '@/session/display-case'
 import CatalogPane from './CatalogPane.vue'
 import TaskLog from './TaskLog.vue'
 
-const { data, loading, failed, reload } = useLiveQuery(() => true, server.loadTasks, 2000)
+const { data, loading, failed, reload } = useBashFeed(() => true, server.loadTasks, parseTaskChange)
 const open = ref<string | null>(null)
 
 const RUNNING = new Set(['starting', 'running'])

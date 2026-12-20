@@ -76,6 +76,8 @@ function createServer() {
   const phase = ref<Phase>('idle')
   /** Requests the operator started that have not answered yet. */
   const pendingActions = ref(0)
+  const bashEvent = shallowRef<ServerEvent>()
+  const snapshotRevision = ref(0)
   const info = shallowRef<ServerInfo | null>(null)
   const diagnosis = shallowRef<Diagnosis | null>(null)
   const formError = shallowRef<FormError | null>(null)
@@ -241,6 +243,7 @@ function createServer() {
       waitingState.value = null
       try {
         model.loadSnapshot(await c.snapshot(signal))
+        snapshotRevision.value++
         return
       } catch (error) {
         if (!(error instanceof ProtocolError) || error.kind !== 'not-ready') throw error
@@ -350,6 +353,9 @@ function createServer() {
 
   function handleEvent(event: ServerEvent, c: CrystalClient, signal: AbortSignal): void {
     if (!model.apply(event)) return
+    if (!event.source && (event.type === 'bash.preview' || event.type === 'bash.task')) {
+      bashEvent.value = event
+    }
     if (event.type === 'conversation.cleared' || event.type === 'conversation.replayed') {
       void refreshSnapshot(c, signal)
     }
@@ -375,6 +381,7 @@ function createServer() {
           continue
         }
         model.loadSnapshot(snapshot)
+        snapshotRevision.value++
       } while (refreshAgain && !signal.aborted)
     } catch (error) {
       if (!isAbort(error)) report(error)
@@ -391,6 +398,7 @@ function createServer() {
     info.value = null
     retryIn.value = null
     waitingState.value = null
+    bashEvent.value = undefined
     Object.assign(model, new SessionModel())
   }
 
@@ -521,6 +529,8 @@ function createServer() {
 
   return {
     model,
+    bashEvent,
+    snapshotRevision,
     phase,
     pendingActions,
     info,

@@ -729,6 +729,8 @@ export interface PluginsReport {
 }
 
 export interface BackgroundTask {
+  /** SSE suffix ending at logEndOffset. Absent in query results. */
+  suffix?: string
   id: string
   command: string
   workingDirectory: string

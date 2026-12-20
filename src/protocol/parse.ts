@@ -1044,21 +1044,37 @@ export function parseBashPreviews(data: unknown): BashPreview[] {
   })
 }
 
+export function parsePreviewChange(event: ServerEvent) {
+  if (event.type !== 'bash.preview') return
+  const { id, text, finished } = event.data
+  if (typeof id !== 'string' || !id || typeof text !== 'string' || typeof finished !== 'boolean') return
+  return { id, item: finished ? null : { id, background: false, text: text.slice(-8192) } }
+}
+
+export function parseTaskChange(event: ServerEvent) {
+  if (event.type !== 'bash.task') return
+  const task = parseTask(event.data.task)
+  if (!task.id) return
+  return { id: task.id, item: { ...task, suffix: str(event.data.text).slice(-8192) } }
+}
+
 export function parseTasks(data: unknown): BackgroundTask[] {
-  return arr(asObject(data).tasks).map((item) => {
-    const o = asObject(item)
-    return {
-      id: str(o.id),
-      command: str(o.command),
-      workingDirectory: str(o.workingDirectory),
-      status: str(o.status),
-      exitCode: optNum(o.exitCode),
-      startedUtc: optStr(o.startedUtc),
-      finishedUtc: optStr(o.finishedUtc),
-      logStartOffset: num(o.logStartOffset),
-      logEndOffset: num(o.logEndOffset),
-    }
-  })
+  return arr(asObject(data).tasks).map(parseTask)
+}
+
+function parseTask(item: unknown): BackgroundTask {
+  const o = asObject(item)
+  return {
+    id: str(o.id),
+    command: str(o.command),
+    workingDirectory: str(o.workingDirectory),
+    status: str(o.status),
+    exitCode: optNum(o.exitCode),
+    startedUtc: optStr(o.startedUtc),
+    finishedUtc: optStr(o.finishedUtc),
+    logStartOffset: num(o.logStartOffset),
+    logEndOffset: num(o.logEndOffset),
+  }
 }
 
 export function parseTaskLog(data: unknown): TaskLog {

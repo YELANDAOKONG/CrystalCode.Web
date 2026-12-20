@@ -1057,7 +1057,6 @@ export const ja: Record<MessageKey, string> = {
   'bash.mode': 'プレビューモード',
   'bash.help': '実行中のフォアグラウンド Bash の出力を入力欄の上に表示します。',
   'bash.lines': '展開時の行数',
-  'bash.interval': '更新間隔',
   'bash.next': '次のコマンド',
   'bash.off': 'オフ',
   'bash.compact': 'コンパクト',

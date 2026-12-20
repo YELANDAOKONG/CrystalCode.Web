@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { server } from '@/app/server'
 import { Switch } from '@/components/ui/switch'
-import { BASH_LINES, BASH_INTERVALS, BASH_MODES, type BashMode, MESSAGE_PREVIEWS, useDisplayStyle, type MessagePreview, type StepFolding, type ToolFolding } from '@/composables/display-style'
+import { BASH_LINES, BASH_MODES, type BashMode, MESSAGE_PREVIEWS, useDisplayStyle, type MessagePreview, type StepFolding, type ToolFolding } from '@/composables/display-style'
 import { t, type MessageKey } from '@/i18n'
 import type { Preferences } from '@/protocol/types'
 import ChoiceSelect from './ChoiceSelect.vue'
@@ -12,7 +12,7 @@ import SettingsGroup from './SettingsGroup.vue'
 const model = server.model
 const { canOperate, isAdmin } = server
 const {
-  bashMode, setBashMode, bashLines, setBashLines, bashInterval, setBashInterval,
+  bashMode, setBashMode, bashLines, setBashLines,
   toolFolding, foldTools, foldThinking, runFolding, reopenPreviousSteps, messagePreview,
   setToolFolding, setFoldTools, setFoldThinking, setRunFolding, setReopenPreviousSteps, setMessagePreview,
 } = useDisplayStyle()
@@ -96,10 +96,6 @@ const setTokens = (on: boolean | 'indeterminate') => void server.send(`/tokens $
         <SettingRow :label="t('bash.lines')" label-for="set-bash-lines">
           <ChoiceSelect id="set-bash-lines" :model-value="bashLines" @change="setBashLines"
             :options="BASH_LINES.map(value => ({ value, label: t('settings.messagePreview.lines', { count: value }), help: '' }))" />
-        </SettingRow>
-        <SettingRow :label="t('bash.interval')" label-for="set-bash-interval">
-          <ChoiceSelect id="set-bash-interval" :model-value="bashInterval" @change="setBashInterval"
-            :options="BASH_INTERVALS.map(value => ({ value, label: value + ' ms', help: '' }))" />
         </SettingRow>
       </template>
     </SettingsGroup>

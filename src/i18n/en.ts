@@ -1056,7 +1056,6 @@ export const en = {
   'bash.mode': 'Preview mode',
   'bash.help': 'Show foreground output above the composer while Bash runs.',
   'bash.lines': 'Expanded lines',
-  'bash.interval': 'Refresh interval',
   'bash.next': 'Next command',
   'bash.off': 'Off',
   'bash.compact': 'Compact',

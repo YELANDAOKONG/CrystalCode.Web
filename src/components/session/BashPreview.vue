@@ -4,12 +4,14 @@ import { ChevronDown, Terminal } from '@lucide/vue'
 import { server } from '@/app/server'
 import { useConversationWidth } from '@/composables/conversation-width'
 import { useDisplayStyle } from '@/composables/display-style'
-import { useLiveQuery } from '@/composables/live-query'
+import { useVisibleBashCalls } from '@/composables/bash-visibility'
+import { useBashFeed } from '@/composables/bash-feed'
+import { parsePreviewChange } from '@/protocol/parse'
 import { argumentSummary } from '@/session/blocks'
 import { t } from '@/i18n'
 
 const { fullWidth } = useConversationWidth()
-const { bashMode, bashLines, bashInterval } = useDisplayStyle()
+const { bashMode, bashLines } = useDisplayStyle()
 const model = server.model
 const pending = computed(() => {
   const ids = new Map<string, string>()
@@ -19,8 +21,13 @@ const pending = computed(() => {
   }
   return ids
 })
-const { data, failed } = useLiveQuery(() => bashMode.value !== 'off' && pending.value.size > 0, server.loadBashPreviews, () => Number(bashInterval.value))
-const calls = computed(() => (data.value ?? []).filter(call => !call.background && pending.value.has(call.id)))
+const { data } = useBashFeed(
+  () => bashMode.value !== 'off' && pending.value.size > 0,
+  server.loadBashPreviews,
+  parsePreviewChange,
+)
+const active = computed(() => data.value.filter(call => !call.background && pending.value.has(call.id)))
+const calls = useVisibleBashCalls(active)
 const selected = ref('')
 const current = computed(() => calls.value.find(call => call.id === selected.value) ?? calls.value[0])
 const toggled = ref(new Map<string, boolean>())
@@ -45,7 +52,7 @@ function nextCall() {
 </script>
 
 <template>
-  <div v-if="current && !failed" class="conv-column w-full min-w-0 shrink-0 py-1" :data-full="fullWidth ? '' : undefined">
+  <div v-if="current" class="conv-column w-full min-w-0 shrink-0 py-1" :data-full="fullWidth ? '' : undefined">
     <section class="bg-card/90 overflow-hidden rounded-lg border">
       <div class="flex items-center">
         <button type="button" class="hover:bg-accent flex min-h-10 min-w-0 flex-1 items-center gap-2 px-3 text-left text-xs"

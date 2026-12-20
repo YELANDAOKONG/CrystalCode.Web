@@ -559,12 +559,15 @@ The client reports the matching failure; it cannot fix any of them.
   a read too. Reads and writes are cancelled on unmount or source changes.
   Route availability controls visibility; admin scope, connection, and busy
   state control edits. Server validation remains authoritative.
-- BashPreview matches pending foreground Bash call IDs to GET /bash/previews
-  every 250, 500 (default), 1000 or 2000 ms while enabled. Browser preferences
-  persist mode, expanded line count and interval. The selected call has a fixed
-  header and a separate scrolling output area capped at 22dvh. Only output
-  scrolls to the tail when it changes. CatalogTasks refreshes GET /tasks every two seconds
-  while open. TaskLog reads changed ranges by offset, drops expired prefixes
+- BashPreview matches pending foreground calls to bash.preview SSE tails.
+  Each active call has a 300 ms reveal delay from first observation. New output
+  leaves its deadline unchanged. Finished calls cancel pending reveals.
+  Browser preferences persist mode and expanded line count. The selected call
+  has a fixed header and a separate scrolling area capped at 22dvh.
+  CatalogTasks applies bash.task events. Both views subscribe before loading
+  GET /bash/previews or GET /tasks on open, reconnect or visibility recovery.
+  Changes received during the read take precedence for their IDs.
+  TaskLog appends SSE suffixes, reads gaps by offset, drops expired prefixes
   and caps its plain text at 1,048,576 UTF-16 units. Scrolling does not toggle
   automatic following. Live queries suspend on hidden pages and abort when
   leaving the view or disconnecting. They do not count as pending actions.

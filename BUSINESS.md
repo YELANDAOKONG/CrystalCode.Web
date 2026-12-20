@@ -127,7 +127,8 @@ Session:
 - Live Bash above the composer shows foreground output for pending calls when
   the server advertises GET /bash/previews. The Live Bash group in Conversation settings
   offers Off, Compact (last line, default) and Expanded (3, 6, 8, 12 or 16 lines, default 8).
-  Refresh intervals range from 250 to 2000 ms, default 500 ms.
+  Live output arrives through the session event stream. A 300 ms display delay
+  keeps short commands from briefly shifting the conversation.
   Each preview toggles independently and disappears when the call finishes.
   In the catalog, Tasks updates automatically. Expand a task to follow its
   retained log, pause automatic scrolling, jump to the bottom or copy the log.

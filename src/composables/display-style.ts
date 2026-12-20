@@ -39,11 +39,8 @@ const messagePreview = ref<MessagePreview>(MESSAGE_PREVIEWS.find((value) => valu
 export const BASH_MODES = ['off', 'compact', 'expanded'] as const
 export type BashMode = (typeof BASH_MODES)[number]
 export const BASH_LINES = ['3', '6', '8', '12', '16'] as const
-export const BASH_INTERVALS = ['250', '500', '1000', '2000'] as const
 const savedLines = loadPreference('bash-lines')
-const savedInterval = loadPreference('bash-interval')
 const bashLines = ref<string>(BASH_LINES.find(value => value === savedLines) ?? '8')
-const bashInterval = ref<string>(BASH_INTERVALS.find(value => value === savedInterval) ?? '500')
 const storedBashMode = loadPreference('bash-preview')
 const bashMode = ref<BashMode>(BASH_MODES.find(mode => mode === storedBashMode) ?? 'compact')
 
@@ -53,16 +50,10 @@ export function useDisplayStyle() {
   return {
     bashMode,
     bashLines,
-    bashInterval,
     setBashLines(value: string) {
       if (!BASH_LINES.some(option => option === value)) return
       bashLines.value = value
       savePreference('bash-lines', value)
-    },
-    setBashInterval(value: string) {
-      if (!BASH_INTERVALS.some(option => option === value)) return
-      bashInterval.value = value
-      savePreference('bash-interval', value)
     },
     setBashMode(mode: BashMode) {
       bashMode.value = mode

@@ -26,32 +26,53 @@ function toggleFollow() {
   if (following.value) bottom()
 }
 
-// The catalog supplies offsets. Drain only the unread range and discard expired prefixes.
-watch([() => props.task.logStartOffset, () => props.task.logEndOffset, visibility, retry],
-  async ([start, end, visible], _, cleanup) => {
-    if (visible !== 'visible') return
-    const controller = new AbortController()
-    cleanup(() => controller.abort())
+// Keep a single gap read alive even if newer SSE events arrive during the request.
+watch([visibility, retry], ([visible], _, cleanup) => {
+  if (visible !== 'visible') return
+  const controller = new AbortController()
+  let reading = false
+
+  async function drain() {
+    if (reading) return
+    reading = true
     failed.value = false
-    if (next < start || next > end) {
-      text.value = ''
-      next = start
-    }
-    const bufferStart = next - text.value.length
-    if (bufferStart < start) text.value = text.value.slice(start - bufferStart)
-    while (next < end) {
-      const chunk = await server.loadTaskLog(props.task.id, next, controller.signal)
-      if (controller.signal.aborted) return
-      if (!chunk || chunk.nextOffset <= next) {
-        failed.value = true
-        return
+    try {
+      while (!controller.signal.aborted) {
+        const { id, logStartOffset: start, logEndOffset: end, suffix } = props.task
+        if (next < start) {
+          text.value = ''
+          next = start
+        }
+        const expired = start - (next - text.value.length)
+        if (expired > 0) text.value = text.value.slice(expired)
+        if (next >= end) break
+        if (suffix && end - next <= suffix.length) {
+          text.value += suffix.slice(next - end)
+          next = end
+          break
+        }
+        const chunk = await server.loadTaskLog(id, next, controller.signal)
+        if (controller.signal.aborted) return
+        if (!chunk || chunk.nextOffset <= next) {
+          failed.value = true
+          return
+        }
+        text.value = (text.value + chunk.text).slice(-1_048_576)
+        next = chunk.nextOffset
       }
-      text.value = (text.value + chunk.text).slice(-1_048_576)
-      next = chunk.nextOffset
+    } finally {
+      reading = false
     }
     await nextTick()
     if (!controller.signal.aborted && following.value) bottom()
-  }, { immediate: true })
+  }
+
+  const stop = watch(() => props.task, drain, { immediate: true })
+  cleanup(() => {
+    stop()
+    controller.abort()
+  })
+}, { immediate: true })
 </script>
 
 <template>

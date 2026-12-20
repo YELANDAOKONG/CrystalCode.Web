@@ -1057,7 +1057,6 @@ export const zhCn: Record<MessageKey, string> = {
   'bash.mode': '预览模式',
   'bash.help': '在输入框上方预览正在运行的前台 Bash 输出。',
   'bash.lines': '展开行数',
-  'bash.interval': '刷新间隔',
   'bash.next': '下一条命令',
   'bash.off': '关闭',
   'bash.compact': '紧凑',
