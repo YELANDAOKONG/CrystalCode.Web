@@ -98,6 +98,8 @@ been missed, and the next event of a running child starts an incomplete one.
 The sheet shows `GET /children/{id}` first, then the trace, and drops the trace
 once the child stops and the saved archive has been read again.
 
+The read-only child sheet switches between a side panel and a full-page view in place.
+Both transcripts share step grouping and automatic folding through `useTranscriptSteps`.
 The child sheet shows its full child session id beneath the title. The session
 status bar spans the page below both the conversation and the side panel, with
 the current session id aligned to the right. Both ids are selectable text and

@@ -19,12 +19,12 @@ const open = computed(() => manual.value ?? (props.defaultOpen && !props.folded)
 </script>
 
 <template>
-  <details class="group text-sm" :open="open">
+  <details class="group/reasoningblock text-sm" :open="open">
     <summary
       class="text-muted-foreground flex cursor-pointer list-none items-center gap-2"
       @click.prevent="manual = !open"
     >
-      <ChevronRight class="size-4 transition-transform group-open:rotate-90" />
+      <ChevronRight class="size-4 transition-transform group-open/reasoningblock:rotate-90" />
       <Sparkles class="size-4" />
       {{ t('session.reasoning') }}
     </summary>

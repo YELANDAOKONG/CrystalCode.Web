@@ -1,25 +1,25 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { ArrowDown, ChevronRight, RefreshCw } from '@lucide/vue'
+import { ArrowDown, ChevronRight, Maximize2, Minimize2, RefreshCw } from '@lucide/vue'
 import { server } from '@/app/server'
 import MarkdownView from '@/components/render/MarkdownView.vue'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { Spinner } from '@/components/ui/spinner'
-import { useDisplayStyle } from '@/composables/display-style'
+import { useTranscriptSteps } from '@/composables/transcript-steps'
 import { useStickToBottom } from '@/composables/stick-to-bottom'
 import { t } from '@/i18n'
 import { displayToken } from '@/session/display-case'
 import type { ChildSummary } from '@/protocol/types'
-import { groupToolBlocks, toBlocks } from '@/session/blocks'
+import { toBlocks } from '@/session/blocks'
 import { childActivity, isChildActive } from '@/session/child-trace'
 import { retryLine } from '@/session/progress'
 import MessageBlock from './MessageBlock.vue'
-import ReasoningBlock from './ReasoningBlock.vue'
-import ToolBlock from './ToolBlock.vue'
-import ToolGroup from './ToolGroup.vue'
+import ProcessGroup from './ProcessGroup.vue'
+import StepView from './StepView.vue'
 
+const expanded = ref(false)
 const childId = defineModel<string | null>('childId', { required: true })
 
 const model = server.model
@@ -27,14 +27,16 @@ const child = ref<ChildSummary | null>(null)
 const loading = ref(false)
 const failed = ref(false)
 
+let request = 0
 async function load(): Promise<void> {
   const id = childId.value
   if (!id) return
+  const generation = ++request
   loading.value = true
   failed.value = false
   const result = await server.loadChild(id)
-  if (id !== childId.value) return
-  child.value = result ?? null
+  if (generation !== request || id !== childId.value) return
+  if (result) child.value = result
   failed.value = result === undefined
   loading.value = false
   // The saved archive now covers everything the trace showed.
@@ -42,6 +44,7 @@ async function load(): Promise<void> {
 }
 
 watch(childId, (id) => {
+  expanded.value = false
   child.value = null
   if (id) void load()
 })
@@ -65,13 +68,16 @@ watch(
 
 // What the archive does not hold yet. Once the child has stopped and the
 // archive is fresh, the trace repeats it, so it is hidden.
-const showTrace = computed(() => trace.value !== null && (running.value || !child.value?.archive))
-const { groupTools, groupSingleTool, quietTools } = useDisplayStyle()
-const archiveBlocks = computed(() => groupToolBlocks(toBlocks(child.value?.archive ?? []), groupTools.value, groupSingleTool.value))
-const traceBlocks = computed(() => groupToolBlocks(showTrace.value && trace.value ? toBlocks(trace.value.items) : [], groupTools.value, groupSingleTool.value))
-const liveTools = computed(() =>
-  groupToolBlocks((live.value?.toolCalls ?? []).map((call) => ({ kind: 'tool' as const, key: call.callId, call, result: null })), groupTools.value, groupSingleTool.value),
-)
+const showTrace = computed(() => trace.value !== null)
+const archiveLength = computed(() => child.value?.archive?.length ?? 0)
+const archiveBlocks = computed(() => toBlocks(child.value?.archive ?? []))
+const traceBlocks = computed(() => {
+  const blocks = trace.value ? toBlocks(trace.value.items, [], archiveLength.value) : []
+  for (const block of blocks) {
+    if (block.kind === 'tool') block.running = running.value && block.result === null
+  }
+  return blocks
+})
 const live = computed(() => (showTrace.value ? (trace.value?.live ?? null) : null))
 const retry = computed(() => {
   const current = live.value
@@ -90,8 +96,13 @@ const { bind, pinned, onScroll, toBottom } = useStickToBottom(() => [
   live.value?.retries,
 ])
 
-// The server's thinking preference decides whether a reasoning block starts open.
-const thinkingOpen = computed(() => model.preferences?.verboseThinking ?? false)
+const { entries, latest } = useTranscriptSteps(
+  () => archiveBlocks.value,
+  () => traceBlocks.value,
+  () => live.value,
+  () => running.value,
+  () => archiveLength.value + (trace.value?.items.length ?? 0),
+)
 
 const number = new Intl.NumberFormat()
 
@@ -99,7 +110,7 @@ const activityText = computed(() => {
   const now = activity.value
   switch (now.kind) {
     case 'tool':
-      return t('child.activity.tool', { name: now.name })
+      return t('child.activity.tool', { name: displayToken(now.name) })
     case 'uploading':
       return t('progress.uploading')
     case 'writing':
@@ -118,7 +129,7 @@ const activityText = computed(() => {
 
 <template>
   <Sheet :open="childId !== null" @update:open="(open) => !open && (childId = null)">
-    <SheetContent side="right" class="w-full gap-0 sm:max-w-xl">
+    <SheetContent side="right" overlay-class="bg-black/15" class="w-full gap-0" :class="expanded ? 'border-l-0 sm:max-w-none' : 'sm:max-w-xl'">
       <SheetHeader class="border-b pb-3">
         <div class="flex items-start gap-2">
           <div class="min-w-0 flex-1">
@@ -137,13 +148,24 @@ const activityText = computed(() => {
           <Button
             variant="ghost"
             size="icon"
-            class="mr-8 size-9 shrink-0"
+            class="size-9 shrink-0"
             :disabled="loading"
             :title="t('child.refresh')"
             :aria-label="t('child.refresh')"
             @click="load"
           >
             <RefreshCw class="size-4" :class="loading ? 'animate-spin motion-reduce:animate-none' : ''" />
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            class="mr-8 size-9 shrink-0"
+            :title="t(expanded ? 'child.restore' : 'child.expand')"
+            :aria-label="t(expanded ? 'child.restore' : 'child.expand')"
+            @click="expanded = !expanded"
+          >
+            <Minimize2 v-if="expanded" class="size-4" />
+            <Maximize2 v-else class="size-4" />
           </Button>
         </div>
         <p v-if="running" role="status" class="text-muted-foreground flex items-center gap-2 text-xs">{{ t('child.live') }}: {{ activityText }}</p>
@@ -175,39 +197,29 @@ const activityText = computed(() => {
       </SheetHeader>
 
       <div class="relative min-h-0 flex-1">
-        <div :ref="bind" data-transcript-scroll class="h-full space-y-5 overflow-x-hidden overflow-y-auto px-4 py-4" tabindex="0" @scroll.passive="onScroll">
+        <div :ref="bind" data-transcript-scroll class="mx-auto h-full max-w-5xl space-y-5 overflow-x-hidden overflow-y-auto px-4 py-4" tabindex="0" @scroll.passive="onScroll">
           <p v-if="loading && !child?.archive" class="text-muted-foreground text-sm">{{ t('child.loading') }}</p>
           <p v-else-if="failed" role="alert" class="text-destructive text-sm">{{ t('child.failed') }}</p>
           <p v-else-if="child && !hasContent && !running" class="text-muted-foreground text-sm">{{ t('child.empty') }}</p>
 
-          <template v-for="block in archiveBlocks" :key="block.key">
-            <MessageBlock v-if="block.kind === 'message'" :role="block.role" :text="block.text" :content="block.content" />
-            <ReasoningBlock v-else-if="block.kind === 'reasoning'" :text="block.text" :default-open="thinkingOpen" :folded="false" />
-            <ToolGroup v-else-if="block.kind === 'toolgroup'" :calls="block.calls" />
-            <ToolBlock v-else-if="block.kind === 'tool'" :call="block.call" :result="block.result" :quiet="quietTools" />
+          <p v-if="showTrace && trace && !trace.complete" class="text-muted-foreground text-xs">{{ t('child.partial') }}</p>
+          <template v-for="block in entries" :key="block.key">
+            <section v-if="block.kind === 'message' && block.streaming" class="mr-4">
+              <MarkdownView :source="block.text" streaming />
+            </section>
+            <MessageBlock v-else-if="block.kind === 'message'" :role="block.role" :text="block.text" :content="block.content" />
+            <ProcessGroup v-else-if="block.kind === 'process'" :thinking="block.thinking" :tools="block.tools" :default-open="block.key === latest.run">
+              <StepView v-for="step in block.steps" :key="step.key" :step="step" :latest-reasoning="latest.reasoning" :latest-tool="latest.tool" />
+            </ProcessGroup>
+            <StepView
+              v-else-if="block.kind === 'toolgroup' || block.kind === 'reasoning' || block.kind === 'tool'"
+              :step="block"
+              :latest-reasoning="latest.reasoning"
+              :latest-tool="latest.tool"
+            />
           </template>
-
           <template v-if="showTrace">
-            <p v-if="archiveBlocks.length" class="text-muted-foreground border-t pt-3 text-xs font-medium">{{ t('child.live') }}</p>
-            <p v-if="trace && !trace.complete" class="text-muted-foreground text-xs">{{ t('child.partial') }}</p>
-
-            <template v-for="block in traceBlocks" :key="block.key">
-              <MessageBlock v-if="block.kind === 'message'" :role="block.role" :text="block.text" :content="block.content" />
-              <ReasoningBlock v-else-if="block.kind === 'reasoning'" :text="block.text" :default-open="thinkingOpen" :folded="false" />
-              <ToolGroup v-else-if="block.kind === 'toolgroup'" :calls="block.calls" />
-              <ToolBlock v-else-if="block.kind === 'tool'" :call="block.call" :result="block.result" :running="block.result === null && running" :quiet="quietTools" />
-            </template>
-
-            <template v-if="live">
-              <ReasoningBlock v-if="live.reasoning" :text="live.reasoning" streaming :default-open="thinkingOpen" :folded="false" />
-              <section v-if="live.text" class="mr-4"><MarkdownView :source="live.text" streaming /></section>
-              <template v-for="entry in liveTools" :key="entry.key">
-                <ToolGroup v-if="entry.kind === 'toolgroup'" :calls="entry.calls" />
-                <ToolBlock v-else-if="entry.kind === 'tool'" :call="entry.call" :result="null" running :quiet="quietTools" />
-              </template>
-              <p v-if="retry" class="text-muted-foreground text-sm wrap-anywhere whitespace-pre-wrap">{{ t(retry.key, retry.params) }}</p>
-            </template>
-
+            <p v-if="retry" class="text-muted-foreground text-sm wrap-anywhere whitespace-pre-wrap">{{ t(retry.key, retry.params) }}</p>
             <div v-if="trace?.errors.length" role="alert" class="border-destructive/40 text-destructive space-y-1 rounded-lg border px-3 py-2 text-sm">
               <p v-for="(text, index) in trace.errors" :key="index" class="wrap-anywhere whitespace-pre-wrap">{{ text }}</p>
             </div>

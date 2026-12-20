@@ -493,6 +493,8 @@ export const zhTw: Record<MessageKey, string> = {
   'child.tools': '工具',
   'child.usage': 'Token',
   'child.notes': '說明',
+  'child.expand': '全螢幕檢視',
+  'child.restore': '返回側欄',
   'child.refresh': '重新整理',
   'child.tasks': '任務',
   'child.details': '詳情',

@@ -28,13 +28,13 @@ const failed = computed(() => (props.result ? /error|fail|denied|reject|timeout|
 </script>
 
 <template>
-  <details class="group text-sm" :class="quiet ? '' : 'bg-card my-2 rounded-lg border'" :open="open">
+  <details class="group/toolblock text-sm" :class="quiet ? '' : 'bg-card my-2 rounded-lg border'" :open="open">
     <summary
       class="focus-visible:ring-ring flex cursor-pointer list-none items-center gap-2 outline-none focus-visible:ring-2"
       :class="quiet ? 'text-muted-foreground hover:text-foreground rounded-md py-1' : 'rounded-lg px-3 py-2'"
       @click.prevent="manual = !open"
     >
-      <ChevronRight class="size-4 shrink-0 transition-transform group-open:rotate-90" :class="quiet ? '' : 'text-muted-foreground'" />
+      <ChevronRight class="size-4 shrink-0 transition-transform group-open/toolblock:rotate-90" :class="quiet ? '' : 'text-muted-foreground'" />
       <Wrench class="size-4 shrink-0" :class="quiet ? '' : 'text-muted-foreground'" />
       <span class="font-mono font-medium" :class="quiet ? '' : 'text-foreground'">{{ call.name || t('session.tool.orphan') }}</span>
       <span class="text-muted-foreground min-w-0 flex-1 truncate font-mono text-xs">{{ summary }}</span>

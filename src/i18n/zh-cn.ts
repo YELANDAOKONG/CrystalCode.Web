@@ -493,6 +493,8 @@ export const zhCn: Record<MessageKey, string> = {
   'child.tools': '工具',
   'child.usage': 'Token',
   'child.notes': '说明',
+  'child.expand': '全屏查看',
+  'child.restore': '返回侧栏',
   'child.refresh': '刷新',
   'child.tasks': '任务',
   'child.details': '详情',

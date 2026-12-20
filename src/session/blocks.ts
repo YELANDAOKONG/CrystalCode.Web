@@ -99,7 +99,7 @@ export function groupToolBlocks(list: Block[], enabled: boolean, includeSingle =
  * @param notices Notes, errors, and reports. Each is placed before the item at
  *   its `at` index, so output appears where the command that caused it was typed.
  */
-export function toBlocks(items: ConversationItem[], notices: Notice[] = []): Block[] {
+export function toBlocks(items: ConversationItem[], notices: Notice[] = [], offset = 0): Block[] {
   const results = new Map<string, ToolResult>()
   for (const item of items) {
     if (item.kind === 'tool_result') {
@@ -118,8 +118,9 @@ export function toBlocks(items: ConversationItem[], notices: Notice[] = []): Blo
     }
   }
 
-  items.forEach((item, index) => {
-    flush(index)
+  items.forEach((item, position) => {
+    flush(position)
+    const index = position + offset
     switch (item.kind) {
       case 'message': {
         const summary = item.role === 'system' ? compactionSummary(item.text) : null

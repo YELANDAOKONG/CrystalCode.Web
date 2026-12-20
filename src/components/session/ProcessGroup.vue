@@ -25,12 +25,12 @@ const counts = computed(() =>
 </script>
 
 <template>
-  <details class="group text-sm" :open="open">
+  <details class="group/processgroup text-sm" :open="open">
     <summary
       class="text-muted-foreground hover:text-foreground focus-visible:ring-ring flex cursor-pointer list-none items-center gap-2 rounded-md py-1 outline-none focus-visible:ring-2"
       @click.prevent="manual = !open"
     >
-      <ChevronRight class="size-4 shrink-0 transition-transform group-open:rotate-90" />
+      <ChevronRight class="size-4 shrink-0 transition-transform group-open/processgroup:rotate-90" />
       <Layers class="size-4 shrink-0" />
       <span class="font-medium">{{ t('session.process') }}</span>
       <span class="min-w-0 flex-1 truncate text-xs">{{ counts }}</span>

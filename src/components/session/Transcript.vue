@@ -9,8 +9,9 @@ import MarkdownView from '@/components/render/MarkdownView.vue'
 import { useStickToBottom } from '@/composables/stick-to-bottom'
 import { useConversationWidth } from '@/composables/conversation-width'
 import { useDisplayStyle } from '@/composables/display-style'
+import { useTranscriptSteps } from '@/composables/transcript-steps'
 import { t } from '@/i18n'
-import { compactionSummary, foldRuns, groupToolBlocks, toBlocks, type Block, type FoldedBlock } from '@/session/blocks'
+import { compactionSummary, toBlocks } from '@/session/blocks'
 import { retryLine } from '@/session/progress'
 import ReportBlock from '@/components/report/ReportBlock.vue'
 import MessageBlock from './MessageBlock.vue'
@@ -22,33 +23,23 @@ const model = server.model
 const { fullWidth } = useConversationWidth()
 const blocks = computed(() => toBlocks(model.conversation, model.notices))
 const live = computed(() => model.live)
-const { groupTools, groupSingleTool, foldRuns: foldRunsSetting, keepNewestRun, foldThinking, foldTools, reopenPreviousSteps, fadeIn } = useDisplayStyle()
-
-// The round still streaming is drawn with the saved blocks, so a run of
-// thinking and tool calls folds as one whether or not it has finished.
-const liveBlocks = computed<Block[]>(() => {
-  const current = live.value
-  if (!current) return []
-  const list: Block[] = []
-  if (current.reasoning) list.push({ kind: 'reasoning', key: 'live-reasoning', text: current.reasoning, streaming: true })
-  if (current.text) list.push({ kind: 'message', key: 'live-text', role: 'assistant', text: current.text, content: [], streaming: true })
-  for (const call of current.toolCalls) list.push({ kind: 'tool', key: `live-${call.callId}`, call, result: null, running: true })
-  return list
-})
-function groupSteps(list: Block[]): FoldedBlock[] {
-  return foldRuns(groupToolBlocks(list, groupTools.value, groupSingleTool.value), foldRunsSetting.value)
-}
-
-const turnEntries = computed(() => {
+const { fadeIn } = useDisplayStyle()
+const turnBlocks = computed(() => {
   // A pursued objective can resume without a user message between turns.
   const firstStep = blocks.value.findIndex((block) => 'index' in block && block.index !== undefined && block.index >= model.turnStart)
   const boundary = firstStep < 0 ? blocks.value.length : firstStep
   return {
-    history: groupSteps(blocks.value.slice(0, boundary)),
-    current: groupSteps([...blocks.value.slice(boundary), ...liveBlocks.value]),
+    history: blocks.value.slice(0, boundary),
+    current: blocks.value.slice(boundary),
   }
 })
-const entries = computed(() => [...turnEntries.value.history, ...turnEntries.value.current])
+const { entries, latest } = useTranscriptSteps(
+  () => turnBlocks.value.history,
+  () => turnBlocks.value.current,
+  () => live.value,
+  () => model.turnActive,
+  () => model.conversation.length,
+)
 const retry = computed(() => {
   const current = live.value
   return current && current.retries > 0 ? retryLine(current.retries, current.retryMessage) : null
@@ -66,29 +57,6 @@ const { bind, pinned, unseen, onScroll, toBottom } = useStickToBottom(() => [
   model.notices.length,
   fullWidth.value,
 ])
-
-// A step inside a folded run closes with it. "Fold after the reply" limits
-// automatic expansion to the active turn unless the reader allows reopening.
-const latest = computed(() => {
-  const result = { reasoning: null as string | null, tool: null as string | null, run: null as string | null }
-  const reopenHistory = model.turnActive && reopenPreviousSteps.value
-  const runEntries = keepNewestRun.value || reopenHistory ? entries.value : model.turnActive ? turnEntries.value.current : []
-  for (const entry of runEntries) {
-    if (entry.kind === 'process' || entry.kind === 'reasoning' || entry.kind === 'tool' || entry.kind === 'toolgroup') result.run = entry.key
-  }
-  const visit = (entry: FoldedBlock, active: boolean) => {
-    if (entry.kind === 'process') {
-      if (entry.key === result.run) entry.steps.forEach((step) => visit(step, active))
-    } else if (entry.kind === 'reasoning' && (active || foldThinking.value === 'earlier')) {
-      result.reasoning = entry.key
-    } else if ((entry.kind === 'tool' || entry.kind === 'toolgroup') && (active || foldTools.value === 'earlier')) {
-      result.tool = entry.key
-    }
-  }
-  turnEntries.value.history.forEach((entry) => visit(entry, reopenHistory))
-  turnEntries.value.current.forEach((entry) => visit(entry, model.turnActive))
-  return result
-})
 
 // Blocks that were there when the page finished loading do not animate.
 const settled = ref(false)
