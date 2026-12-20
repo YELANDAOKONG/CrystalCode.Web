@@ -285,6 +285,17 @@ export class SessionModel {
           { kind: 'message', role: 'user', ...parseMessageContent(d) },
         ]
         break
+      case 'compaction.finished': {
+        const text = str(d.summary)
+        // The server archives the summary even when the terminal does not print it.
+        if (d.status === 'completed' && text) {
+          this.conversation = [
+            ...this.conversation,
+            { kind: 'message', role: 'system', ...parseMessageContent({ text }) },
+          ]
+        }
+        break
+      }
       case 'message.recalled': {
         const message = parseMessageContent(d)
         this.removeRecalled(message)
