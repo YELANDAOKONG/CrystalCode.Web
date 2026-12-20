@@ -23,7 +23,7 @@ const emit = defineEmits<{ openPursue: [] }>()
       <SessionStatus v-if="open" />
     </TabsContent>
   </Tabs>
-  <div v-else class="min-h-0 overflow-y-auto overscroll-contain">
+  <div v-else class="min-h-0 overflow-y-auto overscroll-contain px-1">
     <SidePanel @open-pursue="emit('openPursue')" />
   </div>
 </template>

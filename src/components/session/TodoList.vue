@@ -25,11 +25,11 @@ function label(status: string): string {
     </div>
 
     <p v-if="model.todos.length === 0" class="text-muted-foreground text-sm">{{ t('panel.todos.empty') }}</p>
-    <ul v-else class="-mx-2 space-y-0.5">
+    <ul v-else class="-mx-1 space-y-0.5">
       <li
         v-for="todo in model.todos"
         :key="todo.id"
-        class="relative flex items-start gap-2.5 rounded-md px-2 py-1.5 text-sm leading-snug"
+        class="relative flex items-start gap-2.5 rounded-md px-1 py-1.5 text-sm leading-snug"
         :class="todo.status === 'in_progress' ? 'bg-accent' : ''"
       >
         <CircleCheck v-if="todo.status === 'completed'" class="text-ok mt-px size-4 shrink-0" aria-hidden="true" />
