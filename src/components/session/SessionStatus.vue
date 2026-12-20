@@ -9,7 +9,7 @@ import { fields, fold, groups, layout, visible, type Group } from '@/composables
 import { t, type MessageKey } from '@/i18n'
 import { displayToken } from '@/session/display-case'
 import { modeLabel } from '@/session/mode'
-import { formatElapsed } from '@/session/progress'
+import { activityLabel, formatElapsed } from '@/session/progress'
 import { pendingText } from '@/session/pending-text'
 import { contextTenths } from '@/session/usage-text'
 
@@ -88,7 +88,7 @@ const sections = computed(() => {
     tokens: tables.value.tokens[0],
     cache: tables.value.cache[0],
     activity: {
-      status: displayToken(model.activity),
+      status: activityLabel(model.step, model.interactions),
       elapsed: model.turnStartedAt === null ? null : formatElapsed(now.value - model.turnStartedAt),
       queued: model.queue.length, children: children.value, calls: model.turnTools,
     },

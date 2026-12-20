@@ -216,6 +216,22 @@ export function describeProgress(step: Step | null, interactions: Interaction[],
   }
 }
 
+/** The sidebar uses the terminal's English activity labels. */
+export function activityLabel(step: Step | null, interactions: Interaction[]): string {
+  if (interactions.some((item) => item.kind === 'approval')) return 'Awaiting Approval'
+  if (interactions.some((item) => item.kind === 'question')) return 'Awaiting Answer'
+  if (step === null) return 'Idle'
+  switch (step.kind) {
+    case 'waiting': return 'Running'
+    case 'calling':
+    case 'running': return displayToken(step.name)
+    case 'reviewing': return step.extended ? 'Extended Review' : 'Reviewing'
+    case 'loading-item': return displayToken(`loading_${step.category}`)
+    case 'waiting-task': return 'Waiting for Task'
+    default: return displayToken(step.kind.replaceAll('-', '_'))
+  }
+}
+
 /** The terminal's compact duration: 5s, 2m18s, 1h2m3s. */
 export function formatElapsed(milliseconds: number): string {
   const total = Math.max(0, Math.floor(milliseconds / 1000))

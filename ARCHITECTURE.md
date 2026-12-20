@@ -441,6 +441,8 @@ The client reports the matching failure; it cannot fix any of them.
   `tools.results` returns to Waiting, `retry.scheduled` counts down and puts
   that event's `message` on the row and on the live round, and
   `approval.reviewing` is Reviewing. A pending approval or question wins. The
+  session sidebar uses the same step and pending interactions to show short
+  English activity labels in Title Case, including Idle when inactive. The progress
   row is one line and does not grow the column; a long reason stays in full
   on the live round. The session keeps the step start across remounts.
   A fresh snapshot restores the phase and elapsed milliseconds from
