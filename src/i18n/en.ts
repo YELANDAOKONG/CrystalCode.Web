@@ -492,6 +492,8 @@ export const en = {
   'child.tools': 'Tools',
   'child.usage': 'Tokens',
   'child.notes': 'Notes',
+  'child.back': 'Back to parent session',
+  'child.readOnly': 'Read only',
   'child.expand': 'View full screen',
   'child.restore': 'Return to side panel',
   'child.refresh': 'Refresh',

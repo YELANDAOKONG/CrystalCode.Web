@@ -192,7 +192,9 @@ Session:
   Opening settings, reconnecting, model option updates, and Refresh read the
   configuration; limit writes return the current configuration. Failed saves
   preserve the edited input.
-- Child Agents: list and inspect. A running child shows its work as it
+- Child Agents: inspect in a side panel or a read-only full-page view with
+  the session background, conversation width, model, call counts and token usage.
+  Switching views retains the reading position and manual folds. A running child shows its work as it
   happens: reply text, reasoning, tool calls and results, errors, and what it
   is doing now. The server saves a child's archive only when an invocation
   starts and ends, so the live view is built from the child's events. A page

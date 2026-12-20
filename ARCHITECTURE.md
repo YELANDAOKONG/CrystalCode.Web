@@ -99,6 +99,8 @@ The sheet shows `GET /children/{id}` first, then the trace, and drops the trace
 once the child stops and the saved archive has been read again.
 
 The read-only child sheet switches between a side panel and a full-page view in place.
+The full-page view uses the main transcript's translucent panel over the existing
+theme scene. The parent session and mobile panel stay mounted but hidden.
 Both transcripts share step grouping and automatic folding through `useTranscriptSteps`.
 The child sheet shows its full child session id beneath the title. The session
 status bar spans the page below both the conversation and the side panel, with

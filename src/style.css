@@ -266,8 +266,15 @@ body::before {
   --site-field-hover: color-mix(in srgb, var(--pal-field-hover) calc(var(--acrylic-opacity) * 100%), transparent);
 }
 
-:root[data-background='on'] .acrylic-panel {
+:root[data-background='on'] .acrylic-panel,
+:root[data-background='on'] .child-fullscreen:not([data-moving]) {
   background-color: var(--site-bg);
+}
+
+/* Keep the original artwork and scene running behind the child reader.
+   The mobile panel and its overlay are portalled outside the session shell. */
+body:has(.child-fullscreen[data-state='open']:not([data-moving])) :is(.session-shell, .mobile-panel, .mobile-panel-overlay) {
+  visibility: hidden;
 }
 
 /* The connect page header is clear until the form scrolls up to it; then it
@@ -290,7 +297,7 @@ body::before {
 :root[data-background='on'] :is(
   [data-slot='dialog-content'],
   [data-slot='alert-dialog-content'],
-  [data-slot='sheet-content'],
+  [data-slot='sheet-content']:not(.child-fullscreen),
   [data-slot='popover-content'],
   [data-slot='select-content'],
   [data-slot='dropdown-menu-content'],
@@ -597,6 +604,28 @@ body::before {
 
 :root[data-theme='dark'] {
   color-scheme: dark;
+}
+
+.child-reader .conv-column {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .child-fullscreen:not([data-moving]) {
+    transition: background-color 150ms ease-out;
+  }
+}
+
+/* The sheet stays opaque until it covers the entire viewport. */
+.child-reader[data-moving] {
+  overflow: clip;
+  background-color: var(--pal-bg);
+}
+
+.child-reader[data-moving] [data-transcript-scroll] {
+  position: absolute;
+  right: 0;
+  width: var(--reader-width);
 }
 
 ::view-transition-group(root) {

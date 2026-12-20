@@ -90,7 +90,7 @@ const banner = computed(() => {
 <template>
   <!-- The page itself does not scroll. The transcript does. A content-sized
        child here would stretch the column past the viewport. -->
-  <div class="flex h-dvh flex-col overflow-hidden">
+  <div class="session-shell flex h-dvh flex-col overflow-hidden">
     <SessionHeader :panel-open="panelOpen" @toggle-panel="panelOpen = !panelOpen" @open-settings="settingsOpen = true" @open-catalog="catalogOpen = true" />
     <p v-if="banner" role="status" class="bg-muted text-muted-foreground shrink-0 border-b px-4 py-1.5 text-sm">{{ banner }}</p>
     <div v-if="current" class="bg-muted flex shrink-0 items-center justify-between gap-3 border-b px-4 py-2">
@@ -115,7 +115,7 @@ const banner = computed(() => {
     <StatusBar @open-session="openSession" />
     <PursueSheet v-model:open="pursueOpen" />
     <Sheet v-if="!wide" v-model:open="mobilePanelOpen">
-      <SheetContent side="bottom" :class="{ 'h-[80dvh]': showSessionPanel }" class="max-h-[80dvh] overflow-hidden rounded-t-xl px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+      <SheetContent side="bottom" overlay-class="mobile-panel-overlay" :class="{ 'h-[80dvh]': showSessionPanel }" class="mobile-panel max-h-[80dvh] overflow-hidden rounded-t-xl px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
         <SheetHeader class="shrink-0 px-0">
           <SheetTitle>{{ t('header.panel') }}</SheetTitle>
           <SheetDescription class="sr-only">{{ t('header.panel') }}</SheetDescription>
