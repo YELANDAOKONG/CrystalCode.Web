@@ -231,6 +231,7 @@ export const zhTw: Record<MessageKey, string> = {
   'interaction.submit': '送出',
   'interaction.dismiss': '略過',
   'interaction.decline': '都不選',
+  'interaction.approval.child': '子代理',
   'interaction.approval.title': '允許此工具呼叫嗎？',
   'interaction.approval.once': '允許一次',
   'interaction.approval.session': '本工作階段內允許',

@@ -231,6 +231,7 @@ export const ja: Record<MessageKey, string> = {
   'interaction.submit': '送信',
   'interaction.dismiss': '閉じる',
   'interaction.decline': 'どれも選ばない',
+  'interaction.approval.child': 'サブエージェント',
   'interaction.approval.title': 'このツール呼び出しを許可しますか？',
   'interaction.approval.once': '今回だけ許可',
   'interaction.approval.session': 'このセッションで許可',

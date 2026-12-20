@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { ArrowUpRight, ExternalLink, ShieldCheck } from '@lucide/vue'
+import { ArrowUpRight, ExternalLink, GitBranch, ShieldCheck } from '@lucide/vue'
 import { server } from '@/app/server'
 import {
   AlertDialog,
@@ -72,6 +72,15 @@ const title = computed<MessageKey>(() => {
 
 // Narrowed views of the payload for the template.
 const approval = computed(() => (props.interaction.kind === 'approval' ? (props.interaction as Extract<Interaction, { kind: 'approval' }>) : null))
+// ChildApprovalPrompt embeds ChildTurnObserver.Origin in the summary.
+// This is a display hint only. Leave unfamiliar summaries intact.
+const childSummary = computed(() => {
+  const summary = approval.value?.classification.summary
+  const match = summary?.match(/^Child ([^\r\n]+?) \/ ([^\r\n]*?) \/ ([^\s/:]+): ([\s\S]*)$/)
+  if (!match) return null
+  const [, agent, label, id, description] = match
+  return { agent, label, id, description }
+})
 const question = computed(() => (props.interaction.kind === 'question' ? (props.interaction as Extract<Interaction, { kind: 'question' }>) : null))
 const trust = computed(() => (props.interaction.kind === 'trust' ? (props.interaction as Extract<Interaction, { kind: 'trust' }>) : null))
 const sessions = computed(() => (props.interaction.kind === 'choose_session' ? (props.interaction as Extract<Interaction, { kind: 'choose_session' }>) : null))
@@ -91,12 +100,12 @@ const loginLink = computed(() => {
 <template>
   <AlertDialog v-model:open="open">
     <AlertDialogContent
-      class="overflow-y-auto overscroll-contain"
+      class="grid-cols-1 overflow-y-auto overscroll-contain"
       :class="sessions ? 'flex max-h-[min(88dvh,46rem)] flex-col sm:w-[88dvw] sm:max-w-4xl' : 'max-h-[90dvh] sm:max-w-xl'"
       @escape-key-down.prevent="open = false"
       @close-auto-focus.prevent="emit('hidden')"
     >
-      <AlertDialogHeader class="shrink-0">
+      <AlertDialogHeader class="shrink-0 text-left">
         <AlertDialogTitle>{{ t(title) }}</AlertDialogTitle>
         <AlertDialogDescription v-if="waiting > 0">{{ t('interaction.more', { count: waiting }) }}</AlertDialogDescription>
         <AlertDialogDescription v-else class="sr-only">{{ t('interaction.pending') }}</AlertDialogDescription>
@@ -106,12 +115,23 @@ const loginLink = computed(() => {
       <p v-else-if="needsAdmin && !isAdmin" class="text-destructive text-sm">{{ t('interaction.needsAdmin') }}</p>
 
       <div v-if="approval" class="space-y-3">
+        <div v-if="childSummary" class="flex items-start gap-2 border-b pb-3 text-sm wrap-anywhere">
+          <GitBranch aria-hidden="true" class="mt-0.5 size-4 shrink-0 text-[var(--site-accent)]" />
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-baseline gap-x-2">
+              <span class="text-muted-foreground">{{ t('interaction.approval.child') }}</span>
+              <bdi class="font-medium">{{ childSummary.agent }}</bdi>
+            </div>
+            <p v-if="childSummary.label" class="mt-1 whitespace-pre-wrap">{{ childSummary.label }}</p>
+            <p class="text-muted-foreground mt-1 font-mono text-xs">{{ childSummary.id }}</p>
+          </div>
+        </div>
         <div class="flex flex-wrap items-center gap-2">
-          <span class="font-mono text-sm font-medium">{{ approval.call.name }}</span>
+          <span class="font-mono text-sm font-medium wrap-anywhere">{{ approval.call.name }}</span>
           <Badge variant="outline">{{ t('interaction.approval.risk', { risk: displayToken(approval.classification.risk) }) }}</Badge>
           <Badge variant="outline">{{ t('interaction.approval.authority', { authority: displayToken(approval.classification.authority) }) }}</Badge>
         </div>
-        <p v-if="approval.classification.summary" class="text-sm wrap-anywhere whitespace-pre-wrap">{{ approval.classification.summary }}</p>
+        <p v-if="childSummary ? childSummary.description : approval.classification.summary" class="text-sm wrap-anywhere whitespace-pre-wrap">{{ childSummary?.description ?? approval.classification.summary }}</p>
         <pre class="bg-muted max-h-56 overflow-auto rounded-md p-2 font-mono text-xs wrap-anywhere whitespace-pre-wrap">{{ prettyArguments(approval.call.arguments) }}</pre>
         <div v-if="approval.review" class="text-sm">
           <div class="text-muted-foreground text-xs font-medium">{{ t('interaction.approval.review') }}</div>
@@ -121,16 +141,19 @@ const loginLink = computed(() => {
           <div class="text-muted-foreground text-xs font-medium">{{ t('interaction.approval.extended') }}</div>
           <p class="wrap-anywhere whitespace-pre-wrap">{{ verdictLines(approval.extendedReview) }}</p>
         </div>
-        <div class="flex flex-wrap justify-end gap-2">
-          <Button
-            v-for="choice in approval.choices"
-            :key="choice"
-            :variant="choice === 'deny' ? 'outline' : choice === 'once' ? 'default' : 'secondary'"
-            :disabled="disabled"
-            @click="answer({ choice })"
-          >
-            {{ CHOICE_LABELS[choice] ? t(CHOICE_LABELS[choice]) : choice }}
-          </Button>
+        <div class="flex flex-wrap items-center gap-2">
+          <Button variant="ghost" class="-ml-3 mr-auto px-3" @click="open = false">{{ t('interaction.hide') }}</Button>
+          <div class="grid w-full gap-2 sm:ml-auto sm:flex sm:w-auto sm:flex-wrap sm:justify-end">
+            <Button
+              v-for="choice in approval.choices"
+              :key="choice"
+              :variant="choice === 'deny' ? 'outline' : choice === 'once' ? 'default' : 'secondary'"
+              :disabled="disabled"
+              @click="answer({ choice })"
+            >
+              {{ CHOICE_LABELS[choice] ? t(CHOICE_LABELS[choice]) : choice }}
+            </Button>
+          </div>
         </div>
       </div>
 
@@ -185,9 +208,6 @@ const loginLink = computed(() => {
             </button>
           </li>
         </ul>
-        <div class="flex justify-end">
-          <Button variant="ghost" :disabled="disabled" @click="answer({ childId: null })">{{ t('interaction.decline') }}</Button>
-        </div>
       </div>
 
       <div v-else-if="login" class="login-flow">
@@ -231,9 +251,10 @@ const loginLink = computed(() => {
       </div>
 
       <p v-else class="text-sm">{{ t('interaction.unknown', { kind: interaction.kind }) }}</p>
-      <div class="flex shrink-0 flex-wrap justify-end gap-2 border-t pt-3">
+      <div v-if="!approval" class="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t pt-3">
+        <Button variant="ghost" class="-ml-3 px-3" @click="open = false">{{ t('interaction.hide') }}</Button>
         <Button v-if="sessions" variant="ghost" :disabled="disabled" @click="answer({ sessionId: null })">{{ t('interaction.decline') }}</Button>
-        <Button variant="ghost" @click="open = false">{{ t('interaction.hide') }}</Button>
+        <Button v-else-if="children" variant="ghost" :disabled="disabled" @click="answer({ childId: null })">{{ t('interaction.decline') }}</Button>
       </div>
     </AlertDialogContent>
   </AlertDialog>

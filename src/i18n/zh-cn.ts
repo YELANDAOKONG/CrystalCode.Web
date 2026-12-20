@@ -231,6 +231,7 @@ export const zhCn: Record<MessageKey, string> = {
   'interaction.submit': '提交',
   'interaction.dismiss': '忽略',
   'interaction.decline': '都不选',
+  'interaction.approval.child': '子代理',
   'interaction.approval.title': '允许此工具调用吗？',
   'interaction.approval.once': '允许一次',
   'interaction.approval.session': '本会话内允许',

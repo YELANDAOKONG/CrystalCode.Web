@@ -230,6 +230,7 @@ export const en = {
   'interaction.submit': 'Submit',
   'interaction.dismiss': 'Dismiss',
   'interaction.decline': 'None of these',
+  'interaction.approval.child': 'Subagent',
   'interaction.approval.title': 'Allow this tool call?',
   'interaction.approval.once': 'Allow once',
   'interaction.approval.session': 'Allow for this session',
