@@ -5,6 +5,7 @@ import { server } from '@/app/server'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
+import PanelCloseButton from './PanelCloseButton.vue'
 import { Spinner } from '@/components/ui/spinner'
 import { t } from '@/i18n'
 import type { PursueCheck } from '@/protocol/types'
@@ -116,10 +117,13 @@ onBeforeUnmount(() => request?.abort())
 
 <template>
   <Sheet v-model:open="open">
-    <SheetContent side="right" class="w-full gap-0 sm:max-w-xl">
-      <SheetHeader class="border-b pb-3">
-        <SheetTitle>{{ t('pursue.title') }}</SheetTitle>
-        <SheetDescription>{{ t('pursue.description') }}</SheetDescription>
+    <SheetContent hide-close side="right" class="w-full gap-0 sm:max-w-xl">
+      <SheetHeader class="flex-row items-start gap-2 border-b pb-3">
+        <div class="min-w-0 flex-1 space-y-1.5">
+          <SheetTitle>{{ t('pursue.title') }}</SheetTitle>
+          <SheetDescription>{{ t('pursue.description') }}</SheetDescription>
+        </div>
+        <PanelCloseButton />
       </SheetHeader>
       <div class="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto px-4 py-4" tabindex="0" :aria-busy="loading">
         <template v-if="pursue">

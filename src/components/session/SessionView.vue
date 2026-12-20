@@ -6,6 +6,7 @@ import { server } from '@/app/server'
 import { showSessionPanel } from '@/composables/session-panel'
 import { loadPreference, savePreference } from '@/connection/storage'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
+import PanelCloseButton from './PanelCloseButton.vue'
 import { t, type MessageKey } from '@/i18n'
 import { displayToken } from '@/session/display-case'
 import CatalogView from '@/components/catalog/CatalogView.vue'
@@ -115,10 +116,11 @@ const banner = computed(() => {
     <StatusBar @open-session="openSession" />
     <PursueSheet v-model:open="pursueOpen" />
     <Sheet v-if="!wide" v-model:open="mobilePanelOpen">
-      <SheetContent side="bottom" overlay-class="mobile-panel-overlay" :class="{ 'h-[80dvh]': showSessionPanel }" class="mobile-panel max-h-[80dvh] overflow-hidden rounded-t-xl px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-        <SheetHeader class="shrink-0 px-0">
+      <SheetContent hide-close side="bottom" overlay-class="mobile-panel-overlay" :class="{ 'h-[80dvh]': showSessionPanel }" class="mobile-panel max-h-[80dvh] overflow-hidden rounded-t-xl px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+        <SheetHeader class="shrink-0 flex-row items-center justify-between px-0 py-2">
           <SheetTitle>{{ t('header.panel') }}</SheetTitle>
           <SheetDescription class="sr-only">{{ t('header.panel') }}</SheetDescription>
+          <PanelCloseButton />
         </SheetHeader>
         <PanelContent v-model="panelTab" :open="panelOpen" @open-pursue="openPursue" />
       </SheetContent>

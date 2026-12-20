@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
-import { ArrowDown, ArrowLeft, ChevronRight, Maximize2, Minimize2, RefreshCw } from '@lucide/vue'
+import { ArrowDown, ChevronRight, Maximize2, Minimize2, RefreshCw } from '@lucide/vue'
 import { server } from '@/app/server'
 import MarkdownView from '@/components/render/MarkdownView.vue'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
+import PanelCloseButton from './PanelCloseButton.vue'
 import { Spinner } from '@/components/ui/spinner'
 import { useConversationWidth } from '@/composables/conversation-width'
 import { useTranscriptSteps } from '@/composables/transcript-steps'
@@ -204,26 +205,15 @@ const activityText = computed(() => {
   <Sheet :open="childId !== null" @update:open="(open) => !open && (childId = null)">
     <SheetContent
       side="right"
-      :hide-close="expanded"
+      hide-close
       :data-moving="moving ? '' : undefined"
       :overlay-class="expanded && !moving ? 'bg-transparent' : 'bg-black/15'"
       class="child-reader w-full gap-0 transition-none"
       :class="expanded ? 'child-fullscreen border-l-0 shadow-none sm:max-w-none' : 'sm:max-w-xl'"
     >
-      <SheetHeader class="shrink-0 border-b" :class="expanded ? 'bg-card gap-1 py-2' : 'pb-3'">
-        <div class="flex gap-2" :class="expanded ? 'items-center' : 'items-start'">
-          <Button
-            v-if="expanded"
-            variant="ghost"
-            size="icon"
-            class="size-9 shrink-0"
-            :aria-label="t('child.back')"
-            :title="t('child.back')"
-            @click="childId = null"
-          >
-            <ArrowLeft class="size-4" />
-          </Button>
-          <div class="min-w-0 flex-1" :class="{ 'md:flex md:items-center md:gap-3': expanded }">
+      <SheetHeader class="shrink-0 border-b pt-2" :class="expanded ? 'bg-card gap-1 pb-2' : 'pb-3'">
+        <div class="flex items-start gap-2">
+          <div class="min-w-0 flex-1 pt-1.5" :class="{ 'md:flex md:min-h-9 md:items-center md:gap-3 md:pt-0': expanded }">
             <SheetTitle class="truncate">{{ summary?.label || summary?.agent || t('child.title') }}</SheetTitle>
             <SheetDescription class="mt-1 flex flex-wrap items-center gap-2" :class="{ 'md:mt-0 md:shrink-0': expanded }">
               <template v-if="summary">
@@ -236,7 +226,7 @@ const activityText = computed(() => {
               </template>
             </SheetDescription>
           </div>
-          <div class="flex shrink-0 gap-2" :class="{ 'mr-8': !expanded }">
+          <div class="flex shrink-0 items-center gap-1 sm:gap-2">
             <Button
               variant="ghost"
               size="icon"
@@ -260,6 +250,7 @@ const activityText = computed(() => {
               <Minimize2 v-if="expanded" class="size-4" />
               <Maximize2 v-else class="size-4" />
             </Button>
+            <PanelCloseButton />
           </div>
         </div>
         <p v-if="running" role="status" class="text-muted-foreground flex items-center gap-2 text-xs">{{ t('child.live') }}: {{ activityText }}</p>

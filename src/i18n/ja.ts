@@ -493,7 +493,6 @@ export const ja: Record<MessageKey, string> = {
   'child.tools': 'ツール',
   'child.usage': 'トークン',
   'child.notes': '注記',
-  'child.back': '親セッションに戻る',
   'child.readOnly': '読み取り専用',
   'child.expand': '全画面で表示',
   'child.restore': 'サイドパネルに戻る',
