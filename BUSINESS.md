@@ -443,6 +443,11 @@ Interface:
   preference entries. Color mode offers System, Light, and Dark and keeps the
   selected palette. The standalone language and color mode menus leave the
   page scrollbar in place.
+- Appearance enables the compact mobile status bar by default. On narrow screens,
+  approval, context use, the queue, and pending settings stay visible; the
+  details button opens the other fields and the full selectable session ID.
+  Turning the preference off restores the full bar. Desktop and server-defined
+  status lines are unchanged.
 - Both composer sizes explain near-limit and oversized messages. Command
   suggestions associate the selected option with the focused input and support
   keyboard, mouse, and touch selection.

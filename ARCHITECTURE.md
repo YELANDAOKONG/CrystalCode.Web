@@ -105,7 +105,10 @@ Both transcripts share step grouping and automatic folding through `useTranscrip
 The child sheet shows its full child session id beneath the title. The session
 status bar spans the page below both the conversation and the side panel, with
 the current session id aligned to the right. Both ids are selectable text and
-wrap on narrow screens.
+wrap on narrow screens in the full layout. The browser-only compact status-bar
+preference applies to the built-in footer below the existing 768 px layout
+breakpoint. Its details popover reads the same session model and does not depend
+on the side panel or its field configuration. The compact preference defaults on.
 The connection and session layouts fit the viewport. Overflow on the
 connection page scrolls inside that view, so entering the session keeps the
 viewport width and the fixed theme background steady. Idle theme particles

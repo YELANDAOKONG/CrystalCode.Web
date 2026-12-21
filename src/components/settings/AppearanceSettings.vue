@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { showSessionPanel, setSessionPanel } from '@/composables/session-panel'
+import { compactMobileStatusBar, setCompactMobileStatusBar } from '@/composables/mobile-status-bar'
 import { t, useLocale, type Locale, type MessageKey } from '@/i18n'
 import { THEMES, useTheme, type ThemeGroup, type ThemeSetting, type ColorMode } from '@/theme/theme'
 import { useTitleSetting, type TitleSetting } from '@/composables/page-title'
@@ -84,6 +85,11 @@ const colorModeOptions = () => [
       <SettingRow :label="t('settings.fadeIn')" :help="t('settings.fadeIn.help')" label-for="set-fade-in">
         <div class="flex items-center sm:justify-end">
           <Switch id="set-fade-in" :model-value="fadeIn" @update:model-value="(value) => setFadeIn(value === true)" />
+        </div>
+      </SettingRow>
+      <SettingRow :label="t('settings.mobileStatusBar')" :help="t('settings.mobileStatusBar.help')" label-for="set-mobile-status-bar">
+        <div class="flex items-center sm:justify-end">
+          <Switch id="set-mobile-status-bar" :model-value="compactMobileStatusBar" @update:model-value="setCompactMobileStatusBar" />
         </div>
       </SettingRow>
     </SettingsGroup>

@@ -153,6 +153,10 @@ pnpm build
 `pnpm build` runs `vue-tsc -b && vite build`. `pnpm dev` starts Vite and does
 not exit; start it in the background and stop it when done.
 
+For status-bar changes, verify the default compact layout below 768 px, the
+full details with the side panel disabled, and the saved preference after a
+reload. Verify that the desktop layout and server-defined fields are unchanged.
+
 ## Release
 
 CI lives in `.github/workflows`, copied in shape from `../CrystalCode`.

@@ -171,7 +171,7 @@ const banner = computed(() => {
         </div>
       </aside>
     </div>
-    <StatusBar @open-session="openSession" />
+    <StatusBar :narrow="!wide" @open-session="openSession" />
     <PursueSheet v-model:open="pursueOpen" />
     <Sheet v-if="!wide" v-model:open="mobilePanelOpen">
       <SheetContent
