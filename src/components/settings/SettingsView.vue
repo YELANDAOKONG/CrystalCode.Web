@@ -77,7 +77,7 @@ watch(tab, (id) => savePreference('settings-tab', id))
         class="flex min-h-0 flex-1 gap-0"
         :class="wide ? 'flex-row gap-6' : 'flex-col px-4 pt-3'"
       >
-        <TabsList class="h-auto shrink-0" :class="wide ? 'w-40 flex-col items-stretch' : 'w-full flex-wrap gap-1'" :aria-label="t('settings.title')">
+        <TabsList class="h-auto shrink-0" :class="wide ? 'w-40 flex-col items-stretch self-start' : 'w-full flex-wrap gap-1'" :aria-label="t('settings.title')">
           <TabsTrigger v-for="[id, label] in TABS" :key="id" :value="id" :class="wide ? 'min-h-9 justify-start px-4' : 'min-h-11 px-2'">{{ t(label) }}</TabsTrigger>
         </TabsList>
         <div class="min-h-0 min-w-0 flex-1 overflow-y-auto py-1 pr-2 pb-[max(1rem,env(safe-area-inset-bottom))]" :class="wide ? '' : 'py-4 pr-1'">
