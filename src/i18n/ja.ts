@@ -259,6 +259,7 @@ export const ja: Record<MessageKey, string> = {
   'header.export.json': 'JSON',
   'header.export.failed': 'エクスポートに失敗しました。',
   'header.panel': 'サイドパネル',
+  'header.panel.fullscreen': 'サイドパネルを全画面表示',
   'header.disconnect': '切断',
   'banner.reconnecting': '接続が切れました。再接続しています{in}',
   'banner.reconnecting.in': '（{seconds} 秒後）',

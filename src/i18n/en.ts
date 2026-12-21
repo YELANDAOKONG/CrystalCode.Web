@@ -258,6 +258,7 @@ export const en = {
   'header.export.json': 'JSON',
   'header.export.failed': 'The export failed.',
   'header.panel': 'Side panel',
+  'header.panel.fullscreen': 'Full-screen side panel',
   'header.disconnect': 'Disconnect',
   'banner.reconnecting': 'Connection lost. Reconnecting{in}',
   'banner.reconnecting.in': ' in {seconds}s',

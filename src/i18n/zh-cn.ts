@@ -259,6 +259,7 @@ export const zhCn: Record<MessageKey, string> = {
   'header.export.json': 'JSON',
   'header.export.failed': '导出失败。',
   'header.panel': '侧栏',
+  'header.panel.fullscreen': '全屏侧栏',
   'header.disconnect': '断开连接',
   'banner.reconnecting': '连接已断开，正在重连{in}',
   'banner.reconnecting.in': ' （{seconds} 秒后）',

@@ -159,7 +159,9 @@ panel scroll independently. Each todo row contains its absolutely positioned
 screen-reader label so it cannot extend the document's scroll range.
 The desktop side panel's open state is a browser preference. The mobile sheet
 has separate transient state, so opening or dismissing it does not change the
-desktop preference. Both layouts share the selected tab and the Appearance
+desktop preference. The mobile sheet's header handle switches between its
+usual height and full viewport height by swipe or press; the scrollable content
+keeps its own touch behavior. Closing resets the height. Both layouts share the selected tab and the Appearance
 preference for session status. PanelContent keeps tabs above the scrolling
 content. Session status reads the existing model without polling.
 SessionStatus uses the snapshot's optional `sessionStats` and replaces it

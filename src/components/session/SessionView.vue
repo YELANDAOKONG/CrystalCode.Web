@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import { Button } from '@/components/ui/button'
 import { useMediaQuery } from '@vueuse/core'
 import { server } from '@/app/server'
@@ -27,6 +27,10 @@ const { phase, retryIn, waitingState } = server
 
 const desktopPanelOpen = ref(loadPreference('desktop-panel') === 'open')
 const mobilePanelOpen = ref(false)
+const mobilePanelFull = ref(false)
+let panelSwipe: { id: number; x: number; y: number } | undefined
+let suppressPanelClick = false
+let panelResize: Animation | undefined
 const settingsOpen = ref(false)
 const catalogOpen = ref(false)
 const pursueOpen = ref(false)
@@ -45,6 +49,60 @@ const panelOpen = computed({
 const panelTab = ref(loadPreference('panel-tab') === 'activity' ? 'activity' : 'session')
 watch(panelTab, tab => savePreference('panel-tab', tab))
 watch(wide, () => { mobilePanelOpen.value = false })
+watch(mobilePanelOpen, (open) => {
+  if (open) return
+  panelResize?.cancel()
+  panelResize = undefined
+  mobilePanelFull.value = false
+  panelSwipe = undefined
+  suppressPanelClick = false
+})
+
+async function setPanelHeight(full: boolean, event: MouseEvent): Promise<void> {
+  if (full === mobilePanelFull.value) return
+  const sheet = (event.currentTarget as HTMLElement).closest<HTMLElement>('.mobile-panel')
+  const animate = sheet && (event.type === 'pointerup' || event.detail !== 0) && !matchMedia('(prefers-reduced-motion: reduce)').matches
+  const from = animate ? sheet.offsetHeight : 0
+  panelResize?.cancel()
+  panelResize = undefined
+  mobilePanelFull.value = full
+  if (!animate) return
+
+  await nextTick()
+  if (!mobilePanelOpen.value || mobilePanelFull.value !== full || !sheet.isConnected) return
+  const to = sheet.offsetHeight
+  // Resize the scrollport with the sheet without scaling its contents.
+  if (from !== to) {
+    panelResize = sheet.animate([
+      { height: `${from}px`, maxHeight: `${from}px` },
+      { height: `${to}px`, maxHeight: `${to}px` },
+    ], { duration: 240, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' })
+  }
+}
+
+function startPanelSwipe(event: PointerEvent): void {
+  if (!event.isPrimary || event.button !== 0) return
+  const handle = event.currentTarget as HTMLButtonElement
+  handle.setPointerCapture(event.pointerId)
+  panelSwipe = { id: event.pointerId, x: event.clientX, y: event.clientY }
+  suppressPanelClick = false
+}
+
+function finishPanelSwipe(event: PointerEvent): void {
+  if (panelSwipe?.id !== event.pointerId) return
+  const dx = event.clientX - panelSwipe.x
+  const dy = event.clientY - panelSwipe.y
+  panelSwipe = undefined
+  suppressPanelClick = Math.max(Math.abs(dx), Math.abs(dy)) >= 12
+  if (Math.abs(dy) >= 32 && Math.abs(dy) > Math.abs(dx)) {
+    void setPanelHeight(dy < 0, event)
+  }
+}
+
+function togglePanelHeight(event: MouseEvent): void {
+  if (event.detail === 0 || !suppressPanelClick) void setPanelHeight(!mobilePanelFull.value, event)
+  suppressPanelClick = false
+}
 
 function openSession(): void {
   panelTab.value = 'session'
@@ -116,8 +174,27 @@ const banner = computed(() => {
     <StatusBar @open-session="openSession" />
     <PursueSheet v-model:open="pursueOpen" />
     <Sheet v-if="!wide" v-model:open="mobilePanelOpen">
-      <SheetContent hide-close side="bottom" overlay-class="mobile-panel-overlay" :class="{ 'h-[80dvh]': showSessionPanel }" class="mobile-panel max-h-[80dvh] overflow-hidden rounded-t-xl px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-        <SheetHeader class="shrink-0 flex-row items-center justify-between px-0 py-2">
+      <SheetContent
+        hide-close
+        side="bottom"
+        overlay-class="mobile-panel-overlay"
+        class="mobile-panel overflow-hidden px-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
+        :class="mobilePanelFull ? 'h-dvh max-h-dvh pt-[env(safe-area-inset-top)]' : ['max-h-[80dvh] rounded-t-xl', showSessionPanel && 'h-[80dvh]']"
+      >
+        <SheetHeader class="relative shrink-0 flex-row items-center justify-between px-0 py-2">
+          <Button
+            type="button"
+            variant="ghost"
+            class="absolute left-1/2 h-11 w-16 -translate-x-1/2 touch-none select-none px-0"
+            :aria-label="t('header.panel.fullscreen')"
+            :aria-pressed="mobilePanelFull"
+            @pointerdown="startPanelSwipe"
+            @pointerup="finishPanelSwipe"
+            @lostpointercapture="panelSwipe = undefined"
+            @click="togglePanelHeight"
+          >
+            <span aria-hidden="true" class="bg-muted-foreground/50 h-1 w-8 rounded-full" />
+          </Button>
           <SheetTitle>{{ t('header.panel') }}</SheetTitle>
           <SheetDescription class="sr-only">{{ t('header.panel') }}</SheetDescription>
           <PanelCloseButton />

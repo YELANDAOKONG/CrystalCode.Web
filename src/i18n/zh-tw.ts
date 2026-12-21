@@ -259,6 +259,7 @@ export const zhTw: Record<MessageKey, string> = {
   'header.export.json': 'JSON',
   'header.export.failed': '匯出失敗。',
   'header.panel': '側欄',
+  'header.panel.fullscreen': '全螢幕側欄',
   'header.disconnect': '中斷連線',
   'banner.reconnecting': '連線已中斷，正在重新連線{in}',
   'banner.reconnecting.in': ' （{seconds} 秒後）',
