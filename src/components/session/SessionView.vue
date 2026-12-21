@@ -151,13 +151,13 @@ const banner = computed(() => {
        child here would stretch the column past the viewport. -->
   <div class="session-shell flex h-dvh flex-col overflow-hidden">
     <SessionHeader :panel-open="panelOpen" @toggle-panel="panelOpen = !panelOpen" @open-settings="settingsOpen = true" @open-catalog="catalogOpen = true" />
-    <p v-if="banner" role="status" class="bg-muted text-muted-foreground shrink-0 border-b px-4 py-1.5 text-sm">{{ banner }}</p>
-    <div v-if="current" class="bg-muted flex shrink-0 items-center justify-between gap-3 border-b px-4 py-2">
-      <p role="status" class="min-w-0 text-sm">{{ t('interaction.pending') }}</p>
-      <Button ref="interactionTrigger" variant="outline" size="sm" class="shrink-0" @click="interactionOpen = true">{{ t('interaction.open') }}</Button>
-    </div>
     <div class="flex min-h-0 flex-1">
       <main ref="main" tabindex="-1" class="acrylic-panel flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
+        <p v-if="banner" role="status" class="bg-muted text-muted-foreground shrink-0 border-b px-4 py-1.5 text-sm">{{ banner }}</p>
+        <div v-if="current" class="bg-muted flex shrink-0 items-center justify-between gap-3 border-b px-4 py-2">
+          <p role="status" class="min-w-0 text-sm">{{ t('interaction.pending') }}</p>
+          <Button ref="interactionTrigger" variant="outline" size="sm" class="shrink-0" @click="interactionOpen = true">{{ t('interaction.open') }}</Button>
+        </div>
         <Transcript />
         <BashPreview v-if="model.turnActive && server.can('GET /bash/previews')" />
         <ProgressRow />
