@@ -438,7 +438,7 @@ Interface:
 - Settings show server-confirmed active and pending values. A global request
   counter is not a save-success signal; failures use the existing error notice.
 - Responsive on desktop, tablet, and phone. On phones, the composer keeps the
-  current mode visible and wraps its controls. The header groups catalog,
+  current mode visible and wraps its controls. The header groups analytics, catalog,
   export, language, and color mode under More actions, with icons for both
   preference entries. Color mode offers System, Light, and Dark and keeps the
   selected palette. The standalone language and color mode menus leave the
@@ -513,6 +513,10 @@ Interface:
 
 Model output is untrusted. It is rendered as Markdown with code highlighting
 (markdown-it and shiki, approved by the owner) and never as raw HTML.
+
+- When `GET /stats` is available, open read-only usage analytics from the header
+  without changing `/stats`. Filter by scope and rolling days; show UTC activity,
+  model usage, tool outcomes and latency. Older history can lack activity rows.
 
 ## Token estimates
 

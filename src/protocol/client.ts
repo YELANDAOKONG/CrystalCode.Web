@@ -1,4 +1,5 @@
 import { parseEstimator, parseEstimatorStatus, parseEstimatorStatistics, parseEstimate, type Estimator } from './estimator'
+import { parseAnalytics, type AnalyticsQuery } from './analytics'
 import { ProtocolError, isAbort, kindForStatus } from './errors'
 import { arr, asObject, bool, optStr, str } from './json'
 import {
@@ -81,6 +82,12 @@ type RequestInitWithSpace = RequestInit & { targetAddressSpace?: 'local' | 'loop
 // Only Authorization, Content-Type, X-Crystal-Client, and Last-Event-ID pass
 // the server's CORS preflight. Add no other custom request header.
 export class CrystalClient {
+  async analytics(query: AnalyticsQuery, offset: number, signal: AbortSignal) {
+    const params = new URLSearchParams({ scope: query.scope, kind: query.kind, offset: String(offset), limit: '500' })
+    if (query.days) params.set('days', String(query.days))
+    return parseAnalytics(await this.json('GET', `/stats?${params}`, undefined, signal), query, offset)
+  }
+
   private readonly options: ClientOptions
   private readonly fetcher: FetchLike
 

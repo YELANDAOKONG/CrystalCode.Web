@@ -577,6 +577,9 @@ The client reports the matching failure; it cannot fix any of them.
   and caps its plain text at 1,048,576 UTF-16 units. Scrolling does not toggle
   automatic following. Live queries suspend on hidden pages and abort when
   leaving the view or disconnecting. They do not count as pending actions.
+- AnalyticsWindow queries `GET /stats` separately from `report.stats`. Load one
+  activity kind at a time, cancelling on close or query changes. Never combine
+  request usage with logical rounds. Only display preferences may persist.
 - Structured queries. `components/catalog` holds one tab per route
   (`/sessions`, `/models`, `/agents`, `/skills`, `/mcp`, `/plugins`, `/tasks`
   with `/tasks/{id}/logs`). Each loads on open and on the refresh button, with automatic task updates as above; the

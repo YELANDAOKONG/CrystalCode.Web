@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { Download, Ellipsis, Languages, LibraryBig, Moon, PanelRight, Settings, Sun, SunMoon } from '@lucide/vue'
+import { ChartNoAxesCombined, Download, Ellipsis, Languages, LibraryBig, Moon, PanelRight, Settings, Sun, SunMoon } from '@lucide/vue'
+import AnalyticsWindow from '@/components/report/AnalyticsWindow.vue'
 import { server } from '@/app/server'
 import LanguageMenu from '@/components/common/LanguageMenu.vue'
 import LogoMark from '@/components/common/LogoMark.vue'
@@ -25,6 +26,8 @@ import { t, useLocale, type Locale } from '@/i18n'
 import { useTheme, type ColorMode } from '@/theme/theme'
 
 defineProps<{ panelOpen: boolean }>()
+const analytics = ref(false)
+const hasAnalytics = computed(() => server.can('GET /stats'))
 const emit = defineEmits<{ togglePanel: []; openSettings: []; openCatalog: [] }>()
 
 const { locale, setLocale, locales } = useLocale()
@@ -94,6 +97,10 @@ async function download(format: 'markdown' | 'json'): Promise<void> {
       </DropdownMenuContent>
     </DropdownMenu>
 
+    <Button v-if="hasAnalytics" variant="ghost" size="icon" class="hidden md:inline-flex"
+      :aria-label="t('analytics.title')" :title="t('analytics.title')" @click="analytics = true">
+      <ChartNoAxesCombined />
+    </Button>
     <Button
       v-if="hasCatalog"
       variant="ghost"
@@ -134,6 +141,7 @@ async function download(format: 'markdown' | 'json'): Promise<void> {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" class="min-w-48">
         <DropdownMenuGroup>
+          <DropdownMenuItem v-if="hasAnalytics" @select="analytics = true"><ChartNoAxesCombined />{{ t('analytics.title') }}</DropdownMenuItem>
           <DropdownMenuItem v-if="hasCatalog" @select="emit('openCatalog')"><LibraryBig class="size-4" />{{ t('header.catalog') }}</DropdownMenuItem>
           <DropdownMenuSub v-if="server.can('GET /export')">
             <DropdownMenuSubTrigger><Download class="size-4" />{{ t('header.export') }}</DropdownMenuSubTrigger>
@@ -145,7 +153,7 @@ async function download(format: 'markdown' | 'json'): Promise<void> {
             </DropdownMenuSubContent>
           </DropdownMenuSub>
         </DropdownMenuGroup>
-        <DropdownMenuSeparator v-if="hasCatalog || server.can('GET /export')" />
+        <DropdownMenuSeparator v-if="hasAnalytics || hasCatalog || server.can('GET /export')" />
         <DropdownMenuGroup>
           <DropdownMenuSub>
             <DropdownMenuSubTrigger class="min-h-10">
@@ -178,4 +186,5 @@ async function download(format: 'markdown' | 'json'): Promise<void> {
       </DropdownMenuContent>
     </DropdownMenu>
   </header>
+  <AnalyticsWindow v-if="hasAnalytics" v-model:open="analytics" />
 </template>

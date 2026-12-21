@@ -16,6 +16,7 @@ import {
   type SavedServer,
 } from '@/connection/storage'
 import { CrystalClient } from '@/protocol/client'
+import type { AnalyticsQuery } from '@/protocol/analytics'
 import { ProtocolError, isAbort } from '@/protocol/errors'
 import type {
   AttachmentPart,
@@ -568,6 +569,8 @@ function createServer() {
     loadPursue,
     loadPursueChecks,
     loadPursueCheck,
+    loadAnalytics: (query: AnalyticsQuery, offset: number, signal: AbortSignal) =>
+      sessionRequest((c, s) => c.analytics(query, offset, s), signal),
     loadEstimators: (signal: AbortSignal) => sessionRequest((c, s) => c.estimators(s), signal),
     loadEstimator: (signal: AbortSignal) => sessionRequest((c, s) => c.estimator(s), signal),
     saveEstimator: (choice: Estimator, signal: AbortSignal) => sessionRequest((c, s) => c.saveEstimator(choice, s), signal),
