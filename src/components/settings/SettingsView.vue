@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useMediaQuery } from '@vueuse/core'
 import { server } from '@/app/server'
 import { loadPreference, savePreference } from '@/connection/storage'
@@ -40,7 +40,6 @@ const RENAMED: Record<string, string> = { display: 'conversation', interface: 'a
 const stored = loadPreference('settings-tab')
 const saved = stored === null ? null : (RENAMED[stored] ?? stored)
 const tab = ref(TABS.value.some(([id]) => id === saved) ? (saved as string) : 'session')
-const list = ref<{ $el: HTMLElement } | null>(null)
 
 // Leaving a theme with its own tab while that tab is open lands on Appearance,
 // where the theme is chosen.
@@ -48,11 +47,7 @@ watch(themeHasSettings, (has) => {
   if (!has && tab.value === 'theme') tab.value = 'appearance'
 })
 
-// A phone shows the tabs in a scrolling row, so bring the chosen one into view.
-watch(tab, (id) => {
-  savePreference('settings-tab', id)
-  void nextTick(() => list.value?.$el.querySelector('[data-state=active]')?.scrollIntoView({ inline: 'center', block: 'nearest' }))
-})
+watch(tab, (id) => savePreference('settings-tab', id))
 
 </script>
 
@@ -82,11 +77,9 @@ watch(tab, (id) => {
         class="flex min-h-0 flex-1 gap-0"
         :class="wide ? 'flex-row gap-6' : 'flex-col px-4 pt-3'"
       >
-        <div :class="wide ? 'shrink-0' : '-mx-1 overflow-x-auto px-1'">
-          <TabsList ref="list" :class="wide ? 'h-auto w-40 flex-col items-stretch' : 'w-max'">
-            <TabsTrigger v-for="[id, label] in TABS" :key="id" :value="id" class="min-h-9 px-4" :class="wide ? 'justify-start' : ''">{{ t(label) }}</TabsTrigger>
-          </TabsList>
-        </div>
+        <TabsList class="h-auto shrink-0" :class="wide ? 'w-40 flex-col items-stretch' : 'w-full flex-wrap gap-1'" :aria-label="t('settings.title')">
+          <TabsTrigger v-for="[id, label] in TABS" :key="id" :value="id" :class="wide ? 'min-h-9 justify-start px-4' : 'min-h-11 px-2'">{{ t(label) }}</TabsTrigger>
+        </TabsList>
         <div class="min-h-0 min-w-0 flex-1 overflow-y-auto py-1 pr-2 pb-[max(1rem,env(safe-area-inset-bottom))]" :class="wide ? '' : 'py-4 pr-1'">
           <TabsContent value="session" class="mt-0"><SessionSettings /></TabsContent>
           <TabsContent value="conversation" class="mt-0"><ConversationSettings /></TabsContent>

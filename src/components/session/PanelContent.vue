@@ -12,9 +12,9 @@ const emit = defineEmits<{ openPursue: [] }>()
 
 <template>
   <Tabs v-if="showSessionPanel" v-model="tab" class="h-full min-h-0 gap-4">
-    <TabsList class="w-full shrink-0" :aria-label="t('header.panel')">
-      <TabsTrigger value="activity">{{ t('report.section.activity') }}</TabsTrigger>
-      <TabsTrigger value="session">{{ t('settings.tab.session') }}</TabsTrigger>
+    <TabsList class="h-auto w-full shrink-0" :aria-label="t('header.panel')">
+      <TabsTrigger class="min-h-11 md:min-h-8" value="activity">{{ t('report.section.activity') }}</TabsTrigger>
+      <TabsTrigger class="min-h-11 md:min-h-8" value="session">{{ t('settings.tab.session') }}</TabsTrigger>
     </TabsList>
     <TabsContent value="activity" class="min-h-0 overflow-y-auto overscroll-contain px-1 pb-1 focus-visible:ring-2">
       <SidePanel @open-pursue="emit('openPursue')" />

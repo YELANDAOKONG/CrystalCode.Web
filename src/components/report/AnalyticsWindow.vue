@@ -171,7 +171,7 @@ const groups = computed(() => {
       </div>
       <Tabs v-model="tab" class="min-h-0 min-w-0 flex-1">
         <TabsList class="h-auto w-full shrink-0 flex-wrap justify-start">
-          <TabsTrigger v-for="(label, id) in { overview: t('stats.overview'), activity: t('analytics.activity'), usage: t('stats.tokens'), tools: t('stats.tools'), performance: t('analytics.performance') }" :key="id" :value="id">{{ label }}</TabsTrigger>
+          <TabsTrigger v-for="(label, id) in { overview: t('stats.overview'), activity: t('analytics.activity'), usage: t('stats.tokens'), tools: t('stats.tools'), performance: t('analytics.performance') }" :key="id" :value="id" class="min-h-11 md:min-h-8">{{ label }}</TabsTrigger>
         </TabsList>
       <TabsContent :key="tab" :value="tab" class="grid min-h-0 min-w-0 grid-cols-1 content-start gap-4 overflow-y-auto [scrollbar-gutter:stable]">
       <DialogDescription class="text-xs">{{ t('analytics.note') }}</DialogDescription>

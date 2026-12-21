@@ -47,13 +47,11 @@ const tab = ref<string>('sessions')
       </component>
 
       <Tabs v-model="tab" class="flex min-h-0 flex-1 flex-col gap-0" :class="wide ? '' : 'px-4 pt-3'">
-        <div class="-mx-1 overflow-x-auto px-1">
-          <TabsList class="w-max">
-            <TabsTrigger v-for="entry in tabs" :key="entry.id" :value="entry.id" class="min-h-9 px-4">
-              {{ t(entry.label as MessageKey) }}
-            </TabsTrigger>
-          </TabsList>
-        </div>
+        <TabsList class="h-auto shrink-0 flex-wrap gap-1" :class="wide ? 'w-fit' : 'w-full'" :aria-label="t('catalog.title')">
+          <TabsTrigger v-for="entry in tabs" :key="entry.id" :value="entry.id" :class="wide ? 'min-h-9 px-4' : 'min-h-11 px-2'">
+            {{ t(entry.label as MessageKey) }}
+          </TabsTrigger>
+        </TabsList>
         <div class="min-h-0 flex-1 overflow-y-auto py-4 pr-1 pb-[max(1rem,env(safe-area-inset-bottom))]">
           <TabsContent v-for="entry in tabs" :key="entry.id" :value="entry.id" class="mt-0">
             <component :is="entry.view" @leave="open = false" />
