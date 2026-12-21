@@ -507,7 +507,7 @@ const currentThinking = computed(() => currentByLabel(thinkingOptions.value, thi
         <Textarea
           ref="field"
           v-model="text"
-          rows="2"
+          rows="1"
           :disabled="blocked"
           :placeholder="busy ? t('composer.placeholder.busy') : t('composer.placeholder')"
           :aria-label="t('composer.placeholder')"
@@ -519,7 +519,7 @@ const currentThinking = computed(() => currentByLabel(thinkingOptions.value, thi
           aria-autocomplete="list"
           :aria-invalid="draftSize === 'over' || undefined"
           :aria-describedby="draftSize !== 'ok' ? sizeId : undefined"
-          class="max-h-[min(14rem,35dvh)] min-h-[3.5rem] resize-none border-0 bg-transparent shadow-none focus-visible:ring-0 dark:bg-transparent"
+          class="max-h-[min(14rem,35dvh)] min-h-10 resize-none border-0 bg-transparent text-[16px] leading-snug shadow-none [-webkit-text-size-adjust:100%] focus-visible:ring-0 md:min-h-[3.5rem] dark:bg-transparent"
           @keydown="onKeydown"
           @beforeinput="beforeEdit"
           @paste="onPaste"
@@ -530,80 +530,81 @@ const currentThinking = computed(() => currentByLabel(thinkingOptions.value, thi
           <span>{{ t('composer.size', { size: draftBytes }) }}</span>
           <span>{{ draftSize === 'over' ? t('full.tooLarge', { limit }) : t('full.nearLimit', { limit }) }}</span>
         </div>
-        <div class="flex flex-wrap items-center gap-1 px-2 pb-2">
-          <ComposerChip
-            v-if="mode"
-            :icon="SlidersHorizontal"
-            :name="t('chip.mode')"
-            :value="mode"
-            show-value
-            :options="modeOptions"
-            :current="model.chrome?.mode"
-            :disabled="blocked"
-            @pick="pickMode"
-          />
-          <ComposerChip
-            v-if="approvalValue"
-            :icon="ShieldCheck"
-            :name="t('chip.approval')"
-            :value="approvalValue"
-            :options="approvalOptions"
-            :current="model.chrome?.approval.toLowerCase()"
-            :disabled="blocked || !isAdmin"
-            :note="canOperate && !isAdmin ? t('chip.needsAdmin') : undefined"
-            @pick="pickApproval"
-          />
-          <ComposerChip
-            v-if="thinkingValue"
-            :icon="Sparkles"
-            :name="t('chip.thinking')"
-            :value="thinkingValue"
-            :options="thinkingOptions"
-            :current="currentThinking"
-            :disabled="blocked || !isAdmin"
-            :note="canOperate && !isAdmin ? t('chip.needsAdmin') : undefined"
-            @pick="pickThinking"
-          />
+        <div class="flex items-end gap-1 px-2 pb-2">
+          <div class="flex min-w-0 flex-1 flex-wrap items-center gap-0.5 sm:gap-1">
+            <ComposerChip
+              v-if="mode"
+              :icon="SlidersHorizontal"
+              :name="t('chip.mode')"
+              :value="mode"
+              show-value
+              :options="modeOptions"
+              :current="model.chrome?.mode"
+              :disabled="blocked"
+              @pick="pickMode"
+            />
+            <ComposerChip
+              v-if="approvalValue"
+              :icon="ShieldCheck"
+              :name="t('chip.approval')"
+              :value="approvalValue"
+              :options="approvalOptions"
+              :current="model.chrome?.approval.toLowerCase()"
+              :disabled="blocked || !isAdmin"
+              :note="canOperate && !isAdmin ? t('chip.needsAdmin') : undefined"
+              @pick="pickApproval"
+            />
+            <ComposerChip
+              v-if="thinkingValue"
+              :icon="Sparkles"
+              :name="t('chip.thinking')"
+              :value="thinkingValue"
+              :options="thinkingOptions"
+              :current="currentThinking"
+              :disabled="blocked || !isAdmin"
+              :note="canOperate && !isAdmin ? t('chip.needsAdmin') : undefined"
+              @pick="pickThinking"
+            />
 
-          <input ref="fileInput" type="file" :accept="ATTACHMENT_ACCEPT" multiple class="hidden" @change="onPick" />
-          <Button
-            v-if="canAttach"
-            variant="ghost"
-            size="icon"
-            class="size-10 md:size-8"
-            :title="t('composer.attach')"
-            :aria-label="t('composer.attach')"
-            @click="chooseFiles()"
-          >
-            <Paperclip class="size-4" />
-          </Button>
+            <input ref="fileInput" type="file" :accept="ATTACHMENT_ACCEPT" multiple class="hidden" @change="onPick" />
+            <Button
+              v-if="canAttach"
+              variant="ghost"
+              size="icon"
+              class="h-10 w-9 sm:w-10 md:size-8"
+              :title="t('composer.attach')"
+              :aria-label="t('composer.attach')"
+              @click="chooseFiles()"
+            >
+              <Paperclip class="size-4" />
+            </Button>
 
-          <Button
-            v-if="canQuick"
-            variant="ghost"
-            size="icon"
-            class="size-10 md:size-8"
-            :title="t('quick.title')"
-            :aria-label="t('quick.title')"
-            @click="quickOpen = true"
-          >
-            <Zap class="size-4" />
-          </Button>
+            <Button
+              v-if="canQuick"
+              variant="ghost"
+              size="icon"
+              class="h-10 w-9 sm:w-10 md:size-8"
+              :title="t('quick.title')"
+              :aria-label="t('quick.title')"
+              @click="quickOpen = true"
+            >
+              <Zap class="size-4" />
+            </Button>
 
-          <Button
-            variant="ghost"
-            size="icon"
-            class="size-10 md:size-8"
-            :disabled="blocked"
-            :title="t('composer.expand')"
-            :aria-label="t('composer.expand')"
-            @click="fullOpen = true"
-          >
-            <Maximize2 class="size-4" />
-          </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              class="h-10 w-9 sm:w-10 md:size-8"
+              :disabled="blocked"
+              :title="t('composer.expand')"
+              :aria-label="t('composer.expand')"
+              @click="fullOpen = true"
+            >
+              <Maximize2 class="size-4" />
+            </Button>
 
-          <DraftEstimate v-if="canOperate && text.trim() && !placements.length && draftSize !== 'over' && server.can('POST /estimator/estimate')" :text="text" />
-          <span class="flex-1" />
+            <DraftEstimate v-if="canOperate && text.trim() && !placements.length && draftSize !== 'over' && server.can('POST /estimator/estimate')" :text="text" />
+          </div>
 
           <Button v-if="busy" variant="outline" size="icon" class="size-10 rounded-full md:size-8" :disabled="blocked || acting('stop')" :title="t('composer.stop')" :aria-label="t('composer.stop')" @click="stop">
             <Spinner v-if="acting('stop')" class="size-3.5 motion-reduce:animate-none" />
