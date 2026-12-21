@@ -994,6 +994,8 @@ export const zhCn: Record<MessageKey, string> = {
   'analytics.session': '当前会话',
   'analytics.range': '时间范围',
   'analytics.days': '近 {days} 天',
+  'analytics.dailyTokens': '每日 Token 用量',
+  'analytics.noDailyTokens': '此时间范围没有每日 Token 用量记录。',
   'analytics.all': '全部时间',
   'analytics.activity': '活跃度',
   'analytics.performance': '性能',

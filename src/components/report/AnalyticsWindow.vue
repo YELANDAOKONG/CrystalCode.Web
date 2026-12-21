@@ -14,6 +14,7 @@ import { Switch } from '@/components/ui/switch'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Spinner } from '@/components/ui/spinner'
 import ActivityCalendar from './ActivityCalendar.vue'
+import DailyTokens from './DailyTokens.vue'
 
 const open = defineModel<boolean>('open', { required: true })
 const tabs = { overview: 'turn', activity: 'turn', usage: 'request', tools: 'tool', performance: 'round' } as const
@@ -187,6 +188,7 @@ const groups = computed(() => {
             <dd class="mt-1 font-mono text-xl tracking-tight break-all sm:text-2xl">{{ value }}</dd>
           </div>
         </dl>
+        <DailyTokens v-if="tab === 'usage'" :rows="rows" :days="days" :format="number" />
         <div v-if="charts.length && (tab === 'overview' || tab === 'usage' || !rows.length)" class="grid gap-4 md:grid-cols-2">
           <figure v-for="chart in charts" :key="chart.title" class="flex items-center gap-4 rounded-lg border p-4">
             <svg viewBox="0 0 100 100" class="size-24 shrink-0" aria-hidden="true">

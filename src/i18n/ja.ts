@@ -994,6 +994,8 @@ export const ja: Record<MessageKey, string> = {
   'analytics.session': 'このセッション',
   'analytics.range': '期間',
   'analytics.days': '過去 {days} 日間',
+  'analytics.dailyTokens': '日別トークン使用量',
+  'analytics.noDailyTokens': 'この期間の日別トークン使用量は記録されていません。',
   'analytics.all': '全期間',
   'analytics.activity': 'アクティビティ',
   'analytics.performance': 'パフォーマンス',

@@ -994,6 +994,8 @@ export const zhTw: Record<MessageKey, string> = {
   'analytics.session': '目前工作階段',
   'analytics.range': '時間範圍',
   'analytics.days': '近 {days} 天',
+  'analytics.dailyTokens': '每日 Token 用量',
+  'analytics.noDailyTokens': '此時間範圍沒有每日 Token 用量紀錄。',
   'analytics.all': '全部時間',
   'analytics.activity': '活躍度',
   'analytics.performance': '效能',

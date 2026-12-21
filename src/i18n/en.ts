@@ -993,6 +993,8 @@ export const en = {
   'analytics.session': 'This session',
   'analytics.range': 'Time range',
   'analytics.days': 'Last {days} days',
+  'analytics.dailyTokens': 'Daily token usage',
+  'analytics.noDailyTokens': 'No daily token measurements in this range.',
   'analytics.all': 'All time',
   'analytics.activity': 'Activity',
   'analytics.performance': 'Performance',
