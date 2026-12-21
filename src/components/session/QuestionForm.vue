@@ -6,7 +6,7 @@ import { t } from '@/i18n'
 import type { Question } from '@/protocol/types'
 
 const props = defineProps<{ questions: Question[]; disabled: boolean }>()
-const emit = defineEmits<{ submit: [answers: string[][]]; dismiss: [] }>()
+const emit = defineEmits<{ submit: [answers: string[][]]; dismiss: []; hide: [] }>()
 
 interface Entry {
   picked: string[]
@@ -90,7 +90,8 @@ function submit(): void {
         />
       </div>
     </fieldset>
-    <div class="flex justify-end gap-2">
+    <div class="flex flex-wrap items-center justify-end gap-2">
+      <Button type="button" variant="ghost" class="-ml-3 mr-auto px-3" @click="emit('hide')">{{ t('interaction.hide') }}</Button>
       <Button type="button" variant="ghost" :disabled="disabled" @click="emit('dismiss')">{{ t('interaction.dismiss') }}</Button>
       <Button type="submit" :disabled="disabled || !ready">{{ t('interaction.submit') }}</Button>
     </div>

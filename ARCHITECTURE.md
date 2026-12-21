@@ -184,6 +184,8 @@ Clearing or replaying the conversation resets turn and cache details.
 `SessionView` owns transient interaction visibility. A new first pending
 interaction opens its dialog; hiding it preserves the server request and returns
 focus to the persistent request banner. Reopening never sends an answer.
+The hide button sits at the left of the dialog's action row, opposite the
+response buttons. The row wraps only when the available width requires it.
 Settings do not infer save success from `pendingActions`, which includes reads
 and failed requests. Active and deferred values come from server state, while
 request failures use the existing error notices.

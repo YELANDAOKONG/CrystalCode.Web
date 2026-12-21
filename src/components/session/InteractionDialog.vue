@@ -141,19 +141,17 @@ const loginLink = computed(() => {
           <div class="text-muted-foreground text-xs font-medium">{{ t('interaction.approval.extended') }}</div>
           <p class="wrap-anywhere whitespace-pre-wrap">{{ verdictLines(approval.extendedReview) }}</p>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
+        <div class="flex flex-wrap items-center justify-end gap-2">
           <Button variant="ghost" class="-ml-3 mr-auto px-3" @click="open = false">{{ t('interaction.hide') }}</Button>
-          <div class="grid w-full gap-2 sm:ml-auto sm:flex sm:w-auto sm:flex-wrap sm:justify-end">
-            <Button
-              v-for="choice in approval.choices"
-              :key="choice"
-              :variant="choice === 'deny' ? 'outline' : choice === 'once' ? 'default' : 'secondary'"
-              :disabled="disabled"
-              @click="answer({ choice })"
-            >
-              {{ CHOICE_LABELS[choice] ? t(CHOICE_LABELS[choice]) : choice }}
-            </Button>
-          </div>
+          <Button
+            v-for="choice in approval.choices"
+            :key="choice"
+            :variant="choice === 'deny' ? 'outline' : choice === 'once' ? 'default' : 'secondary'"
+            :disabled="disabled"
+            @click="answer({ choice })"
+          >
+            {{ CHOICE_LABELS[choice] ? t(CHOICE_LABELS[choice]) : choice }}
+          </Button>
         </div>
       </div>
 
@@ -163,6 +161,7 @@ const loginLink = computed(() => {
         :disabled="disabled"
         @submit="(answers) => answer({ answers })"
         @dismiss="answer({ dismissed: true })"
+        @hide="open = false"
       />
 
       <div v-else-if="trust" class="space-y-3 text-sm">
@@ -177,7 +176,8 @@ const loginLink = computed(() => {
           </div>
         </dl>
         <p v-if="trust.coversRepository" class="text-muted-foreground">{{ t('interaction.trust.repository') }}</p>
-        <div class="flex justify-end gap-2">
+        <div class="flex flex-wrap items-center justify-end gap-2">
+          <Button variant="ghost" class="-ml-3 mr-auto px-3" @click="open = false">{{ t('interaction.hide') }}</Button>
           <Button variant="outline" :disabled="disabled" @click="answer({ trust: false })">{{ t('interaction.trust.no') }}</Button>
           <Button :disabled="disabled" @click="answer({ trust: true })">{{ t('interaction.trust.yes') }}</Button>
         </div>
@@ -243,7 +243,8 @@ const loginLink = computed(() => {
           <label for="login-address" class="block text-sm font-medium wrap-anywhere whitespace-pre-wrap">{{ login.prompt || t('interaction.login.address') }}</label>
           <p class="text-muted-foreground mt-1.5 text-xs leading-5">{{ t('interaction.login.addressHint') }}</p>
           <Input id="login-address" v-model="loginAddress" class="mt-3 h-11 font-mono text-sm" type="url" autocomplete="off" :disabled="disabled" />
-          <div class="mt-4 flex flex-wrap justify-end gap-2">
+          <div class="mt-4 flex flex-wrap items-center justify-end gap-2">
+            <Button type="button" variant="ghost" class="-ml-3 mr-auto px-3" @click="open = false">{{ t('interaction.hide') }}</Button>
             <Button type="button" variant="outline" :disabled="disabled" @click="answer({ cancelled: true })">{{ t('common.cancel') }}</Button>
             <Button type="submit" :disabled="disabled || !loginAddress.trim()">{{ t('interaction.login.submit') }}</Button>
           </div>
@@ -251,7 +252,7 @@ const loginLink = computed(() => {
       </div>
 
       <p v-else class="text-sm">{{ t('interaction.unknown', { kind: interaction.kind }) }}</p>
-      <div v-if="!approval" class="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t pt-3">
+      <div v-if="!approval && !question && !trust && !login" class="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t pt-3">
         <Button variant="ghost" class="-ml-3 px-3" @click="open = false">{{ t('interaction.hide') }}</Button>
         <Button v-if="sessions" variant="ghost" :disabled="disabled" @click="answer({ sessionId: null })">{{ t('interaction.decline') }}</Button>
         <Button v-else-if="children" variant="ghost" :disabled="disabled" @click="answer({ childId: null })">{{ t('interaction.decline') }}</Button>
