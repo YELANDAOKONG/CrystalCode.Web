@@ -1049,6 +1049,8 @@ export const zhCn: Record<MessageKey, string> = {
   'catalog.tab.tasks': '任务',
   'tasks.title': '后台任务',
   'tasks.description': '正在后台运行的命令及其日志。',
+  'tasks.list': '任务列表',
+  'tasks.select': '选择任务以查看日志。',
   'catalog.refresh': '刷新',
   'catalog.failed': '无法加载此列表。',
   'catalog.sessions.interactive': '交互',

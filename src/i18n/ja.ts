@@ -1049,6 +1049,8 @@ export const ja: Record<MessageKey, string> = {
   'catalog.tab.tasks': 'タスク',
   'tasks.title': 'バックグラウンドタスク',
   'tasks.description': 'バックグラウンドで実行中のコマンドとログ。',
+  'tasks.list': 'タスク一覧',
+  'tasks.select': 'タスクを選択してログを表示します。',
   'catalog.refresh': '更新',
   'catalog.failed': 'この一覧を読み込めませんでした。',
   'catalog.sessions.interactive': '対話',

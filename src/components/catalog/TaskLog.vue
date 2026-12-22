@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button'
 import { t } from '@/i18n'
 import type { BackgroundTask } from '@/protocol/types'
 
-const props = defineProps<{ task: BackgroundTask }>()
+const props = defineProps<{ task: BackgroundTask; fill?: boolean }>()
 const { copy, copied, isSupported } = useClipboard()
 const visibility = useDocumentVisibility()
 const output = ref<HTMLPreElement>()
@@ -76,7 +76,7 @@ watch([visibility, retry], ([visible], _, cleanup) => {
 </script>
 
 <template>
-  <div class="overflow-hidden rounded-lg border">
+  <div class="overflow-hidden rounded-lg border" :class="props.fill && 'flex h-full min-h-0 flex-col'">
     <div class="flex flex-wrap items-center gap-1 border-b px-2 py-1">
       <span class="mr-auto text-xs font-medium">{{ t('catalog.tasks.log') }}</span>
       <Button v-if="isSupported" variant="ghost" size="sm" :disabled="!text" @click="copy(text)">
@@ -86,7 +86,8 @@ watch([visibility, retry], ([visible], _, cleanup) => {
         :aria-pressed="following" @click="toggleFollow">{{ t(following ? 'bash.pause' : 'bash.follow') }}</Button>
       <Button variant="ghost" size="sm" @click="bottom">{{ t('bash.bottom') }}</Button>
     </div>
-    <pre ref="output" tabindex="0" class="bg-muted max-h-[min(42dvh,24rem)] overflow-auto overscroll-contain p-3 font-mono text-xs leading-5 wrap-anywhere whitespace-pre-wrap"
+    <pre ref="output" tabindex="0" class="bg-muted overflow-auto overscroll-contain p-3 font-mono text-xs leading-5 wrap-anywhere whitespace-pre-wrap"
+      :class="props.fill ? 'min-h-0 flex-1' : 'max-h-[min(42dvh,24rem)]'"
       :aria-label="t('catalog.tasks.log')">{{ text || t('catalog.tasks.logEmpty') }}</pre>
     <div v-if="failed" class="flex items-center justify-between p-2 text-xs" role="status">
       {{ t('catalog.failed') }}

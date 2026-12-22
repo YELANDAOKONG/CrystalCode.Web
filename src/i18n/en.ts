@@ -1048,6 +1048,8 @@ export const en = {
   'catalog.tab.tasks': 'Tasks',
   'tasks.title': 'Background tasks',
   'tasks.description': 'Commands running in the background and their logs.',
+  'tasks.list': 'Task list',
+  'tasks.select': 'Select a task to view its log.',
   'catalog.refresh': 'Refresh',
   'catalog.failed': 'Could not load this list.',
   'catalog.sessions.interactive': 'Interactive',
