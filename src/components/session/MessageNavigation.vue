@@ -143,7 +143,7 @@ function closeMobile(event: Event): void {
                 v-if="activeKey === message.key"
                 aria-hidden="true"
                 class="bg-current absolute top-1/2 size-1 -translate-y-1/2 rounded-full"
-                :class="side === 'right' ? 'left-0.5' : 'right-0.5'"
+                :class="side === 'right' ? 'left-0' : 'right-0'"
               />
             </button>
           </TooltipTrigger>
@@ -218,7 +218,6 @@ function closeMobile(event: Event): void {
   pointer-events: none;
 }
 
-.navigation-item[aria-current='location']::before,
 .navigation-item:focus-visible::before {
   opacity: 1;
 }
