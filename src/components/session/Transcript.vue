@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
+import { useMediaQuery } from '@vueuse/core'
 import { ArrowDown, CircleAlert } from '@lucide/vue'
 import { server } from '@/app/server'
 import { Button } from '@/components/ui/button'
@@ -14,6 +15,9 @@ import { t } from '@/i18n'
 import { compactionSummary, toBlocks } from '@/session/blocks'
 import { retryLine } from '@/session/progress'
 import ReportBlock from '@/components/report/ReportBlock.vue'
+import { useMessageNavigation } from '@/composables/message-navigation'
+import { useTranscriptNavigation } from '@/composables/transcript-navigation'
+import MessageNavigation from './MessageNavigation.vue'
 import MessageBlock from './MessageBlock.vue'
 import ProcessGroup from './ProcessGroup.vue'
 import SummaryCard from './SummaryCard.vue'
@@ -48,7 +52,10 @@ const pending = computed(() => model.notices.filter((notice) => notice.at === nu
 
 // Stick to the bottom only while the reader is already there. Once they scroll
 // up, streaming text must not pull them back down.
-const { bind, pinned, unseen, onScroll, toBottom } = useStickToBottom(() => [
+const { enabled: navigationEnabled, side: navigationSide, density: navigationDensity } = useMessageNavigation()
+const desktopNavigation = useMediaQuery('(min-width: 768px) and (hover: hover) and (pointer: fine)')
+const content = ref<HTMLElement | null>(null)
+const { bind, scroller, pinned, unseen, onScroll, toBottom, pause } = useStickToBottom(() => [
   blocks.value.length,
   live.value?.text.length,
   live.value?.reasoning.length,
@@ -57,6 +64,9 @@ const { bind, pinned, unseen, onScroll, toBottom } = useStickToBottom(() => [
   model.notices.length,
   fullWidth.value,
 ])
+const navigationAvailable = computed(() => navigationEnabled.value && model.loaded)
+const { messages, activeKey, highlightedKey, jump } = useTranscriptNavigation(entries, scroller, content, navigationAvailable, pause, () => model.conversation)
+const showNavigation = computed(() => messages.value.length > 0)
 
 // Blocks that were there when the page finished loading do not animate.
 const settled = ref(false)
@@ -72,6 +82,8 @@ watch(
 const enter = computed(() => (settled.value && fadeIn.value && !live.value ? 'block-enter' : ''))
 
 const isEmpty = computed(() => model.loaded && blocks.value.length === 0 && !live.value && model.notices.length === 0)
+watch(() => model.sessionId, () => { void nextTick(toBottom) })
+watch(isEmpty, (empty) => { if (empty) void nextTick(toBottom) })
 
 </script>
 
@@ -80,8 +92,8 @@ const isEmpty = computed(() => model.loaded && blocks.value.length === 0 && !liv
        against the content once a sibling such as the progress row changes
        size, which stretches the column and traps the scroll position. -->
   <div class="relative min-h-0 flex-1 overflow-hidden">
-    <div :ref="bind" data-transcript-scroll class="absolute inset-0 overflow-y-auto [overflow-anchor:none]" tabindex="0" :aria-label="t('session.transcript')" @scroll.passive="onScroll">
-      <div class="conv-column flex flex-col gap-5 py-6" :data-full="fullWidth ? '' : undefined">
+    <div :ref="bind" data-transcript-scroll class="absolute inset-0 overflow-y-auto [overflow-anchor:none]" :class="showNavigation && !desktopNavigation ? 'top-11' : undefined" tabindex="0" :aria-label="t('session.transcript')" @scroll.passive="onScroll">
+      <div ref="content" class="conv-column flex flex-col gap-5 py-6" :data-full="fullWidth ? '' : undefined" :data-navigation-side="showNavigation && desktopNavigation ? navigationSide : undefined">
         <p v-if="!model.loaded" class="text-muted-foreground flex items-center justify-center gap-2 py-12 text-sm">
           <Spinner />
           {{ t('session.loading') }}
@@ -91,7 +103,15 @@ const isEmpty = computed(() => model.loaded && blocks.value.length === 0 && !liv
           <p class="text-muted-foreground text-center text-sm">{{ t('session.empty') }}</p>
         </div>
 
-        <div v-for="block in entries" :key="block.key" class="flex min-w-0 flex-col" :class="enter">
+        <div
+          v-for="block in entries"
+          :key="block.key"
+          class="flex min-w-0 flex-col rounded-md"
+          :class="[enter, showNavigation && block.kind === 'message' && 'message-navigation-target']"
+          :data-navigation-highlight="highlightedKey === block.key ? '' : undefined"
+          :data-message-key="showNavigation && block.kind === 'message' && (block.role === 'user' || block.role === 'assistant') ? block.key : undefined"
+          :tabindex="showNavigation && block.kind === 'message' ? -1 : undefined"
+        >
           <section v-if="block.kind === 'message' && block.streaming" class="mr-4">
             <MarkdownView :source="block.text" streaming />
           </section>
@@ -161,6 +181,7 @@ const isEmpty = computed(() => model.loaded && blocks.value.length === 0 && !liv
 
       </div>
     </div>
+    <MessageNavigation v-if="showNavigation" :messages="messages" :active-key="activeKey" :side="navigationSide" :density="navigationDensity" :desktop="desktopNavigation" @navigate="jump" />
     <Button
       v-if="!pinned"
       variant="secondary"
@@ -173,3 +194,51 @@ const isEmpty = computed(() => model.loaded && blocks.value.length === 0 && !liv
     </Button>
   </div>
 </template>
+
+<style scoped>
+/* Keep the centered column aligned with the composer while reserving a gutter
+   only where the available margin is too narrow for the navigation rail. */
+.conv-column[data-navigation-side='right'] {
+  padding-inline-end: max(var(--pad), 3.5rem, calc((100% - 48rem) / 2 + var(--pad)));
+}
+
+.conv-column[data-navigation-side='left'] {
+  padding-inline-start: max(var(--pad), 3rem, calc((100% - 48rem) / 2 + var(--pad)));
+}
+
+.conv-column[data-full][data-navigation-side='right'] {
+  padding-inline-end: max(var(--pad), 3.5rem);
+}
+
+.conv-column[data-full][data-navigation-side='left'] {
+  padding-inline-start: max(var(--pad), 3rem);
+}
+
+.message-navigation-target {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Expand the highlight into the existing message gaps without reflowing text. */
+.message-navigation-target::before {
+  content: '';
+  position: absolute;
+  inset: -0.5rem -0.75rem;
+  z-index: -1;
+  border-radius: var(--radius-xl);
+  background: var(--site-accent);
+  opacity: 0;
+  transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
+  pointer-events: none;
+}
+
+.message-navigation-target[data-navigation-highlight]::before {
+  opacity: 0.12;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .message-navigation-target::before {
+    transition: none;
+  }
+}
+</style>

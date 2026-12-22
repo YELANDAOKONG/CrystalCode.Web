@@ -1,3 +1,4 @@
+import { useEventListener } from '@vueuse/core'
 import { nextTick, onBeforeUnmount, onMounted, ref, watch, type WatchSource } from 'vue'
 
 /**
@@ -10,6 +11,7 @@ export function useStickToBottom(source: WatchSource) {
   // Updates that arrived while the reader was scrolled up.
   const unseen = ref(0)
   let observer: ResizeObserver | null = null
+  let paused = false
 
   function distance(element: HTMLElement): number {
     return element.scrollHeight - element.scrollTop - element.clientHeight
@@ -18,14 +20,20 @@ export function useStickToBottom(source: WatchSource) {
   function onScroll(): void {
     const element = scroller.value
     if (!element) return
-    pinned.value = distance(element) < 96
+    pinned.value = !paused && distance(element) < 96
     if (pinned.value) unseen.value = 0
+  }
+
+  function pause(): void {
+    paused = true
+    pinned.value = false
   }
 
   function toBottom(): void {
     const element = scroller.value
     if (!element) return
     element.scrollTop = element.scrollHeight
+    paused = false
     pinned.value = true
     unseen.value = 0
   }
@@ -55,6 +63,13 @@ export function useStickToBottom(source: WatchSource) {
     observer.observe(element)
   }
 
+  // A navigation jump can clamp to the bottom. Only user input or toBottom
+  // releases its explicit pause, not the resulting programmatic scroll event.
+  useEventListener(scroller, ['wheel', 'touchstart', 'pointerdown'], () => (paused = false), { passive: true })
+  useEventListener(scroller, 'keydown', (event) => {
+    if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) paused = false
+  })
+
   watch(scroller, (element) => observe(element))
   onMounted(toBottom)
   onBeforeUnmount(() => observer?.disconnect())
@@ -64,5 +79,5 @@ export function useStickToBottom(source: WatchSource) {
     scroller.value = element instanceof HTMLElement ? element : null
   }
 
-  return { bind, pinned, unseen, onScroll, toBottom }
+  return { bind, scroller, pinned, unseen, onScroll, toBottom, pause }
 }

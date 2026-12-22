@@ -435,6 +435,22 @@ Interface:
   holds the server's verbose switches and the browser's layout choices, and Appearance
   holds language, theme, width, and title choices. Each group says whether it applies
   on the server or only in this browser.
+- Message quick navigation applies to the main transcript only. A separate browser
+  group in Settings > Conversation offers an on/off switch, Left or Right
+  position, and Compact, Standard or Comfortable density. It starts enabled on
+  the right with Standard density. Desktop tick spacing is 16, 24 or 32 px;
+  touch-list targets keep their larger size. Desktop shows a thin rail with long
+  user ticks, short assistant ticks, and a dot for the current message. Hovering
+  for 180 ms previews one message as plain text in at most three lines. Preview
+  text appears only while interacting. Clicking jumps to the message and briefly
+  highlights it with a 200 ms fade and inset space around its content, without
+  changing message layout. Historical jumps pause bottom following. Arrow keys, Home, End, Enter, and
+  Escape support keyboard navigation. On touch or narrow screens, a Message
+  navigation button opens a bottom Sheet listing messages. The current marker
+  tracks scrolling and resizing, and an overflowing rail scrolls. Empty
+  conversations have no rail. Turning navigation off removes its reserved space
+  and restores the previous layout. Only the on/off and side preferences are
+  saved in the browser.
 - Pending interactions can be hidden locally and reopened from a persistent
   request banner. Hiding does not answer or cancel the server's request, and
   remains available to clients without permission to answer. The `/resume`

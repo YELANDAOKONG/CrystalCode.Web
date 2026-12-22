@@ -4,12 +4,14 @@ import { server } from '@/app/server'
 import { Switch } from '@/components/ui/switch'
 import { BASH_LINES, BASH_MODES, type BashMode, MESSAGE_PREVIEWS, useDisplayStyle, type MessagePreview, type StepFolding, type ToolFolding } from '@/composables/display-style'
 import { t, type MessageKey } from '@/i18n'
+import { useMessageNavigation } from '@/composables/message-navigation'
 import type { Preferences } from '@/protocol/types'
 import ChoiceSelect from './ChoiceSelect.vue'
 import SettingRow from './SettingRow.vue'
 import SettingsGroup from './SettingsGroup.vue'
 
 const model = server.model
+const { enabled: navigationEnabled, side: navigationSide, density: navigationDensity, setEnabled: setNavigationEnabled, setSide: setNavigationSide, setDensity: setNavigationDensity } = useMessageNavigation()
 const { canOperate, isAdmin } = server
 const {
   bashMode, setBashMode, bashLines, setBashLines,
@@ -98,6 +100,37 @@ const setTokens = (on: boolean | 'indeterminate') => void server.send(`/tokens $
             :options="BASH_LINES.map(value => ({ value, label: t('settings.messagePreview.lines', { count: value }), help: '' }))" />
         </SettingRow>
       </template>
+    </SettingsGroup>
+
+    <SettingsGroup :title="t('settings.messageNavigation')" scope="browser">
+      <SettingRow :label="t('settings.messageNavigation')" :help="t('settings.messageNavigation.help')" label-for="set-message-navigation">
+        <div class="flex items-center sm:justify-end">
+          <Switch id="set-message-navigation" :model-value="navigationEnabled" @update:model-value="setNavigationEnabled" />
+        </div>
+      </SettingRow>
+      <SettingRow v-if="navigationEnabled" :label="t('settings.messageNavigation.side')" label-for="set-message-navigation-side">
+        <ChoiceSelect
+          id="set-message-navigation-side"
+          :model-value="navigationSide"
+          :options="[
+            { value: 'left', label: t('settings.messageNavigation.left'), help: '' },
+            { value: 'right', label: t('settings.messageNavigation.right'), help: '' },
+          ]"
+          @change="setNavigationSide"
+        />
+      </SettingRow>
+      <SettingRow v-if="navigationEnabled" :label="t('settings.messageNavigation.density')" label-for="set-message-navigation-density">
+        <ChoiceSelect
+          id="set-message-navigation-density"
+          :model-value="navigationDensity"
+          :options="[
+            { value: 'compact', label: t('settings.messageNavigation.compact'), help: '' },
+            { value: 'standard', label: t('settings.messageNavigation.standard'), help: '' },
+            { value: 'comfortable', label: t('settings.messageNavigation.comfortable'), help: '' },
+          ]"
+          @change="setNavigationDensity"
+        />
+      </SettingRow>
     </SettingsGroup>
 
     <SettingsGroup :title="t('settings.group.layout')" scope="browser">

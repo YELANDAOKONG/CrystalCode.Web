@@ -157,6 +157,34 @@ For status-bar changes, verify the default compact layout below 768 px, the
 full details with the side panel disabled, and the saved preference after a
 reload. Verify that the desktop layout and server-defined fields are unchanged.
 
+For message quick navigation changes, verify the following against a real session.
+
+- Hover for 180 ms and focus ticks with the keyboard. Check the single-message,
+  plain-text preview stays within three lines, closes on Escape or leaving the
+  interaction, and leaves no persistent text. Exercise arrows, Home, End, and Enter.
+  Check target highlighting fades in and out, leaves room around the message,
+  and preserves its dimensions, including with reduced motion enabled.
+- Check the default enabled/right position, both Left and Right settings in the
+  separate browser group under Conversation, and the current dot while scrolling.
+  Exercise Compact, Standard and Comfortable spacing, reload each choice, and
+  verify the current tick remains visible after changing density.
+- Check the transcript scrollbar stays at the message area's outer right edge in
+  both positions, with no overlap between the rail, scrollbar, and full-width text.
+- Turn navigation off and reload. Check its space is removed and the prior layout
+  returns. Reload each saved side setting and inspect storage to confirm only
+  on/off, side and density values are saved for this feature, with no message content.
+- During streaming, jump to a historical message within the near-bottom threshold.
+  Confirm new output leaves the reading position in place until following resumes.
+- On touch and narrow screens, open the message list in the bottom Sheet. Selecting
+  a message closes the Sheet and focuses the target in the transcript. Dismissing
+  without selecting returns focus to the navigation button.
+- Resize the viewport and transcript content. Check the current marker continues
+  tracking the visible message.
+- Replay or resume a conversation and clear it. Check targets refresh correctly
+  and an empty transcript has no rail.
+- With more than 100 messages, scroll an overflowing rail and reach the first and
+  last messages by pointer and keyboard.
+
 ## Release
 
 CI lives in `.github/workflows`, copied in shape from `../CrystalCode`.

@@ -208,6 +208,20 @@ The conversation width is another browser preference. It controls the width
 of the transcript, progress row, and composer together, within the space left
 by the side panel. The default keeps their centered maximum width.
 
+Main-transcript quick navigation uses `composables/message-navigation.ts` for
+the enabled, side and density preferences through the existing preference APIs.
+`composables/transcript-navigation.ts` owns transient DOM state, message targets,
+and current-message tracking as scrolling, resizing, streaming, or replay changes
+the transcript. `components/session/MessageNavigation.vue` owns the rail, delayed
+plain-text preview, keyboard interaction, and touch or narrow-screen bottom Sheet.
+`Transcript` supplies message elements and reserves space only while navigation
+is enabled and messages exist. Content padding reserves the desktop rail's gutter
+without moving the transcript scrollbar or the centered column. The touch button
+has a separate toolbar row above the scroller. Historical jumps pause `stick-to-bottom` following,
+including when the target is within its usual near-bottom threshold. Only the
+on/off, side and density values are persisted. Message content, previews, DOM references,
+and the current marker stay in memory.
+
 The transcript uses the conversation position at `turn.started` to limit
 automatic expansion to the active reply when folding after a reply. The
 browser can opt in to considering earlier steps for automatic expansion
