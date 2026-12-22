@@ -22,7 +22,7 @@ const wide = useMediaQuery('(min-width: 768px)')
           {{ t('tasks.description') }}
         </component>
       </component>
-      <div class="min-h-0 flex-1 overflow-y-auto px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+      <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] [scrollbar-gutter:stable]">
         <CatalogTasks :split="wide" />
       </div>
     </component>
