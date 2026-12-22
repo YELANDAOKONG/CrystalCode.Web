@@ -151,7 +151,7 @@ function closeMobile(event: Event): void {
             :side="side === 'right' ? 'left' : 'right'"
             :side-offset="8"
             :collision-padding="12"
-            class="w-72 max-w-[calc(100vw-2rem)] text-left text-sm leading-relaxed"
+            class="acrylic-float bg-popover text-popover-foreground w-72 max-w-[calc(100vw-2rem)] border text-left text-sm leading-relaxed shadow-lg"
             @pointerenter="hovering = true"
             @pointerleave="hovering = false; finishInteraction()"
           >
