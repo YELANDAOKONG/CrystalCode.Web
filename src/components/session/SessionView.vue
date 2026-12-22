@@ -10,6 +10,7 @@ import PanelCloseButton from './PanelCloseButton.vue'
 import { t, type MessageKey } from '@/i18n'
 import { displayToken } from '@/session/display-case'
 import CatalogView from '@/components/catalog/CatalogView.vue'
+import TaskCenter from '@/components/catalog/TaskCenter.vue'
 import SettingsView from '@/components/settings/SettingsView.vue'
 import StatsWindow from '@/components/report/StatsWindow.vue'
 import Composer from './Composer.vue'
@@ -33,6 +34,7 @@ let suppressPanelClick = false
 let panelResize: Animation | undefined
 const settingsOpen = ref(false)
 const catalogOpen = ref(false)
+const tasksOpen = ref(false)
 const pursueOpen = ref(false)
 const wide = useMediaQuery('(min-width: 768px)')
 const panelOpen = computed({
@@ -150,7 +152,7 @@ const banner = computed(() => {
   <!-- The page itself does not scroll. The transcript does. A content-sized
        child here would stretch the column past the viewport. -->
   <div class="session-shell flex h-dvh flex-col overflow-hidden">
-    <SessionHeader :panel-open="panelOpen" @toggle-panel="panelOpen = !panelOpen" @open-settings="settingsOpen = true" @open-catalog="catalogOpen = true" />
+    <SessionHeader :panel-open="panelOpen" @toggle-panel="panelOpen = !panelOpen" @open-settings="settingsOpen = true" @open-catalog="catalogOpen = true" @open-tasks="tasksOpen = true" />
     <div class="flex min-h-0 flex-1">
       <main ref="main" tabindex="-1" class="acrylic-panel flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
         <p v-if="banner" role="status" class="bg-muted text-muted-foreground shrink-0 border-b px-4 py-1.5 text-sm">{{ banner }}</p>
@@ -204,6 +206,7 @@ const banner = computed(() => {
     </Sheet>
     <SettingsView v-model:open="settingsOpen" />
     <CatalogView v-if="catalogOpen" v-model:open="catalogOpen" />
+    <TaskCenter v-if="tasksOpen" v-model:open="tasksOpen" />
     <StatsWindow />
     <InteractionDialog v-if="current" :key="current.id" v-model:open="interactionOpen" :interaction="current" :waiting="model.interactions.length - 1" @hidden="focusInteraction" />
   </div>

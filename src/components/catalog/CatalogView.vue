@@ -12,7 +12,6 @@ import CatalogModels from './CatalogModels.vue'
 import CatalogPlugins from './CatalogPlugins.vue'
 import CatalogSessions from './CatalogSessions.vue'
 import CatalogSkills from './CatalogSkills.vue'
-import CatalogTasks from './CatalogTasks.vue'
 
 const open = defineModel<boolean>('open', { required: true })
 const wide = useMediaQuery('(min-width: 768px)')
@@ -25,7 +24,6 @@ const TABS = [
   { id: 'skills', route: 'GET /skills', label: 'catalog.tab.skills', view: CatalogSkills },
   { id: 'mcp', route: 'GET /mcp', label: 'catalog.tab.mcp', view: CatalogMcp },
   { id: 'plugins', route: 'GET /plugins', label: 'catalog.tab.plugins', view: CatalogPlugins },
-  { id: 'tasks', route: 'GET /tasks', label: 'catalog.tab.tasks', view: CatalogTasks },
 ] as const
 
 const tabs = computed(() => TABS.filter((tab) => server.can(tab.route)))

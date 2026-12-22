@@ -1047,6 +1047,8 @@ export const ja: Record<MessageKey, string> = {
   'catalog.tab.mcp': 'MCP',
   'catalog.tab.plugins': 'プラグイン',
   'catalog.tab.tasks': 'タスク',
+  'tasks.title': 'バックグラウンドタスク',
+  'tasks.description': 'バックグラウンドで実行中のコマンドとログ。',
   'catalog.refresh': '更新',
   'catalog.failed': 'この一覧を読み込めませんでした。',
   'catalog.sessions.interactive': '対話',

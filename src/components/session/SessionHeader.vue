@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { ChartNoAxesCombined, Download, Ellipsis, Languages, LibraryBig, Moon, PanelRight, Settings, Sun, SunMoon } from '@lucide/vue'
+import { ChartNoAxesCombined, Download, Ellipsis, Languages, LibraryBig, ListTodo, Moon, PanelRight, Settings, Sun, SunMoon } from '@lucide/vue'
 import AnalyticsWindow from '@/components/report/AnalyticsWindow.vue'
 import { server } from '@/app/server'
 import LanguageMenu from '@/components/common/LanguageMenu.vue'
@@ -28,7 +28,7 @@ import { useTheme, type ColorMode } from '@/theme/theme'
 defineProps<{ panelOpen: boolean }>()
 const analytics = ref(false)
 const hasAnalytics = computed(() => server.can('GET /stats'))
-const emit = defineEmits<{ togglePanel: []; openSettings: []; openCatalog: [] }>()
+const emit = defineEmits<{ togglePanel: []; openSettings: []; openCatalog: []; openTasks: [] }>()
 
 const { locale, setLocale, locales } = useLocale()
 const { colorMode, setColorMode } = useTheme()
@@ -38,8 +38,9 @@ const { headerTitle } = useHeaderTitleSetting()
 
 // The catalog needs at least one of the query routes the server lists.
 const hasCatalog = computed(() =>
-  ['GET /sessions', 'GET /models', 'GET /agents', 'GET /skills', 'GET /mcp', 'GET /plugins', 'GET /tasks'].some((route) => server.can(route)),
+  ['GET /sessions', 'GET /models', 'GET /agents', 'GET /skills', 'GET /mcp', 'GET /plugins'].some((route) => server.can(route)),
 )
+const hasTasks = computed(() => server.can('GET /tasks'))
 
 const exporting = ref(false)
 
@@ -113,6 +114,17 @@ async function download(format: 'markdown' | 'json'): Promise<void> {
       <LibraryBig class="size-4" />
     </Button>
     <Button
+      v-if="hasTasks"
+      variant="ghost"
+      size="icon"
+      class="hidden size-10 md:inline-flex md:size-9"
+      :aria-label="t('tasks.title')"
+      :title="t('tasks.title')"
+      @click="emit('openTasks')"
+    >
+      <ListTodo class="size-4" />
+    </Button>
+    <Button
       variant="ghost"
       size="icon"
       class="size-10 md:size-9"
@@ -143,6 +155,7 @@ async function download(format: 'markdown' | 'json'): Promise<void> {
         <DropdownMenuGroup>
           <DropdownMenuItem v-if="hasAnalytics" @select="analytics = true"><ChartNoAxesCombined />{{ t('analytics.title') }}</DropdownMenuItem>
           <DropdownMenuItem v-if="hasCatalog" @select="emit('openCatalog')"><LibraryBig class="size-4" />{{ t('header.catalog') }}</DropdownMenuItem>
+          <DropdownMenuItem v-if="hasTasks" @select="emit('openTasks')"><ListTodo class="size-4" />{{ t('tasks.title') }}</DropdownMenuItem>
           <DropdownMenuSub v-if="server.can('GET /export')">
             <DropdownMenuSubTrigger><Download class="size-4" />{{ t('header.export') }}</DropdownMenuSubTrigger>
             <DropdownMenuSubContent>

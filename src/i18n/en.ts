@@ -1046,6 +1046,8 @@ export const en = {
   'catalog.tab.mcp': 'MCP',
   'catalog.tab.plugins': 'Plugins',
   'catalog.tab.tasks': 'Tasks',
+  'tasks.title': 'Background tasks',
+  'tasks.description': 'Commands running in the background and their logs.',
   'catalog.refresh': 'Refresh',
   'catalog.failed': 'Could not load this list.',
   'catalog.sessions.interactive': 'Interactive',

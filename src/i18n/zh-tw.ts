@@ -1047,6 +1047,8 @@ export const zhTw: Record<MessageKey, string> = {
   'catalog.tab.mcp': 'MCP',
   'catalog.tab.plugins': '外掛',
   'catalog.tab.tasks': '任務',
+  'tasks.title': '背景任務',
+  'tasks.description': '正在背景執行的命令及其記錄。',
   'catalog.refresh': '重新整理',
   'catalog.failed': '無法載入此清單。',
   'catalog.sessions.interactive': '互動',
