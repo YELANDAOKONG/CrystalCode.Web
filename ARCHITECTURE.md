@@ -99,10 +99,19 @@ The sheet shows `GET /children/{id}` first, then the trace, and drops the trace
 once the child stops and the saved archive has been read again.
 
 The read-only child sheet switches between a side panel and a full-page view in place.
-The full-page view uses the main transcript's translucent panel over the existing
-theme scene. The parent session and mobile panel stay mounted but hidden.
+Appearance stores a child-specific layout preference with three choices. Inline
+keeps the task card after the transcript and details and notes in the header,
+with no sidebar button. Combined, the default, puts tasks, details and notes in
+one sidebar. Tabs places tasks in Activity and details and notes in Session.
+Sidebar tasks render as plain rows. The desktop sidebar uses the main sidebar's
+320 px width and `bg-card` surface, and remembers its own open state. Below
+768 px it opens in a bottom sheet with independent transient visibility.
+The full-page shell is transparent over the existing theme scene. Its transcript
+owns the translucent page fill, and its sidebar uses one surface layer so it
+matches the main sidebar's opacity. The parent session and mobile panel stay
+mounted but hidden.
 Both transcripts share step grouping and automatic folding through `useTranscriptSteps`.
-The child sheet shows its full child session id beneath the title. The session
+The child sheet exposes its full child session id in its details. The session
 status bar spans the page below both the conversation and the side panel, with
 the current session id aligned to the right. Both ids are selectable text and
 wrap on narrow screens in the full layout. The browser-only compact status-bar

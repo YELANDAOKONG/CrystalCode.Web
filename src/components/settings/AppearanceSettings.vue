@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { showSessionPanel, setSessionPanel } from '@/composables/session-panel'
+import { childPanelMode, setChildPanelMode } from '@/composables/child-panel'
 import { compactMobileStatusBar, setCompactMobileStatusBar } from '@/composables/mobile-status-bar'
 import { t, useLocale, type Locale, type MessageKey } from '@/i18n'
 import { THEMES, useTheme, type ThemeGroup, type ThemeSetting, type ColorMode } from '@/theme/theme'
@@ -35,6 +36,11 @@ const colorModeOptions = () => [
   { value: 'auto', label: t('common.theme.auto'), help: '' },
   { value: 'light', label: t('common.theme.light'), help: '' },
   { value: 'dark', label: t('common.theme.dark'), help: '' },
+]
+const childPanelOptions = () => [
+  { value: 'inline', label: t('settings.childPanel.inline'), help: '' },
+  { value: 'combined', label: t('settings.childPanel.combined'), help: '' },
+  { value: 'tabs', label: t('settings.childPanel.tabs'), help: '' },
 ]
 
 
@@ -77,6 +83,9 @@ const colorModeOptions = () => [
         </div>
       </SettingRow>
       <SessionPanelSettings />
+      <SettingRow :label="t('settings.childPanel')" :help="t('settings.childPanel.help')" label-for="set-child-panel">
+        <ChoiceSelect id="set-child-panel" :options="childPanelOptions()" :model-value="childPanelMode" @change="setChildPanelMode" />
+      </SettingRow>
       <SettingRow :label="t('settings.conversationWidth')" :help="t('settings.conversationWidth.help')" label-for="set-conversation-width">
         <div class="flex items-center sm:justify-end">
           <Switch id="set-conversation-width" :model-value="fullWidth" @update:model-value="(value) => setFullWidth(value === true)" />

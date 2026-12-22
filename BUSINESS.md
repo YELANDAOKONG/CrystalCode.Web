@@ -194,6 +194,12 @@ Session:
   preserve the edited input.
 - Child Agents: inspect in a side panel or a read-only full-page view with
   the session background, conversation width, model, call counts and token usage.
+  Appearance offers three full-page layouts saved in the browser. Inline keeps
+  the task card below the conversation and the details and notes in the header.
+  Combined shows tasks, details and notes in one collapsible sidebar. Tabs puts
+  only tasks in Activity and details and notes in Session. Combined is the
+  default. Sidebar tasks use plain rows, and the sidebar shares the main
+  session sidebar's transparency. On phones the sidebar opens as a bottom sheet.
   Switching views retains the reading position and manual folds. A running child shows its work as it
   happens: reply text, reasoning, tool calls and results, errors, and what it
   is doing now. The server saves a child's archive only when an invocation

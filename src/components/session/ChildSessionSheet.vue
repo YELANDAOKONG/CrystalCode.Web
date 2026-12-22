@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
-import { ArrowDown, ChevronRight, Circle, CircleCheck, CircleDot, CircleX, Maximize2, Minimize2, RefreshCw } from '@lucide/vue'
+import { computed, nextTick, onBeforeUnmount, ref, useId, watch } from 'vue'
+import { useMediaQuery } from '@vueuse/core'
+import { ArrowDown, ChevronRight, Maximize2, Minimize2, PanelRight, RefreshCw } from '@lucide/vue'
 import { server } from '@/app/server'
 import MarkdownView from '@/components/render/MarkdownView.vue'
 import { Badge } from '@/components/ui/badge'
@@ -9,9 +10,11 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '
 import PanelCloseButton from './PanelCloseButton.vue'
 import { Spinner } from '@/components/ui/spinner'
 import { useConversationWidth } from '@/composables/conversation-width'
+import { childPanelMode } from '@/composables/child-panel'
+import { loadPreference, savePreference } from '@/connection/storage'
 import { useTranscriptSteps } from '@/composables/transcript-steps'
 import { useStickToBottom } from '@/composables/stick-to-bottom'
-import { t, type MessageKey } from '@/i18n'
+import { t } from '@/i18n'
 import { displayToken } from '@/session/display-case'
 import type { ChildSummary } from '@/protocol/types'
 import { toBlocks } from '@/session/blocks'
@@ -20,9 +23,30 @@ import { retryLine } from '@/session/progress'
 import MessageBlock from './MessageBlock.vue'
 import ProcessGroup from './ProcessGroup.vue'
 import StepView from './StepView.vue'
+import ChildTaskList from './ChildTaskList.vue'
+import ChildPanelContent from './ChildPanelContent.vue'
 
 const { fullWidth } = useConversationWidth()
 const expanded = ref(false)
+const wide = useMediaQuery('(min-width: 768px)')
+const hasSidebar = computed(() => expanded.value && childPanelMode.value !== 'inline')
+const desktopPanelOpen = ref(loadPreference('child-panel-open') !== 'closed')
+const mobilePanelOpen = ref(false)
+const panelId = useId()
+const panelTab = ref('activity')
+const panelOpen = computed({
+  get: () => wide.value ? desktopPanelOpen.value : mobilePanelOpen.value,
+  set: (open: boolean) => {
+    if (wide.value) {
+      desktopPanelOpen.value = open
+      savePreference('child-panel-open', open ? 'open' : 'closed')
+    } else {
+      mobilePanelOpen.value = open
+    }
+  },
+})
+watch(wide, () => { mobilePanelOpen.value = false })
+watch(hasSidebar, (enabled) => { if (!enabled) mobilePanelOpen.value = false })
 const moving = ref(false)
 let motion: Animation | undefined
 
@@ -62,6 +86,8 @@ async function load(): Promise<void> {
 watch(childId, (id) => {
   stopMotion()
   expanded.value = false
+  mobilePanelOpen.value = false
+  panelTab.value = 'activity'
   infoPanel.value = null
   child.value = null
   if (id) void load()
@@ -124,16 +150,6 @@ const { entries, latest } = useTranscriptSteps(
 
 const number = new Intl.NumberFormat()
 const usage = computed(() => summary.value?.cumulativeUsage ?? summary.value?.usage)
-
-const TODO_STATUSES = ['pending', 'in_progress', 'completed', 'cancelled'] as const
-
-function todoStatusLabel(status: string): string {
-  return (TODO_STATUSES as readonly string[]).includes(status) ? t(`todo.status.${status}` as MessageKey) : displayToken(status)
-}
-
-function isKnownTodoStatus(status: string): boolean {
-  return (TODO_STATUSES as readonly string[]).includes(status)
-}
 
 async function toggleView(event: MouseEvent) {
   const content = column.value
@@ -249,6 +265,20 @@ const activityText = computed(() => {
               <RefreshCw class="size-4" :class="loading ? 'animate-spin motion-reduce:animate-none' : ''" />
             </Button>
             <Button
+              v-if="hasSidebar"
+              variant="ghost"
+              size="icon"
+              class="size-9 shrink-0"
+              :title="t('header.panel')"
+              :aria-label="t('header.panel')"
+              :aria-controls="panelId"
+              :aria-pressed="panelOpen"
+              :disabled="moving"
+              @click="panelOpen = !panelOpen"
+            >
+              <PanelRight class="size-4" />
+            </Button>
+            <Button
               variant="ghost"
               size="icon"
               class="size-9 shrink-0"
@@ -264,7 +294,7 @@ const activityText = computed(() => {
           </div>
         </div>
         <p v-if="running" role="status" class="text-muted-foreground flex items-center gap-2 text-xs">{{ t('child.live') }}: {{ activityText }}</p>
-        <template v-if="summary">
+        <template v-if="summary && !hasSidebar">
           <div class="text-muted-foreground flex items-center gap-4 text-xs">
             <button
               type="button"
@@ -312,70 +342,65 @@ const activityText = computed(() => {
         </template>
       </SheetHeader>
 
-      <div class="relative min-h-0 flex-1">
-        <div :ref="bind" data-transcript-scroll class="h-full overflow-x-hidden overflow-y-auto" tabindex="0" @scroll.passive="onScroll">
-          <div ref="column" class="conv-column space-y-5" :class="expanded ? 'py-6' : 'py-4'" :data-full="expanded && fullWidth ? '' : undefined">
-            <p v-if="loading && !child?.archive" class="text-muted-foreground text-sm">{{ t('child.loading') }}</p>
-            <p v-else-if="failed" role="alert" class="text-destructive text-sm">{{ t('child.failed') }}</p>
-            <p v-else-if="child && !hasContent && !running" class="text-muted-foreground text-sm">{{ t('child.empty') }}</p>
+      <div class="flex min-h-0 flex-1">
+        <div class="relative min-h-0 min-w-0 flex-1" :class="{ 'acrylic-panel': expanded }">
+          <div :ref="bind" data-transcript-scroll class="h-full overflow-x-hidden overflow-y-auto" tabindex="0" @scroll.passive="onScroll">
+            <div ref="column" class="conv-column space-y-5" :class="expanded ? 'py-6' : 'py-4'" :data-full="expanded && fullWidth ? '' : undefined">
+              <p v-if="loading && !child?.archive" class="text-muted-foreground text-sm">{{ t('child.loading') }}</p>
+              <p v-else-if="failed" role="alert" class="text-destructive text-sm">{{ t('child.failed') }}</p>
+              <p v-else-if="child && !hasContent && !running" class="text-muted-foreground text-sm">{{ t('child.empty') }}</p>
 
-            <p v-if="showTrace && trace && !trace.complete" class="text-muted-foreground text-xs">{{ t('child.partial') }}</p>
-            <template v-for="block in entries" :key="block.key">
-              <section v-if="block.kind === 'message' && block.streaming" class="mr-4">
-                <MarkdownView :source="block.text" streaming />
-              </section>
-              <MessageBlock v-else-if="block.kind === 'message'" :role="block.role" :text="block.text" :content="block.content" />
-              <ProcessGroup v-else-if="block.kind === 'process'" :thinking="block.thinking" :tools="block.tools" :default-open="block.key === latest.run">
-                <StepView v-for="step in block.steps" :key="step.key" :step="step" :latest-reasoning="latest.reasoning" :latest-tool="latest.tool" />
-              </ProcessGroup>
-              <StepView
-                v-else-if="block.kind === 'toolgroup' || block.kind === 'reasoning' || block.kind === 'tool'"
-                :step="block"
-                :latest-reasoning="latest.reasoning"
-                :latest-tool="latest.tool"
-              />
-            </template>
-            <template v-if="showTrace">
-              <p v-if="retry" class="text-muted-foreground text-sm wrap-anywhere whitespace-pre-wrap">{{ t(retry.key, retry.params) }}</p>
-              <div v-if="trace?.errors.length" role="alert" class="border-destructive/40 text-destructive space-y-1 rounded-lg border px-3 py-2 text-sm">
-                <p v-for="(text, index) in trace.errors" :key="index" class="wrap-anywhere whitespace-pre-wrap">{{ text }}</p>
-              </div>
-            </template>
+              <p v-if="showTrace && trace && !trace.complete" class="text-muted-foreground text-xs">{{ t('child.partial') }}</p>
+              <template v-for="block in entries" :key="block.key">
+                <section v-if="block.kind === 'message' && block.streaming" class="mr-4">
+                  <MarkdownView :source="block.text" streaming />
+                </section>
+                <MessageBlock v-else-if="block.kind === 'message'" :role="block.role" :text="block.text" :content="block.content" />
+                <ProcessGroup v-else-if="block.kind === 'process'" :thinking="block.thinking" :tools="block.tools" :default-open="block.key === latest.run">
+                  <StepView v-for="step in block.steps" :key="step.key" :step="step" :latest-reasoning="latest.reasoning" :latest-tool="latest.tool" />
+                </ProcessGroup>
+                <StepView
+                  v-else-if="block.kind === 'toolgroup' || block.kind === 'reasoning' || block.kind === 'tool'"
+                  :step="block"
+                  :latest-reasoning="latest.reasoning"
+                  :latest-tool="latest.tool"
+                />
+              </template>
+              <template v-if="showTrace">
+                <p v-if="retry" class="text-muted-foreground text-sm wrap-anywhere whitespace-pre-wrap">{{ t(retry.key, retry.params) }}</p>
+                <div v-if="trace?.errors.length" role="alert" class="border-destructive/40 text-destructive space-y-1 rounded-lg border px-3 py-2 text-sm">
+                  <p v-for="(text, index) in trace.errors" :key="index" class="wrap-anywhere whitespace-pre-wrap">{{ text }}</p>
+                </div>
+              </template>
 
-            <section v-if="summary?.todos.length" class="bg-card/90 rounded-lg border p-3">
-              <h3 class="mb-2 text-sm font-medium">{{ t('child.tasks') }}</h3>
-              <ul class="space-y-2.5 text-sm">
-                <li v-for="todo in summary.todos" :key="todo.id" class="flex items-start gap-2.5">
-                  <CircleCheck v-if="todo.status === 'completed'" class="text-ok mt-0.5 size-4 shrink-0" aria-hidden="true" />
-                  <CircleDot v-else-if="todo.status === 'in_progress'" class="text-ring mt-0.5 size-4 shrink-0" aria-hidden="true" />
-                  <CircleX v-else-if="todo.status === 'cancelled'" class="text-muted-foreground mt-0.5 size-4 shrink-0" aria-hidden="true" />
-                  <Circle v-else-if="todo.status === 'pending'" class="text-muted-foreground mt-0.5 size-4 shrink-0" aria-hidden="true" />
-                  <span v-if="isKnownTodoStatus(todo.status)" class="sr-only">{{ todoStatusLabel(todo.status) }}:</span>
-                  <span v-else class="text-muted-foreground w-24 shrink-0 text-xs leading-5">{{ todoStatusLabel(todo.status) }}</span>
-                  <span
-                    class="min-w-0 wrap-anywhere"
-                    :class="{
-                      'text-muted-foreground': todo.status === 'completed' || todo.status === 'cancelled',
-                      'line-through': todo.status === 'cancelled',
-                    }"
-                  >
-                    {{ todo.content }}
-                  </span>
-                </li>
-              </ul>
-            </section>
+              <ChildTaskList v-if="!hasSidebar && summary?.todos.length" :todos="summary.todos" />
+            </div>
           </div>
+          <Button
+            v-if="!pinned && running"
+            variant="secondary"
+            size="sm"
+            class="acrylic-float absolute bottom-3 left-1/2 -translate-x-1/2 shadow-md"
+            @click="toBottom"
+          >
+            <ArrowDown class="size-4" />
+            {{ t('session.jump') }}
+          </Button>
         </div>
-        <Button
-          v-if="!pinned && running"
-          variant="secondary"
-          size="sm"
-          class="acrylic-float absolute bottom-3 left-1/2 -translate-x-1/2 shadow-md"
-          @click="toBottom"
+        <aside
+          v-if="hasSidebar && wide"
+          :id="panelId"
+          :aria-label="t('header.panel')"
+          class="bg-card box-content min-h-0 shrink-0 overflow-hidden transition-[width] duration-200 ease-out motion-reduce:transition-none"
+          :class="panelOpen ? 'w-80 border-l' : 'w-0'"
+          :inert="!panelOpen"
         >
-          <ArrowDown class="size-4" />
-          {{ t('session.jump') }}
-        </Button>
+          <div class="h-full w-80 p-4">
+            <ChildPanelContent v-if="summary" v-model:tab="panelTab" :summary="summary" />
+            <p v-else-if="loading" class="text-muted-foreground text-sm">{{ t('child.loading') }}</p>
+            <p v-else-if="failed" role="alert" class="text-destructive text-sm">{{ t('child.failed') }}</p>
+          </div>
+        </aside>
       </div>
       <footer v-if="expanded" class="bg-card text-muted-foreground flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 border-t px-4 py-2 text-xs tabular-nums">
         <span class="text-foreground font-medium">{{ t('child.readOnly') }}</span>
@@ -385,6 +410,18 @@ const activityText = computed(() => {
           <span v-if="usage">{{ number.format(usage.inputTokens) }} IN / {{ number.format(usage.outputTokens) }} OUT</span>
         </template>
       </footer>
+      <Sheet v-if="hasSidebar && !wide" v-model:open="mobilePanelOpen">
+        <SheetContent :id="panelId" hide-close side="bottom" class="h-[80dvh] max-h-[80dvh] rounded-t-xl px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+          <SheetHeader class="shrink-0 flex-row items-center justify-between px-0 py-2">
+            <SheetTitle>{{ t('header.panel') }}</SheetTitle>
+            <SheetDescription class="sr-only">{{ t('header.panel') }}</SheetDescription>
+            <PanelCloseButton />
+          </SheetHeader>
+          <ChildPanelContent v-if="summary" v-model:tab="panelTab" :summary="summary" />
+          <p v-else-if="loading" class="text-muted-foreground text-sm">{{ t('child.loading') }}</p>
+          <p v-else-if="failed" role="alert" class="text-destructive text-sm">{{ t('child.failed') }}</p>
+        </SheetContent>
+      </Sheet>
     </SheetContent>
   </Sheet>
 </template>

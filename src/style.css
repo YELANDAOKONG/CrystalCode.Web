@@ -266,9 +266,12 @@ body::before {
   --site-field-hover: color-mix(in srgb, var(--pal-field-hover) calc(var(--acrylic-opacity) * 100%), transparent);
 }
 
-:root[data-background='on'] .acrylic-panel,
-:root[data-background='on'] .child-fullscreen:not([data-moving]) {
+:root[data-background='on'] .acrylic-panel {
   background-color: var(--site-bg);
+}
+
+:root[data-background='on'] .child-fullscreen:not([data-moving]) {
+  background-color: transparent;
 }
 
 /* Keep the original artwork and scene running behind the child reader.
