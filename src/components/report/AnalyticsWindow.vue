@@ -63,7 +63,7 @@ watch([open, scope, days, kind, refresh, () => server.model.sessionId], (_, __, 
   void load()
 }, { immediate: true })
 
-const format = computed(() => new Intl.NumberFormat(undefined, { notation: compact.value ? 'compact' : 'standard', maximumFractionDigits: 1 }))
+const format = computed(() => new Intl.NumberFormat(compact.value ? 'en-US' : undefined, { notation: compact.value ? 'compact' : 'standard', maximumFractionDigits: 1 }))
 function number(n: number | null) {
   return n === null ? t('stats.unknown') : format.value.format(n)
 }
