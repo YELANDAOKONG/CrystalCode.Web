@@ -30,7 +30,6 @@ function label(status: string): string {
         v-for="todo in model.todos"
         :key="todo.id"
         class="relative flex items-start gap-2.5 rounded-md px-1 py-1.5 text-sm leading-snug"
-        :class="todo.status === 'in_progress' ? 'bg-accent' : ''"
       >
         <CircleCheck v-if="todo.status === 'completed'" class="text-ok mt-px size-4 shrink-0" aria-hidden="true" />
         <CircleDot v-else-if="todo.status === 'in_progress'" class="text-ring mt-px size-4 shrink-0" aria-hidden="true" />
