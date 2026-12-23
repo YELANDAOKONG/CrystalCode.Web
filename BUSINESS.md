@@ -213,7 +213,9 @@ Session:
   address, or cancel. The address contains a one-time code and is not stored
   or logged. An approval shows the call, its
   classification, the primary and extended review verdicts, and only the
-  choices the server offers. When the summary starts with the server's
+  choices the server offers. When rejection is offered, the operator may add
+  a reason, including after automated review. The server sends the reason to
+  the model. When the summary starts with the server's
   child prefix, the dialog shows the agent, label and full child ID above
   the tool. This formatting has no effect on permissions or answers.
   All interaction dialogs put the local hide action on the left and keep

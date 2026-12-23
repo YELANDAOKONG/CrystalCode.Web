@@ -242,6 +242,8 @@ export const zhTw: Record<MessageKey, string> = {
   'interaction.approval.session': '本工作階段內允許',
   'interaction.approval.always': '一律允許',
   'interaction.approval.deny': '拒絕',
+  'interaction.approval.denialReason': '拒絕理由（選填）',
+  'interaction.approval.denialReasonHint': '拒絕時，理由會傳送給模型。請勿填寫敏感資訊。',
   'interaction.approval.risk': '風險：{risk}',
   'interaction.approval.authority': '權限來源：{authority}',
   'interaction.approval.review': '自動審查',

@@ -242,6 +242,8 @@ export const zhCn: Record<MessageKey, string> = {
   'interaction.approval.session': '本会话内允许',
   'interaction.approval.always': '始终允许',
   'interaction.approval.deny': '拒绝',
+  'interaction.approval.denialReason': '拒绝理由（可选）',
+  'interaction.approval.denialReasonHint': '拒绝时，理由会发送给模型。请勿填写敏感信息。',
   'interaction.approval.risk': '风险：{risk}',
   'interaction.approval.authority': '权限来源：{authority}',
   'interaction.approval.review': '自动评审',

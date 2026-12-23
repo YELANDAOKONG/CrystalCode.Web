@@ -242,6 +242,8 @@ export const ja: Record<MessageKey, string> = {
   'interaction.approval.session': 'このセッションで許可',
   'interaction.approval.always': '常に許可',
   'interaction.approval.deny': '拒否',
+  'interaction.approval.denialReason': '拒否理由（任意）',
+  'interaction.approval.denialReasonHint': '拒否すると、理由はモデルに送られます。機密情報は入力しないでください。',
   'interaction.approval.risk': 'リスク：{risk}',
   'interaction.approval.authority': '権限：{authority}',
   'interaction.approval.review': '自動レビュー',

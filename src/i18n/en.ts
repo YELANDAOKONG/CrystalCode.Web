@@ -241,6 +241,8 @@ export const en = {
   'interaction.approval.session': 'Allow for this session',
   'interaction.approval.always': 'Always allow',
   'interaction.approval.deny': 'Deny',
+  'interaction.approval.denialReason': 'Denial reason (optional)',
+  'interaction.approval.denialReasonHint': 'If you deny, the reason is sent to the model. Do not include secrets.',
   'interaction.approval.risk': 'Risk: {risk}',
   'interaction.approval.authority': 'Authority: {authority}',
   'interaction.approval.review': 'Automated review',

@@ -79,7 +79,9 @@ including fonts shared by multiple themes.
    state through the reducer. Unknown event types and fields are ignored.
 6. Operator input goes out as a request carrying `X-Crystal-Client` and, for
    state changes, a `clientRequestId`. The result arrives as events, not as
-   the response body.
+   the response body. An approval denial includes `reason` only when the
+   operator provided nonblank text. The draft belongs to the current dialog
+   and is not stored by the client.
 7. On a dropped stream, `connection` reconnects with `Last-Event-ID`. A
    `resync` event or an expired cursor means: fetch a new snapshot and
    restart from its `lastSeq`.

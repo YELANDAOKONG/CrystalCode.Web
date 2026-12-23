@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, useId } from 'vue'
 import { ArrowUpRight, ExternalLink, GitBranch, ShieldCheck } from '@lucide/vue'
 import { server } from '@/app/server'
 import {
@@ -12,6 +12,7 @@ import {
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
 import { t, type MessageKey } from '@/i18n'
 import { displayToken } from '@/session/display-case'
 import SessionBrowser from './SessionBrowser.vue'
@@ -25,6 +26,8 @@ const emit = defineEmits<{ hidden: [] }>()
 
 const { canOperate, isAdmin } = server
 const busy = ref(false)
+const denialReason = ref('')
+const denialReasonId = useId()
 
 // The server offers the choices; this dialog only labels them.
 const CHOICE_LABELS: Record<string, MessageKey> = {
@@ -45,6 +48,11 @@ async function answer(body: unknown): Promise<void> {
   } finally {
     busy.value = false
   }
+}
+
+function answerApproval(choice: string): Promise<void> {
+  const reason = choice === 'deny' ? denialReason.value.trim() : ''
+  return answer(reason ? { choice, reason } : { choice })
 }
 
 function verdictLines(verdict: Verdict | null): string {
@@ -141,6 +149,17 @@ const loginLink = computed(() => {
           <div class="text-muted-foreground text-xs font-medium">{{ t('interaction.approval.extended') }}</div>
           <p class="wrap-anywhere whitespace-pre-wrap">{{ verdictLines(approval.extendedReview) }}</p>
         </div>
+        <div v-if="approval.choices.includes('deny')" class="flex flex-col gap-2">
+          <label :for="denialReasonId" class="text-sm font-medium">{{ t('interaction.approval.denialReason') }}</label>
+          <Textarea
+            :id="denialReasonId"
+            v-model="denialReason"
+            class="max-h-40 resize-y"
+            :aria-describedby="`${denialReasonId}-hint`"
+            :disabled="disabled"
+          />
+          <p :id="`${denialReasonId}-hint`" class="text-muted-foreground text-xs">{{ t('interaction.approval.denialReasonHint') }}</p>
+        </div>
         <div class="flex flex-wrap items-center justify-end gap-2">
           <Button variant="ghost" class="-ml-3 mr-auto px-3" @click="open = false">{{ t('interaction.hide') }}</Button>
           <Button
@@ -148,7 +167,7 @@ const loginLink = computed(() => {
             :key="choice"
             :variant="choice === 'deny' ? 'outline' : choice === 'once' ? 'default' : 'secondary'"
             :disabled="disabled"
-            @click="answer({ choice })"
+            @click="answerApproval(choice)"
           >
             {{ CHOICE_LABELS[choice] ? t(CHOICE_LABELS[choice]) : choice }}
           </Button>
