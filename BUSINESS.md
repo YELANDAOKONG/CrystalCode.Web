@@ -316,10 +316,10 @@ Interface:
   blue), Room by the window (curtains, an arched window, a plant, and a cup),
   Garden (flowers along the edges of a hill, with fireflies at night),
   Paper Plane (a flight above the clouds with a trail in the five bands of
-  the transgender flag), A Letter to My Future Self (a pixel-art desk scene
-  with a pink envelope, a heart-shaped seal, blank stationery, dried flowers,
-  a blue fountain pen, and warm lights at night), Star Wish (a shooting star and
-  a blue, pink, and white aurora reflected in a still lake at first light or at night),
+  the transgender flag), A Letter to My Future Self (a pink envelope with
+  a heart on its wax seal, blank stationery, dried flowers, a blue fountain
+  pen, and warm lights at night), Star Wish (a shooting star and a blue,
+  pink, and white aurora reflected in a still lake at first light or at night),
   Dream in the Clouds (a crescent moon between four hanging stars above
   five banks of clouds in the flag colors), Under Clear Skies (the
   transgender flag billowing above the clouds in sunlight or moonlight),
