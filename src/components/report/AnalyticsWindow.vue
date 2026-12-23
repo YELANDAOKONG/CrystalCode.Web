@@ -139,9 +139,26 @@ const groups = computed(() => {
 
 <template>
   <Dialog v-model:open="open">
-    <DialogContent class="flex flex-col gap-3 overflow-hidden p-4 sm:p-6" style="width:min(56rem, 96vw);max-width:96vw;height:min(92dvh, 50rem)">
-      <div class="flex items-center gap-2 pr-8">
+    <DialogContent class="flex h-[min(92dvh,50rem)] w-[min(56rem,96vw)] max-w-[96vw] flex-col gap-3 overflow-hidden p-4 sm:max-w-[96vw] sm:p-6 max-sm:top-0 max-sm:left-0 max-sm:h-dvh max-sm:w-screen max-sm:max-w-none max-sm:translate-x-0 max-sm:translate-y-0 max-sm:rounded-none max-sm:border-0">
+      <div class="flex flex-wrap items-center gap-2 pr-8">
         <DialogTitle class="mr-auto">{{ t('analytics.title') }}</DialogTitle>
+        <div class="order-3 flex w-full shrink-0 gap-2 lg:order-0 lg:w-auto">
+          <Select v-model="scope">
+            <SelectTrigger class="min-w-0 flex-1 lg:flex-none" :aria-label="t('analytics.workspace')"><Layers class="hidden sm:block" /><SelectValue /></SelectTrigger>
+            <SelectContent><SelectGroup>
+              <SelectItem value="session">{{ t('analytics.session') }}</SelectItem>
+              <SelectItem value="current">{{ t('stats.scope.workspace') }}</SelectItem>
+              <SelectItem value="all">{{ t('stats.scope.all') }}</SelectItem>
+            </SelectGroup></SelectContent>
+          </Select>
+          <Select v-model="days">
+            <SelectTrigger class="min-w-0 flex-1 lg:flex-none" :aria-label="t('analytics.range')"><CalendarDays class="hidden sm:block" /><SelectValue /></SelectTrigger>
+            <SelectContent><SelectGroup>
+              <SelectItem v-for="n in [7, 30, 90, 365]" :key="n" :value="n">{{ t('analytics.days', { days: String(n) }) }}</SelectItem>
+              <SelectItem :value="0">{{ t('analytics.all') }}</SelectItem>
+            </SelectGroup></SelectContent>
+          </Select>
+        </div>
         <Button variant="ghost" size="icon" :aria-label="t('catalog.refresh')" @click="refresh++"><RefreshCw /></Button>
         <Popover>
           <PopoverTrigger as-child><Button variant="outline" size="icon" :aria-label="t('analytics.custom')"><SlidersHorizontal /></Button></PopoverTrigger>
@@ -151,23 +168,6 @@ const groups = computed(() => {
             <label>{{ t('analytics.compact') }}<Switch v-model="compact" /></label>
           </PopoverContent>
         </Popover>
-      </div>
-      <div class="flex shrink-0 gap-2">
-        <Select v-model="scope">
-          <SelectTrigger class="min-w-0 flex-1 sm:flex-none" :aria-label="t('analytics.workspace')"><Layers class="hidden sm:block" /><SelectValue /></SelectTrigger>
-          <SelectContent><SelectGroup>
-            <SelectItem value="session">{{ t('analytics.session') }}</SelectItem>
-            <SelectItem value="current">{{ t('stats.scope.workspace') }}</SelectItem>
-            <SelectItem value="all">{{ t('stats.scope.all') }}</SelectItem>
-          </SelectGroup></SelectContent>
-        </Select>
-        <Select v-model="days">
-          <SelectTrigger class="min-w-0 flex-1 sm:flex-none" :aria-label="t('analytics.range')"><CalendarDays class="hidden sm:block" /><SelectValue /></SelectTrigger>
-          <SelectContent><SelectGroup>
-            <SelectItem v-for="n in [7, 30, 90, 365]" :key="n" :value="n">{{ t('analytics.days', { days: String(n) }) }}</SelectItem>
-            <SelectItem :value="0">{{ t('analytics.all') }}</SelectItem>
-          </SelectGroup></SelectContent>
-        </Select>
       </div>
       <Tabs v-model="tab" class="min-h-0 min-w-0 flex-1">
         <TabsList class="h-auto w-full shrink-0 flex-wrap justify-start">
