@@ -95,7 +95,7 @@ const promptSets = computed<Option[]>(() =>
   (promptSet.value?.values ?? []).map((value) => ({ value: value.value, label: value.name, help: value.description ?? '' })),
 )
 // Model switches are shown beside their corresponding picker.
-const GROUPED = new Set(['estimated_tokens', 'topic', 'approval_model_enabled', 'extended_approval', 'compaction_model_enabled', 'image_model_enabled', 'audio_model_enabled', 'video_model_enabled', 'document_model_enabled'])
+const GROUPED = new Set(['estimated_tokens', 'topic', 'approval_model_enabled', 'extended_approval', 'agent_default_model_enabled', 'compaction_model_enabled', 'image_model_enabled', 'audio_model_enabled', 'video_model_enabled', 'document_model_enabled'])
 const switches = computed(() =>
   model.options
     .filter((option) => option.switch && !GROUPED.has(option.id))
@@ -265,6 +265,7 @@ const thinkingNote = computed(() => (chrome.value && chrome.value.thinking === '
     <SettingsGroup v-if="canOptions" :title="t('settings.group.side')" scope="server">
       <SideModelSettings slot="approval" />
       <SideModelSettings slot="extended" />
+      <SideModelSettings slot="agent_default" />
       <SideModelSettings slot="compaction" />
       <SideModelSettings slot="topic" />
       <SideModelSettings slot="image" />

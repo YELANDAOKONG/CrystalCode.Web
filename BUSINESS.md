@@ -150,7 +150,8 @@ Session:
   back on. A session server (supplied by a front end), an invalid definition,
   and a replaced one show no switch.
 - Resource description models (image, audio, video, document), the topic model and its
-  switch, and the session topic, as session options in settings. Dedicated
+  switch, and the session topic, as session options in settings. The default child
+  Agent model and its tuning also appear when the server offers them. Dedicated
   model switches sit beside their model pickers; a stored model and its available
   tuning can be edited while disabled. A model must be selected before enabling
   a dedicated model. The topic is

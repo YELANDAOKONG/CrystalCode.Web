@@ -1182,6 +1182,8 @@ export const ja: Record<MessageKey, string> = {
   'settings.enable.approval': '別の承認モデルを使う',
   'settings.enable.extended': '拡張承認',
   'settings.enable.compaction': '別の圧縮モデルを使う',
+  'settings.agentDefault': '子エージェントの既定モデル',
+  'settings.agentDefault.help': 'モデルを指定していない新しい子エージェントが使います。オフの場合は、親セッションのモデルと設定を引き継ぎます。',
   'settings.enable.image': '画像の説明',
   'settings.enable.audio': '音声の説明',
   'settings.enable.video': '動画の説明',

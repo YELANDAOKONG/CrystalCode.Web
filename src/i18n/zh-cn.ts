@@ -1182,6 +1182,8 @@ export const zhCn: Record<MessageKey, string> = {
   'settings.enable.approval': '使用独立审批模型',
   'settings.enable.extended': '扩展审批',
   'settings.enable.compaction': '使用独立压缩模型',
+  'settings.agentDefault': '子代理默认模型',
+  'settings.agentDefault.help': '供未指定模型的新子代理使用。关闭时，子代理继承主会话的模型和参数。',
   'settings.enable.image': '图片描述',
   'settings.enable.audio': '音频描述',
   'settings.enable.video': '视频描述',

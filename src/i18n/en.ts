@@ -1181,6 +1181,8 @@ export const en = {
   'settings.enable.approval': 'Use a separate approval model',
   'settings.enable.extended': 'Extended approval',
   'settings.enable.compaction': 'Use a separate compaction model',
+  'settings.agentDefault': 'Default child Agent model',
+  'settings.agentDefault.help': 'Used by new child Agents without their own model. When off, they inherit the parent session’s model and tuning.',
   'settings.enable.image': 'Image description',
   'settings.enable.audio': 'Audio description',
   'settings.enable.video': 'Video description',

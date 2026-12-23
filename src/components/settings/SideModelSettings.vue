@@ -17,7 +17,7 @@ import SettingRow from './SettingRow.vue'
 // tuning even while the feature is off. A change goes
 // through `PUT /options/{id}`, which runs the terminal's own command.
 const props = defineProps<{
-  slot: 'approval' | 'extended' | 'compaction' | 'topic' | 'image' | 'audio' | 'video' | 'document' | 'pursue' | 'pursue_compaction'
+  slot: 'approval' | 'extended' | 'agent_default' | 'compaction' | 'topic' | 'image' | 'audio' | 'video' | 'document' | 'pursue' | 'pursue_compaction'
   disabled?: boolean
 }>()
 
@@ -29,6 +29,7 @@ const { canOperate, isAdmin } = server
 const MODEL_ID = {
   approval: 'approval_model',
   extended: 'extended_model',
+  agent_default: 'agent_default_model',
   compaction: 'compaction_model',
   topic: 'topic_model',
   image: 'image_model',
@@ -85,6 +86,7 @@ function choices(option: SessionOption | undefined, models = false): Option[] {
 const modelOption = computed(() => find(ids.value.model))
 const SWITCH_ID: Partial<Record<typeof props.slot, string>> = {
   approval: 'approval_model_enabled', extended: 'extended_approval', compaction: 'compaction_model_enabled',
+  agent_default: 'agent_default_model_enabled',
   topic: 'topic', image: 'image_model_enabled', audio: 'audio_model_enabled', video: 'video_model_enabled', document: 'document_model_enabled',
 }
 const enabledOption = computed(() => {
@@ -97,13 +99,13 @@ const speed = computed(() => find(ids.value.speed))
 const context = computed(() => find(ids.value.context))
 
 const locked = computed(() => !canOperate.value || !isAdmin.value || props.disabled || server.phase.value !== 'live')
-// The engine refuses a change to the compaction model, or to any model's tier
-// or speed, while a turn runs.
 const turnBusy = computed(() => model.turnActive)
 const pursueSlot = computed(() => props.slot === 'pursue' || props.slot === 'pursue_compaction')
-const busyLocked = computed(() => props.slot === 'compaction' || pursueSlot.value)
-const modelLocked = computed(() => locked.value || (busyLocked.value && turnBusy.value) || (pursueSlot.value && model.activity === 'compacting'))
-const slotLocked = computed(() => locked.value || turnBusy.value)
+const agentDefaultSlot = computed(() => props.slot === 'agent_default')
+const agentDefaultBusy = computed(() => agentDefaultSlot.value && (turnBusy.value || model.activity === 'compacting'))
+const busyLocked = computed(() => props.slot === 'compaction' || pursueSlot.value || agentDefaultSlot.value)
+const modelLocked = computed(() => locked.value || (busyLocked.value && turnBusy.value) || (pursueSlot.value && model.activity === 'compacting') || agentDefaultBusy.value)
+const slotLocked = computed(() => locked.value || turnBusy.value || agentDefaultBusy.value)
 
 const { busy, run: track } = useBusy()
 const set = (option: SessionOption | undefined, value: string | boolean) => {
@@ -113,6 +115,7 @@ const set = (option: SessionOption | undefined, value: string | boolean) => {
 const TITLES = {
   approval: ['settings.reviewer', 'settings.reviewer.help'],
   extended: ['settings.extended', 'settings.extended.help'],
+  agent_default: ['settings.agentDefault', 'settings.agentDefault.help'],
   compaction: ['settings.compaction', 'settings.compaction.help'],
   topic: ['settings.topic', 'settings.topic.help'],
   image: ['settings.image', 'settings.image.help'],
@@ -126,10 +129,11 @@ const title = computed(() => t(TITLES[props.slot][0]))
 const help = computed(() => t(TITLES[props.slot][1]))
 const switchTitle = computed(() => t(({
   approval: 'settings.enable.approval', extended: 'settings.enable.extended', compaction: 'settings.enable.compaction',
+  agent_default: 'settings.agentDefault',
   topic: 'settings.opt.topic', image: 'settings.enable.image', audio: 'settings.enable.audio', video: 'settings.enable.video', document: 'settings.enable.document',
 } as Partial<Record<typeof props.slot, MessageKey>>)[props.slot] ?? 'settings.opt.topic'))
 const note = computed(() =>
-  !isAdmin.value && canOperate.value ? t('settings.adminOnly') : turnBusy.value && busyLocked.value ? t('settings.reviewer.busy') : undefined,
+  !isAdmin.value && canOperate.value ? t('settings.adminOnly') : (turnBusy.value && busyLocked.value) || agentDefaultBusy.value ? t('settings.reviewer.busy') : undefined,
 )
 const id = (name: string) => `${ids.value.model}-${name}`
 const onlyThinking = computed(() => thinking.value && !tier.value && !speed.value && !context.value && !extended.value)
@@ -154,7 +158,7 @@ const run = (key: string, command: string) => void track(key, () => server.send(
       </div>
       <div class="flex shrink-0 items-center gap-2">
         <Spinner v-if="busy(enabledOption.id)" class="text-muted-foreground size-4 motion-reduce:animate-none" />
-        <Switch :id="id('enabled')" :aria-label="switchTitle" :model-value="enabledOption.current === 'on'" :aria-busy="busy(enabledOption.id) || undefined" :disabled="locked || busy(enabledOption.id) || (enabledOption.current === 'off' && modelOption.current === 'unset')" @update:model-value="(on) => set(enabledOption, on === true)" />
+        <Switch :id="id('enabled')" :aria-label="switchTitle" :model-value="enabledOption.current === 'on'" :aria-busy="busy(enabledOption.id) || undefined" :disabled="locked || agentDefaultBusy || busy(enabledOption.id) || (enabledOption.current === 'off' && modelOption.current === 'unset')" @update:model-value="(on) => set(enabledOption, on === true)" />
       </div>
     </div>
     <div :class="enabledOption ? 'mt-2 border-l-2 pl-4' : ''">

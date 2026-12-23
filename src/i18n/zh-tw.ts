@@ -1182,6 +1182,8 @@ export const zhTw: Record<MessageKey, string> = {
   'settings.enable.approval': '使用獨立審批模型',
   'settings.enable.extended': '擴充審批',
   'settings.enable.compaction': '使用獨立壓縮模型',
+  'settings.agentDefault': '子代理預設模型',
+  'settings.agentDefault.help': '供未指定模型的新子代理使用。關閉時，子代理繼承主工作階段的模型與設定。',
   'settings.enable.image': '圖片描述',
   'settings.enable.audio': '音訊描述',
   'settings.enable.video': '影片描述',
