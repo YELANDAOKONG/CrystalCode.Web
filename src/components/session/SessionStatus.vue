@@ -37,6 +37,9 @@ function date(value?: string | null) {
 function number(value?: number | null, suffix = '') {
   return value == null ? null : value.toLocaleString(undefined, { maximumFractionDigits: 2 }) + suffix
 }
+function ratio(used: number, total: number) {
+  return t('panel.countOfTotal', { used: used.toLocaleString(), total: total.toLocaleString() })
+}
 type Cell = string | number | undefined | null
 type Values = { [G in Group]: { [K in keyof typeof fields[G]]: Cell } }
 const context = computed(() => {
@@ -45,9 +48,17 @@ const context = computed(() => {
   const capacity = stats ? stats.capacity : model.contextWindow
   const percent = stats ? stats.usedPercent : used != null && capacity ? contextTenths(used, capacity) / 10 : null
   const usage = used != null || capacity ? [number(used) ?? '—', capacity ? number(capacity) : null].filter(Boolean).join(' / ') : null
+  const chrome = model.chrome
+  const limit = chrome?.compactionLimit
+  const estimate = model.estimatedContextTokens
+  const contextTokens = estimate ?? used
+  const headroom = limit != null && contextTokens != null ? number(Math.max(0, limit - contextTokens)) : null
   return {
     percent: number(percent, '%'), progress: percent, usage: stats?.estimated && usage ? '≈ ' + usage : usage,
     remaining: stats?.remainingTokens, remainingPercent: number(stats?.remainingPercent, '%'),
+    estimator: chrome?.tokenEstimator,
+    compactionLimit: number(limit),
+    compactionHeadroom: headroom != null && (estimate != null || stats?.estimated) ? '≈ ' + headroom : headroom,
   }
 })
 
@@ -78,6 +89,7 @@ const tables = computed(() => {
 const sections = computed(() => {
   const c = model.chrome
   const s = model.sessionStats
+  const { modelBudget, toolBudget, attachmentUploads } = model
   const values: Values = {
     settings: {
       topic: c?.topic, model: c?.model, provider: c?.provider, mode: c && modeLabel(c.mode),
@@ -91,6 +103,8 @@ const sections = computed(() => {
       status: activityLabel(model.step, model.interactions),
       elapsed: model.turnStartedAt === null ? null : formatElapsed(now.value - model.turnStartedAt),
       queued: model.queue.length, children: children.value, calls: model.turnTools,
+      modelBudget: modelBudget && ratio(modelBudget.used, modelBudget.limit),
+      toolBudget: toolBudget && ratio(toolBudget.used, toolBudget.limit),
     },
     last: {
       reason: model.lastTurn && displayToken(model.lastTurn.reason),
@@ -111,6 +125,7 @@ const sections = computed(() => {
       count: s?.compaction.count, completed: date(s?.compaction.lastCompletedUtc),
       duration: number(s?.compaction.lastDurationMs, ' ms'),
     },
+    attachments: { uploadReuse: attachmentUploads && ratio(attachmentUploads.reused, attachmentUploads.total) },
     identity: { workspace: c?.workspace, id: model.sessionId },
   }
   return layout.value.order.flatMap(group => {

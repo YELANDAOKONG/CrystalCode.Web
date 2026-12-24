@@ -486,7 +486,12 @@ Interface:
   Custom. Default keeps the existing fields and context progress bar. Standard
   adds remaining tokens, cache miss rate, output speed, tool success rate and
   compaction count. Full includes performance, session totals, tool outcomes
-  and compaction history. Compare session and last request tokens and cache
+  and compaction history. Full and Custom also offer the currently effective
+  token estimator, the automatic compaction threshold and remaining tokens
+  before it, finite model and tool call budgets for the active turn, and remote
+  attachment upload reuse for the last reported main model attempt. Upload reuse is
+  separate from prompt cache and excludes inline attachments.
+  Compare session and last request tokens and cache
   when reported. Missing measurements stay distinct from reported zero.
   Choose groups and fields, reorder groups and optionally fold them. Folding
   starts off. The last Custom selection survives switching presets. Reset

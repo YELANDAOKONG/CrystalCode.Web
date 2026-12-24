@@ -2,6 +2,7 @@ import { arr, asObject, bool, isObject, num, optNum, optStr, str, strings, type 
 import { REQUEST_USAGE_TOKEN_FIELDS } from './types'
 import type {
   AccessReport,
+  AttachmentUploads,
   DirectoryRule,
   BuildIdentity,
   Chrome,
@@ -35,6 +36,7 @@ import type {
   StatusField,
   Todo,
   ToolCall,
+  TurnBudget,
   TurnFailureDetails,
   Usage,
   Verdict,
@@ -144,6 +146,11 @@ function parseExtendedReviewer(value: unknown): ExtendedReviewer | null {
   return { ...reviewer, trigger: str(value.trigger), includePrimaryReview: bool(value.includePrimaryReview) }
 }
 
+function optCount(value: unknown): number | null {
+  const count = optNum(value)
+  return count !== null && Number.isSafeInteger(count) && count >= 0 ? count : null
+}
+
 export function parseChrome(value: unknown): Chrome | null {
   if (!isObject(value)) return null
   return {
@@ -156,6 +163,8 @@ export function parseChrome(value: unknown): Chrome | null {
     thinking: str(value.thinking),
     promptSet: str(value.promptSet),
     contextWindow: num(value.contextWindow),
+    tokenEstimator: optStr(value.tokenEstimator),
+    compactionLimit: optCount(value.compactionLimit) || null,
     serviceTier: str(value.serviceTier),
     speed: str(value.speed),
     agentsEnabled: bool(value.agentsEnabled),
@@ -168,6 +177,20 @@ export function parseChrome(value: unknown): Chrome | null {
     video: parseReviewer(value.video),
     topic: str(value.topic),
   }
+}
+
+export function parseTurnBudget(value: unknown): TurnBudget | null {
+  const data = asObject(value)
+  const used = optCount(data.used)
+  const limit = optCount(data.limit)
+  return used !== null && limit !== null && used <= limit ? { used, limit } : null
+}
+
+export function parseAttachmentUploads(value: unknown): AttachmentUploads | null {
+  const data = asObject(value)
+  const reused = optCount(data.reused)
+  const total = optCount(data.total)
+  return reused !== null && total !== null && total > 0 && reused <= total ? { reused, total } : null
 }
 
 export function parsePreferences(value: unknown): Preferences | null {

@@ -185,6 +185,13 @@ so the panel needs no additional fetch. A session change, clear or replay
 discards old statistics. The server supplies context estimates, cache rates,
 performance, tool outcomes and compaction metrics. Older servers fall back
 to usage, context and cache events. The footer keeps its existing inputs.
+The estimator row reads only the effective selection from optional snapshot
+and `chrome.changed` fields. SessionStatus displays the difference between the
+server's threshold and reported or estimated context use. The session reducer
+keeps finite parent `turn.budget` counts until the turn settles and the latest
+parent `attachments.uploads` count until the next `round.started`. These two
+live metrics are absent from snapshots, so a fresh snapshot clears both until
+the next report. The browser does not set or enforce budgets or thresholds.
 `composables/session-layout` owns preset and field definitions. It stores
 only known layout keys, order and folding preferences in browser storage.
 AppearanceSettings places SessionPanelSettings directly below the session

@@ -77,6 +77,8 @@ export interface Chrome {
   thinking: string
   promptSet: string
   contextWindow: number
+  tokenEstimator: string | null
+  compactionLimit: number | null
   serviceTier: string
   speed: string
   agentsEnabled: boolean
@@ -92,6 +94,16 @@ export interface Chrome {
   video: Reviewer | null
   /** The session topic, or an empty string. */
   topic: string
+}
+
+export interface TurnBudget {
+  used: number
+  limit: number
+}
+
+export interface AttachmentUploads {
+  reused: number
+  total: number
 }
 
 export interface Preferences {

@@ -8,7 +8,7 @@ export const groups = {
   settings: 'report.section.options', context: 'report.section.context', tokens: 'report.section.tokens',
   cache: 'stats.cache', activity: 'report.section.activity', last: 'panel.lastTurn',
   totals: 'panel.totals', performance: 'panel.performance', tools: 'report.section.tools',
-  compaction: 'panel.compaction', identity: 'panel.identity',
+  compaction: 'panel.compaction', attachments: 'panel.attachments', identity: 'panel.identity',
 } as const satisfies Record<string, MessageKey>
 export type Group = keyof typeof groups
 
@@ -22,6 +22,8 @@ export const fields = {
   context: {
     percent: 'report.field.contextUsed', progress: 'panel.progress', usage: 'panel.usage',
     remaining: 'panel.remaining', remainingPercent: 'panel.remainingPercent',
+    estimator: 'panel.estimator',
+    compactionLimit: 'panel.compactionLimit', compactionHeadroom: 'panel.compactionHeadroom',
   },
   tokens: {
     inputTokens: 'report.field.inputTokens', outputTokens: 'report.field.outputTokens',
@@ -35,6 +37,7 @@ export const fields = {
   activity: {
     status: 'report.status', elapsed: 'progress.elapsed', queued: 'report.field.queuedMessages',
     children: 'panel.children', calls: 'report.field.toolCalls',
+    modelBudget: 'panel.modelBudget', toolBudget: 'panel.toolBudget',
   },
   last: {
     reason: 'report.status', elapsed: 'progress.elapsed', models: 'report.field.modelCalls', calls: 'report.field.toolCalls',
@@ -45,6 +48,7 @@ export const fields = {
   },
   tools: { rate: 'panel.successRate', succeeded: 'panel.succeeded', failed: 'panel.failed', rejected: 'panel.rejected' },
   compaction: { count: 'panel.count', completed: 'panel.completed', duration: 'panel.lastDuration' },
+  attachments: { uploadReuse: 'panel.uploadReuse' },
   identity: { workspace: 'report.section.workspace', id: 'session.id' },
 } as const satisfies Record<Group, Record<string, MessageKey>>
 
@@ -55,7 +59,8 @@ const full = allGroups.flatMap(keys)
 const defaults = [
   ...keys('settings'), 'context.percent', 'context.progress', 'context.usage', ...keys('tokens'),
   'cache.readRatePercent', 'cache.readTokens', 'cache.writeTokens', 'cache.missTokens',
-  ...keys('activity'), ...keys('last'), ...keys('identity'),
+  'activity.status', 'activity.elapsed', 'activity.queued', 'activity.children', 'activity.calls',
+  ...keys('last'), ...keys('identity'),
 ]
 const selections = {
   default: defaults,

@@ -1,5 +1,6 @@
 import { arr, asObject, bool, num, optNum, optStr, str } from '@/protocol/json'
 import {
+  parseAttachmentUploads,
   parseChild,
   parseChrome,
   parseCommands,
@@ -16,11 +17,13 @@ import {
   parseSessionStats,
   parseStatusFields,
   parseTodos,
+  parseTurnBudget,
   parseTurnFailure,
   parseToolCall,
   parseUsage,
 } from '@/protocol/parse'
 import type {
+  AttachmentUploads,
   ChildSummary,
   Chrome,
   ConversationItem,
@@ -38,6 +41,7 @@ import type {
   StatusField,
   Todo,
   ToolCall,
+  TurnBudget,
   Usage,
 } from '@/protocol/types'
 import { isChildActive, type ChildTrace } from './child-trace'
@@ -91,6 +95,9 @@ export class SessionModel {
   // A local monotonic anchor keeps server and browser wall clocks independent.
   turnStartedAt: number | null = null
   turnTools: number | null = null
+  modelBudget: TurnBudget | null = null
+  toolBudget: TurnBudget | null = null
+  attachmentUploads: AttachmentUploads | null = null
   /** Index of the first item produced by the latest turn. */
   turnStart = 0
   activity = 'idle'
@@ -144,6 +151,9 @@ export class SessionModel {
     this.turnStartedAt = snapshot.turnElapsedMilliseconds === null
       ? null : performance.now() - snapshot.turnElapsedMilliseconds
     this.turnTools = snapshot.turnToolCalls
+    this.modelBudget = null
+    this.toolBudget = null
+    this.attachmentUploads = null
     // Snapshots lack a turn boundary. The latest prompt is the boundary
     // available when we did not see turn.started.
     this.turnStart = this.conversation.length
@@ -195,6 +205,9 @@ export class SessionModel {
     if (event.sessionId !== null && this.sessionId !== event.sessionId) {
       this.sessionId = event.sessionId
       this.sessionStats = null
+      this.modelBudget = null
+      this.toolBudget = null
+      this.attachmentUploads = null
     }
     const d = event.data
     switch (event.type) {
@@ -279,6 +292,9 @@ export class SessionModel {
       case 'attachments.invalidated':
         this.attachmentRevision += 1
         break
+      case 'attachments.uploads':
+        this.attachmentUploads = parseAttachmentUploads(d)
+        break
       case 'message.sent':
         this.conversation = [
           ...this.conversation,
@@ -310,9 +326,15 @@ export class SessionModel {
         this.resetRound(true)
         this.setStep({ kind: 'waiting' })
         break
+      case 'turn.budget':
+        this.modelBudget = parseTurnBudget(d.model)
+        this.toolBudget = parseTurnBudget(d.tool)
+        break
       case 'turn.finished': {
         this.turnStartedAt = null
         this.turnTools = null
+        this.modelBudget = null
+        this.toolBudget = null
         this.turnActive = false
         if (this.activity === 'uploading' || this.activity === 'waiting_for_model') this.activity = 'idle'
         this.commitRound()
@@ -325,6 +347,9 @@ export class SessionModel {
         this.contextWindow = num(d.contextWindow, this.contextWindow)
         break
       }
+      case 'round.started':
+        this.attachmentUploads = null
+        break
       case 'round.closed':
         this.commitRound()
         this.resetRound(this.turnActive)
@@ -368,6 +393,9 @@ export class SessionModel {
         this.turnTools = null
         this.sessionStats = null
         this.cacheUsage = null
+        this.modelBudget = null
+        this.toolBudget = null
+        this.attachmentUploads = null
         this.lastTurn = null
         this.notices = []
         if (event.type === 'conversation.cleared') this.statsPage = null
@@ -388,6 +416,8 @@ export class SessionModel {
         if (d.turnFailure === true) {
           this.turnStartedAt = null
           this.turnTools = null
+          this.modelBudget = null
+          this.toolBudget = null
           this.turnActive = false
           if (this.activity === 'uploading' || this.activity === 'waiting_for_model') this.activity = 'idle'
           this.commitRound()
